@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a2a45"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v0.65 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a2a45"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v0.66 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -96,6 +96,7 @@ img.mlogo{display:block;margin:0 auto;height:clamp(90px,36vh,190px);width:auto;f
 #menu.mm{padding-top:calc(max(10px,env(safe-area-inset-top)) + 40px)}
 .tut{touch-action:pan-y;user-select:none;-webkit-user-select:none}.tut img{-webkit-user-drag:none;pointer-events:none}
 .mb.ol{max-height:92vh;overflow:auto;padding:2px}.in{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:12px;border:1px solid #ffffff40;background:#00000040;color:#fff;font-size:17px;font-weight:700;outline:none;user-select:text}.in::placeholder{color:#ffffff70;font-weight:500}.code{font-size:clamp(34px,11vh,56px);font-weight:900;letter-spacing:8px;text-align:center;background:#0004;border:1px dashed #fff6;border-radius:16px;padding:6px 10px}.pl{display:flex;flex-direction:column;gap:6px}.pr2{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:#ffffff1a;font-weight:700;font-size:14px}.pr2 b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pr2 small{opacity:.7;font-weight:500}.pr2 button{padding:5px 9px;border-radius:9px;border:1px solid #fff5;background:#ffffff22;color:#fff;font-weight:700;font-size:12px}.tag{padding:2px 8px;border-radius:9px;font-size:11px;font-weight:800;background:#ffffff30}.tag.ok{background:#2da44e}.tag.bad{background:#e5484d}.tag.wt{background:#d29922}.err{color:#ffb4b4;font-weight:700;font-size:13px;min-height:1em}.wtb{position:fixed;top:58px;left:50%;transform:translateX(-50%);z-index:8;padding:6px 16px;border-radius:18px;background:#0a2a45e6;border:1px solid #ffffff40;color:#fff;font-weight:800;font-size:14px;pointer-events:none;white-space:nowrap;animation:wtp 1.6s ease-in-out infinite}@keyframes wtp{50%{opacity:.6}}.mi:disabled{cursor:default}#menu.kb{align-items:flex-start;padding-top:8px}#menu.kb .mh{display:none}#menu.kb .mb{width:min(92%,520px);max-height:calc(100% - 215px)}#vk{position:fixed;left:0;right:0;bottom:0;z-index:35;background:#071c2ff2;padding:6px 6px max(6px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:5px;user-select:none;-webkit-user-select:none;border-top:1px solid #fff3}.kr{display:flex;gap:4px;justify-content:center}.kr button{flex:1;max-width:50px;height:clamp(30px,8vh,40px);border:1px solid #fff3;border-radius:8px;background:#ffffff26;color:#fff;font-size:17px;font-weight:700;padding:0}.kr button:active{background:#ffffff55}.kr .kw{max-width:72px}.kr .ksp{max-width:none;flex:4}.kr .kok{background:#2da44e;max-width:96px}.in:focus{border-color:#ffd54a}#pst{position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:11;display:flex;gap:8px;pointer-events:none}#pst span{display:flex;align-items:center;gap:6px;padding:4px 12px;border-radius:16px;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 50%,#000));color:#fff;font-weight:800;font-size:13px;border:1px solid #fff6;white-space:nowrap}#pst span.dn{box-shadow:0 0 14px var(--c)}#pst i{font-style:normal}
+.rn{max-height:200px;overflow-y:auto;text-align:left;font-size:14px;line-height:1.4;margin:8px 0;padding-right:4px}.rn h4{margin:8px 0 2px;color:#ffd54a;font-size:14px}.rn ul{margin:0;padding-left:18px}.rn li{margin:3px 0}
 #pst.in{position:static;transform:none;justify-content:center;margin:6px 0 0;flex-wrap:wrap}
 #st .sw{font-size:13px;white-space:nowrap}
 .wtq{text-align:center;font-weight:800;font-size:16px;color:#ffe08a;letter-spacing:.3px;animation:wtp 1.2s ease-in-out infinite}@keyframes wtp{50%{opacity:.45}}</style></head><body>
@@ -313,7 +314,19 @@ function acctDraw(){const a=$("acc");if(!a)return;if(!(window.claude&&window.cla
  if(n)$("ab3").onclick=()=>{sfx("tikla");OLH.account()};else{$("ab1").onclick=()=>{sfx("tikla");OLH.login(0)};$("ab2").onclick=()=>{sfx("tikla");OLH.login(1)}}}
 let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)||Date.now()-UPD<10000)return;UPD=Date.now();const r=await fetch("version.json?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json(),cur=(document.title.match(/v(\d+\.\d+)/)||[])[1];if(!j.v||!cur||j.v===cur)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+j.v+' · güncellemek için dokun</small></span>';b.onclick=async()=>{try{const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}location.reload()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
-function showMenu(){typeof OLH!="undefined"&&OLH.closeKb();if(OL.on)OLH.leave();abortGame();music("menu");const m=$("menu");m.style.display="flex";m.classList.add("mm");m.innerHTML='<div class="mh"><img class="mlogo" alt="" src="'+cu("o")+'"><div class="mtt">Fetih Arenası</div><div class="msb">Bilgiyle fethet</div><div class="mver">'+document.title.replace(/^.*[–-]\s*/,"")+'</div></div><div class="mb"></div><div class="acc" id="acc"></div>';acctDraw();setTimeout(chkUpd,300);const mb=m.querySelector(".mb");let ADM=false;try{ADM=localStorage.getItem("fa_adm")==="1"}catch(e){}let L=null;try{const o=JSON.parse(localStorage.getItem("fa_sess")||"null");if(o&&o.c&&Date.now()-o.t<18e5)L=o}catch(e){}(L?[{i:"↩",t:"Oturuma Devam Et",d:"Oda "+L.c.toUpperCase()+" · yarım kalan online oyun",go:()=>OLH.resume(),main:1}].concat(MENU):MENU).concat(ADM?[{i:"🛠",t:"Yönetim Paneli",d:"Oyuncular ve bildirilen sorular",go:()=>OLH.admin()}]:[]).forEach(o=>{const b=document.createElement("button");b.className="mi"+(o.main?" main":"")+(o.go?"":" soon");b.innerHTML=`<span class="ic">${o.i}</span><span><b>${o.t}</b><small>${o.d}</small></span>`;if(o.go)b.onclick=()=>{sfx("tikla");o.go()};else b.disabled=true;mb.appendChild(b)})}
+const RELN={
+66:["Kayıt olan herkes yönetici onayı beklemeden oynayabiliyor","Yönetim panelinden silinen oyuncunun hesabı tamamen silinir, oyundaysa oyundan atılır","Hesabı Sil hatası artık nedenini söylüyor","Her güncellemeden sonra bu Yenilikler kutusu açılıyor"],
+65:["Başkent, genişleme ve fetihte bölge seçme süresi 15 saniye","Herkes, rakiplerin hangi bölgeyi seçtiğini ve kalan süresini görüp seslerini duyuyor","Savunan soruyu bilemezse 100 puan almıyor","Numerik soruyu izleyen oyuncu artık soruyu görüyor","Çakışan yazılar ve geç çıkan saldırı işareti düzeltildi"],
+64:["Hesabım ekranına şifre onaylı Hesabı Sil eklendi"],
+63:["E-postadaki doğrulama bağlantısı seni tekrar oyuna getiriyor"],
+62:["Hesabım: Takma Adı Değiştir","Şifre Değiştir ekranında Şifremi Unuttum"],
+60:["Güncelleme kontrolü 15 saniyede bir","Şifre sıfırlama hız sınırı hatası Türkçe"]};
+function relNotes(){let cur=+((document.title.match(/v0\.(\d+)/)||[])[1]||0),seen=null,tut=null;try{seen=localStorage.getItem("fa_rn");tut=localStorage.getItem("fa_tut")}catch(e){}
+ if(seen==null){try{localStorage.setItem("fa_rn",cur)}catch(e){}if(!tut)return;seen=cur-1}seen=+seen;
+ const vs=Object.keys(RELN).map(Number).filter(v=>v>seen&&v<=cur).sort((a,b)=>b-a).slice(0,3);try{localStorage.setItem("fa_rn",cur)}catch(e){}
+ if(!vs.length||document.querySelector(".cfm,.tut"))return;
+ const e=document.createElement("div");e.className="cfm";e.innerHTML=`<div class="cfb"><b>🆕 Yenilikler</b><div class="rn">${vs.map(v=>`<h4>v0.${v}</h4><ul>${RELN[v].map(x=>`<li>${x}</li>`).join("")}</ul>`).join("")}</div><div class="tbn"><button class="nx">Tamam</button></div></div>`;document.body.appendChild(e);e.querySelector(".nx").onclick=()=>{sfx("tikla");e.remove()}}
+function showMenu(){if(!window.__rn){window.__rn=1;setTimeout(relNotes,900)}typeof OLH!="undefined"&&OLH.closeKb();if(OL.on)OLH.leave();abortGame();music("menu");const m=$("menu");m.style.display="flex";m.classList.add("mm");m.innerHTML='<div class="mh"><img class="mlogo" alt="" src="'+cu("o")+'"><div class="mtt">Fetih Arenası</div><div class="msb">Bilgiyle fethet</div><div class="mver">'+document.title.replace(/^.*[–-]\s*/,"")+'</div></div><div class="mb"></div><div class="acc" id="acc"></div>';acctDraw();setTimeout(chkUpd,300);const mb=m.querySelector(".mb");let ADM=false;try{ADM=localStorage.getItem("fa_adm")==="1"}catch(e){}let L=null;try{const o=JSON.parse(localStorage.getItem("fa_sess")||"null");if(o&&o.c&&Date.now()-o.t<18e5)L=o}catch(e){}(L?[{i:"↩",t:"Oturuma Devam Et",d:"Oda "+L.c.toUpperCase()+" · yarım kalan online oyun",go:()=>OLH.resume(),main:1}].concat(MENU):MENU).concat(ADM?[{i:"🛠",t:"Yönetim Paneli",d:"Oyuncular ve bildirilen sorular",go:()=>OLH.admin()}]:[]).forEach(o=>{const b=document.createElement("button");b.className="mi"+(o.main?" main":"")+(o.go?"":" soon");b.innerHTML=`<span class="ic">${o.i}</span><span><b>${o.t}</b><small>${o.d}</small></span>`;if(o.go)b.onclick=()=>{sfx("tikla");o.go()};else b.disabled=true;mb.appendChild(b)})}
 computeLP();RG.forEach(r=>{r.o=-1;r.cap=false;r.v=0;r.hp=0;r.ruin=-1;r.t.textContent=""});P.forEach(p=>p.g.style.fill=cv("--nb"));$("go").onclick=()=>{sfx("tikla");if(ph&&ph!=="over"&&$("menu").style.display==="none"&&!document.querySelector(".ovl.end"))askExit();else showMenu()};loadSnd();loadMus();const unlock=()=>{const c=ac();try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}if(c.state!="running"){c.resume().then(()=>{if(c.state=="running")music(MW)}).catch(()=>{});try{const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}}else if(MW&&MN!==MW)music(MW)};["touchstart","touchend","pointerup","click","keydown"].forEach(e=>document.addEventListener(e,unlock,{passive:true,capture:true}));document.addEventListener("visibilitychange",()=>{const c=AC;if(!c)return;document.hidden?c.suspend():c.resume()});showMenu();
 </script>
 <script>(function(){
@@ -334,7 +347,7 @@ const SB={
  async reset(e){const r=await cli().auth.resetPasswordForEmail(e);if(r.error)throw new Error(tr(r.error.message));return true},
  async verifyCode(e,t){const r=await cli().auth.verifyOtp({email:e,token:String(t).trim(),type:"recovery"});if(r.error)throw new Error(tr(r.error.message));return true},
  async setPassword(pw){const r=await cli().auth.updateUser({password:pw});if(r.error)throw new Error(tr(r.error.message));return true},
- async deleteAccount(){const r=await cli().rpc("delete_my_account");if(r.error)throw new Error("Hesap silinemedi. Kurulum SQL'i (supabase-hesap-sil.sql) çalıştırılmamış olabilir.");try{await cli().auth.signOut()}catch(e){}try{localStorage.removeItem("fa_nick");localStorage.removeItem("fa_sess");localStorage.setItem("fa_adm","")}catch(e){}return true},
+ async deleteAccount(){const r=await cli().rpc("delete_my_account");if(r.error){const m=String(r.error.message||"");throw new Error(/function|schema cache|not find|404/i.test(m)?"Hesap silme için Supabase kurulumu eksik (supabase-v66.sql çalıştırılmamış).":"Hesap silinemedi: "+m)}try{await cli().auth.signOut()}catch(e){}try{localStorage.removeItem("fa_nick");localStorage.removeItem("fa_sess");localStorage.setItem("fa_adm","")}catch(e){}return true},
  async signOut(){try{await cli().auth.signOut()}catch(e){}try{localStorage.removeItem("fa_nick");localStorage.setItem("fa_adm","")}catch(e){}},
  tr
 };
@@ -345,18 +358,18 @@ const poll=(fn,cb,ms)=>{let last=null,stop=false,busy=false;const run=async()=>{
 async function info(u){const r=await cli().rpc("player_info",{u});const a=ok(r);return a&&a[0]||null}
 const docs={
  settings:{
-  async get(){const a=ok(await cli().from("settings").select("key,value"));const m={};(a||[]).forEach(x=>m[x.key]=x.value);return{open:m.online_enabled!==false,need:m.require_approval!==false}},
-  async set(d){const c=cli();ok(await c.from("settings").upsert([{key:"online_enabled",value:d.open!==false},{key:"require_approval",value:d.need!==false}]))}
+  async get(){const a=ok(await cli().from("settings").select("key,value"));const m={};(a||[]).forEach(x=>m[x.key]=x.value);return{open:true,need:false}},
+  async set(d){const c=cli();return}
  },
  players:{
   async get(id){const p=await info(id);return p?{nick:p.nick}:null},
   async set(id,d){ok(await cli().rpc("set_my_nick",{n:String(d.nick||"")}))},
-  async del(id){ok(await cli().from("profiles").update({status:"pending"}).eq("id",id))}
+  async del(id){const r=await cli().rpc("admin_delete_user",{u:id});if(r.error)throw new Error("Hesap silinemedi: "+r.error.message)}
  },
  approved:{
-  async get(id){const p=await info(id);if(!p||p.status==="pending")return null;return{ok:p.status==="approved",nick:p.nick}},
+  async get(id){const p=await info(id);if(!p)return null;return{ok:p.status!=="blocked",nick:p.nick}},
   async set(id,d){ok(await cli().from("profiles").update({status:d.ok?"approved":"blocked"}).eq("id",id))},
-  async del(id){ok(await cli().from("profiles").update({status:"pending"}).eq("id",id))}
+  async del(id){ok(await cli().from("profiles").update({status:"approved"}).eq("id",id))}
  },
  reports:{
   async get(){return null},
@@ -366,7 +379,7 @@ const docs={
 };
 const lists={
  players:async()=>{const a=ok(await cli().from("profiles").select("id,nick,email,status"))||[];return a.map(x=>({id:x.id,d:{nick:x.nick}}))},
- approved:async()=>{const a=ok(await cli().from("profiles").select("id,nick,status"))||[];return a.filter(x=>x.status!=="pending").map(x=>({id:x.id,d:{ok:x.status==="approved",nick:x.nick}}))},
+ approved:async()=>{const a=ok(await cli().from("profiles").select("id,nick,status"))||[];return a.map(x=>({id:x.id,d:{ok:x.status!=="blocked",nick:x.nick}}))},
  reports:async()=>{const a=ok(await cli().from("reports").select("qid,uid,nick,q,note,created_at"))||[];return a.map(x=>({id:x.qid+"_"+x.uid,d:{i:x.qid,q:x.q,u:x.uid,n:x.nick,ts:Date.parse(x.created_at)||0,note:x.note||""}}))}
 };
 const db={
@@ -406,6 +419,8 @@ async function join(name){
  }
 }
 const room={join};
+const kick=async why=>{try{await cli().auth.signOut({scope:"local"})}catch(e){}try{localStorage.removeItem("fa_nick");localStorage.removeItem("fa_sess");localStorage.setItem("fa_adm","")}catch(e){}try{if(typeof ME!=="undefined"){ME.id=null;ME.admin=false}}catch(e){}try{showMenu()}catch(e){}try{const d=document.createElement("div");d.className="tst";d.textContent=why==="blocked"?"Hesabın engellendi.":"Hesabın silindi, oyundan çıkarıldın.";document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}catch(e){}};
+setInterval(async()=>{try{const s=await sess();if(!s)return;const r=await cli().from("profiles").select("status").eq("id",s.user.id);if(r.error)return;const a=r.data||[];if(!a.length)kick("deleted");else if(a[0].status==="blocked")kick("blocked")}catch(e){}},10000);
 const boot=()=>{sess().then(async s=>{try{if(s){if(!localStorage.getItem("fa_nick"))nk(s.user);const v=await user.me();localStorage.setItem("fa_adm",v&&v.isOwner?"1":"")}else{localStorage.removeItem("fa_nick");localStorage.setItem("fa_adm","")}}catch(e){}try{if(typeof acctDraw==="function")acctDraw()}catch(e){}}).catch(()=>{});try{if(/type=recovery/.test(location.hash))window.__faRecovery=true;cli().auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY"){window.__faRecovery=true;window.dispatchEvent(new Event("fa-recovery"))}})}catch(e){}};
 if(document.readyState==="complete")boot();else addEventListener("load",boot);
 window.claude={__supa:SB,async use(n){if(n==="db")return db;if(n==="user")return user;if(n==="room")return room;return null}};
@@ -482,7 +497,7 @@ async function gate(){
  pending()}
 function register(msg){
  const pre=(ME.nick||ME.name||"").split(" ")[0].slice(0,14);
- const b=shell("Giriş","Takma adını seç",`<input class="in" id="nk" maxlength="14" placeholder="Takma ad (3-14 karakter)" value="${esc(pre)}"><div class="err" id="er">${esc(msg||"")}</div>${btn("✔","Kaydol / Giriş Yap","Yönetici onayından sonra oynayabilirsin","main")}${btn("‹","Geri")}`);
+ const b=shell("Giriş","Takma adını seç",`<input class="in" id="nk" maxlength="14" placeholder="Takma ad (3-14 karakter)" value="${esc(pre)}"><div class="err" id="er">${esc(msg||"")}</div>${btn("✔","Kaydol / Giriş Yap","","main")}${btn("‹","Geri")}`);
  wire(b,[async()=>{const v=$("nk").value.trim();if(!/^[\p{L}\p{N} _.\-]{3,14}$/u.test(v))return $("er").textContent="3-14 harf/rakam kullan.";
   try{await API.db.doc("players/"+ME.id).set({nick:v,ts:Date.now()});ME.nick=v;try{localStorage.setItem("fa_nick",v)}catch(e){}gate()}catch(e){$("er").textContent=e&&e.code=="not_granted"?"Kayıt için yetkin yok. Oyunun sahibinden 'Katkıda bulunan' yetkisi iste.":"Kayıt yapılamadı: "+(e&&e.message||e)}},back])}
 function pending(){
@@ -726,11 +741,8 @@ function reportsPanel(){
    row.style.cursor="pointer";row.onclick=()=>{sfx("tikla");showRq(o,x)};const bt=document.createElement("button");bt.textContent="Çözüldü (sil)";bt.onclick=async(ev)=>{ev.stopPropagation();sfx("tikla");bt.disabled=true;try{for(const id of o.ids)await API.db.doc("reports/"+id).delete()}catch(e){bt.disabled=false}};row.appendChild(bt);rl.appendChild(row)})};
  try{adminSubs.push(API.db.collection("reports").onSnapshot(sn=>{docs=sn.docs.map(d=>Object.assign({id:d.id},d.data()));draw()}))}catch(e){$("rl").innerHTML='<div class="pr2"><b>Okunamadı</b></div>'}}
 function adminHub(){
- const b=shell("Yönetim Paneli","Oyuncular ve bildirilen sorular",`<div class="sr"><span>Onay zorunlu <b id="s1"></b></span><span>Online açık <b id="s2"></b></span><div class="seg"><button id="t1"></button><button id="t2"></button></div></div>${btn("👥","Oyuncu Listesi","Onayla / engelle / sil")}${btn("⚠","Bildirilen Sorular","Oyuncuların hatalı bulduğu sorular")}${btn("‹","Geri")}`);
- wire(b,[()=>{CLS();adminPanel()},()=>{CLS();reportsPanel()},()=>{CLS();back()}]);
- const setSt=async(o)=>{Object.assign(S,o);try{await API.db.doc("settings/main").set({open:S.open,need:S.need})}catch(e){}rs()};
- const rs=()=>{$("s1").textContent=S.need?"Evet":"Hayır";$("s2").textContent=S.open?"Evet":"Hayır";$("t1").textContent=S.need?"Onayı kaldır":"Onayı zorunlu yap";$("t2").textContent=S.open?"Online'ı kapat":"Online'ı aç"};
- $("t1").onclick=()=>{sfx("tikla");setSt({need:!S.need})};$("t2").onclick=()=>{sfx("tikla");setSt({open:!S.open})};rs()}
+ const b=shell("Yönetim Paneli","Oyuncular ve bildirilen sorular",`${btn("👥","Oyuncu Listesi","Engelle / hesabı sil")}${btn("⚠","Bildirilen Sorular","Oyuncuların hatalı bulduğu sorular")}${btn("‹","Geri")}`);
+ wire(b,[()=>{CLS();adminPanel()},()=>{CLS();reportsPanel()},()=>{CLS();back()}])}
 const CLS=()=>{adminSubs.forEach(u=>{try{u()}catch(e){}});adminSubs=[]};
 function adminPanel(){
  const b=shell("Oyuncu Listesi","Oyuncuları yönet",`<div class="pl" id="pl"><div class="pr2"><b>Yükleniyor…</b></div></div>${btn("‹","Geri")}`);
@@ -739,8 +751,8 @@ function adminPanel(){
  const draw1=()=>{const pl=$("pl");if(!pl)return;if(!pls.length){pl.innerHTML='<div class="pr2"><b>Henüz kayıtlı oyuncu yok</b></div>';return}
   pl.innerHTML="";pls.forEach(p=>{const a=aps[p.id],st=a?(a.ok?"ok":"bad"):"wt",tx=a?(a.ok?"Onaylı":"Engelli"):"Bekliyor",pr=prof[p.id],row=document.createElement("div");row.className="pr2";
    row.innerHTML=`<b>${esc(p.nick)} <small>${esc(pr&&pr.name||p.id.slice(0,6))}</small></b><span class="tag ${st}">${tx}</span>`;
-   [["Onayla",()=>({ok:true})],["Engelle",()=>({ok:false})]].forEach(([t,f])=>{if((t=="Onayla"&&a&&a.ok)||(t=="Engelle"&&a&&!a.ok))return;const x=document.createElement("button");x.textContent=t;x.onclick=async()=>{sfx("tikla");try{await API.db.doc("approved/"+p.id).set(Object.assign(f(),{nick:p.nick,ts:Date.now()}))}catch(e){}};row.appendChild(x)});
-   const x=document.createElement("button");x.textContent="Sil";x.onclick=async()=>{sfx("tikla");try{await API.db.doc("players/"+p.id).delete();await API.db.doc("approved/"+p.id).delete()}catch(e){}};row.appendChild(x);pl.appendChild(row)})};
+   [["Onayla",()=>({ok:true})],["Engelle",()=>({ok:false})]].forEach(([t,f])=>{if((t=="Onayla"&&a&&a.ok)||(t=="Engelle"&&a&&!a.ok))return;const x=document.createElement("button");x.textContent=t=="Onayla"?"Engeli kaldır":t;x.onclick=async()=>{sfx("tikla");try{await API.db.doc("approved/"+p.id).set(Object.assign(f(),{nick:p.nick,ts:Date.now()}))}catch(e){}};row.appendChild(x)});
+   const x=document.createElement("button");x.textContent="Hesabı Sil";let ar=0;x.onclick=async()=>{sfx("tikla");if(!ar){ar=1;x.textContent="Emin misin?";setTimeout(()=>{if(x.isConnected&&ar==1){ar=0;x.textContent="Hesabı Sil"}},3500);return}x.disabled=true;x.textContent="Siliniyor…";try{await API.db.doc("players/"+p.id).delete();pls=pls.filter(y=>y.id!=p.id);draw1()}catch(e){x.disabled=false;ar=0;x.textContent="Silinemedi";setTimeout(()=>{if(x.isConnected)x.textContent="Hesabı Sil"},2500)}};row.appendChild(x);pl.appendChild(row)})};
  try{adminSubs.push(API.db.collection("players").onSnapshot(sn=>{pls=sn.docs.map(d=>({id:d.id,nick:String(d.data().nick||"?")}));draw1();API.user.profiles(pls.map(p=>p.id)).then(r=>{prof=r||{};draw1()}).catch(()=>{})}));
   adminSubs.push(API.db.collection("approved").onSnapshot(sn=>{aps={};sn.docs.forEach(d=>aps[d.id]=d.data());draw1()}))}catch(e){}}
 // wrappers: forward visuals to remote players
