@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a2a45"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v0.68 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a2a45"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v0.69 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -315,6 +315,7 @@ function acctDraw(){const a=$("acc");if(!a)return;if(!(window.claude&&window.cla
 let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)||Date.now()-UPD<10000)return;UPD=Date.now();const r=await fetch("version.json?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json(),cur=(document.title.match(/v(\d+\.\d+)/)||[])[1];if(!j.v||!cur||j.v===cur)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+j.v+' · güncellemek için dokun</small></span>';b.onclick=async()=>{try{const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}location.reload()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
+69:["Oda sahibi oyundan çıkınca \"Oturuma Devam Et\" düğmesi artık kalmıyor"],
 68:["Güncelleme sistemi denemesi (görünür bir değişiklik yok)"],
 67:["Yenilikler kutusu sadeleştirildi, uzun olunca kaydırılıyor"],
 66:["Kayıt olan herkes yönetici onayı beklemeden oynayabiliyor","Yönetim panelinden silinen oyuncunun hesabı tamamen silinir, oyundaysa oyundan atılır","Hesabı Sil hatası artık nedenini söylüyor","Her güncellemeden sonra bu Yenilikler kutusu açılıyor"],
@@ -670,12 +671,12 @@ async function joinRoom(code,pw,rs){SESS={c:code,pw:pw||"",t:Date.now()};
  try{room=await API.room.join("fa-"+code)}catch(e){return joinScreen("Odaya bağlanılamadı.")}
  OL.on=true;OL.g=true;OL.G=0;hostPeer=null;myPeer=null;let tries=0;
  subs=[room.on("m",guestMsg),room.onPeers(ch=>{if(hostPeer&&ch.left.some(p=>p.peer===hostPeer))hostGone()})];
- const hi=()=>{if(hostPeer)return;if(++tries>7){clearInterval(hello);dropRoom();return joinScreen(rs?"Oda bulunamadı. Ev sahibi oyundan çıkmış olabilir.":"Oda bulunamadı veya ev sahibi yanıt vermedi.")}room.emit("m",{t:"hello",pw,sn:seenEnc(),s:++seq}).catch(()=>{})};
+ const hi=()=>{if(hostPeer)return;if(++tries>7){clearInterval(hello);if(rs)sessSet(null);dropRoom();return joinScreen(rs?"Oda bulunamadı. Ev sahibi oyundan çıkmış olabilir.":"Oda bulunamadı veya ev sahibi yanıt vermedi.")}room.emit("m",{t:"hello",pw,sn:seenEnc(),s:++seq}).catch(()=>{})};
  clearInterval(hello);hello=setInterval(hi,1500);hi()}
 const mine=()=>myPeer||((room&&room.peers().find(p=>p.isMe&&p.sameTab))||{}).peer;
 function dropRoom(){clearInterval(hello);clearInterval(resync);subs.forEach(u=>{try{u()}catch(e){}});subs=[];if(room){try{room.leave()}catch(e){}}room=null;OL.on=false;OL.g=false;OL.G=0;OL.rem=[null,null,null];H=null;hostPeer=null;myPeer=null;CURSEL=null;lastJ="";showBn(null)}
 function leave(){if(room){try{room.emit("m",OL.g?{t:"bye",s:++seq}:{t:"hbye",s:++seq}).catch(()=>{})}catch(e){}}Object.keys(PEND).forEach(id=>{clearTimeout(PEND[id].tm);delete PEND[id]});window.setTimeout(dropRoom,150);OL.on=false;OL.g=false}
-function hostGone(){const l=OL.g;dropRoom();abortGame();const b=shell("Bağlantı Koptu","Ev sahibi oyundan ayrıldı",btn("‹","Menüye Dön"));wire(b,[back])}
+function hostGone(){const l=OL.g;sessSet(null);dropRoom();abortGame();const b=shell("Bağlantı Koptu","Ev sahibi oyundan ayrıldı",btn("‹","Menüye Dön"));wire(b,[back])}
 const ans=(id,v,ms)=>{if(room)room.emit("m",{t:"a",id,v,ms,s:++seq}).catch(()=>{})};
 function waitScreen(names){const b=shell("Odadaki Oyuncular","Ev sahibi oyunu başlatacak",`<div class="pl">${(names||[]).filter(Boolean).map(x=>`<div class="pr2"><b>${esc(x)}</b></div>`).join("")}</div>${btn("‹","Odadan Ayrıl")}`);wire(b,[back])}
 let MKU=0;
