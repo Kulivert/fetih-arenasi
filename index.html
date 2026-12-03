@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a2a45"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v0.63 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a2a45"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v0.64 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -330,6 +330,7 @@ const SB={
  async reset(e){const r=await cli().auth.resetPasswordForEmail(e);if(r.error)throw new Error(tr(r.error.message));return true},
  async verifyCode(e,t){const r=await cli().auth.verifyOtp({email:e,token:String(t).trim(),type:"recovery"});if(r.error)throw new Error(tr(r.error.message));return true},
  async setPassword(pw){const r=await cli().auth.updateUser({password:pw});if(r.error)throw new Error(tr(r.error.message));return true},
+ async deleteAccount(){const r=await cli().rpc("delete_my_account");if(r.error)throw new Error("Hesap silinemedi. Kurulum SQL'i (supabase-hesap-sil.sql) çalıştırılmamış olabilir.");try{await cli().auth.signOut()}catch(e){}try{localStorage.removeItem("fa_nick");localStorage.removeItem("fa_sess");localStorage.setItem("fa_adm","")}catch(e){}return true},
  async signOut(){try{await cli().auth.signOut()}catch(e){}try{localStorage.removeItem("fa_nick");localStorage.setItem("fa_adm","")}catch(e){}},
  tr
 };
@@ -592,8 +593,13 @@ const api={
  open,snap,bn,ev,closeKb,sqx:[],
  login(m){supaLogin(m).then(async ok=>{if(!ok)return;try{const us=await window.claude.use("user"),v=await us.me();localStorage.setItem("fa_adm",v&&v.isOwner?"1":"")}catch(e){}showMenu()})},
  async account(){const SB=window.claude.__supa;let s=null;try{s=await SB.session()}catch(e){}if(!s)return api.login(0);const em=s.user.email||"";let nk="";try{nk=localStorage.getItem("fa_nick")||""}catch(e){}
-  const b=shell("Hesabım",esc(nk),`<div class="sr" style="text-align:center">${esc(em)}</div><div class="err" id="er"></div>${btn("✎","Takma Adı Değiştir",esc(nk))}${btn("🔑","Şifre Değiştir","Mevcut şifrenle yenisini belirle")}${btn("🚪","Çıkış Yap")}${btn("‹","Geri")}`);
-  wire(b,[()=>api.changeNick(s.user.id,nk),()=>api.changePw(em),()=>api.logout(),()=>back()])},
+  const b=shell("Hesabım",esc(nk),`<div class="sr" style="text-align:center">${esc(em)}</div><div class="err" id="er"></div>${btn("✎","Takma Adı Değiştir",esc(nk))}${btn("🔑","Şifre Değiştir","Mevcut şifrenle yenisini belirle")}${btn("🚪","Çıkış Yap")}${btn("🗑","Hesabı Sil","Kalıcı olarak silinir")}${btn("‹","Geri")}`);
+  wire(b,[()=>api.changeNick(s.user.id,nk),()=>api.changePw(em),()=>api.logout(),()=>api.delAcc(em),()=>back()])},
+ delAcc(em,msg){const SB=window.claude.__supa;
+  const b=shell("Hesabı Sil",esc(em),`<div class="sr" style="text-align:center">Hesabın ve takma adın kalıcı olarak silinir. Bu işlem geri alınamaz. Onaylamak için şifreni yaz.</div><input class="in" id="dp" data-paste="1" type="password" data-sym="1" data-na="1" maxlength="40" placeholder="Şifre"><div class="err" id="er">${esc(msg||"")}</div>${btn("🗑","Hesabımı Kalıcı Olarak Sil","","main")}${btn("‹","Vazgeç")}`);
+  wire(b,[async()=>{const o=$("dp").value,er=$("er");if(!o)return er.textContent="Şifreni yaz.";er.textContent="Kontrol ediliyor…";
+   try{await SB.signIn(em,o)}catch(e){return er.textContent="Şifre yanlış."}
+   try{await SB.deleteAccount();ME.id=null;ME.admin=false;showMenu()}catch(e){er.textContent=String(e&&e.message||e)}},()=>api.account()])},
  changeNick(uid,nk,msg){
   const b=shell("Takma Adı Değiştir","Diğer oyuncular seni bu adla görür",`<input class="in" id="nk" data-na="1" maxlength="14" placeholder="Takma ad (3-14 karakter)" value="${esc(nk||"")}"><div class="err" id="er">${esc(msg||"")}</div>${btn("✔","Kaydet","","main")}${btn("‹","Geri")}`);
   wire(b,[async()=>{const v=$("nk").value.trim(),er=$("er");if(!/^[\p{L}\p{N} _.\-]{3,14}$/u.test(v))return er.textContent="Takma ad 3-14 harf/rakam olmalı.";er.textContent="Kaydediliyor…";
