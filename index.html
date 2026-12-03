@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a2a45"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v0.58 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a2a45"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v0.59 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -591,8 +591,13 @@ const api={
  open,snap,bn,ev,closeKb,sqx:[],
  login(m){supaLogin(m).then(async ok=>{if(!ok)return;try{const us=await window.claude.use("user"),v=await us.me();localStorage.setItem("fa_adm",v&&v.isOwner?"1":"")}catch(e){}showMenu()})},
  async account(){const SB=window.claude.__supa;let s=null;try{s=await SB.session()}catch(e){}if(!s)return api.login(0);const em=s.user.email||"";let nk="";try{nk=localStorage.getItem("fa_nick")||""}catch(e){}
-  const b=shell("Hesabım",esc(nk),`<div class="sr" style="text-align:center">${esc(em)}</div><div class="err" id="er"></div>${btn("🔑","Şifremi Sıfırla","E-postana bir kod gönderilir")}${btn("🚪","Çıkış Yap")}${btn("‹","Geri")}`);
-  wire(b,[async()=>{const er=$("er");er.textContent="Gönderiliyor…";try{await SB.reset(em);forgotCode(em)}catch(e){er.textContent=String(e&&e.message||e)}},()=>api.logout(),back])},
+  const b=shell("Hesabım",esc(nk),`<div class="sr" style="text-align:center">${esc(em)}</div><div class="err" id="er"></div>${btn("🔑","Şifre Değiştir","Mevcut şifrenle yenisini belirle")}${btn("🚪","Çıkış Yap")}${btn("‹","Geri")}`);
+  wire(b,[()=>api.changePw(em),()=>api.logout(),()=>back()])},
+ changePw(em,msg,ok){const SB=window.claude.__supa;
+  const b=shell("Şifre Değiştir",esc(em),`<input class="in" id="op" data-paste="1" type="password" data-sym="1" data-na="1" maxlength="40" placeholder="Mevcut şifre"><input class="in" id="np1" data-paste="1" type="password" data-sym="1" data-na="1" maxlength="40" placeholder="Yeni şifre (en az 6 karakter)"><input class="in" id="np2" data-paste="1" type="password" data-sym="1" data-na="1" maxlength="40" placeholder="Yeni şifre (tekrar)"><div class="err" id="er" ${ok?'style="color:#7be495"':""}>${esc(msg||"")}</div>${btn("✔","Şifreyi Değiştir","","main")}${btn("‹","Geri")}`);
+  wire(b,[async()=>{const o=$("op").value,a=$("np1").value,c=$("np2").value,er=$("er");er.style.color="";if(!o)return er.textContent="Mevcut şifreni yaz.";if(a.length<6)return er.textContent="Yeni şifre en az 6 karakter olmalı.";if(a!==c)return er.textContent="Yeni şifreler aynı değil.";if(a===o)return er.textContent="Yeni şifre eskisinden farklı olmalı.";er.textContent="Kontrol ediliyor…";
+   try{await SB.signIn(em,o)}catch(e){return er.textContent="Mevcut şifre yanlış."}
+   try{await SB.setPassword(a);api.account()}catch(e){er.textContent=String(e&&e.message||e)}},()=>api.account()])},
  async logout(){try{await window.claude.__supa.signOut()}catch(e){}ME.id=null;ME.admin=false;try{localStorage.setItem("fa_adm","");localStorage.removeItem("fa_sess");localStorage.removeItem("fa_nick")}catch(e){}showMenu()},
  sqb(p,t,q){if(!OL.on||OL.g||!H||!H.started)return null;const ex=[p].concat(api.sqx||[]);[1,2].forEach(s=>OL.rem[s]&&!ex.includes(s)&&rseen(s,q[0]));
   if(!ex.includes(0))specQ(t,q,p);[1,2].forEach(s=>OL.rem[s]&&!ex.includes(s)&&send(s,{t:"sq",a:[t,q,pm(p,s)]}));
