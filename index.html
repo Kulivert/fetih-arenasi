@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a2a45"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v0.62 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a2a45"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v0.63 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -326,7 +326,7 @@ const nk=u=>{try{localStorage.setItem("fa_nick",(u.user_metadata&&u.user_metadat
 const SB={
  session:sess,
  async signIn(e,p){const r=await cli().auth.signInWithPassword({email:e,password:p});if(r.error)throw new Error(tr(r.error.message));try{nk(r.data.user)}catch(e){}return true},
- async signUp(e,p,nick){const r=await cli().auth.signUp({email:e,password:p,options:{data:{nick}}});if(r.error)throw new Error(tr(r.error.message));return !!(r.data&&r.data.session)},
+ async signUp(e,p,nick){const r=await cli().auth.signUp({email:e,password:p,options:{data:{nick},emailRedirectTo:location.origin+location.pathname}});if(r.error)throw new Error(tr(r.error.message));return !!(r.data&&r.data.session)},
  async reset(e){const r=await cli().auth.resetPasswordForEmail(e);if(r.error)throw new Error(tr(r.error.message));return true},
  async verifyCode(e,t){const r=await cli().auth.verifyOtp({email:e,token:String(t).trim(),type:"recovery"});if(r.error)throw new Error(tr(r.error.message));return true},
  async setPassword(pw){const r=await cli().auth.updateUser({password:pw});if(r.error)throw new Error(tr(r.error.message));return true},
