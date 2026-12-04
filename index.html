@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a2a45"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v0.97 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a2a45"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v0.98 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -386,8 +386,7 @@ function computeLP(){const W=1000,H=422,c=document.createElement("canvas");c.wid
  for(let y=H-2;y>=0;y--)for(let u=W-2;u>0;u--){const i=y*W+u;if(D[i])D[i]=Math.min(D[i],D[i+1]+1,D[i+W]+1,D[i+W+1]+1.41,D[i+W-1]+1.41)}
  let bi=0,bv=-1;for(let i=0;i<W*H;i++)if(D[i]>bv&&D[i]<1e4){bv=D[i];bi=i}if(bv>0){LP[k]=[bi%W,Math.floor(bi/W)];LR[k]=bv;r.t.setAttribute("x",LP[k][0]);r.t.setAttribute("y",LP[k][1]+7)}})}
 const MENU=[{i:"▶",t:"Yeni Oyun",d:"3 oyuncu · Türkiye haritası",go:()=>{let seen=0;try{seen=localStorage.getItem("fa_tut")}catch(e){}if(seen){$("menu").style.display="none";start()}else showTut(()=>{$("menu").style.display="none";start()})},main:1},{i:"🌐",t:"Online Oyna",d:"Oda kodu veya hızlı eşleşme",go:()=>OLH.open()},{i:"👥",t:"Arkadaşlarım",d:"Liste, istekler ve davet",go:()=>OLH.friends(),fr:1,sb:1},{i:"⚙",t:"Ayarlar",d:"Ses, müzik, bot zorluğu",go:showSettings}];
-function showSettings(){const m=$("menu");m.style.display="flex";m.classList.remove("mm");m.innerHTML=`<div class="mh"><div class="mtt">Ayarlar</div><div class="msb">Ses, müzik, görünüm ve bot zorluğu</div><div class="mver">${document.title.replace(/^.*[–-]\s*/,"")}</div></div><div class="mb"><label class="sr"><span>Ses efektleri <b id="vs">${Math.round(SV*100)}</b></span><input type="range" min="0" max="100" value="${Math.round(SV*100)}" id="rs"></label><label class="sr"><span>Müzik <b id="vm">${Math.round(MV*100)}</b></span><input type="range" min="0" max="100" value="${Math.round(MV*100)}" id="rm"></label><div class="sr"><span>Bot zorluğu</span><div class="seg" id="sg">${["Kolay","Orta","Zor"].map((n,i)=>`<button data-i="${i}" class="${i==DF?"on":""}">${n}</button>`).join("")}</div></div><div class="sr"><span>Görünüm · Deniz dalgaları</span><div class="seg" id="lg">${["Dalgalı","Dalgasız"].map((n,i)=>`<button data-i="${i}" class="${i==LG?"on":""}">${n}</button>`).join("")}</div></div>${OLH.pushOk()?`<div class="sr"><span>Bildirimler · Hatırlatma</span><div class="seg" id="pg">${["Açık","Kapalı"].map((n,i)=>`<button data-i="${i}" class="${(OLH.pushOn()?0:1)==i?"on":""}">${n}</button>`).join("")}</div></div>`:""}<button class="mi" id="tu"><span class="ic">?</span><span><b>Öğretici</b><small>Oyunun kurallarını yeniden göster</small></span></button><button class="mi" id="bk"><span class="ic">‹</span><span><b>Geri</b></span></button></div>`;
- document.querySelectorAll("#pg button").forEach(b=>b.onclick=async()=>{sfx("tikla");const on=+b.dataset.i==0;const ok=await OLH.pushSet(on);document.querySelectorAll("#pg button").forEach((x,i)=>x.classList.toggle("on",(ok?on:OLH.pushOn())?i==0:i==1))});
+function showSettings(){const m=$("menu");m.style.display="flex";m.classList.remove("mm");m.innerHTML=`<div class="mh"><div class="mtt">Ayarlar</div><div class="msb">Ses, müzik, görünüm ve bot zorluğu</div><div class="mver">${document.title.replace(/^.*[–-]\s*/,"")}</div></div><div class="mb"><label class="sr"><span>Ses efektleri <b id="vs">${Math.round(SV*100)}</b></span><input type="range" min="0" max="100" value="${Math.round(SV*100)}" id="rs"></label><label class="sr"><span>Müzik <b id="vm">${Math.round(MV*100)}</b></span><input type="range" min="0" max="100" value="${Math.round(MV*100)}" id="rm"></label><div class="sr"><span>Bot zorluğu</span><div class="seg" id="sg">${["Kolay","Orta","Zor"].map((n,i)=>`<button data-i="${i}" class="${i==DF?"on":""}">${n}</button>`).join("")}</div></div><div class="sr"><span>Görünüm · Deniz dalgaları</span><div class="seg" id="lg">${["Dalgalı","Dalgasız"].map((n,i)=>`<button data-i="${i}" class="${i==LG?"on":""}">${n}</button>`).join("")}</div></div><button class="mi" id="tu"><span class="ic">?</span><span><b>Öğretici</b><small>Oyunun kurallarını yeniden göster</small></span></button><button class="mi" id="bk"><span class="ic">‹</span><span><b>Geri</b></span></button></div>`;
  $("rs").oninput=e=>{SV=e.target.value/100;mute=SV==0;$("vs").textContent=e.target.value;saveSet()};$("rs").onchange=()=>sfx("tikla");
  $("rm").oninput=e=>{MV=e.target.value/100;$("vm").textContent=e.target.value;saveSet();applyMus()};
  document.querySelectorAll("#sg button").forEach(b=>b.onclick=()=>{DF=+b.dataset.i;saveSet();sfx("tikla");document.querySelectorAll("#sg button").forEach(x=>x.classList.toggle("on",x===b))});
@@ -401,7 +400,7 @@ function acctDraw(){const a=$("acc");if(!a)return;if(!(window.claude&&window.cla
 let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)||Date.now()-UPD<10000)return;UPD=Date.now();const r=await fetch("version.json?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json(),cur=(document.title.match(/v(\d+\.\d+)/)||[])[1];if(!j.v||!cur||j.v===cur)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+j.v+' · güncellemek için dokun</small></span>';b.onclick=async()=>{try{const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}location.reload()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
-97:["Yeni|Bildirimler: Ayarlar'dan açarsan uzun süre oynamadığında hatırlatma alırsın (en fazla haftada bir)"],
+98:["İyileştirme|Küçük iyileştirmeler ve hata düzeltmeleri"],
 96:["Düzeltme|Haritada komşu ülkeler sağ ve alt kenarda sert çizgiyle kesiliyordu, artık yumuşak şekilde sönüyor"],
 95:["İyileştirme|Başkentler artık birbirine komşu bölgelere verilmiyor"],
 94:["İyileştirme|Jokerler büyütüldü, altın renkli ve parlayan düğmeler oldu; kullanılan veya kullanılamayan jokerin altında nedeni yazıyor","Düzeltme|Oda Kur ve Eşleşme ekranlarındaki bozuk yerleşim düzeltildi","Düzeltme|Cevap şıklarında oyuncu etiketleri ve DOĞRU/YANLIŞ rozeti yan şıkka taşmıyor","Düzeltme|Sezon başında 1000 kupanın altındaki oyuncular kupasını korur, üstündekiler farkın yarısını taşır"],
@@ -527,9 +526,6 @@ const SB={
  async friendRespond(u,okk){const r=await cli().rpc("friend_respond",{u,ok:!!okk});if(r.error)throw fe(r.error)},
  async reportMatch(mid,ids,gone){const r=await cli().rpc("report_match",{mid,ids,gone:gone||[]});if(r.error)throw fe(r.error);return r.data},
  async matchResult(mid){const r=await cli().rpc("match_result",{mid});if(r.error)throw fe(r.error);return r.data},
- async pushSave(s){const j=s&&s.toJSON?s.toJSON():s;const r=await cli().rpc("push_save",{ep:j.endpoint,p:j.keys.p256dh,a:j.keys.auth});if(r.error)throw fe(r.error);return true},
- async pushTouch(){try{await cli().rpc("push_touch")}catch(e){}},
- async pushOff(){try{await cli().rpc("push_off")}catch(e){}},
  async myStats(){const r=await cli().rpc("my_stats");if(r.error)throw fe(r.error);return r.data},
  async playerCard(u){const r=await cli().rpc("player_card",{u});if(r.error)throw fe(r.error);return r.data},
  async seasonBoard(){const r=await cli().rpc("season_board");if(r.error)throw fe(r.error);return r.data},
@@ -906,7 +902,7 @@ function frMarks(){const bar=$("bar");if(!bar||!OL.on||!SBX())return;frLoad();
   c.appendChild(x)})}
 window.setInterval(frMarks,1800);
 window.setInterval(async()=>{const sb=SBX();if(!sb)return;try{const s=await sb.session();if(INV&&(!s||s.user.id!==INV.id))invStop();if(!INV&&s)invStart()}catch(e){}},8000);window.setTimeout(invStart,2500);
-async function frBadge(){const sb=SBX();if(!sb)return;let s=null;try{s=await sb.session()}catch(e){}if(!s)return;const l=await frLoad(true);if(Date.now()-KOT>3e5){KOT=Date.now();kupaOvertake();kupaSeason();PUSHTOUCH()}const n=l.filter(f=>f.rel=="in").length;const b=document.querySelector('#menu button[data-fr="1"]');if(b&&n&&!b.querySelector(".bdg")){const i=document.createElement("i");i.className="bdg";i.textContent=n;b.appendChild(i)}}
+async function frBadge(){const sb=SBX();if(!sb)return;let s=null;try{s=await sb.session()}catch(e){}if(!s)return;const l=await frLoad(true);if(Date.now()-KOT>3e5){KOT=Date.now();kupaOvertake();kupaSeason()}const n=l.filter(f=>f.rel=="in").length;const b=document.querySelector('#menu button[data-fr="1"]');if(b&&n&&!b.querySelector(".bdg")){const i=document.createElement("i");i.className="bdg";i.textContent=n;b.appendChild(i)}}
 
 let FBR={};
 // ---- KUPA SİSTEMİ ----
@@ -1003,22 +999,8 @@ async function kupaOvertake(){const sb=SBX();if(!sb||!sb.friendBoard)return;let 
  const rows=D.rows||[],i=rows.findIndex(x=>x.id===s.user.id);if(i<0)return;const above=rows.slice(0,i).map(x=>x.id),key="fa_kb_"+s.user.id;let old=null;try{old=JSON.parse(localStorage.getItem(key)||"null")}catch(e){}
  try{localStorage.setItem(key,JSON.stringify({a:above,s:D.season}))}catch(e){}if(!old||old.s!==D.season)return;
  const ps=rows.slice(0,i).filter(x=>!old.a.includes(x.id)&&x.games>0);if(ps.length)toast(ps[0].nick+(ps.length>1?" ve "+(ps.length-1)+" kişi daha":"")+" seni sıralamada geçti")}
-const VAPID="BPbsFuwsR6GfNCYOphGojClNvZvej9TLORY8XwC6WHwpVZhWD1pnSi-7RJ54zLYZ3IA0b9ruwIgUXoxF4qSVGzA";
-const PUSHOK=()=>"serviceWorker"in navigator&&"PushManager"in window&&"Notification"in window&&location.protocol.startsWith("http");
-const PUSHON=()=>{try{return localStorage.getItem("fa_push")=="1"&&Notification.permission=="granted"}catch(e){return false}};
-async function PUSHSET(on){
- try{const sb=SBX();let s=null;try{s=sb&&await sb.session()}catch(e){}
-  if(!s){toast("Bildirim için önce giriş yap");return false}
-  const reg=await navigator.serviceWorker.ready;
-  if(!on){const sub=await reg.pushManager.getSubscription();if(sub)await sub.unsubscribe();await sb.pushOff();localStorage.setItem("fa_push","0");return true}
-  const pm=await Notification.requestPermission();if(pm!=="granted"){toast("Bildirim izni kapalı. Cihaz ayarlarından açabilirsin");return false}
-  let sub=await reg.pushManager.getSubscription();
-  if(!sub){const u=atob(VAPID.replace(/-/g,"+").replace(/_/g,"/")),k=new Uint8Array(u.length);for(let i=0;i<u.length;i++)k[i]=u.charCodeAt(i);sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k})}
-  await sb.pushSave(sub);localStorage.setItem("fa_push","1");toast("Bildirimler açıldı");return true
- }catch(e){toast("Bildirim açılamadı: "+String(e&&e.message||e).slice(0,80));return false}}
-function PUSHTOUCH(){try{if(PUSHON()){const sb=SBX();sb&&sb.pushTouch&&sb.pushTouch()}}catch(e){}}
 const api={
- open,snap,bn,ev,closeKb,sqx:[],profile:profileScreen,pushOk:PUSHOK,pushOn:PUSHON,pushSet:PUSHSET,kFx,season:kupaSeason,vitrin(){vitrinScreen(null,null)},rank(){rankScreen("f",null)},
+ open,snap,bn,ev,closeKb,sqx:[],profile:profileScreen,kFx,season:kupaSeason,vitrin(){vitrinScreen(null,null)},rank(){rankScreen("f",null)},
  friends(){friendsScreen(null)},async addFriend(){if(!(await frAuth()))return;addFriendScreen("",false,0)},frBadge,
  login(m){supaLogin(m).then(async ok=>{if(!ok)return;try{const us=await window.claude.use("user"),v=await us.me();localStorage.setItem("fa_adm",v&&v.isOwner?"1":"")}catch(e){}showMenu()})},
  async feedback(){
