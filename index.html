@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a2a45"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v0.81 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a2a45"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v0.82 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -159,9 +159,8 @@ function step(first){draw();turn=ord[oi];glow();OL.on&&!OL.g&&OLH.snap();sfx("si
  if(ph=="war"){const al=[0,1,2].filter(k=>!elim[k]);if(al.length==1||round>ROUNDS){const sc=[0,1,2].map(SC),m=Math.max(...sc);sfx(!elim[0]&&sc.indexOf(m)==0?"win":"lose");showEnd(sc.indexOf(m),m,elim[0]);busy=true;ph="over";glow();OL.on&&!OL.g&&OLH.snap();return}}
  const pre="";
  if(ph=="setup"&&capless().length){busy=true;const cl=capless(),n=rnd(neut().slice());
-  note("🏛","BAŞKENTLER","Rastgele belirlendi","#f5b942",1800);
-  cl.forEach((p,i)=>gt(()=>{const k=n[i];RG[k].cap=true;turn=p;take(k);OL.on&&!OL.g&&OLH.snap()},900+i*800));
-  gt(step,900+cl.length*800+700);return}
+  cl.forEach((p,i)=>gt(()=>{const k=n[i];RG[k].cap=true;turn=p;glow();take(k);OL.on&&!OL.g&&OLH.snap();note("🏛","BAŞKENT","\u0001"+p+"\u0001 başkentini kurdu",cv(COL[p]),1500)},1000+i*2000));
+  gt(step,1000+cl.length*2000+1200);return}
  if(ph=="setup"){const nc=capless();
   if(nc.includes(turn)){const n=neut();
    if(turn==0){busy=false;hl(n);selTimer();}else if(isRem(turn)){busy=true;OLH.sel(turn,n,"cap")}
@@ -227,10 +226,11 @@ function groupMC(L,q,cb){
 function numStage(L,cb){
  const q=d1(NQ,nasked),a=q[1],hu=x=>x==0||isRem(x),R={},T0=performance.now();let n=0;
  if(OL.on){if(L.some(hu))OLH.psBegin(L);OLH.sqn(L,q[0]);OLH.bn(L.filter(hu),"🎯 Tahmin sorusu · en yakın cevap kazanır")}
+ if(!L.some(hu)&&!OL.on)OLH.sqn(L,q[0]);
  const cmp=()=>{if(OL.on){OLH.psEnd();OLH.bn(null)}const er=p=>R[p][0]==null?Infinity:Math.abs(R[p][0]-a),rk=L.slice().sort((x,y)=>er(x)-er(y)||R[x][1]-R[y][1]),rows=rk.map((p,i)=>[p,R[p][0],R[p][1],R[p][0]==null?0:i==0?2:i==1?1:0]);
   if(OL.on)OLH.rank(a,rows);showRank(a,rows,()=>cb(rows))};
- const fin3=()=>{const w=OL.on?Math.max(0,Math.max(0,...L.filter(x=>!hu(x)).map(x=>R[x][1]))-(performance.now()-T0)):0;w>80?gt(cmp,w):cmp()};
- L.forEach(p=>{if(hu(p)){n++;askN(p,q[0],(v,ms)=>{R[p]=[v===undefined?null:v,ms==null?15000:ms];OL.on&&OLH.ps(p);if(--n==0)fin3()},a)}else{R[p]=[botGuess(a),botTime()];if(OL.on&&R[p][1]<15000)gt(()=>OLH.ps(p),R[p][1])}});
+ const fin3=()=>{const w=OL.on?Math.max(0,Math.max(0,...L.filter(x=>!hu(x)).map(x=>R[x][1]))-(performance.now()-T0)):L.some(hu)?0:3000;w>80?gt(cmp,w):cmp()};
+ L.forEach(p=>{if(hu(p)){n++;askN(p,q[0],(v,ms)=>{R[p]=[v===undefined?null:v,ms==null?15000:ms];OL.on&&OLH.ps(p);if(--n==0)fin3()},a)}else{R[p]=[botGuess(a),L.some(hu)?botTime():Math.min(botTime(),2500)];if(OL.on&&R[p][1]<15000)gt(()=>OLH.ps(p),R[p][1])}});
  if(n==0)fin3()}
 function showRank(a,rows,fn){specEnd();const d=$("q"),f=n=>n==null||!isFinite(n)?"—":n.toLocaleString("tr-TR"),med=["🥇","🥈","🥉"],w=rows.length>2?"150px":"210px";
  d.style.display="flex";d.innerHTML=`<div class="dbn"><small>DOĞRU CEVAP</small><b>${f(a)}</b></div><div class="dl"><div class="rcs" style="flex-direction:row;flex-wrap:wrap;justify-content:center;min-width:0">${rows.map(([p,v,ms,c],i)=>`<div class="dc${i==0?" win":""}" style="--c:${cv(COL[p])};min-width:${w}"><div class="dh"><i>${BOT[p]?"🤖":"👤"}</i><b>${String(NM[p]).replace(/[&<>"']/g,"")}</b><em>${med[i]||""}</em></div><div class="dv">${f(v)}</div><div class="ds"><span><small>FARK</small>${v==null?"—":f(Math.abs(v-a))}</span><span><small>SÜRE</small>${(ms/1e3).toFixed(1)} sn</span></div><div class="ds"><b>${c?c+" bölge":"Bölge yok"}</b></div></div>`).join("")}</div></div>`;
@@ -379,6 +379,7 @@ function acctDraw(){const a=$("acc");if(!a)return;if(!(window.claude&&window.cla
 let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)||Date.now()-UPD<10000)return;UPD=Date.now();const r=await fetch("version.json?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json(),cur=(document.title.match(/v(\d+\.\d+)/)||[])[1];if(!j.v||!cur||j.v===cur)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+j.v+' · güncellemek için dokun</small></span>';b.onclick=async()=>{try{const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}location.reload()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
+82:["Başkentler yavaşça tek tek kuruluyor","Botlar tahmin sorusuna kaldığında soru ve botların cevabı artık görünüyor"],
 81:["Başkentler artık soru sorulmadan rastgele dağıtılıyor"],
 80:["Genişleme sorusunda botların cevapları artık görünüyor","Sağ altta kimin kaç bölge seçeceği yazıyor","Geri bildirim teşekkür mesajı düzeltildi"],
 79:["Genişleme aşaması yenilendi: üç oyuncu aynı şıklı soruyu birlikte cevaplar. Tek kişi bilirse 3 bölge seçer; iki kişi bilirse numaralı soruda en yakın tahmin eden 2, ikinci 1 bölge seçer; üç kişi bilirse en yakın 2, ikinci 1 bölge seçer, üçüncü bölge alamaz. Kimse bilemezse yeni soru gelir","Numaralı sorulara iki yeni joker: Tam cevap (cevabı doğrudan gönderir) ve Yakın cevap (yakın bir sayı yazar, sen onaylarsın)","Numaralı soru sayısı artırıldı (216 \u2192 288)","Ana menüye Geri Bildirim eklendi: öneri, talep veya hata yazabilirsin","§Yönetim panelinde Geri Bildirimler listesi eklendi (supabase-v79.sql gerekir)"],
