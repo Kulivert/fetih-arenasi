@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a2a45"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v1.06 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a2a45"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v1.07 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -421,6 +421,7 @@ function acctDraw(){const a=$("acc");if(!a)return;if(!(window.claude&&window.cla
 let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)||Date.now()-UPD<10000)return;UPD=Date.now();const r=await fetch("version.json?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json(),cur=(document.title.match(/v(\d+\.\d+)/)||[])[1];if(!j.v||!cur||j.v===cur)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;{let ua=null;try{ua=sessionStorage.getItem("fa_ua")}catch(e){}if(ua!==j.v){try{sessionStorage.setItem("fa_ua",j.v)}catch(e){}try{const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}location.reload();return}}const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+j.v+' · güncellemek için dokun</small></span>';b.onclick=async()=>{try{const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}location.reload()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
+107:["Düzeltme|Geri Bildirim ekranındaki Geri tuşu artık Profil ekranına dönüyor"],
 106:["§İyileştirme|Oyuncu listesi çevrimiçi olanlar en üstte, ardından son görülmeye göre sıralanıyor"],
 105:["Düzeltme|Hesabım ekranındaki Geri tuşu artık Profil ekranına dönüyor"],
 104:["Düzeltme|Bağlanıyor, Yükleniyor gibi bilgi yazıları artık kırmızı değil, mavi gösteriliyor"],
@@ -1205,8 +1206,8 @@ function fbScreen(msg){
  b.querySelectorAll("#fk button").forEach(x=>x.onclick=()=>{sfx("tikla");kind=x.dataset.k;b.querySelectorAll("#fk button").forEach(y=>y.classList.toggle("on",y===x))});
  wire(b,[async()=>{const v=$("fm").value.trim(),er=$("er");if(v.length<5)return er.textContent="Biraz daha ayrıntı yaz (en az 5 karakter).";
   er.textContent="Gönderiliyor…";closeKb();
-  try{await API.db.doc("feedback/"+Date.now()).set({k:kind,t:v,n:ME.nick||""});sfx("ok");const b2=shell("Teşekkür Ederiz","",`<div class="sr" style="text-align:center;line-height:1.5"><div style="font-size:34px">💬</div>Geri bildiriminiz için teşekkür ederiz.</div>${btn("✚","Bir tane daha yaz")}${btn("‹","Ana Menü")}`);wire(b2,[()=>fbScreen(),back])}
-  catch(e){const m=String(e&&e.message||e);const t=m.includes("cok_fazla")?"Çok sık gönderdin. Biraz sonra tekrar dene.":m.includes("feedback")&&m.includes("not exist")||m.includes("schema cache")?"Geri bildirim henüz kurulmamış (supabase-v79.sql çalıştırılmamış).":"Gönderilemedi: "+m;const e2=$("er");if(e2)e2.textContent=t}},back])}
+  try{await API.db.doc("feedback/"+Date.now()).set({k:kind,t:v,n:ME.nick||""});sfx("ok");const b2=shell("Teşekkür Ederiz","",`<div class="sr" style="text-align:center;line-height:1.5"><div style="font-size:34px">💬</div>Geri bildiriminiz için teşekkür ederiz.</div>${btn("✚","Bir tane daha yaz")}${btn("‹","Profile Dön")}`);wire(b2,[()=>fbScreen(),profileScreen])}
+  catch(e){const m=String(e&&e.message||e);const t=m.includes("cok_fazla")?"Çok sık gönderdin. Biraz sonra tekrar dene.":m.includes("feedback")&&m.includes("not exist")||m.includes("schema cache")?"Geri bildirim henüz kurulmamış (supabase-v79.sql çalıştırılmamış).":"Gönderilemedi: "+m;const e2=$("er");if(e2)e2.textContent=t}},profileScreen])}
 function feedbackPanel(){
  const b=shell("Geri Bildirimler","Oyuncuların yazdıkları",`<div class="pl" id="fl" style="overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y"><div class="pr2"><b>Yükleniyor…</b></div></div>${btn("‹","Geri")}`);
  wire(b,[()=>{CLS();adminHub()}]);
