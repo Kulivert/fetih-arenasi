@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a2a45"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v0.77 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a2a45"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v0.78 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -266,7 +266,7 @@ function askMC(t,q,cb,opp,onpick,dfr,J){clr();seenAdd(q[0]);const d=$("q"),o=q.s
   if(k==0){[...qa.children].filter(x=>x.dataset.a!=q[1]&&!x.disabled).sort(()=>Math.random()-.5).slice(0,2).forEach(x=>{x.disabled=true;x.classList.add("el")})}
   else if(k==1){const el=performance.now()-t0;T+=10000;tf.style.animation="none";void tf.offsetWidth;tf.style.animation=`tbar ${T}ms linear ${-el}ms forwards`;stopTick();tm.classList.remove("lo")}
   else if(k==2){dbl=1;d.querySelector(".qt").insertAdjacentHTML("afterend",'<div class="jkh">x2 Çift şans: ilk cevabın yanlışsa bir şık daha seçebilirsin</div>')}
-  else if(k==4){[...qa.children].filter(x=>x.dataset.a!=q[1]).forEach(x=>{x.disabled=true;x.classList.add("el")});const g=[...qa.children].find(x=>x.dataset.a==q[1]);if(g)g.classList.add("good");d.querySelector(".qt").insertAdjacentHTML("afterend",'<div class="jkh">💡 Doğru cevap işaretlendi, dokun</div>')}
+  else if(k==4){const g=[...qa.children].find(x=>x.dataset.a==q[1]);if(g)fin2(true,g)}
   else if(k==3){d.querySelector(".qt").insertAdjacentHTML("afterend",'<div class="jkh">🛡 Kalkan hazır: saldırı başarılı olursa engellenir</div>')}}})}
 function jkBar(d,o){const h=d.querySelector(".qh");if(!h)return;const s=document.createElement("span");s.className="jkb";
  [0,1,2,3,4].forEach(k=>{const b=document.createElement("button");b.innerHTML=`<i>${JI[k]}</i><small>${JN[k]}</small>`;b.disabled=!(o.av[k]&&(k==1||(k==3?o.def:o.mc)));b.onclick=e=>{e.stopPropagation();if(b.disabled)return;b.disabled=true;o.av[k]=0;sfx("tikla");o.use(k)};s.appendChild(b)});
@@ -336,6 +336,7 @@ function acctDraw(){const a=$("acc");if(!a)return;if(!(window.claude&&window.cla
 let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)||Date.now()-UPD<10000)return;UPD=Date.now();const r=await fetch("version.json?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json(),cur=(document.title.match(/v(\d+\.\d+)/)||[])[1];if(!j.v||!cur||j.v===cur)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+j.v+' · güncellemek için dokun</small></span>';b.onclick=async()=>{try{const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}location.reload()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
+78:["Online Oyna menüsüne Hızlı Eşleş eklendi: düğmeye basan ilk 3 oyuncu otomatik eşleşip oyuna giriyor. 20 saniye içinde yalnızca 2 kişi olursa 2 kişi + 1 bot başlıyor. Oda kodu seçenekleri aynen duruyor","Cevap jokeri artık doğru şıkkı kendisi seçip soruyu doğru cevaplıyor"],
 77:["Yeni joker: Cevap. Çoktan seçmeli soruda doğru şıkkı işaretler, diğerlerini siler","§Yönetim panelinde oyuncu listesi kaydırılabiliyor, arama kutusu ve oyuncu / çevrimiçi sayısı eklendi"],
 76:["Çift şans yenilendi (x2): ilk cevap doğruysa soru normal şekilde doğru sayılır, yanlışsa şık kırmızı olur ve süre bitmeden bir şık daha seçebilirsin","50/50 kullanınca elenen iki şık artık tamamen kayboluyor"],
 75:["Jokerler geldi: 50/50, Ek süre (+10 sn), Çift şans ve Kalkan. Her oyuncu oyun başına her jokeri bir kez kullanabilir","Jokerler soru ekranının üstündeki düğmelerden kullanılır; Kalkan yalnızca savunma sorusunda, 50/50 ve Çift şans çoktan seçmeli sorularda çalışır","Online oyunda rakipler jokerin kullanıldığını görür; botlar da seyrek joker kullanır"],
@@ -542,8 +543,8 @@ function blocked(){const b=shell("Erişim Kapalı","",`<div class="sr">Hesabın 
 function home(){if(GOADM){GOADM=false;if(ME.admin)return adminHub()}if(RES){const r=RES;RES=null;return joinRoom(r.c,r.pw,1)}
  if(waitSub){waitSub();waitSub=null}
  if(!S.open&&!ME.admin){const b=shell("Online Oyna","",`<div class="sr">Online oyun şu an yönetici tarafından kapatılmış.</div>${btn("‹","Geri")}`);return wire(b,[back])}
- const b=shell("Online Oyna","Merhaba "+esc(ME.nick),btn("🏰","Oda Kur","Arkadaşların koduyla katılır","main")+btn("🔑","Odaya Katıl","Kod ile gir")+btn("✎","Takma Adı Değiştir")+btn("‹","Geri"));
- wire(b,[createScreen,joinScreen,()=>register(),back])}
+ const b=shell("Online Oyna","Merhaba "+esc(ME.nick),btn("⚡","Hızlı Eşleş","Online bekleyen ilk 3 kişi eşleşir","main")+btn("🏰","Oda Kur","Arkadaşların koduyla katılır")+btn("🔑","Odaya Katıl","Kod ile gir")+btn("✎","Takma Adı Değiştir")+btn("‹","Geri"));
+ wire(b,[quickMatch,createScreen,joinScreen,()=>register(),back])}
 // ---------- host ----------
 function createScreen(){
  let mode=2;
@@ -551,10 +552,30 @@ function createScreen(){
  b.querySelectorAll("#md button").forEach(x=>x.onclick=()=>{sfx("tikla");mode=+x.dataset.m;b.querySelectorAll("#md button").forEach(y=>y.classList.toggle("on",y===x))});
  wire(b,[()=>hostRoom(mode,$("pw").value.trim()),home])}
 const CODE="abcdefghjkmnpqrstuvwxyz23456789",rc=()=>Array.from({length:5},()=>CODE[Math.random()*CODE.length|0]).join("");
-async function hostRoom(mode,pw){
+let QR=null,QT=0,QU=null,QMAP={},QAT=0,QDONE=0;
+function qStop(){clearInterval(QT);QT=0;if(QU){try{QU()}catch(e){}QU=null}if(QR){try{QR.leave()}catch(e){}QR=null}QMAP={}}
+async function quickMatch(){
+ qStop();QDONE=0;const me={by:ME.id,nick:ME.nick,at:Date.now()};QAT=me.at;
+ let ln=0;const draw=n=>{if(n===ln)return;ln=n;const b=shell("Eşleşme Aranıyor","Online bekleyen oyuncular eşleştiriliyor",`<div class="pl"><div class="pr2"><b>🔎 Bekleyen oyuncu: ${n} / 3</b></div></div><div class="sr">3. oyuncu gelince oyun otomatik başlar. 20 saniye içinde yalnızca 2 kişi olursa, 2 kişi + 1 bot başlar.</div>${btn("‹","Aramayı İptal Et")}`);wire(b,[()=>{qStop();home()}])};
+ draw(1);
+ try{QR=await API.room.join("fa-eslesme")}catch(e){return unavailable("Eşleşme odasına bağlanılamadı.")}
+ const live=()=>{const now=Date.now();Object.keys(QMAP).forEach(k=>{if(now-QMAP[k].seen>6000&&k!==ME.id)delete QMAP[k]});QMAP[ME.id]={by:ME.id,nick:ME.nick,at:me.at,seen:now};return Object.values(QMAP).sort((a,b)=>a.at-b.at||(a.by<b.by?-1:1))};
+ QU=QR.on("m",m=>{const d=m.data;if(!d||QDONE)return;
+  if(d.t=="q"&&m.by&&m.by!==ME.id){QMAP[m.by]={by:m.by,nick:String(d.nick||"?").slice(0,14),at:+d.at||0,seen:Date.now()}}
+  else if(d.t=="found"&&Array.isArray(d.to)&&d.to.includes(ME.id)&&m.by!==ME.id){QDONE=1;const c=String(d.code||"");qStop();if(/^[a-z0-9]{5}$/.test(c))joinRoom(c,"")}});
+ const tick=async()=>{if(QDONE||!QR)return;try{QR.emit("m",{t:"q",nick:ME.nick,at:me.at}).catch(()=>{})}catch(e){}
+  const L=live();draw(Math.min(L.length,3));
+  const n=L.length,age=Date.now()-me.at;
+  if(L[0].by===ME.id&&(n>=3||(n==2&&age>=20000))){QDONE=1;const grp=L.slice(0,n>=3?3:2),mode=n>=3?3:2;qStop0(grp,mode)}};
+ QT=setInterval(tick,1500);tick()}
+async function qStop0(grp,mode){const R=QR;clearInterval(QT);QT=0;if(QU){try{QU()}catch(e){}QU=null}QR=null;
+ await hostRoom(mode,"",true);const code=H&&H.code;
+ if(R&&code){for(let i=0;i<4;i++){try{await R.emit("m",{t:"found",to:grp.map(x=>x.by).filter(x=>x!==ME.id),code})}catch(e){}await new Promise(r=>setTimeout(r,700))}}
+ try{R&&R.leave()}catch(e){}QMAP={}}
+async function hostRoom(mode,pw,auto){
  const code=rc();
  try{room=await API.room.join("fa-"+code)}catch(e){return createScreen()}
- OL.on=true;OL.g=false;OL.rem=[null,null,null];H={code,mode,pw,need:mode==2?1:2,slots:{1:null,2:null},started:false};
+ OL.on=true;OL.g=false;OL.rem=[null,null,null];H={code,mode,pw,need:mode==2?1:2,slots:{1:null,2:null},started:false,auto:!!auto};
  subs=[room.on("m",hostMsg),room.onPeers(ch=>ch.left.forEach(p=>peerLeft(p.peer)))];
  hostLobby()}
 function hostLobby(){
@@ -563,8 +584,9 @@ function hostLobby(){
  const b=shell("Oda Hazır","Kodu arkadaşına söyle",`<div class="code">${H.code.toUpperCase()}</div>${H.pw?`<div class="sr">Oda şifresi: <b>${esc(H.pw)}</b></div>`:""}<div class="pl">${names.map(x=>`<div class="pr2"><b>${esc(x)}</b></div>`).join("")}${H.mode==2?'<div class="pr2"><b>🤖 Bot</b></div>':""}</div>${H.mode==2?`<div class="sr"><span>Bot zorluğu</span><div class="seg" id="odf">${["Kolay","Orta","Zor"].map((n,i)=>`<button data-i="${i}" class="${i==(H.df==null?1:H.df)?"on":""}">${n}</button>`).join("")}</div></div>`:""}${btn("▶","Oyunu Başlat",n>=H.need?"":"Oyuncular bekleniyor","main")}${btn("‹","Odayı Kapat")}`);
  const st=b.querySelector("button.mi.main");if(n<H.need){st.disabled=true;st.style.opacity=.5}
  document.querySelectorAll("#odf button").forEach(x=>x.onclick=()=>{H.df=+x.dataset.i;sfx("tikla");document.querySelectorAll("#odf button").forEach(y=>y.classList.toggle("on",y===x))});
- wire(b,[()=>{if(n<H.need)return;H.started=true;if(window.__DF0==null)window.__DF0=DF;DF=H.mode==2&&H.df!=null?H.df:1;menu().style.display="none";startResync();start()},back]);
+ wire(b,[startHost,back]);if(H.auto&&n>=H.need&&!H.started&&!H.autoT)H.autoT=window.setTimeout(startHost,2500);
  lobbySend()}
+function startHost(){if(!H||H.started)return;const n=[1,2].filter(s=>H.slots[s]&&H.slots[s].nick).length;if(n<H.need)return;H.started=true;if(window.__DF0==null)window.__DF0=DF;DF=H.mode==2&&H.df!=null?H.df:1;menu().style.display="none";startResync();start()}
 function lobbySend(){if(!H)return;const names=[ME.nick].concat([1,2].map(s=>H.slots[s]&&H.slots[s].nick||null));[1,2].forEach(s=>{const r=H.slots[s];if(r&&r.nick&&r.peer)room.emit("m",{t:"lobby",to:r.peer,names,mode:H.mode,s:++seq}).catch(()=>{})})}
 async function hostMsg(m){
  const d=m.data;if(!d||(m.isMe&&m.sameTab))return;
