@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a2a45"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v0.80 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a2a45"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v0.81 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -158,6 +158,10 @@ function step(first){draw();turn=ord[oi];glow();OL.on&&!OL.g&&OLH.snap();sfx("si
  if(ph=="setup"&&(!neut().length||(!capless().length&&![0,1,2].some(k=>exp(k).length)))){ph="war";oi=0;round=1;busy=true;warStart();gt(step,2700);return}
  if(ph=="war"){const al=[0,1,2].filter(k=>!elim[k]);if(al.length==1||round>ROUNDS){const sc=[0,1,2].map(SC),m=Math.max(...sc);sfx(!elim[0]&&sc.indexOf(m)==0?"win":"lose");showEnd(sc.indexOf(m),m,elim[0]);busy=true;ph="over";glow();OL.on&&!OL.g&&OLH.snap();return}}
  const pre="";
+ if(ph=="setup"&&capless().length){busy=true;const cl=capless(),n=rnd(neut().slice());
+  note("🏛","BAŞKENTLER","Rastgele belirlendi","#f5b942",1800);
+  cl.forEach((p,i)=>gt(()=>{const k=n[i];RG[k].cap=true;turn=p;take(k);OL.on&&!OL.g&&OLH.snap()},900+i*800));
+  gt(step,900+cl.length*800+700);return}
  if(ph=="setup"){const nc=capless();
   if(nc.includes(turn)){const n=neut();
    if(turn==0){busy=false;hl(n);selTimer();}else if(isRem(turn)){busy=true;OLH.sel(turn,n,"cap")}
@@ -375,6 +379,7 @@ function acctDraw(){const a=$("acc");if(!a)return;if(!(window.claude&&window.cla
 let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)||Date.now()-UPD<10000)return;UPD=Date.now();const r=await fetch("version.json?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json(),cur=(document.title.match(/v(\d+\.\d+)/)||[])[1];if(!j.v||!cur||j.v===cur)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+j.v+' · güncellemek için dokun</small></span>';b.onclick=async()=>{try{const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}location.reload()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
+81:["Başkentler artık soru sorulmadan rastgele dağıtılıyor"],
 80:["Genişleme sorusunda botların cevapları artık görünüyor","Sağ altta kimin kaç bölge seçeceği yazıyor","Geri bildirim teşekkür mesajı düzeltildi"],
 79:["Genişleme aşaması yenilendi: üç oyuncu aynı şıklı soruyu birlikte cevaplar. Tek kişi bilirse 3 bölge seçer; iki kişi bilirse numaralı soruda en yakın tahmin eden 2, ikinci 1 bölge seçer; üç kişi bilirse en yakın 2, ikinci 1 bölge seçer, üçüncü bölge alamaz. Kimse bilemezse yeni soru gelir","Numaralı sorulara iki yeni joker: Tam cevap (cevabı doğrudan gönderir) ve Yakın cevap (yakın bir sayı yazar, sen onaylarsın)","Numaralı soru sayısı artırıldı (216 \u2192 288)","Ana menüye Geri Bildirim eklendi: öneri, talep veya hata yazabilirsin","§Yönetim panelinde Geri Bildirimler listesi eklendi (supabase-v79.sql gerekir)"],
 78:["Online Oyna menüsüne Hızlı Eşleş eklendi: düğmeye basan ilk 3 oyuncu otomatik eşleşip oyuna giriyor. 20 saniye içinde yalnızca 2 kişi olursa 2 kişi + 1 bot başlıyor. Oda kodu seçenekleri aynen duruyor","Cevap jokeri artık doğru şıkkı kendisi seçip soruyu doğru cevaplıyor"],
@@ -870,7 +875,7 @@ function fbScreen(msg){
  b.querySelectorAll("#fk button").forEach(x=>x.onclick=()=>{sfx("tikla");kind=x.dataset.k;b.querySelectorAll("#fk button").forEach(y=>y.classList.toggle("on",y===x))});
  wire(b,[async()=>{const v=$("fm").value.trim(),er=$("er");if(v.length<5)return er.textContent="Biraz daha ayrıntı yaz (en az 5 karakter).";
   er.textContent="Gönderiliyor…";closeKb();
-  try{await API.db.doc("feedback/"+Date.now()).set({k:kind,t:v,n:ME.nick||""});sfx("ok");const b2=shell("Teşekkür Ederiz","Geri bildirimin yöneticiye ulaştı",`<div class="sr" style="text-align:center;line-height:1.5"><div style="font-size:34px">💬</div>Geri bildirimin için teşekkür ederiz. Okuyup değerlendireceğiz.</div>${btn("✚","Bir tane daha yaz")}${btn("‹","Ana Menü")}`);wire(b2,[()=>fbScreen(),back])}
+  try{await API.db.doc("feedback/"+Date.now()).set({k:kind,t:v,n:ME.nick||""});sfx("ok");const b2=shell("Teşekkür Ederiz","",`<div class="sr" style="text-align:center;line-height:1.5"><div style="font-size:34px">💬</div>Geri bildiriminiz için teşekkür ederiz.</div>${btn("✚","Bir tane daha yaz")}${btn("‹","Ana Menü")}`);wire(b2,[()=>fbScreen(),back])}
   catch(e){const m=String(e&&e.message||e);const t=m.includes("cok_fazla")?"Çok sık gönderdin. Biraz sonra tekrar dene.":m.includes("feedback")&&m.includes("not exist")||m.includes("schema cache")?"Geri bildirim henüz kurulmamış (supabase-v79.sql çalıştırılmamış).":"Gönderilemedi: "+m;const e2=$("er");if(e2)e2.textContent=t}},back])}
 function feedbackPanel(){
  const b=shell("Geri Bildirimler","Oyuncuların yazdıkları",`<div class="pl" id="fl" style="overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y"><div class="pr2"><b>Yükleniyor…</b></div></div>${btn("‹","Geri")}`);
