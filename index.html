@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a2a45"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v0.94 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a2a45"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v0.95 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -155,7 +155,7 @@ let AC,mute=false;
 const sfx0=t=>{if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.state=="suspended"&&AC.resume();const M={ok:[[523,.1],[784,.16]],no:[[196,.28,"sawtooth"]],take:[[392,.08],[523,.08],[659,.16]],elim:[[220,.15,"square"],[165,.15,"square"],[110,.4,"square"]],win:[[523,.12],[659,.12],[784,.12],[1047,.35]],rankup:[[392,.1],[523,.1],[659,.1],[784,.1],[1047,.14],[1319,.5]],badge:[[988,.07],[1319,.07],[1760,.35]],lose:[[330,.2],[262,.2],[196,.45]]};let t0=AC.currentTime;(M[t]||[]).forEach(([f,d,w])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=w||"sine";o.frequency.value=f;g.gain.setValueAtTime(.15,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+d);t0+=d*.9})}catch(e){}};
 let ord,oi,ph,nasked,elim=[false,false,false],bonus=[0,0,0],sg="";
 const SC=k=>RG.reduce((a,r)=>a+(r.o==k?r.v:0),0)+bonus[k];
-const rnd=a=>a.sort(()=>Math.random()-.5),neut=()=>RG.map((r,i)=>i).filter(i=>RG[i].o<0),capless=()=>[0,1,2].filter(k=>!RG.some(r=>r.cap&&r.o==k)),exp=k=>{const a=targets(k).filter(j=>RG[j].o<0);return a.length?a:neut()};
+const rnd=a=>a.sort(()=>Math.random()-.5),neut=()=>RG.map((r,i)=>i).filter(i=>RG[i].o<0),capOK=()=>{const a=neut().filter(k=>![...RN[k]].some(j=>RG[j].cap));return a.length?a:neut()},capless=()=>[0,1,2].filter(k=>!RG.some(r=>r.cap&&r.o==k)),exp=k=>{const a=targets(k).filter(j=>RG[j].o<0);return a.length?a:neut()};
 const d1=(a,u)=>{const hs=[SEEN].concat(OL.on&&!OL.g&&typeof OLH!="undefined"?OLH.sets():[]),c=[];let best=1e9;
  for(let z=0;z<a.length;z++){if(u.includes(z))continue;let n=0;for(const h of hs)if(h.has(a[z].i))n++;if(n<best){best=n;c.length=0}if(n==best)c.push(z)}
  const z=c.length?c[Math.random()*c.length|0]:Math.random()*a.length|0;
@@ -170,11 +170,11 @@ function step(first){draw();turn=ord[oi];glow();OL.on&&!OL.g&&OLH.snap();sfx("si
  if(ph=="setup"&&(!neut().length||(!capless().length&&![0,1,2].some(k=>exp(k).length)))){ph="war";oi=0;round=1;busy=true;warStart();gt(step,2700);return}
  if(ph=="war"){const al=[0,1,2].filter(k=>!elim[k]);if(al.length==1||round>ROUNDS){const sc=[0,1,2].map(SC),m=Math.max(...sc);sfx(!elim[0]&&sc.indexOf(m)==0?"win":"lose");showEnd(sc.indexOf(m),m,elim[0]);busy=true;ph="over";glow();OL.on&&!OL.g&&OLH.snap();return}}
  const pre="";
- if(ph=="setup"&&capless().length){busy=true;const cl=capless(),n=rnd(neut().slice());
+ if(ph=="setup"&&capless().length){busy=true;const cl=capless(),n=[];rnd(capOK().slice()).forEach(k=>{if(n.length<cl.length&&!n.some(x=>[...RN[x]].includes(k)))n.push(k)});rnd(neut().slice()).forEach(k=>{if(n.length<cl.length&&!n.includes(k))n.push(k)});
   cl.forEach((p,i)=>gt(()=>{const k=n[i];RG[k].cap=true;turn=p;glow();take(k);OL.on&&!OL.g&&OLH.snap();note("🏛","BAŞKENT","\u0001"+p+"\u0001 başkentini kurdu",cv(COL[p]),1500)},1000+i*2000));
   gt(step,1000+cl.length*2000+1200);return}
  if(ph=="setup"){const nc=capless();
-  if(nc.includes(turn)){const n=neut();
+  if(nc.includes(turn)){const n=capOK();
    if(turn==0){busy=false;hl(n);selTimer();}else if(isRem(turn)){busy=true;OLH.sel(turn,n,"cap")}
    else{busy=true;gt(()=>{const k=rnd(n)[0];atkMark(turn,k,()=>{const ok=(BT[turn]=(BT[turn]||0)+1)>=2||bp();if(ok){RG[k].cap=true;take(k)}else note("✖","BAŞKENT KURULAMADI","\u0001"+turn+"\u0001 soruyu bilemedi",cv(COL[turn]),2000);gt(adv,ok?1200:2300)},"🚩")},1000)}
   }else if(nc.length){busy=true;gt(adv,250)}else expRound();return}
@@ -400,6 +400,7 @@ function acctDraw(){const a=$("acc");if(!a)return;if(!(window.claude&&window.cla
 let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)||Date.now()-UPD<10000)return;UPD=Date.now();const r=await fetch("version.json?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json(),cur=(document.title.match(/v(\d+\.\d+)/)||[])[1];if(!j.v||!cur||j.v===cur)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+j.v+' · güncellemek için dokun</small></span>';b.onclick=async()=>{try{const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}location.reload()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
+95:["İyileştirme|Başkentler artık birbirine komşu bölgelere verilmiyor"],
 94:["İyileştirme|Jokerler büyütüldü, altın renkli ve parlayan düğmeler oldu; kullanılan veya kullanılamayan jokerin altında nedeni yazıyor","Düzeltme|Oda Kur ve Eşleşme ekranlarındaki bozuk yerleşim düzeltildi","Düzeltme|Cevap şıklarında oyuncu etiketleri ve DOĞRU/YANLIŞ rozeti yan şıkka taşmıyor","Düzeltme|Sezon başında 1000 kupanın altındaki oyuncular kupasını korur, üstündekiler farkın yarısını taşır"],
 93:["Yeni|Profesyonel simge seti: tüm menü ve oyun simgeleri cihazdan bağımsız, tek tip vektör simgelerle yenilendi","Yeni|Oda sahibi oyundan ayrılırsa oyun kalan oyuncuda kesintisiz devam ediyor","Yeni|Maç Özeti: bölge sayısı, fethedilen bölge, doğru cevap ve en hızlı tahmin","Yeni|Lig atlama ve yeni rozet kazanma için özel animasyon ve ses","Yeni|Sezon sonu ekranı: biten sezonun sonucu ve kazanılan rozetler"],
 92:["Yeni|Hızlı Eşleşme: 2 oyuncu bot ile başlamadan önceki 20 saniyelik bekleme artık herkesin ekranında geri sayımla görünüyor"],
