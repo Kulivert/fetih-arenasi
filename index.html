@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v1.22 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v1.23 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -274,7 +274,7 @@ function step(first){draw();turn=ord[oi];glow();OL.on&&!OL.g&&OLH.snap();sfx("si
  else{busy=true;gt(()=>{const k=rnd(t).sort((a,b)=>(RG[a].o<0?0:1)-(RG[b].o<0?0:1))[0],def=RG[k].o;
    battle(k,turn,def,fin(k))},900)}}
 const fin=k=>(w,dOk)=>{const go2=()=>{let d=-1;if(!w&&RG[k].o>=0&&dOk!==false){bonus[RG[k].o]+=100;lr=k;sfx("savunma");draw();0}if(w){d=RG[k].cap?RG[k].o:-1;take(k);if(d>=0){elim[d]=true;sfx("elim");RG.forEach((r,j)=>{if(r.o==d){r.o=turn;r.cap=false;P.filter(p=>p.rg==j).forEach(p=>{p.g.classList.remove("pop");void p.g.getBoundingClientRect();p.g.classList.add("pop")})}});draw();note("⚔","BAŞKENT ELE GEÇİRİLDİ",`\u0001${turn}\u0001, \u0001${d}\u0001 oyuncusunun tüm bölgelerini aldı`,cv(COL[turn]),d===0?1900:2400)}}if(d===0)gt(()=>elimScreen(adv),2000);else{if(d>0&&isRem(d))gt(()=>OLH.elim(d),2000);gt(adv,d>=0?2600:1500)}};if(w&&RG[k].cap&&RG[k].o>=0&&ph=="war")castleFall(k,RG[k].o,casI(k).s,3,go2);else go2()};
-const bp=()=>Math.random()<[.4,.6,.8][DF],bq=()=>Math.random()<[.5,.65,.8][DF],botGuess=a=>Math.random()<[.1,.2,.35][DF]?a:a+(Math.random()<.5?-1:1)*Math.max(1,Math.round(a*Math.random()*[.3,.15,.07][DF])),botTime=()=>[[3000,7000],[2000,6000],[1500,3500]][DF].reduce((a,b)=>a+Math.random()*b);
+const bp=()=>Math.random()<[.4,.6,.8][DF],bq=()=>Math.random()<[.5,.65,.8][DF],botGuess=a=>Math.random()<[.02,.05,.1][DF]?a:a+(Math.random()<.5?-1:1)*Math.max(1,Math.round(Math.abs(a)*(.2+.8*Math.random())*[.3,.16,.08][DF])),botTime=()=>[[3000,7000],[2000,6000],[1500,3500]][DF].reduce((a,b)=>a+Math.random()*b);
 function battle(k,att,def,done){const cap=RG[k].cap;let first=true;atkAnim(att,def,()=>atkMark(att,k,()=>go()));
  const go=()=>{const hp=cap?(RG[k].hp||3):1;sg=cap?`Kuşatma · Kalan kale: ${hp}<br>`:"";first=false;once(k,att,def,(r,dOk)=>{sg="";if(!r)return done(false,dOk);if(!cap||hp<=1)return done(true);const sI=h=>h>=3?0:h==2?1:2;castleFall(k,RG[k].o,sI(hp),sI(hp-1),()=>{RG[k].hp=hp-1;draw();gt(go,600)})})}}
 function catPick(cb,T){T=T||10000;const e=document.createElement("div");e.className="cfm cpk";let done=false;const cats=Object.keys(CE);
@@ -516,6 +516,7 @@ function acctDraw(){const a=$("acc");if(!a)return;if(!(window.claude&&window.cla
 let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)||Date.now()-UPD<10000)return;UPD=Date.now();const r=await fetch("version.json?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json(),cur=(document.title.match(/v(\d+\.\d+)/)||[])[1];if(!j.v||!cur||j.v===cur)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+j.v+' · güncellemek için dokun</small></span>';b.onclick=async()=>{try{const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}location.reload()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
+123:["Yeni|Hızlı Eşleş'te iki oyuncu bot için beklerken bot zorluğu seçilebiliyor; seçim yalnızca o oyundaki botu etkiliyor.","Düzeltme|Botların sayısal sorularda doğru cevabı fazla sık tam bilme sorunu düzeltildi."],
 122:["Yeni|Oyuncuların aldığı bölgelerin sınırları artık o oyuncunun renginde çiziliyor.","Düzeltme|Haritanın sol üst kenarında Bulgaristan üzerinden denizin geçme sorunu düzeltildi.","Düzeltme|Ekranın en altında görünen düz şerit sorunu giderildi.","İyileştirme|Deniz görüntüsü daha net ve keskin hâle getirildi.","İyileştirme|Yeni sürüm çıkınca menüde Güncelle butonu gösterilmeye başlandı; sürüm kendiliğinden yüklenmiyor.","İyileştirme|Online oyunlarda yalnızca aynı sürümü kullanan oyuncular eşleşebiliyor ve odalara katılabiliyor."],
 121:["Düzeltme|Haritanın sağ ve sağ alt kenarında kara parçalarının denizle kesilme sorunu düzeltildi; komşu ülkeler ekranın kenarlarına kadar devam ediyor.","İyileştirme|Deniz görünümü, ince dalga dokusu, derinlik farkı ve kıyılardaki sığ su efektiyle daha gerçekçi hâle getirildi."],
 120:["Düzeltme|Son kalenin, yıkılırken diğer kalelerden büyük görünme sorunu düzeltildi."],
@@ -853,25 +854,25 @@ function createScreen(){
  wire(b,[()=>hostRoom(mode,$("pw").value.trim()),home])}
 const CODE="abcdefghjkmnpqrstuvwxyz23456789",rc=()=>Array.from({length:5},()=>CODE[Math.random()*CODE.length|0]).join("");
 let QR=null,QT=0,QU=null,QMAP={},QAT=0,QDONE=0,QC=0,QS={n:1,at:0};
-let QJ=false;
+let QJ=false,QDF={v:1,at:0};
 function qStop(){clearInterval(QT);QT=0;clearInterval(QC);QC=0;if(QU){try{QU()}catch(e){}QU=null}if(QR){try{QR.leave()}catch(e){}QR=null}QMAP={}}
 async function quickMatch(){
- qStop();QDONE=0;const me={by:ME.id,nick:ME.nick,at:Date.now()};QAT=me.at;
- let ln=0;const draw=n=>{if(n===ln)return;ln=n;const b=shell("Eşleşme Aranıyor","Online bekleyen oyuncular eşleştiriliyor",`<div class="pl"><div class="pr2"><b>🔎 Bekleyen oyuncu: ${n} / 3</b></div></div><div class="qcd" id="qcd"></div><div class="sr">3. oyuncu gelirse oyun hemen başlar.</div><div id="qbo"></div>${btn("‹","Aramayı İptal Et")}`);wire(b,[()=>{qStop();home()}]);cd()};
- const cd=()=>{const el=$("qcd");if(!el)return;if(QS.n>=3)el.innerHTML='<small>Oyuncular bulundu, oyun başlıyor…</small>';else if(QS.n==2){const r=Math.max(0,Math.min(20,Math.ceil((20000-(Date.now()-QS.at))/1000)));el.innerHTML=`<div class="qn">${r}</div><small>saniye sonra 2 kişi + 1 bot ile başlıyor</small><div class="qbar"><i style="width:${r/20*100}%"></i></div>`}else el.innerHTML='<small>Rakip aranıyor…</small>';const bo=$("qbo");if(bo){if(QS.n==1&&Date.now()-me.at>=30000){if(!bo.firstChild){bo.innerHTML=btn("🤖","Botlarla Oyna","Rakip çıkmadı · kupa verilmez");bo.querySelector("button").onclick=()=>{sfx("tikla");qStop();$("menu").style.display="none";start()}}}else if(QS.n>1)bo.innerHTML=""}};
+ qStop();QDONE=0;QDF={v:1,at:0};const me={by:ME.id,nick:ME.nick,at:Date.now()};QAT=me.at;
+ let ln=0;const draw=n=>{if(n===ln)return;ln=n;const b=shell("Eşleşme Aranıyor","Online bekleyen oyuncular eşleştiriliyor",`<div class="pl"><div class="pr2"><b>🔎 Bekleyen oyuncu: ${n} / 3</b></div></div><div class="qcd" id="qcd"></div><div id="qdf"></div><div class="sr">3. oyuncu gelirse oyun hemen başlar.</div><div id="qbo"></div>${btn("‹","Aramayı İptal Et")}`);wire(b,[()=>{qStop();home()}]);cd()};
+ const cd=()=>{const el=$("qcd");if(!el)return;if(QS.n>=3)el.innerHTML='<small>Oyuncular bulundu, oyun başlıyor…</small>';else if(QS.n==2){const r=Math.max(0,Math.min(20,Math.ceil((20000-(Date.now()-QS.at))/1000)));el.innerHTML=`<div class="qn">${r}</div><small>saniye sonra 2 kişi + 1 bot ile başlıyor</small><div class="qbar"><i style="width:${r/20*100}%"></i></div>`}else el.innerHTML='<small>Rakip aranıyor…</small>';const qd=$("qdf");if(qd){if(QS.n==2){if(!qd.firstChild){qd.innerHTML=`<div class="sr"><span>Bot zorluğu</span><div class="seg">${["Kolay","Orta","Zor"].map((n,i)=>`<button data-i="${i}">${n}</button>`).join("")}</div></div>`;qd.querySelectorAll("button").forEach(x=>x.onclick=()=>{sfx("tikla");QDF={v:+x.dataset.i,at:Date.now()};try{QR&&QR.emit("m",{t:"q",nick:ME.nick,at:me.at,v:VER,df:QDF.v,dfa:QDF.at}).catch(()=>{})}catch(e){}cd()})}qd.querySelectorAll("button").forEach(x=>x.classList.toggle("on",+x.dataset.i===QDF.v))}else if(qd.firstChild)qd.innerHTML=""}const bo=$("qbo");if(bo){if(QS.n==1&&Date.now()-me.at>=30000){if(!bo.firstChild){bo.innerHTML=btn("🤖","Botlarla Oyna","Rakip çıkmadı · kupa verilmez");bo.querySelector("button").onclick=()=>{sfx("tikla");qStop();$("menu").style.display="none";start()}}}else if(QS.n>1)bo.innerHTML=""}};
  draw(1);
  try{QR=await API.room.join("fa-eslesme")}catch(e){return unavailable("Eşleşme odasına bağlanılamadı.")}
  const live=()=>{const now=Date.now();Object.keys(QMAP).forEach(k=>{if(now-QMAP[k].seen>6000&&k!==ME.id)delete QMAP[k]});QMAP[ME.id]={by:ME.id,nick:ME.nick,at:me.at,seen:now};return Object.values(QMAP).sort((a,b)=>a.at-b.at||(a.by<b.by?-1:1))};
  QU=QR.on("m",m=>{const d=m.data;if(!d||QDONE)return;
-  if(d.t=="q"&&m.by&&m.by!==ME.id&&d.v===VER){QMAP[m.by]={by:m.by,nick:String(d.nick||"?").slice(0,14),at:+d.at||0,seen:Date.now()}}
+  if(d.t=="q"&&m.by&&m.by!==ME.id&&d.v===VER){QMAP[m.by]={by:m.by,nick:String(d.nick||"?").slice(0,14),at:+d.at||0,seen:Date.now()};const da=+d.dfa||0;if(da>QDF.at&&[0,1,2].includes(d.df)){QDF={v:d.df,at:da};cd()}}
   else if(d.t=="found"&&Array.isArray(d.to)&&d.to.includes(ME.id)&&m.by!==ME.id){QDONE=1;const c=String(d.code||"");qStop();if(/^[a-z0-9]{5}$/.test(c)){QJ=true;joinRoom(c,"")}}});
- const tick=async()=>{if(QDONE||!QR)return;try{QR.emit("m",{t:"q",nick:ME.nick,at:me.at,v:VER}).catch(()=>{})}catch(e){}
+ const tick=async()=>{if(QDONE||!QR)return;try{QR.emit("m",{t:"q",nick:ME.nick,at:me.at,v:VER,df:QDF.v,dfa:QDF.at}).catch(()=>{})}catch(e){}
   const L=live();QS={n:L.length,at:L[0].at};draw(Math.min(L.length,3));cd();
   const n=L.length,age=Date.now()-me.at;
   if(L[0].by===ME.id&&(n>=3||(n==2&&age>=20000))){QDONE=1;const grp=L.slice(0,n>=3?3:2),mode=n>=3?3:2;qStop0(grp,mode)}};
  QT=setInterval(tick,1500);QC=setInterval(cd,250);tick()}
 async function qStop0(grp,mode){const R=QR;clearInterval(QT);QT=0;if(QU){try{QU()}catch(e){}QU=null}QR=null;
- await hostRoom(mode,"",true);const code=H&&H.code;
+ await hostRoom(mode,"",true);if(H&&mode==2)H.df=QDF.v;const code=H&&H.code;
  if(R&&code){for(let i=0;i<4;i++){try{await R.emit("m",{t:"found",to:grp.map(x=>x.by).filter(x=>x!==ME.id),code})}catch(e){}await new Promise(r=>setTimeout(r,700))}}
  try{R&&R.leave()}catch(e){}QMAP={}}
 async function hostRoom(mode,pw,auto){
