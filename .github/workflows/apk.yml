@@ -1,0 +1,30 @@
+name: APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/apk.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - name: Build
+        working-directory: android
+        env: { APK_VC: '${{ github.run_number }}' }
+        run: gradle --no-daemon assembleRelease
+      - name: Release
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir out
+          cp android/app/build/outputs/apk/release/app-release-unsigned.apk out/unsigned.apk
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          cp $BT/lib/apksigner.jar out/apksigner.jar
+          gh release delete build -y --cleanup-tag || true
+          gh release create build out/unsigned.apk out/apksigner.jar --title "build" --notes "Ara derleme çıktısı" --prerelease
