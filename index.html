@@ -144,11 +144,20 @@ body.lite::after{display:none}
 @media(max-width:700px){.vp,#q .qa small.who{font-size:12px;padding:2px 8px}.vp .vn{max-width:78px}.vs{gap:4px}.qhl{gap:3px 6px}}
 
 /* v1.28 */
+#q .qa .avs{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:row-reverse;z-index:2;pointer-events:none}
+.av{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff55,#0000 60%),var(--c);border:2.5px solid #fff;box-shadow:0 3px 10px #000a;display:grid;place-items:center;font-style:normal;flex:none;color:#fff;font-size:15px;line-height:1}
+#q .qa .av{margin-left:-9px;animation:vmp .45s cubic-bezier(.2,1.6,.4,1) both}
+.av svg{width:16px;height:16px}
+#q .qa button:has(.avs){padding-right:52px}#q .qa button:has(.av+.av){padding-right:74px}#q .qa button:has(.av+.av+.av){padding-right:96px}
+#q .qa button.good::after,#q .qa button.bad::after{display:none!important}
+.av svg{color:#fff;opacity:1}
+.rvc .av{width:24px;height:24px;border-width:2px;font-size:12px;margin-left:-8px}.rvc .av svg{width:13px;height:13px}.rvc{padding-left:4px}
+@media(max-height:430px){.av{width:26px;height:26px;font-size:13px}#q .qa button:has(.avs){padding-right:44px}#q .qa button:has(.av+.av){padding-right:64px}#q .qa button:has(.av+.av+.av){padding-right:84px}}
 .qcr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-6px 0 6px;min-height:18px}.qcr .qc{margin:0}
 .vfd.sm{font-size:10px;padding:1px 8px}#q .qcr .rpt{position:static;font-size:11px;padding:1px 9px}
 #q{padding-bottom:calc(max(10px,env(safe-area-inset-bottom)) + 46px)}
 .rvs{position:fixed;left:50%;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom));display:flex;gap:8px;z-index:11;pointer-events:none;max-width:96vw}
-.rvc{display:flex;align-items:center;gap:7px;padding:3px 4px 3px 12px;border-radius:999px;background:linear-gradient(180deg,#ffffff1c,#00000030),#0d2236ee;border:2px solid var(--c);box-shadow:0 4px 14px #0009,0 0 12px var(--c);font-weight:800;font-size:13px;color:#fff;animation:vmp .45s cubic-bezier(.2,1.6,.4,1) both;min-width:0}
+.rvc{display:flex;align-items:center;gap:7px;padding:3px 4px 3px 4px;border-radius:999px;background:linear-gradient(180deg,#ffffff1c,#00000030),#0d2236ee;border:2px solid var(--c);box-shadow:0 4px 14px #0009,0 0 12px var(--c);font-weight:800;font-size:13px;color:#fff;animation:vmp .45s cubic-bezier(.2,1.6,.4,1) both;min-width:0}
 .rvc:nth-child(2){animation-delay:.12s}.rvc:nth-child(3){animation-delay:.24s}
 .rvn{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rvl{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--c);font-size:12px;font-weight:900}
@@ -244,7 +253,7 @@ const JN=["50/50","Ek süre","Çift şans","Kalkan","Cevap","Tam cevap","Yakın 
 const $=id=>document.getElementById(id),svg=$("svg"),S="http://www.w3.org/2000/svg";
 const cv=k=>getComputedStyle(document.documentElement).getPropertyValue(k);
 const xe=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const pills=(cs)=>{const c=cs.map(n=>cv(COL[n]));return cs.map((n,i)=>`<small class="who" data-p="${n}" style="--c:${c[i]}">${xe(NM[n])}</small>`).join("")+(cs.length?`<i class="pkb" style="background:linear-gradient(180deg,${c.map((x,i)=>`${x} ${i*100/c.length}% ${(i+1)*100/c.length}%`).join(",")})"></i>`:"")};
+const pills=(cs)=>cs.length?`<span class="avs">${cs.map((n,i)=>`<i class="av" data-p="${n}" style="--c:${cv(COL[n])};animation-delay:${i*.1}s">${BOT[n]?"🤖":"👤"}</i>`).join("")}</span>`:"";
 const vsP=n=>`<span class="vp${n==0?" me":""}" data-p="${n}" style="--c:${cv(COL[n])}"><span class="vn">${xe(NM[n])}</span></span>`;
 function vsHTML(vs,hd){
  if(!vs)return hd?`<span class="chip">${hd}</span>`:"<span></span>";
@@ -256,7 +265,7 @@ function vsHTML(vs,hd){
  return `<span class="qhl">${role?`<span class="chip">${role}</span>`:""}<span class="vs">${body}</span></span>`}
 function vsMark(res){const d=$("q");if(!d||!res)return;try{rvSum(d,res)}catch(e){}d.querySelectorAll(".vs .vp").forEach(e=>{if(e.dataset.p==null||e.querySelector(".vm"))return;const ok=!!res[e.dataset.p];e.insertAdjacentHTML("beforeend",`<u class="vm ${ok?"ok":"no"}">${ok?"✓":"✖"}</u>`)})}
 function rvSum(d,res){const ps=Object.keys(res).map(Number).filter(p=>p>=0&&p<3);if(ps.length<2||d.querySelector(".rvs"))return;
- const it=ps.map(p=>{const w=d.querySelector(`.qa small.who[data-p="${p}"]`),bt=w&&w.closest("button"),em=bt&&bt.querySelector("em"),ok=!!res[p];return`<div class="rvc ${ok?"ok":"no"}" style="--c:${cv(COL[p])}"><span class="rvn">${xe(NM[p])}</span><span class="rvl">${em?xe(em.textContent.trim()):"–"}</span><u>${ok?"✓":"✖"}</u></div>`}).join("");
+ const it=ps.map(p=>{const w=d.querySelector(`.qa .av[data-p="${p}"]`),bt=w&&w.closest("button"),em=bt&&bt.querySelector("em"),ok=!!res[p];return`<div class="rvc ${ok?"ok":"no"}" style="--c:${cv(COL[p])}"><i class="av">${BOT[p]?"🤖":"👤"}</i><span class="rvn">${xe(NM[p])}</span><span class="rvl">${em?xe(em.textContent.trim()):"–"}</span><u>${ok?"✓":"✖"}</u></div>`}).join("");
  const pst=$("pst");if(pst)pst.remove();d.insertAdjacentHTML("beforeend",`<div class="rvs">${it}</div>`)}
 let JBQ=[];
 const jkTxt=(p,k)=>`<span class="jn">${xe(NM[p])}</span> · ${JN[k]} kullan${p==0?"dın":"dı"}`;
