@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'com.kulivert.fetiharenasi'
+  compileSdk 34
+  defaultConfig {
+    applicationId 'com.kulivert.fetiharenasi'
+    minSdk 24
+    targetSdk 34
+    versionCode((System.getenv('APK_VC') ?: '1') as int)
+    versionName '1.0'
+  }
+  buildTypes { release { minifyEnabled false } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
