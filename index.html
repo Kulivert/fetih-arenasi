@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v1.54 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v1.55 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -22,6 +22,8 @@ svg{overflow:visible;display:block;width:100%;max-height:100%;transform:rotateX(
 #q.qth{background:radial-gradient(ellipse at 50% 18%,color-mix(in srgb,var(--kc) 58%,#0a2a45),color-mix(in srgb,var(--kc) 22%,#071a2c) 62%,#06121f)!important;animation:qthI .5s ease both}#q.qth::after{content:"";position:absolute;inset:-40px;pointer-events:none;z-index:-1;background:var(--qp) center/cover no-repeat;animation:qthF 18s ease-in-out infinite alternate}@keyframes qthF{from{transform:translate(-14px,-8px) scale(1.02)}to{transform:translate(14px,8px) scale(1.05)}}#q.qth::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--kc) 35%,transparent),transparent 55%),linear-gradient(180deg,transparent 60%,#0006);z-index:-1}@keyframes qthP{to{background-position:360px 360px,0 0}}#q .qc{font-size:10px!important;letter-spacing:1px!important;padding:1px 8px 1px 2px!important;gap:5px!important;line-height:1.5}#q .qc i{width:15px!important;height:15px!important;font-size:8px!important}#q .qc i svg{width:9px;height:9px}@keyframes qthI{from{filter:brightness(.6)}}
 
 /* v1.46 jokers */
+.gwarn{display:flex;flex-direction:column;gap:2px;text-align:left;font-size:12.5px;line-height:1.4;padding:9px 12px;border-radius:12px;background:#f59e0b22;border:1px solid #f59e0b99;color:#fde6b0}.gwarn b{color:#fbbf24;font-size:13px}
+
 .jtb{display:flex;gap:8px;margin:6px 0 2px;padding:4px 0}.jtab{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 8px;line-height:1.15;text-align:center;border-radius:13px;border:1.5px solid #ffffff2e;background:#ffffff10;color:#ffffffbb;font:inherit;font-size:12.5px;cursor:pointer;transition:all .2s}.jtab b{font-weight:900;letter-spacing:.2px}.jtab em{font-style:normal;font-size:11px;font-weight:900;padding:1px 8px;border-radius:999px;background:#ffffff22}.jtab.on{color:#fff;border-color:#ffd54a;background:linear-gradient(180deg,#ffd54a33,#ffd54a12);box-shadow:0 0 14px #ffd54a44}.jtab.on em{background:#ffd54a;color:#2a1700}
 
 .jsv{width:100%;height:100%;fill:currentColor;display:block}
@@ -838,6 +840,7 @@ function acctDraw(){const a=$("acc");if(!a)return;if(!(window.claude&&window.cla
 let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)||Date.now()-UPD<10000)return;UPD=Date.now();const r=await fetch("version.json?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json(),cur=(document.title.match(/v(\d+\.\d+)/)||[])[1];if(!j.v||!cur||j.v===cur)return;if(/FetihApp/.test(navigator.userAgent)){let t=0;try{t=+sessionStorage.getItem("fa_aur")||0}catch(e){}if(Date.now()-t>60000){try{sessionStorage.setItem("fa_aur",Date.now())}catch(e){}try{const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}location.reload();return}}const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+j.v+' · güncellemek için dokun</small></span>';b.onclick=async()=>{try{const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}location.reload()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
+155:["Yeni|E-posta adresi gerektirmeyen misafir hesabı eklendi; misafir hesabı kullanıcı adı ve şifreyle oluşturulmakta ve kullanılmaktadır. Misafir hesaplarında şifre unutulduğunda hesap geri alınamamaktadır."],
 154:["Yeni|Android uygulamasında yeni sürümler ana menüde otomatik olarak yüklenmektedir."],
 153:["Yeni|Kategori, Tuzak, Çifte Saldırı ve Kumar jokerleri “Harita Jokerleri” sekmesine ayrıldı; oyun başında şıklı soru için 3, tahmin sorusu için 2 ve harita için 1 olmak üzere toplam 6 joker seçilmektedir."],
 152:["İyileştirme|Jokerler bölümü Ayarlar’dan ana menüye taşındı.","İyileştirme|Jokerler bölümünde ve joker seçim ekranında şıklı soru jokerleri ile tahmin sorusu jokerleri ayrı sekmelerde gösterilmektedir."],
@@ -1004,8 +1007,14 @@ const tr=m=>{m=String(m||"");const t={"Invalid login credentials":"E-posta veya 
 const FE={bulunamadi:"Bu kullanıcı adıyla oyuncu bulunamadı.",kendin:"Kendini ekleyemezsin.",zaten:"Zaten arkadaşsınız.",bekliyor:"İstek zaten gönderilmiş, yanıt bekleniyor.",cok_fazla:"Çok fazla istek gönderdin. Biraz sonra tekrar dene.",giris:"Giriş yapman gerekir.",nick_alinmis:"Bu kullanıcı adı alınmış. Başka bir ad dene.",nick_kisa:"Kullanıcı adı en az 3 karakter olmalı."};
 const fe=e=>{const m=String(e&&e.message||e||"");for(const k in FE)if(m.indexOf(k)>=0)return new Error(FE[k]);if(/function|schema cache|not find|404/i.test(m))return new Error("Bu özellik için Supabase kurulumu eksik (son SQL dosyası çalıştırılmamış).");return new Error(m)};
 const nk=u=>{try{localStorage.setItem("fa_nick",(u.user_metadata&&u.user_metadata.nick)||String(u.email||"").split("@")[0])}catch(e){}};
+const GDOM="@misafir.fetiharenasi.app",gEm=n=>"m-"+[...new TextEncoder().encode(String(n).trim().toLocaleLowerCase("tr"))].map(b=>b.toString(16).padStart(2,"0")).join("")+GDOM;
 const SB={
  session:sess,
+ isGuestEmail(e){return String(e||"").endsWith(GDOM)},
+ async guestSignIn(n,p){try{return await SB.signIn(gEm(n),p)}catch(e){const m=String(e&&e.message||e);throw new Error(/yanlış/i.test(m)?"Kullanıcı adı veya şifre yanlış.":m)}},
+ async guestSignUp(n,p){if(!(await SB.nickFree(n)))throw new Error(FE.nick_alinmis);let r;try{r=await cli().functions.invoke("misafir-kayit",{body:{nick:String(n).trim(),password:p}})}catch(e){throw new Error("Misafir kaydı şu an yapılamıyor. İnternet bağlantını kontrol et.")}
+  if(r.error){let m="";try{const j=await r.error.context.json();m=j&&j.error}catch(e){}if(!m)m=/404|not found|Failed to send|FunctionsFetchError|FunctionsRelayError/i.test(String(r.error.name)+" "+String(r.error.message))?"Misafir girişi için sunucu kurulumu henüz tamamlanmadı.":"Misafir kaydı yapılamadı.";throw new Error(m)}
+  if(r.data&&r.data.error)throw new Error(r.data.error);return SB.guestSignIn(n,p)},
  async msgSend(uids,t){const rows=[...new Set(uids)].filter(Boolean).map(u=>({uid:u,msg:String(t).slice(0,500)}));if(!rows.length)return;ok(await cli().from("dev_msgs").insert(rows))},
  async msgMine(){const s=await sess();if(!s)return[];const r=await cli().from("dev_msgs").select("id,msg,created_at").eq("uid",s.user.id).order("created_at");return r.error?[]:(r.data||[])},
  async msgDone(ids){if(ids&&ids.length)await cli().from("dev_msgs").delete().in("id",ids)},
@@ -1143,14 +1152,24 @@ function supaLogin(m0){return new Promise(async res=>{
  const SB=window.claude.__supa;let s=null;try{s=await SB.session()}catch(e){}
  if(s)return res(true);
  let mode=m0?1:0,em="",nk="";
- const draw=msg=>{const b=shell(mode?"Kayıt Ol":"Giriş Yap","Hesabınla online oyna",`<input class="in" id="em" data-paste="1" data-sym="1" data-na="1" maxlength="60" placeholder="E-posta" value="${esc(em)}"><input class="in" id="pw1" data-paste="1" type="password" data-sym="1" data-na="1" maxlength="40" placeholder="Şifre (en az 6 karakter)">${mode?`<input class="in" id="nk" maxlength="14" placeholder="Kullanıcı adı (3-14 karakter)" value="${esc(nk)}">`:""}<div class="err" id="er">${esc(msg||"")}</div>${btn("✔",mode?"Kayıt Ol":"Giriş Yap","","main")}${btn(mode?"↩":"✚",mode?"Zaten hesabım var":"Yeni hesap oluştur")}${mode?"":btn("✉","Şifremi Unuttum","E-postana sıfırlama bağlantısı gönderilir")}${btn("‹","Geri")}`);
+ const GW='<div class="gwarn"><b>⚠ Dikkat</b>Misafir hesabında e-posta adresi yoktur. Şifreni unutursan hesabını bir daha geri alamazsın; kullanıcı adını ve şifreni bir yere not etmeyi unutma.</div>';
+ const draw=msg=>{const G=mode>=2;
+  const b=G?shell(mode==2?"Misafir Hesabı Oluştur":"Misafir Girişi","E-posta gerekmez · kullanıcı adı ve şifre yeterli",`<input class="in" id="nk" maxlength="14" placeholder="Kullanıcı adı (3-14 karakter)" value="${esc(nk)}"><input class="in" id="pw1" data-paste="1" type="password" data-sym="1" data-na="1" maxlength="40" placeholder="Şifre (en az 6 karakter)">${mode==2?`<input class="in" id="pw2" data-paste="1" type="password" data-sym="1" data-na="1" maxlength="40" placeholder="Şifre (tekrar)">`:""}${GW}<div class="err" id="er">${esc(msg||"")}</div>${btn("✔",mode==2?"Hesabı Oluştur":"Giriş Yap","","main")}${btn(mode==2?"↩":"✚",mode==2?"Misafir hesabım var":"Yeni misafir hesabı oluştur")}${btn("✉","E-postayla giriş yap")}${btn("‹","Geri")}`)
+   :shell(mode?"Kayıt Ol":"Giriş Yap","Hesabınla online oyna",`<input class="in" id="em" data-paste="1" data-sym="1" data-na="1" maxlength="60" placeholder="E-posta" value="${esc(em)}"><input class="in" id="pw1" data-paste="1" type="password" data-sym="1" data-na="1" maxlength="40" placeholder="Şifre (en az 6 karakter)">${mode?`<input class="in" id="nk" maxlength="14" placeholder="Kullanıcı adı (3-14 karakter)" value="${esc(nk)}">`:""}<div class="err" id="er">${esc(msg||"")}</div>${btn("✔",mode?"Kayıt Ol":"Giriş Yap","","main")}${btn(mode?"↩":"✚",mode?"Zaten hesabım var":"Yeni hesap oluştur")}${mode?"":btn("✉","Şifremi Unuttum","E-postana sıfırlama bağlantısı gönderilir")}${btn("👤","Misafir olarak oyna","E-posta gerekmez")}${btn("‹","Geri")}`);
+  if(G){wire(b,[async()=>{nk=$("nk").value.trim();const pw=$("pw1").value,er=$("er");
+     if(!/^[\p{L}\p{N} _.\-]{3,14}$/u.test(nk))return er.textContent="Kullanıcı adı 3-14 harf/rakam olmalı.";
+     if(pw.length<6)return er.textContent="Şifre en az 6 karakter olmalı.";
+     if(mode==2&&pw!==$("pw2").value)return er.textContent="Şifreler aynı değil.";
+     er.textContent=mode==2?"Hesap oluşturuluyor…":"Bağlanıyor…";
+     try{if(mode==2)await SB.guestSignUp(nk,pw);else await SB.guestSignIn(nk,pw);res(true)}catch(e){er.textContent=String(e&&e.message||e)}},
+    ()=>{mode=mode==2?3:2;draw()},()=>{mode=0;draw()},()=>{res(false);back()}]);return}
   wire(b,[async()=>{em=$("em").value.trim().toLowerCase();const pw=$("pw1").value;nk=mode?$("nk").value.trim():"";const er=$("er");
    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return er.textContent="Geçerli bir e-posta yaz.";
    if(pw.length<6)return er.textContent="Şifre en az 6 karakter olmalı.";
    if(mode&&!/^[\p{L}\p{N} _.\-]{3,14}$/u.test(nk))return er.textContent="Kullanıcı adı 3-14 harf/rakam olmalı.";
    er.textContent="Bağlanıyor…";
    try{if(mode){const has=await SB.signUp(em,pw,nk);if(!has){mode=0;return draw("Kayıt alındı. E-postana gelen doğrulama bağlantısına tıkla, sonra giriş yap.")}}else await SB.signIn(em,pw);res(true)}catch(e){er.textContent=String(e&&e.message||e)}},
-   ()=>{mode=1-mode;draw()},...(mode?[]:[()=>{const e0=$("em").value.trim().toLowerCase();res(false);forgot(e0)}]),()=>{res(false);back()}])};
+   ()=>{mode=1-mode;draw()},...(mode?[]:[()=>{const e0=$("em").value.trim().toLowerCase();res(false);forgot(e0)}]),()=>{mode=2;draw()},()=>{res(false);back()}])};
  draw()})}
 function forgot(e0,msg){const SB=window.claude.__supa;
  const b=shell("Şifremi Unuttum","E-postana bir kod gönderilecek",`<input class="in" id="em" data-paste="1" data-sym="1" data-na="1" maxlength="60" placeholder="E-posta" value="${esc(e0||"")}"><div class="err" id="er">${esc(msg||"")}</div>${btn("✉","Kod Gönder","","main")}${btn("‹","Geri")}`);
@@ -1503,7 +1522,7 @@ const kCache=c=>{try{{const k="fa_ss_"+ME.id,o=JSON.parse(localStorage.getItem(k
 async function profileScreen(){
  const SB=SBX();if(!SB)return;let s=null;try{s=await SB.session()}catch(e){}if(!s)return api.login(0);
  let nk="";try{nk=localStorage.getItem("fa_nick")||""}catch(e){}
- const b=shell("Profil","",`<div class="wt"><b>Profil</b><small>${esc(s.user.email||"")}</small></div><div class="pcard"><span class="pav big">${esc((nk||"?").charAt(0).toLocaleUpperCase("tr"))}</span><div class="pin"><b>${esc(nk)}</b><small id="pcs">Kupa bilgisi yükleniyor…</small></div><span id="pem"></span></div><div class="pgd">${btn("🏆","Kupa Vitrinim")}${btn("📊","Sıralama")}${btn("💬","Geri Bildirim")}${btn("⚙","Hesap Ayarları")}</div>${btn("‹","Geri")}`);
+ const b=shell("Profil","",`<div class="wt"><b>Profil</b><small>${esc(SB.isGuestEmail&&SB.isGuestEmail(s.user.email)?"Misafir hesabı":(s.user.email||""))}</small></div><div class="pcard"><span class="pav big">${esc((nk||"?").charAt(0).toLocaleUpperCase("tr"))}</span><div class="pin"><b>${esc(nk)}</b><small id="pcs">Kupa bilgisi yükleniyor…</small></div><span id="pem"></span></div><div class="pgd">${btn("🏆","Kupa Vitrinim")}${btn("📊","Sıralama")}${btn("💬","Geri Bildirim")}${btn("⚙","Hesap Ayarları")}</div>${btn("‹","Geri")}`);
  b.parentNode.classList.add("wd");
  wire(b,[()=>vitrinScreen(null,"pf"),()=>rankScreen("f","pf"),()=>api.feedback(),()=>api.account(),()=>back()]);
  try{const c=await SB.myStats();kCache(c);const e=$("pcs"),m=$("pem");if(e)e.textContent=tierName(c.tier)+" Lig · "+c.cups+" kupa"+(c.rank?" · Sıra #"+c.rank:"");if(m)m.innerHTML=badgeSvg(c.tier,40)}catch(e2){const e=$("pcs");if(e)e.textContent="Kupa bilgisi alınamadı"}}
@@ -1524,11 +1543,11 @@ const api={
   if(!ME.id)return unavailable("Geri bildirim için giriş yapmış olman gerekir.");
   if(!ME.nick){try{ME.nick=localStorage.getItem("fa_nick")||""}catch(e){}}
   fbScreen()},
- async account(){const SB=window.claude.__supa;let s=null;try{s=await SB.session()}catch(e){}if(!s)return api.login(0);const em=s.user.email||"";let nk="";try{nk=localStorage.getItem("fa_nick")||""}catch(e){}
-  const b=shell("Hesabım",esc(nk),`<div class="sr" style="text-align:center">${esc(em)}</div><div class="err" id="er"></div>${btn("✎","Kullanıcı Adını Değiştir",esc(nk))}${btn("🔑","Şifre Değiştir","Mevcut şifrenle yenisini belirle")}${btn("🚪","Çıkış Yap")}${btn("🗑","Hesabı Sil","Kalıcı olarak silinir")}${btn("‹","Geri")}`);
-  wire(b,[()=>api.changeNick(s.user.id,nk),()=>api.changePw(em),()=>api.logout(),()=>api.delAcc(em),()=>profileScreen()])},
+ async account(){const SB=window.claude.__supa;let s=null;try{s=await SB.session()}catch(e){}if(!s)return api.login(0);const em=s.user.email||"",gu=!!(SB.isGuestEmail&&SB.isGuestEmail(em));let nk="";try{nk=localStorage.getItem("fa_nick")||""}catch(e){}
+  const b=shell("Hesabım",esc(nk),`<div class="sr" style="text-align:center">${gu?"Misafir hesabı · şifreni unutursan hesabın geri alınamaz":esc(em)}</div><div class="err" id="er"></div>${btn("✎","Kullanıcı Adını Değiştir",esc(nk))}${btn("🔑","Şifre Değiştir","Mevcut şifrenle yenisini belirle")}${btn("🚪","Çıkış Yap")}${btn("🗑","Hesabı Sil","Kalıcı olarak silinir")}${btn("‹","Geri")}`);
+  wire(b,[()=>{if(gu){$("er").textContent="Misafir hesaplarında kullanıcı adı giriş bilgisi olduğu için değiştirilemez.";return}api.changeNick(s.user.id,nk)},()=>api.changePw(em),()=>api.logout(),()=>api.delAcc(em),()=>profileScreen()])},
  delAcc(em,msg){const SB=window.claude.__supa;
-  const b=shell("Hesabı Sil",esc(em),`<div class="sr" style="text-align:center">Hesabın ve takma adın kalıcı olarak silinir. Bu işlem geri alınamaz. Onaylamak için şifreni yaz.</div><input class="in" id="dp" data-paste="1" type="password" data-sym="1" data-na="1" maxlength="40" placeholder="Şifre"><div class="err" id="er">${esc(msg||"")}</div>${btn("🗑","Hesabımı Kalıcı Olarak Sil","","main")}${btn("‹","Vazgeç")}`);
+  const b=shell("Hesabı Sil",esc(SB.isGuestEmail&&SB.isGuestEmail(em)?"Misafir hesabı":em),`<div class="sr" style="text-align:center">Hesabın ve takma adın kalıcı olarak silinir. Bu işlem geri alınamaz. Onaylamak için şifreni yaz.</div><input class="in" id="dp" data-paste="1" type="password" data-sym="1" data-na="1" maxlength="40" placeholder="Şifre"><div class="err" id="er">${esc(msg||"")}</div>${btn("🗑","Hesabımı Kalıcı Olarak Sil","","main")}${btn("‹","Vazgeç")}`);
   wire(b,[async()=>{const o=$("dp").value,er=$("er");if(!o)return er.textContent="Şifreni yaz.";er.textContent="Kontrol ediliyor…";
    try{await SB.signIn(em,o)}catch(e){return er.textContent="Şifre yanlış."}
    try{await SB.deleteAccount();ME.id=null;ME.admin=false;showMenu()}catch(e){er.textContent=String(e&&e.message||e)}},()=>api.account()])},
