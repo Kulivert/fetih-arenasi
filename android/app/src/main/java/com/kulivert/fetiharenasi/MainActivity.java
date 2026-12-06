@@ -26,7 +26,7 @@ import android.webkit.JavascriptInterface;
 public class MainActivity extends Activity {
   static final String URL = "https://kulivert.github.io/fetih-arenasi/";
   static final String HOST = "kulivert.github.io";
-  static final int NL = 2;
+  static final int NL = 3;
   WebView web;
   long dlId = -1;
 
