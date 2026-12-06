@@ -1,11 +1,16 @@
 package com.kulivert.fetiharenasi;
 
 import android.app.Activity;
+import android.app.DownloadManager;
+import android.content.BroadcastReceiver;
+import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowInsets;
@@ -16,11 +21,57 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.WebChromeClient;
+import android.webkit.JavascriptInterface;
 
 public class MainActivity extends Activity {
   static final String URL = "https://kulivert.github.io/fetih-arenasi/";
   static final String HOST = "kulivert.github.io";
+  static final int NL = 2;
   WebView web;
+  long dlId = -1;
+
+  class Bridge {
+    @JavascriptInterface public int lv() { return NL; }
+    @JavascriptInterface public void install(final String url) { runOnUiThread(new Runnable() { public void run() { startUpdate(url); } }); }
+  }
+
+  void st(final String c) {
+    web.post(new Runnable() { public void run() { web.evaluateJavascript("window.faApkSt&&faApkSt('" + c + "')", null); } });
+  }
+
+  void startUpdate(String url) {
+    if (url == null || !url.startsWith("https://" + HOST + "/")) return;
+    if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
+      st("perm");
+      try { startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))); } catch (Exception e) {}
+      return;
+    }
+    try {
+      try { new java.io.File(getExternalFilesDir(null), "fetih-update.apk").delete(); } catch (Exception e) {}
+      DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+      DownloadManager.Request r = new DownloadManager.Request(Uri.parse(url));
+      r.setTitle("Fetih Arenası güncellemesi");
+      r.setMimeType("application/vnd.android.package-archive");
+      r.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE);
+      r.setDestinationInExternalFilesDir(this, null, "fetih-update.apk");
+      dlId = dm.enqueue(r);
+      st("dl");
+    } catch (Exception e) { st("fail"); }
+  }
+
+  final BroadcastReceiver dlRcv = new BroadcastReceiver() {
+    @Override public void onReceive(Context c, Intent i) {
+      long id = i.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1);
+      if (id < 0 || id != dlId) return;
+      DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+      Uri u = dm.getUriForDownloadedFile(id);
+      if (u == null) { st("fail"); return; }
+      Intent in = new Intent(Intent.ACTION_VIEW);
+      in.setDataAndType(u, "application/vnd.android.package-archive");
+      in.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+      try { startActivity(in); } catch (Exception e) { st("fail"); }
+    }
+  };
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
@@ -35,6 +86,9 @@ public class MainActivity extends Activity {
     s.setMediaPlaybackRequiresUserGesture(false);
     s.setCacheMode(WebSettings.LOAD_DEFAULT);
     s.setUserAgentString(s.getUserAgentString() + " FetihApp/1");
+    web.addJavascriptInterface(new Bridge(), "FetihNative");
+    IntentFilter dlf = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
+    if (Build.VERSION.SDK_INT >= 33) registerReceiver(dlRcv, dlf, Context.RECEIVER_EXPORTED); else registerReceiver(dlRcv, dlf);
     web.setWebChromeClient(new WebChromeClient());
     web.setWebViewClient(new WebViewClient() {
       @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
@@ -66,6 +120,7 @@ public class MainActivity extends Activity {
 
   @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) immersive(); }
   @Override protected void onSaveInstanceState(Bundle o) { super.onSaveInstanceState(o); web.saveState(o); }
+  @Override protected void onDestroy() { try { unregisterReceiver(dlRcv); } catch (Exception e) {} super.onDestroy(); }
   @Override protected void onPause() { super.onPause(); web.onPause(); }
   @Override protected void onResume() { super.onResume(); web.onResume(); }
   @Override public void onBackPressed() {
