@@ -3,7 +3,7 @@
 <style>html::before{content:"";position:fixed;z-index:2147483001;left:50%;width:clamp(70px,24vh,130px);height:clamp(70px,24vh,130px);margin-left:calc(clamp(70px,24vh,130px)/-2);top:calc(52vh - clamp(70px,24vh,130px) - 14px);border-radius:22%;background:url(icon-192.png) center/cover;box-shadow:0 10px 30px #0009;transition:opacity .35s,visibility 0s .35s}html::after{content:"Fetih Arenası";position:fixed;inset:0;z-index:2147483000;box-sizing:border-box;padding-top:52vh;text-align:center;color:#fff;font:900 clamp(24px,7vh,40px)/1 system-ui,sans-serif;letter-spacing:1px;text-shadow:0 3px 12px #0009;background:linear-gradient(90deg,#3cbd60,#7be08f) calc(50vw - 100px) calc(52vh + clamp(44px,9vh,60px))/0 6px no-repeat,linear-gradient(#ffffff26,#ffffff26) calc(50vw - 100px) calc(52vh + clamp(44px,9vh,60px))/200px 6px no-repeat,radial-gradient(ellipse at 50% 30%,#1f6a93,#0a2a45 75%);animation:spl 3s cubic-bezier(.1,.7,.3,1) forwards;transition:opacity .35s,visibility 0s .35s}@keyframes spl{to{background-size:190px 6px,200px 6px,auto}}html.rdy::before,html.rdy::after{opacity:0;visibility:hidden;pointer-events:none}#vsp{position:fixed;left:0;right:0;bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px));z-index:2147483002;text-align:center;color:#ffffffb8;font:600 13px/1 system-ui,sans-serif;letter-spacing:.06em;transition:opacity .35s,visibility 0s .35s}html.rdy #vsp{opacity:0;visibility:hidden;pointer-events:none}</style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v2.07 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v2.08 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -854,7 +854,7 @@ function jsOpen(o){jsClose();ojInit();const L={mc:[],num:[],map:[]},e=document.c
  const cnt=()=>{const n=L.mc.length+L.num.length+L.map.length,c=$("jcn");if(c){c.innerHTML=`<b>${n}</b>/6 joker`;c.classList.toggle("ok",n==6)}};
  const UI=jkUI(e.querySelector(".jbody"),{sel:1,L,cur:JMC[0],lock:()=>done,onChange:()=>cnt()});
  {const P=JLD(),lb=$("jlast"),has=P.mc.length+P.num.length+P.map.length>0;if(!has)lb.style.display="none";lb.onclick=()=>{if(done)return;sfx("isaret");["mc","num","map"].forEach(t=>L[t].splice(0,L[t].length,...P[t]));UI.r();cnt();lb.classList.add("on")}}cnt();jsPaintRd(o.rd||[0,0,0]);
- const ready=force=>{if(done)return;const n=L.mc.length+L.num.length+L.map.length,go=()=>{if(done)return;done=true;JLS(L);e.classList.add("rdy");const b=$("jgo");if(b){b.disabled=true;b.innerHTML="Hazır ✓"}const s=e.querySelector(".jst small");if(s)s.textContent="Diğer oyuncular bekleniyor…";o.onReady({mc:L.mc.slice(),num:L.num.slice(),map:L.map.slice()})};if(n<6&&!force)jsWarn(n,go);else go()};
+ const ready=force=>{if(done)return;const n=L.mc.length+L.num.length+L.map.length,go=()=>{if(done)return;done=true;JLS(L);try{if(window.claude&&window.claude.__supa&&API.db)Promise.resolve(API.db.doc("feedback/"+Date.now()+"_"+Math.random().toString(36).slice(2,5)).set({k:"joker",t:(OL.on?"online":"bot")+"|"+[...L.mc,...L.num,...L.map].join(","),n:ME.nick||""})).catch(()=>{})}catch(x){}e.classList.add("rdy");const b=$("jgo");if(b){b.disabled=true;b.innerHTML="Hazır ✓"}const s=e.querySelector(".jst small");if(s)s.textContent="Diğer oyuncular bekleniyor…";o.onReady({mc:L.mc.slice(),num:L.num.slice(),map:L.map.slice()})};if(n<6&&!force)jsWarn(n,go);else go()};
  window.jsForce=()=>{document.querySelectorAll(".cfm.jgw").forEach(x=>x.remove());ready(true)};
  $("jgo").onclick=()=>{sfx("tikla");ready()};
  e.querySelector(".jbk").onclick=()=>{sfx("tikla");jsClose();showMenu()};
@@ -957,6 +957,7 @@ let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)|
 let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+UPV+' · güncellemek için dokun</small></span>';b.onclick=()=>{sfx("tikla");updRun()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
+208:["§Yeni|Yönetim Paneli’ne “Joker İstatistikleri” bölümü eklendi; online ve botlu oyunlarda seçilen jokerler kaydedilmektedir."],
 207:["İyileştirme|Köprü jokeri artık rakip başkentlere de uygulanabilmektedir."],
 206:["İyileştirme|Kalkan jokeri artık başkenti de koruyabilmektedir."],
 205:["Yeni|Kalkan, Köprü ve İki Deneme jokerleri eklendi.","Yeni|Online maçlarda Doğru Cevap ve Tam Cevap jokerleri 3 maçta bir kullanılabilmektedir; botlu oyunlarda bu sınırlama bulunmamaktadır."],
@@ -2012,7 +2013,20 @@ function feedbackPanel(){
   fl.innerHTML="";docs.slice().sort((x,y)=>(y.ts||0)-(x.ts||0)).forEach(f=>{const c=document.createElement("div");c.className="pc";
    c.innerHTML=`<div class="ph" style="cursor:default"><b>${esc(f.n||"?")}</b><small class="sn">${fd(f.ts)}</small><span class="tag">${KN[f.k]||"Öneri"}</span></div><div class="pd" style="white-space:normal;word-break:break-word">${esc(f.t||"")}</div>`;
    const ac=document.createElement("div");ac.className="ac";const x=document.createElement("button");x.textContent="Sil";x.onclick=async()=>{sfx("tikla");x.disabled=true;try{await API.db.doc("feedback/"+f.id).delete();docs=docs.filter(y=>y.id!=f.id);draw()}catch(e){x.disabled=false}};ac.appendChild(x);c.querySelector(".pd").appendChild(ac);fl.appendChild(c)})};
- try{adminSubs.push(API.db.collection("feedback").onSnapshot(sn=>{docs=sn.docs.map(d=>Object.assign({id:d.id},d.data())).filter(d=>d.k!=="begeni");draw()}))}catch(e){$("fl").innerHTML='<div class="pr2"><b>Okunamadı</b></div>'}}
+ try{adminSubs.push(API.db.collection("feedback").onSnapshot(sn=>{docs=sn.docs.map(d=>Object.assign({id:d.id},d.data())).filter(d=>d.k!=="begeni"&&d.k!=="joker");draw()}))}catch(e){$("fl").innerHTML='<div class="pr2"><b>Okunamadı</b></div>'}}
+function jokerStatsPanel(){
+ const b=shell("Joker İstatistikleri","Yükleniyor…",`<div class="pl" id="jl2" style="overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y"><div class="pr2"><b>Yükleniyor…</b></div></div>${btn("‹","Geri")}`);
+ wire(b,[()=>{CLS();adminHub()}]);
+ let docs=[];
+ const draw=()=>{const ll=$("jl2");if(!ll)return;ll.style.maxHeight=Math.max(120,($("menu").clientHeight||360)-170)+"px";
+  const R=docs.filter(d=>d.k==="joker"),C={},nm={bot:0,online:0};
+  R.forEach(d=>{const p=String(d.t||"").split("|"),m=p[0]=="online"?"online":"bot";nm[m]++;(p[1]||"").split(",").filter(Boolean).forEach(x=>{const k=+x;if(!JKD[k])return;(C[k]=C[k]||{bot:0,online:0})[m]++})});
+  const sb=document.querySelector("#menu .msb");if(sb)sb.textContent=R.length+" seçim · "+nm.online+" online · "+nm.bot+" botlu";
+  if(!R.length){ll.innerHTML='<div class="pr2"><b>Henüz joker seçimi kaydı yok</b></div>';return}
+  const L=Object.keys(C).map(Number).sort((x,y)=>(C[y].bot+C[y].online)-(C[x].bot+C[x].online));
+  ll.innerHTML="";L.forEach(k=>{const c=document.createElement("div");c.className="pc";const t=C[k].bot+C[k].online,pc=Math.round(t*100/R.length);
+   c.innerHTML=`<div class="ph" style="cursor:default"><b>${esc(JKD[k].n)}</b><small class="sn">%${pc}</small><span class="tag">${t} seçim</span></div><div class="pd" style="white-space:normal">Online: ${C[k].online} · Botlu: ${C[k].bot}</div>`;ll.appendChild(c)})};
+ try{adminSubs.push(API.db.collection("feedback").onSnapshot(sn=>{docs=sn.docs.map(d=>Object.assign({id:d.id},d.data()));draw()}))}catch(e){$("jl2").innerHTML='<div class="pr2"><b>Okunamadı</b></div>'}}
 function likesPanel(){
  const b=shell("Beğenilen Sorular","Yükleniyor…",`<div class="pl" id="ll" style="overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y"><div class="pr2"><b>Yükleniyor…</b></div></div>${btn("‹","Geri")}`);
  wire(b,[()=>{CLS();adminHub()}]);
@@ -2025,8 +2039,8 @@ function likesPanel(){
    c.innerHTML=`<div class="ph" style="cursor:default"><b>👍 ${g.n}</b><small class="sn">${fd(g.ts)}</small><span class="tag">Soru #${esc(g.id)}</span></div><div class="pd" style="white-space:normal;word-break:break-word">${esc(g.tx)}<div style="margin-top:6px;font-size:12px;opacity:.85">${[...g.who].map(([w,k])=>esc(w)+(k>1?" ×"+k:"")).join(" · ")}</div></div>`;ll.appendChild(c)})};
  try{adminSubs.push(API.db.collection("feedback").onSnapshot(sn=>{docs=sn.docs.map(d=>Object.assign({id:d.id},d.data()));draw()}))}catch(e){$("ll").innerHTML='<div class="pr2"><b>Okunamadı</b></div>'}}
 function adminHub(){
- const b=shell("Yönetim Paneli","Oyuncular ve bildirilen sorular",`${btn("👥","Oyuncu Listesi","Engelle / hesabı sil")}${btn("⚠","Bildirilen Sorular","Oyuncuların hatalı bulduğu sorular")}${btn("👍","Beğenilen Sorular","Hangi soru kaç kez, kimler beğendi")}${btn("💬","Geri Bildirimler","Oyuncuların öneri ve talepleri")}${btn("‹","Geri")}`);
- wire(b,[()=>{CLS();adminPanel()},()=>{CLS();reportsPanel()},()=>{CLS();likesPanel()},()=>{CLS();feedbackPanel()},()=>{CLS();back()}]);try{admBadge()}catch(e){}}
+ const b=shell("Yönetim Paneli","Oyuncular ve bildirilen sorular",`${btn("👥","Oyuncu Listesi","Engelle / hesabı sil")}${btn("⚠","Bildirilen Sorular","Oyuncuların hatalı bulduğu sorular")}${btn("👍","Beğenilen Sorular","Hangi soru kaç kez, kimler beğendi")}${btn("🃏","Joker İstatistikleri","Hangi joker kaç kez seçildi")}${btn("💬","Geri Bildirimler","Oyuncuların öneri ve talepleri")}${btn("‹","Geri")}`);
+ wire(b,[()=>{CLS();adminPanel()},()=>{CLS();reportsPanel()},()=>{CLS();likesPanel()},()=>{CLS();jokerStatsPanel()},()=>{CLS();feedbackPanel()},()=>{CLS();back()}]);try{admBadge()}catch(e){}}
 const CLS=()=>{adminSubs.forEach(u=>{try{u()}catch(e){}});adminSubs=[]};
 function adminPanel(){
  const b=shell("Oyuncu Listesi","Ayrıntı için oyuncuya dokun",`<input class="in" id="ps" placeholder="Ara: takma ad veya e-posta" autocomplete="off"><div class="pl" id="pl" style="overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y"><div class="pr2"><b>Yükleniyor…</b></div></div>${btn("‹","Geri")}`);
