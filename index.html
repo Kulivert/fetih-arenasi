@@ -3,7 +3,7 @@
 <style>:root{--vh:1vh;--dvh:1dvh;--vw:1vw}@media(orientation:portrait){:root{--vh:1vw;--dvh:1dvw;--vw:1vh}}</style><style>html::before{content:"";position:fixed;z-index:2147483001;left:50%;width:clamp(70px,24vh,130px);height:clamp(70px,24vh,130px);margin-left:calc(clamp(70px,24vh,130px)/-2);top:calc(52vh - clamp(70px,24vh,130px) - 14px);border-radius:22%;background:url(icon-192.png) center/cover;box-shadow:0 10px 30px #0009;transition:opacity .35s,visibility 0s .35s}html::after{content:"Fetih Arenası";position:fixed;inset:0;z-index:2147483000;box-sizing:border-box;padding-top:52vh;text-align:center;color:#fff;font:900 clamp(24px,7vh,40px)/1 system-ui,sans-serif;letter-spacing:1px;text-shadow:0 3px 12px #0009;background:linear-gradient(90deg,#3cbd60,#7be08f) calc(50vw - 100px) calc(52vh + clamp(44px,9vh,60px))/0 6px no-repeat,linear-gradient(#ffffff26,#ffffff26) calc(50vw - 100px) calc(52vh + clamp(44px,9vh,60px))/200px 6px no-repeat,radial-gradient(ellipse at 50% 30%,#1f6a93,#0a2a45 75%);animation:spl 3s cubic-bezier(.1,.7,.3,1) forwards;transition:opacity .35s,visibility 0s .35s}@keyframes spl{to{background-size:190px 6px,200px 6px,auto}}html.rdy::before,html.rdy::after{opacity:0;visibility:hidden;pointer-events:none}#vsp{position:fixed;left:0;right:0;bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px));z-index:2147483002;text-align:center;color:#ffffffb8;font:600 13px/1 system-ui,sans-serif;letter-spacing:.06em;transition:opacity .35s,visibility 0s .35s}html.rdy #vsp{opacity:0;visibility:hidden;pointer-events:none}</style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v2.49 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v2.50 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -548,6 +548,19 @@ body.qo::before,body.qo::after,html.rs body.qo::before,html.rs body.qo::after{an
 .fcard .fh b{white-space:normal;word-break:break-word;overflow:visible;text-overflow:clip}
 .fcard .fh small{white-space:nowrap}
 .fcard .fa{margin-left:auto}
+.sht2{overflow-x:auto;-webkit-overflow-scrolling:touch}.stb{flex:1 0 auto;padding:8px 12px;white-space:nowrap}
+.sbs{display:flex;gap:6px;flex:none}.sbn.pv{padding:8px 10px;background:#ffffff26}
+.spv.fxp{font-size:32px;border-radius:16px;background:#ffffff18}
+.cfx{position:fixed;z-index:30;width:0;height:0;pointer-events:none}
+.cfx s{position:absolute;left:0;top:0;text-decoration:none;font-size:18px;transform:translate(-50%,-50%);opacity:0;animation:cfxp 1s ease-out forwards}
+.cfx s.cf{width:7px;height:11px;font-size:0;background:var(--bc);border-radius:2px}
+.cfxo{position:absolute;left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;border:3px solid var(--fc);animation:cfxr .7s ease-out forwards}
+.cfxz{position:absolute;left:0;top:0;font-size:46px;transform:translate(-50%,-50%);animation:cfxzz .6s ease-out forwards}
+.cfxs{position:fixed;inset:0;z-index:29;background:#fff;opacity:0;pointer-events:none;animation:cfxf .3s ease-out}
+@keyframes cfxp{0%{transform:translate(-50%,-50%) scale(.3) rotate(0);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2) rotate(var(--r));opacity:0}}
+@keyframes cfxr{to{transform:scale(6);opacity:0}}
+@keyframes cfxzz{0%{transform:translate(-50%,-80%) scale(.4);opacity:1}60%{opacity:1}100%{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
+@keyframes cfxf{0%{opacity:.55}100%{opacity:0}}
 </style><script>function gen(S){
  const R=(s=>()=>(s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296)(20261205);
  const waves=(cnt,m0,m1,ang,spr,ex)=>{const W=[];for(let i=0;i<cnt;i++){const th=ang+(R()+R()+R()-1.5)*spr,m=m0+R()*(m1-m0);let kx=Math.round(m*Math.cos(th)),ky=Math.round(m*Math.sin(th));if(!kx&&!ky)kx=1;W.push([kx,ky,Math.pow(Math.hypot(kx,ky),-ex),R()*6.2832])}return W};
@@ -976,7 +989,7 @@ function loadSnd(){const j=JSON.parse($("snd").textContent);Object.keys(j).forEa
 function play(n){const b=SB[n];if(!b||mute)return null;try{const c=ac();c.state=="suspended"&&c.resume();const o=c.createBufferSource(),g=c.createGain();o.buffer=b;g.gain.value=(GN[n]||1)*SV;o.connect(g);g.connect(c.destination);o.start();return o}catch(e){return null}}
 const HAPM={tikla:8,ok_isabet:16,no:[40,40,40],kilic:28,elim:[60,40,60],savunma:[30,30,30],sure_doldu:60,take:20,baskent:30,win:[40,50,40,50,90],lose:80,isaret:12};let HV=1;try{HV=localStorage.getItem("fa_hv")==="0"?0:1}catch(e){}
 const hap=t=>{if(!HV||!navigator.vibrate)return;const v=HAPM[t];if(v)try{navigator.vibrate(v)}catch(e){}};
-function sfx(t){hap(t);const n=AL[t]||t;if(!play(n))sfx0(t)}
+function sfx(t){hap(t);if(t=="win"&&window.vicPlay&&window.vicPlay())return;const n=AL[t]||t;if(!play(n))sfx0(t)}
 function startTick(){if(!TS)TS=play("tik_tak")}
 function stopTick(){if(TS){try{TS.stop()}catch(e){}TS=null}}
 const IM=JSON.parse($("img").textContent),cu=k=>"data:image/webp;base64,"+IM[k].u,castleUrl=p=>cu(CK[p]);let CK=["b","r","g"];const IM2=JSON.parse($("img2").textContent),IM3=JSON.parse($("img3").textContent);
@@ -1052,6 +1065,7 @@ let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)|
 let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+UPV+' · güncellemek için dokun</small></span>';b.onclick=()=>{sfx("tikla");updRun()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
+ 250:["Yeni|Mağazada Fetih Efekti: bölge aldığında alev, yıldız yağmuru, şimşek veya konfeti patlar","Yeni|Mağazada Zafer Müziği: Mehter Marşı, Epik Fanfar, Neşeli Kutlama ve Zafer Çanları","İyileştirme|Mağazada ürünleri satın almadan önce dinleyip önizleyebilirsin","§Yeni|supabase-v250.sql çalıştırılmalı (yeni mağaza ürünleri)"],
  249:["Düzeltme|Arkadaş listesinde ve yönetim panelinde kullanıcı adları artık tam görünüyor","Düzeltme|Son görülme bilgisi (ör. 1 saat önce) tek satırda gösteriliyor, bölünmüyor","Düzeltme|Sıralamadaki profil resimleri hizalandı"],
  248:["Yeni|Altın geldi 🪙: maç sonunda, günlük görevlerde ve lig atlayınca altın kazanırsın","Yeni|Ana menüde Mağaza açıldı: profil çerçeveleri, özel avatarlar (kurt, kaplan, boğa, ejderha) ve jokerler altınla alınır","Yeni|Doğru Cevap ve Tam Cevap jokerlerini altınla kalıcı aç: 3 oyunda bir kuralı kalkar, her oyunda seçebilirsin","Yeni|İlk girişte 100 altın hediye","§Yeni|supabase-v248.sql çalıştırılmalı (cüzdan, mağaza). Maç altını günde 400 ile sınırlı"],
  247:["Yeni|Profil resmi geldi: 11 sevimli hayvan avatarı (kedi, köpek, tilki, panda, ayı, tavşan, aslan, penguen, baykuş, kurbağa, kartal)","Yeni|Kameradan veya galeriden gerçek fotoğraf ekleyebilirsin; fotoğrafını yalnızca arkadaşların görür","Yeni|Arkadaş listesinde ve sıralamada profil resimleri görünüyor; arkadaşına dokununca profili açılıyor","İyileştirme|Oyun içi Arkadaş ekle butonu yeni animasyonlu tasarıma kavuştu","§Yeni|supabase-v247.sql çalıştırılmalı (profile_looks tablosu); kamera/galeri için yeni APK derlemesi gerekir"],
@@ -1450,6 +1464,7 @@ const SB={
  async lookSet(a,p,f){let r=await cli().rpc("set_my_look",{a:a==null?null:a,p:p||null,fr:f||null});if(r.error&&/function|schema cache|not find|404/i.test(String(r.error.message||""))){r=await cli().rpc("set_my_look",{a:a==null?null:a,p:p||null})}if(r.error)throw fe(r.error)},
  async wallet(){const r=await cli().rpc("my_wallet");if(r.error)throw fe(r.error);return r.data},
  async goldEarn(kind,amt,k){const r=await cli().rpc("gold_earn",{kind,amt,k:k||null});if(r.error)throw fe(r.error);return r.data},
+ async setEquipped(slot,item){const r=await cli().rpc("set_equipped",{slot,item:item||""});if(r.error)throw fe(r.error)},
  async shopBuy(item){const r=await cli().rpc("shop_buy",{item});if(r.error)throw fe(r.error);return r.data},
  async friendRemove(u){const r=await cli().rpc("friend_remove",{u});if(r.error)throw fe(r.error)},
  tr
@@ -2027,9 +2042,19 @@ const SHOP=[
  ["av_kurt","av","Kurt","Özel avatar",250,11],
  ["av_kaplan","av","Kaplan","Özel avatar",250,12],
  ["av_boga","av","Boğa","Özel avatar",250,13],
- ["av_ejder","av","Ejderha","Özel avatar",400,14]
+ ["av_ejder","av","Ejderha","Özel avatar",400,14],
+ ["fx_yok","fx","Standart","Varsayılan fetih efekti",0],
+ ["fx_alev","fx","Alev Fethi","Bölge aldığında alevler yükselir",250],
+ ["fx_yildiz","fx","Yıldız Yağmuru","Bölge aldığında yıldızlar saçılır",250],
+ ["fx_simsek","fx","Şimşek","Bölge aldığında şimşek çakar",300],
+ ["fx_konfeti","fx","Konfeti","Bölge aldığında konfeti patlar",200],
+ ["mu_klasik","mu","Klasik Fanfar","Varsayılan zafer sesi",0],
+ ["mu_mehter","mu","Mehter Marşı","Davul ve zurnalı fetih marşı",300],
+ ["mu_epik","mu","Epik Fanfar","Trompet ve timpani ile görkemli zafer",300],
+ ["mu_nese","mu","Neşeli Kutlama","Parlak ve şen bir zafer melodisi",200],
+ ["mu_canlar","mu","Zafer Çanları","Çan sesleriyle zafer",250]
 ];
-const SHT=[["jk","Jokerler"],["fr","Çerçeveler"],["av","Avatarlar"]];
+const SHT=[["jk","Jokerler"],["fr","Çerçeveler"],["av","Avatarlar"],["fx","Fetih Efekti"],["mu","Zafer Müziği"]];
 const AVPRE={11:"av_kurt",12:"av_kaplan",13:"av_boga",14:"av_ejder"};
 let WAL={g:null,own:[],eq:{},u:null,t:0};
 try{const o=JSON.parse(localStorage.getItem("fa_wal")||"null");if(o&&Array.isArray(o.own))WAL=Object.assign(WAL,{g:o.g,own:o.own,eq:o.eq||{},u:o.u})}catch(e){}
@@ -2058,12 +2083,17 @@ window.setTimeout(()=>walLoad(true),2500);window.setInterval(()=>walLoad(),60000
 // --- Mağaza ekranı
 const shopPrev=it=>{const[id,ty,nm,ds,pr,ix]=it;if(ty=="jk"){const k=+id.slice(2);return`<span class="spv jk" style="--jc:${JKD[k].c}">${typeof JSV=="function"?JSV(k):"★"}</span>`}
  if(ty=="av")return`<span class="spv">${avSvg(ix,56)}</span>`;
+ if(ty=="fx")return`<span class="spv fxp">${{fx_yok:"🏳️",fx_alev:"🔥",fx_yildiz:"⭐",fx_simsek:"⚡",fx_konfeti:"🎉"}[id]}</span>`;
+ if(ty=="mu")return`<span class="spv fxp">${{mu_klasik:"🎺",mu_mehter:"🥁",mu_epik:"🎺",mu_nese:"🎉",mu_canlar:"🔔"}[id]}</span>`;
  const l=LOOK[WAL.u]||lkSelf();return`<span class="spv">${avH({a:l.a!=null?l.a:0,p:null,f:id},56,"")}</span>`};
 async function shopScreen(tab){tab=tab||"jk";const SB=SBX();if(!SB)return;let s=null;try{s=await SB.session()}catch(e){}if(!s)return api.login(0);
  const draw=()=>{const eq=lkCur();const items=SHOP.filter(x=>x[1]==tab);
   const b=shell("Mağaza","",`<div class="shh"><button class="jbk" id="bk">‹ Geri</button><div class="sht"><b>Mağaza</b><small>Maç, görev ve lig ödülleriyle altın kazan</small></div><div class="shg">🪙 <b id="shg">${WAL.g==null?"…":WAL.g}</b></div></div><div class="sht2">${SHT.map(([t,n])=>`<button class="stb${t==tab?" on":""}" data-t="${t}">${n}</button>`).join("")}</div><div class="sgr">${items.map(it=>{const[id,ty,nm,ds,pr]=it,own=WAL.own.includes(id);let st="";
    if(ty=="fr")st=own?(eq.f==id?'<button class="sbn use" disabled>Kullanılıyor</button>':'<button class="sbn ok" data-e="'+id+'">Kullan</button>'):`<button class="sbn buy" data-b="${id}">🪙 ${pr}</button>`;
    else if(ty=="av")st=own?'<button class="sbn ok" data-a="'+it[5]+'">Kullan</button>':`<button class="sbn buy" data-b="${id}">🪙 ${pr}</button>`;
+   else if(ty=="fx"||ty=="mu"){const sl=ty,cu=WAL.eq[sl]||"",isd=/_(klasik|yok)$/.test(id),on=isd?!cu:cu==id,own2=isd||own;
+    const pv=id=="fx_yok"||id=="mu_klasik"?"":`<button class="sbn pv" data-p="${id}" title="Önizle">▶</button>`;
+    st=`<span class="sbs">${pv}${own2?(on?'<button class="sbn use" disabled>Kullanılıyor</button>':`<button class="sbn ok" data-q="${id}" data-s="${sl}">Kullan</button>`):`<button class="sbn buy" data-b="${id}">🪙 ${pr}</button>`}</span>`}
    else st=own?'<button class="sbn use" disabled>Açık ✓</button>':`<button class="sbn buy" data-b="${id}">🪙 ${pr}</button>`;
    return`<div class="sit${own?" own":""}">${shopPrev(it)}<div class="sin"><b>${nm}</b><small>${ds}</small></div>${st}</div>`}).join("")}</div>`);
   b.parentNode.classList.add("wd");
@@ -2071,6 +2101,8 @@ async function shopScreen(tab){tab=tab||"jk";const SB=SBX();if(!SB)return;let s=
   b.querySelectorAll(".stb").forEach(x=>x.onclick=()=>{sfx("tikla");shopScreen(x.dataset.t)});
   b.querySelectorAll("[data-b]").forEach(x=>x.onclick=()=>{sfx("tikla");shopAsk(x.dataset.b,()=>shopScreen(tab))});
   b.querySelectorAll("[data-e]").forEach(x=>x.onclick=async()=>{sfx("tikla");await lookSave(undefined,undefined,x.dataset.e);draw()});
+  b.querySelectorAll("[data-q]").forEach(x=>x.onclick=async()=>{sfx("tikla");try{await walEquip(x.dataset.s,x.dataset.q);toast("Seçildi");draw()}catch(er){toast(String(er&&er.message||er))}});
+  b.querySelectorAll("[data-p]").forEach(x=>x.onclick=()=>{const id=x.dataset.p;if(/^mu_/.test(id)){if(!vicPlay(id))toast("Ses kapalı")}else{const c=PT()?[innerHeight/2,innerWidth/2]:[innerWidth/2,innerHeight/2];fxPlay(id,c[0],c[1])}});
   b.querySelectorAll("[data-a]").forEach(x=>x.onclick=async()=>{sfx("tikla");await lookSave(+x.dataset.a,null);toast("Avatar güncellendi");draw()})};
  draw();await walLoad(true);if($("shg")){draw()}}
 function shopAsk(id,done){const it=SHOP.find(x=>x[0]==id);if(!it)return;const pr=it[4],have=WAL.g||0;
@@ -2078,6 +2110,51 @@ function shopAsk(id,done){const it=SHOP.find(x=>x[0]==id);if(!it)return;const pr
  e.querySelector(".sk").onclick=()=>{sfx("tikla");e.remove()};
  const n=e.querySelector(".nx");if(n)n.onclick=async()=>{sfx("tikla");n.disabled=true;try{await walBuy(id);sfx("badge");e.remove();toast("🎉 "+it[2]+" artık senin!");done&&done()}catch(er){n.disabled=false;toast(String(er&&er.message||er))}}}
 const lkCur=()=>LOOK[WAL.u]||lkSelf();
+// ===== ZAFER MÜZİĞİ (WebAudio ile üretilir, dış dosya yok) =====
+function vicPlay(id){if(mute)return false;id=id||(WAL.eq&&WAL.eq.mu);if(!id||!/^mu_/.test(id))return false;let c;try{c=ac();c.state=="suspended"&&c.resume()}catch(e){return false}
+ const T=c.currentTime+.05,out=c.createGain();out.gain.value=.5*Math.max(.25,typeof SV=="number"?SV:1);out.connect(c.destination);
+ const tone=(f,t,d,o)=>{o=o||{};const os=c.createOscillator(),g=c.createGain();os.type=o.w||"sine";os.frequency.setValueAtTime(f,T+t);if(o.dt)os.detune.value=o.dt;
+  if(o.vib){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=o.vib;lg.gain.value=f*.014;l.connect(lg);lg.connect(os.frequency);l.start(T+t);l.stop(T+t+d+.1)}
+  const a=o.a||.012,v=o.v||.18;g.gain.setValueAtTime(0,T+t);g.gain.linearRampToValueAtTime(v,T+t+a);g.gain.setValueAtTime(v,T+t+Math.max(a,d*(o.h||0)));g.gain.exponentialRampToValueAtTime(.0008,T+t+d);
+  let nd=os;if(o.f){const bq=c.createBiquadFilter();bq.type="lowpass";bq.frequency.value=o.f;os.connect(bq);nd=bq}nd.connect(g);g.connect(out);os.start(T+t);os.stop(T+t+d+.05)};
+ const hit=(t,d,o)=>{o=o||{};const n=Math.max(64,c.sampleRate*d|0),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=c.createBufferSource();s.buffer=b;const bq=c.createBiquadFilter();bq.type=o.hp?"highpass":"lowpass";bq.frequency.value=o.fq||(o.hp?4000:600);const g=c.createGain();g.gain.value=o.v||.25;s.connect(bq);bq.connect(g);g.connect(out);s.start(T+t)};
+ const kick=(t,v,f0)=>{const os=c.createOscillator(),g=c.createGain();os.frequency.setValueAtTime(f0||150,T+t);os.frequency.exponentialRampToValueAtTime(45,T+t+.2);g.gain.setValueAtTime(v||.55,T+t);g.gain.exponentialRampToValueAtTime(.001,T+t+.28);os.connect(g);g.connect(out);os.start(T+t);os.stop(T+t+.32)};
+ const bell=(f,t,d,v)=>{[[1,1],[2.76,.5],[5.4,.28],[8.9,.14]].forEach(([m,a])=>tone(f*m,t,d/(m>2?2:1),{v:(v||.14)*a,a:.003}))};
+ if(id=="mu_mehter"){const B=.27,N={D3:146.8,D4:293.7,Eb4:311.1,Fs4:370,G4:392,A4:440,Bb4:466.2,C5:523.3,D5:587.3};
+  tone(N.D3,0,4.6,{w:"sawtooth",v:.05,f:500,a:.3});
+  for(let i=0;i<16;i++){const t=i*B;if(i%2==0)kick(t,.5,130);else hit(t,.12,{v:.3,fq:1800,hp:1});hit(t+B/2,.05,{v:.12,hp:1,fq:6000})}
+  [["A4",0,1],["A4",1,.5],["Bb4",1.5,.5],["A4",2,1],["G4",3,1],["Fs4",4,.5],["G4",4.5,.5],["A4",5,1],["D4",6,1],["D5",7,1],["C5",8,.5],["Bb4",8.5,.5],["A4",9,1],["G4",10,.5],["Fs4",10.5,.5],["Eb4",11,1],["D4",12,2.6]].forEach(([n,b,d])=>tone(N[n],b*B,d*B*.95,{w:"sawtooth",v:.16,f:2600,vib:6,a:.02}));
+  hit(12*B,.9,{v:.35,hp:1,fq:5000});kick(12*B,.7,110)}
+ else if(id=="mu_epik"){const N={C4:261.6,E4:329.6,G4:392,C5:523.3,B4:493.9,D5:587.3,E5:659.3,G5:784};
+  for(let i=0;i<14;i++)kick(i*.09,.12+i*.035,95);
+  const br=(f,t,d,v)=>{tone(f,t,d,{w:"sawtooth",v:v||.15,f:1900,a:.04,dt:-6});tone(f,t,d,{w:"sawtooth",v:v||.15,f:1900,a:.04,dt:6})};
+  [["G4",1.2,.2],["G4",1.45,.2],["G4",1.7,.2],["C5",1.95,.65],["B4",2.65,.22],["C5",2.9,.3],["E5",3.25,.55]].forEach(([n,t,d])=>br(N[n],t,d));
+  [["C4",3.9],["E4",3.9],["G4",3.9],["C5",3.9],["E5",3.9],["G5",3.9]].forEach(([n,t],i)=>br(N[n],t,1.8,.12));
+  kick(3.9,.9,80);kick(4.1,.5,70);hit(3.9,1.4,{v:.3,hp:1,fq:3500})}
+ else if(id=="mu_nese"){const P=[523.3,587.3,659.3,784,880,1047,1175,1319];
+  for(let i=0;i<8;i++)tone(P[i],i*.1,.28,{w:"triangle",v:.2,a:.005});
+  for(let i=0;i<7;i++)tone(P[6-i],.85+i*.1,.26,{w:"triangle",v:.18,a:.005});
+  [523.3,659.3,784,1047].forEach(f=>tone(f,1.7,1.3,{w:"triangle",v:.14,a:.01}));
+  for(let i=0;i<9;i++)tone(1568+Math.random()*1400,1.7+i*.09,.18,{w:"sine",v:.07,a:.003});hit(1.7,.5,{v:.12,hp:1,fq:6000})}
+ else if(id=="mu_canlar"){const N=[523.3,659.3,784,1047,784,1047,1319];
+  N.forEach((f,i)=>bell(f,i*.32,1.8,.15));bell(262,2.4,2.6,.2);bell(523.3,2.4,2.6,.13);bell(784,2.4,2.6,.11)}
+ else return false;
+ return true}
+window.vicPlay=vicPlay;
+// ===== FETİH EFEKTLERİ =====
+const FXS={fx_alev:["🔥","#ff7a1a"],fx_yildiz:["⭐","#ffd54a"],fx_simsek:["⚡","#7fd4ff"],fx_konfeti:["","#ffffff"]};
+function fxPlay(id,x,y){const d=FXS[id];if(!d)return;const low=document.body.classList.contains("low"),n=low?6:16,e=document.createElement("div");e.className="cfx";e.style.cssText=`left:${x}px;top:${y}px;--fc:${d[1]}`;
+ let h='<i class="cfxo"></i>';const cols=["#ffd54a","#e5484d","#2f6fed","#2da44e","#ffffff","#ff7ac8"];
+ for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,r=40+Math.random()*70;let dx=Math.cos(a)*r,dy=Math.sin(a)*r;
+  if(id=="fx_alev"){dx=(Math.random()-.5)*60;dy=-(40+Math.random()*80)}if(id=="fx_konfeti"){dx=(Math.random()-.5)*130;dy=50+Math.random()*90}
+  h+=id=="fx_konfeti"?`<s class="cf" style="--bc:${cols[i%6]};--dx:${dx}px;--dy:${dy}px;--r:${Math.round(Math.random()*540)}deg;animation-delay:${i*18}ms"></s>`:`<s style="--dx:${dx}px;--dy:${dy}px;--r:${Math.round(Math.random()*360-180)}deg;animation-delay:${i*22}ms">${d[0]}</s>`}
+ if(id=="fx_simsek"){h+='<b class="cfxz">⚡</b>';const f=document.createElement("div");f.className="cfxs";document.body.appendChild(f);window.setTimeout(()=>f.remove(),400)}
+ e.innerHTML=h;document.body.appendChild(e);window.setTimeout(()=>e.remove(),1600)}
+function fxTake(k){const id=WAL&&WAL.eq&&WAL.eq.fx;if(!id||!FXS[id]||typeof RG=="undefined"||!RG[k]||RG[k].o!==0)return;const p=scr(k);fxPlay(id,p[0],p[1])}
+{const _t=take;take=function(k){const r=_t.apply(this,arguments);try{fxTake(k)}catch(e){}return r}}
+const SLOT={mu:"mu",fx:"fx"};
+async function walEquip(slot,id){const sb=SBX();const v=/_(klasik|yok)$/.test(id)?"":id;if(sb&&sb.setEquipped)await sb.setEquipped(slot,v);WAL.eq=Object.assign({},WAL.eq);if(v)WAL.eq[slot]=v;else delete WAL.eq[slot];walSave()}
+
 window.shopAsk=shopAsk;window.SHOP=SHOP;
 async function profileScreen(){
  const SB=SBX();if(!SB)return;let s=null;try{s=await SB.session()}catch(e){}if(!s)return api.login(0);
