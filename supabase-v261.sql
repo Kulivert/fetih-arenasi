@@ -2,7 +2,8 @@
 -- supabase-v248.sql çalışmış olmalı. Supabase > SQL Editor'da bir kez çalıştır.
 -- ÖNEMLİ: En alttaki satırda E-POSTA yerine yönetici hesabının e-posta adresini yaz.
 
-create table if not exists public.admins (id uuid primary key references auth.users(id) on delete cascade);
+drop table if exists public.admins cascade;   -- eski/uyumsuz tablo varsa temizler
+create table public.admins (id uuid primary key references auth.users(id) on delete cascade);
 alter table public.admins enable row level security;   -- doğrudan erişim yok
 
 create or replace function public.is_admin() returns boolean
