@@ -21,7 +21,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v2.89 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v2.90 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1122,6 +1122,7 @@ let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)|
 let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+UPV+' · güncellemek için dokun</small></span>';b.onclick=()=>{sfx("tikla");updRun()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
+  290:["Düzeltme|Hızlı mesaj paneli ekranın sağ tarafındaki oyuncu kartlarında açıldığında kısmen ekran dışında kalıyordu; panel artık ekrana sığacak şekilde konumlanır.","Yeni|Mağazaya 6 konuşma paketi (her biri 6 hazır mesaj) ve 2 emoji paketi (her biri 5 özel tepki) eklendi. Satın alınan paketler hızlı mesaj panelinde kullanılabilir."],
   289:["Düzeltme|Engellenen hesap ekranında mesaj gönderilemediğinde hata nedeni gösterilir."],
   288:["Düzeltme|Engellenen hesabın yönetime mesaj göndermesi, tablo izinlerinden etkilenmeyecek şekilde yeniden düzenlendi."],
   287:["Düzeltme|Engellenen hesap ekranındaki bilgilendirme metni sadeleştirildi."],
@@ -1817,7 +1818,7 @@ async function hostMsg(m){
  if(d.t=="hello")return admit(m,d);
 if(d.t=="vote"){const s=H&&[1,2].find(x=>H.slots[x]&&H.slots[x].peer===m.peer);if(s){H.vv=H.vv||{};H.vv[s]={df:[0,1,2].includes(d.df)?d.df:1,bj:d.bj===1?1:0}}return}
 if(d.t=="jk"){const p=PEND[d.id],r=p&&OL.rem[p.slot];if(p&&r&&r.peer===m.peer&&p.gid===GID&&typeof d.k=="number")OLH.jk(p.slot,d.k,d.id,Array.isArray(d.x)?d.x.slice(0,2).map(String):undefined);return}
-if(d.t=="mj"){const s=[1,2].find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(!s)return;const x=typeof d.x=="number"?d.x:null;if(d.k==12)KUMA[s]=d.v?1:0;else if(d.k==11)DBL2[s]=x;else if(d.k==10&&x!=null)trapSet(s,x);else if(d.k==16&&x!=null)shlSet(s,x);return}if(d.t=="jl"){const s=[1,2].find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(s&&window.JSR)JSR(s,jlOk(d.jl));return}if(d.t=="chat"){const s=[1,2].find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(s&&(d.k==="p"||d.k==="e")&&window.CHATSHOW){CHATSHOW(s,d.k,+d.i);[1,2].forEach(x=>{if(x!=s&&OL.rem[x])send(x,{t:"chat",a:[pm(s,x),d.k,d.i|0]})})}return}if(d.t=="cj"){const s=[1,2].find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(s&&JK[s]&&JK[s][7])ARM[s]=d.v?1:0;return}
+if(d.t=="mj"){const s=[1,2].find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(!s)return;const x=typeof d.x=="number"?d.x:null;if(d.k==12)KUMA[s]=d.v?1:0;else if(d.k==11)DBL2[s]=x;else if(d.k==10&&x!=null)trapSet(s,x);else if(d.k==16&&x!=null)shlSet(s,x);return}if(d.t=="jl"){const s=[1,2].find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(s&&window.JSR)JSR(s,jlOk(d.jl));return}if(d.t=="chat"){const s=[1,2].find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(s&&/^[peqf]$/.test(d.k)&&window.CHATSHOW){CHATSHOW(s,d.k,+d.i);[1,2].forEach(x=>{if(x!=s&&OL.rem[x])send(x,{t:"chat",a:[pm(s,x),d.k,d.i|0]})})}return}if(d.t=="cj"){const s=[1,2].find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(s&&JK[s]&&JK[s][7])ARM[s]=d.v?1:0;return}
 if(d.t=="pk"){const p=PEND[d.id],r=p&&OL.rem[p.slot];if(p&&r&&r.peer===m.peer&&p.gid===GID&&p.onpk){const f=p.onpk;p.onpk=null;f(d.ok,d.c)}return}
  if(d.t=="a"){const p=PEND[d.id],r=p&&OL.rem[p.slot];if(p&&r&&r.peer===m.peer&&p.gid===GID){clearTimeout(p.tm);delete PEND[d.id];p.cb(d.v,d.ms)}return}
  if(d.t=="bye")peerLeft(m.peer)}
@@ -2208,7 +2209,17 @@ const SHOP=[
  ["mu_nese","mu","Neşeli Kutlama","Parlak ve şen bir zafer melodisi",200],
  ["mu_canlar","mu","Zafer Çanları","Çan sesleriyle zafer",250]
 ];
-const SHT=[["jk","Jokerler"],["fr","Çerçeveler"],["av","Avatarlar"],["rc","Takım Rengi"],["fx","Fetih Efekti"],["mu","Zafer Müziği"],["info","Altın Kazan"]];
+window.CHPK={sp:[
+ {id:"sp1",n:"Nazik Oyuncu",pr:150,t:["Rica ederim","Çok teşekkürler","Keyifli bir oyundu","Tebrik ederim","İyi şanslar","Sağ ol dostum"]},
+ {id:"sp2",n:"Rekabet",pr:200,t:["Seni yenerim","Zor rakipsin","Bu bölge benim","Hadi göster kendini","Kaleni savun","Meydan okuyorum"]},
+ {id:"sp3",n:"Komik Cümleler",pr:200,t:["Bilemedim ama yazdım","Şansım yaver gitti","Ben de şaşırdım","Ağlama bak","Telefon elimden kaydı","Bu soru zehir"]},
+ {id:"sp4",n:"Stratejist",pr:250,t:["Plan yapıyorum","Sabırla bekle","Önce kaleni gör","Tuzağa düştün","Hamle sırası bende","Stratejim hazır"]},
+ {id:"sp5",n:"Efsane Sözler",pr:250,t:["Sonunda kazanan ben","Bu bir destandı","Tarih yazıyoruz","Zafer yakın","Fethe devam","Kral burada"]},
+ {id:"sp6",n:"Dostluk",pr:150,t:["Gel bir daha oynayalım","Seninle oynamak güzel","Rövanş alalım mı","Bugün şanslı günüm","Kolay gelsin","Arkadaşlık kazandı"]}],
+ em:[{id:"em1",n:"Havalı Yüzler",pr:300,d:"Güneş gözlüklü, kral, uykulu, göz kırpan ve dil çıkaran 5 özel tepki"},
+ {id:"em2",n:"Muzip Yüzler",pr:300,d:"Yıldız gözlü, düşünen, üşüyen, korkmuş ve şeytan 5 özel tepki"}]};
+CHPK.sp.forEach(x=>SHOP.push([x.id,"sp",x.n,"6 hazır mesaj: "+x.t.join(" · "),x.pr]));CHPK.em.forEach(x=>SHOP.push([x.id,"em",x.n,x.d,x.pr]));
+const SHT=[["jk","Jokerler"],["fr","Çerçeveler"],["av","Avatarlar"],["rc","Takım Rengi"],["fx","Fetih Efekti"],["mu","Zafer Müziği"],["sp","Konuşma Paketleri"],["em","Emoji Paketleri"],["info","Altın Kazan"]];
 const AVPRE={11:"av_kurt",12:"av_kaplan",13:"av_boga",14:"av_ejder"};
 let WAL={g:null,own:[],eq:{},u:null,t:0};
 try{const o=JSON.parse(localStorage.getItem("fa_wal")||"null");if(o&&Array.isArray(o.own))WAL=Object.assign(WAL,{g:o.g,own:o.own,eq:o.eq||{},u:o.u})}catch(e){}
@@ -2244,6 +2255,8 @@ const shopPrev=it=>{const[id,ty,nm,ds,pr,ix]=it;if(ty=="jk"){const k=+id.slice(2
  if(ty=="bay"){const ix=BAYI[id];return ix==null?`<span class="spv fxp">🏳️</span>`:`<span class="spv">${avSvg(ix,52)}</span>`}
  if(ty=="fx")return`<span class="spv fxp">${{fx_yok:"🏳️",fx_alev:"🔥",fx_yildiz:"⭐",fx_simsek:"⚡",fx_konfeti:"🎉"}[id]}</span>`;
  if(ty=="mu")return`<span class="spv fxp">${{mu_klasik:"🎺",mu_mehter:"🥁",mu_epik:"🎺",mu_nese:"🎉",mu_canlar:"🔔"}[id]}</span>`;
+ if(ty=="sp")return`<span class="spv"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#ffd54a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M7.5 10.5h.01M12 10.5h.01M16.5 10.5h.01" stroke-width="2.6"/></svg></span>`;
+ if(ty=="em"){const pk=+id.slice(2)-1;return`<span class="spv">${window.CHFACE?CHFACE(pk,0,52):""}</span>`}
  const l=LOOK[WAL.u]||lkSelf();return`<span class="spv">${avH({a:l.a!=null?l.a:0,p:null,f:id},56,"")}</span>`};
 async function shopScreen(tab){tab=tab||"jk";const SB=SBX();if(!SB)return;let s=null;try{s=await SB.session()}catch(e){}if(!s)return api.login(0);
  const draw=(part)=>{const eq=lkCur();const items=SHOP.filter(x=>x[1]==tab);
@@ -2380,7 +2393,7 @@ const api={
   ask(p,{k:"sel",list,mode,T,br},T+2500,v=>{if(typeof v=="number"&&(list.includes(v)||br.includes(v))){if(!list.includes(v))BRG[p]=1;act(p,v)}else{clr();busy=true;sfx("sure_doldu");timeUp();gt(selSkip,1600)}})},
  mc(p,t,q,cb,opp,onpk,dfr,vs){rseen(p,q[0]);const own=!BNON;if(own)bn([p],"\u0001"+p+"\u0001 soruyu yanıtlıyor");
   const id=AID+1;ask(p,{k:"mc",tt:t,q,dfr:dfr?1:0,jk:JK[p].slice(),df:t.includes("🛡")?1:0,vs:vsMap(vs,p),opp:opp?{c:pm(opp.c,p),ok:opp.ok,pk:opp.pk}:null},26000,v=>{if(own)bn(null);cb(v===true)});if(PEND[id])PEND[id].onpk=onpk},
- sab(s){send(s,{t:"sab"})},mjSend(k,v,x){if(room)room.emit("m",{t:"mj",k,v:v?1:0,x:x==null?null:x,s:++seq}).catch(()=>{})},jlSend(jl){if(room)room.emit("m",{t:"jl",jl,s:++seq}).catch(()=>{})},jsOpen(T){[1,2].forEach(x=>OL.rem[x]&&send(x,{t:"jsel",a:[T]}))},jsRd(rd){[1,2].forEach(x=>{if(!OL.rem[x])return;const a=[0,0,0];[0,1,2].forEach(p=>a[pm(p,x)]=rd[p]);send(x,{t:"jrd",a:[a]})})},jsGo(){[1,2].forEach(x=>OL.rem[x]&&send(x,{t:"jgo"}))},cjSend(v){if(room)room.emit("m",{t:"cj",v:v?1:0,s:++seq}).catch(()=>{})},chatSend(k,i){if(!room||!(k==="p"||k==="e"))return;if(H&&!OL.g){[1,2].forEach(x=>{if(OL.rem[x])send(x,{t:"chat",a:[pm(0,x),k,i|0]})})}else room.emit("m",{t:"chat",k,i:i|0,s:++seq}).catch(()=>{})},
+ sab(s){send(s,{t:"sab"})},mjSend(k,v,x){if(room)room.emit("m",{t:"mj",k,v:v?1:0,x:x==null?null:x,s:++seq}).catch(()=>{})},jlSend(jl){if(room)room.emit("m",{t:"jl",jl,s:++seq}).catch(()=>{})},jsOpen(T){[1,2].forEach(x=>OL.rem[x]&&send(x,{t:"jsel",a:[T]}))},jsRd(rd){[1,2].forEach(x=>{if(!OL.rem[x])return;const a=[0,0,0];[0,1,2].forEach(p=>a[pm(p,x)]=rd[p]);send(x,{t:"jrd",a:[a]})})},jsGo(){[1,2].forEach(x=>OL.rem[x]&&send(x,{t:"jgo"}))},cjSend(v){if(room)room.emit("m",{t:"cj",v:v?1:0,s:++seq}).catch(()=>{})},chatSend(k,i){if(!room||!/^[peqf]$/.test(k))return;if(H&&!OL.g){[1,2].forEach(x=>{if(OL.rem[x])send(x,{t:"chat",a:[pm(0,x),k,i|0]})})}else room.emit("m",{t:"chat",k,i:i|0,s:++seq}).catch(()=>{})},
  catAsk(p,cb){ask(p,{k:"cat"},13000,v=>cb(typeof v=="string"&&CE[v]?v:null))},
  selw(p,T,l,m){OLH.selwEnd();const sl=[1,2].filter(x=>x!=p&&OL.rem[x]);sl.forEach(x=>send(x,{t:"selw",a:[pm(p,x),T,l||null,m||""]}));SWS=sl},
  spl(p,l,m){[1,2].forEach(x=>{if(x!=p&&OL.rem[x])send(x,{t:"spl",a:[pm(p,x),l,m]})})},
@@ -2446,33 +2459,56 @@ FS("#ffcf3a",`<circle cx="21" cy="25" r="3.2" fill="#3a2000"/><circle cx="39" cy
 FS("#ffcf3a",`<path d="M13 15q8-6 16 0M35 15q8-6 16 0" ${K}/><circle cx="22" cy="28" r="7.5" fill="#fff" stroke="#3a2000" stroke-width="2"/><circle cx="42" cy="28" r="7.5" fill="#fff" stroke="#3a2000" stroke-width="2"/><circle cx="22" cy="29" r="3.2" fill="#3a2000"/><circle cx="42" cy="29" r="3.2" fill="#3a2000"/><ellipse cx="32" cy="47" rx="6" ry="8" fill="#4a1500" stroke="#3a2000" stroke-width="2.4"/>`),
 FS("#ff7a45",`<path d="M13 20l15 8M51 20l-15 8" stroke="#3a1000" stroke-width="4.2" stroke-linecap="round" fill="none"/><circle cx="22" cy="33" r="3.4" fill="#3a1000"/><circle cx="42" cy="33" r="3.4" fill="#3a1000"/><path d="M22 51q10-10 20 0" ${K}/>`)];
 const FSVG=(i,z)=>`<svg viewBox="0 0 64 64" width="${z}" height="${z}" aria-hidden="true">${FC[i]}</svg>`;
+const ST=(x,y,z,c)=>`<path transform="translate(${x} ${y}) scale(${z})" d="M0-9L2.6-3 9.5-2.8 4 1.6 6 8.5 0 4.6-6 8.5-4 1.6-9.5-2.8-2.6-3Z" fill="${c}" stroke="#8a4a00" stroke-width="1.3" stroke-linejoin="round"/>`;
+const FX=[[
+FS("#ffcf3a",`<rect x="9" y="22" width="21" height="13" rx="5" fill="#1a1a1a"/><rect x="34" y="22" width="21" height="13" rx="5" fill="#1a1a1a"/><path d="M30 26h4" ${K}/><path d="M13 25h8" stroke="#fff" opacity=".45" stroke-width="2" stroke-linecap="round"/><path d="M38 25h8" stroke="#fff" opacity=".45" stroke-width="2" stroke-linecap="round"/><path d="M21 45q11 9 22 0" ${K}/>`),
+FS("#ffcf3a",`<path d="M15 19l4-11 8 8 5-12 5 12 8-8 4 11z" fill="#ff9d1c" stroke="#8a4a00" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="14" r="2.8" fill="#e5484d" stroke="#8a1c22" stroke-width="1"/><circle cx="22" cy="33" r="3.2" fill="#3a2000"/><circle cx="42" cy="33" r="3.2" fill="#3a2000"/><path d="M20 43q12 11 24 0" ${K}/>`),
+FS("#ffcf3a",`<path d="M14 32q6 5 12 0M38 32q6 5 12 0" ${K}/><ellipse cx="32" cy="46" rx="4.5" ry="3.4" fill="#4a1500"/><path d="M45 9h9l-9 10h9" stroke="#2a74c0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
+FS("#ffcf3a",`<circle cx="22" cy="29" r="3.4" fill="#3a2000"/><path d="M37 29q5-6 10 0" ${K}/><ellipse cx="14" cy="39" rx="4.5" ry="3" fill="#ff8a8a" opacity=".55"/><ellipse cx="50" cy="39" rx="4.5" ry="3" fill="#ff8a8a" opacity=".55"/><path d="M17 40q15 16 30 0" ${K}/>`),
+FS("#ffcf3a",`<path d="M13 25l10 4-10 4M51 25l-10 4 10 4" ${K}/><path d="M17 41h30" ${K}/><path d="M26 41v9q6 7 12 0v-9z" fill="#ff6f8a" stroke="#8a1c3a" stroke-width="2" stroke-linejoin="round"/><path d="M32 42v7" stroke="#8a1c3a" stroke-width="1.6" stroke-linecap="round"/>`)],[
+FS("#ffcf3a",`${ST(21,28,1.12,"#ffb300")}${ST(43,28,1.12,"#ffb300")}<path d="M19 41q13 15 26 0z" fill="#4a1500" stroke="#3a2000" stroke-width="2.4" stroke-linejoin="round"/>`),
+FS("#ffcf3a",`<path d="M13 22q7-7 14-2M37 25h13" ${K}/><circle cx="21" cy="32" r="3.4" fill="#3a2000"/><circle cx="43" cy="32" r="3.4" fill="#3a2000"/><path d="M21 47q5-5 11 0t11 0" ${K}/><path d="M48 6q5-3 8 1t-4 8M52 21h.1" stroke="#2a74c0" stroke-width="3" fill="none" stroke-linecap="round"/>`),
+FS("#8fd3ff",`<path d="M14 30q6 4 12 0M38 30q6 4 12 0" ${K}/><ellipse cx="15" cy="40" rx="5" ry="3.2" fill="#4aa8f0" opacity=".6"/><ellipse cx="49" cy="40" rx="5" ry="3.2" fill="#4aa8f0" opacity=".6"/><path d="M18 47l4-4 4 4 4-4 4 4 4-4 4 4 2-2" ${K}/><path d="M50 9v10M45 14h10M46.5 10.5l7 7M53.5 10.5l-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`),
+FS("#ffcf3a",`<path d="M13 15l12 3M51 15l-12 3" ${K}/><circle cx="22" cy="29" r="7.5" fill="#fff" stroke="#3a2000" stroke-width="2"/><circle cx="42" cy="29" r="7.5" fill="#fff" stroke="#3a2000" stroke-width="2"/><circle cx="22" cy="29" r="2.2" fill="#3a2000"/><circle cx="42" cy="29" r="2.2" fill="#3a2000"/><path d="M25 46q7-6 14 0q-2 9-7 9t-7-9z" fill="#4a1500" stroke="#3a2000" stroke-width="2.2" stroke-linejoin="round"/><path d="M53 22c-4 6-4 10 0 12 4-2 4-6 0-12z" fill="#5ab4ff" stroke="#2a74c0" stroke-width="1.4"/>`),
+FS("#c05ad8",`<path d="M13 15L8 2l15 6zM51 15l5-13-15 6z" fill="#e5484d" stroke="#6a1018" stroke-width="2" stroke-linejoin="round"/><path d="M13 21l14 6M51 21l-14 6" ${K}/><circle cx="22" cy="33" r="3.2" fill="#2a0030"/><circle cx="42" cy="33" r="3.2" fill="#2a0030"/><path d="M16 42q16 16 32 0z" fill="#3a0a40" stroke="#2a0030" stroke-width="2.4" stroke-linejoin="round"/><path d="M23 43l3 6 3-6M35 43l3 6 3-6" fill="#fff"/>`)]];
+const FVG=(k,i,z)=>{i=i|0;if(k==="e")return FC[i]?FSVG(i,z):"";if(k==="f"){const f=FX[Math.floor(i/10)],d=f&&f[i%10];return d?`<svg viewBox="0 0 64 64" width="${z}" height="${z}" aria-hidden="true">${d}</svg>`:""}return""};
+window.CHFACE=(pk,ix,z)=>FVG("f",pk*10+ix,z);
+const PKT=(k,i)=>{i=i|0;if(k==="p")return PH[i]||"";if(k==="q"){const pk=window.CHPK&&CHPK.sp[Math.floor(i/10)];return pk&&pk.t[i%10]||""}return""};
+const own=id=>{try{return !!(window.WOWN&&window.WOWN(id))}catch(e){return false}};
 const css=`#chb{position:fixed;left:0;top:0;z-index:62;width:34px;height:34px;border-radius:11px;border:1.5px solid #ffffff55;background:linear-gradient(180deg,#1d3550ee,#0c1b2dee);color:#ffd54a;display:none;align-items:center;justify-content:center;box-shadow:0 3px 8px #0007;padding:0;margin:0}#chb.on{display:flex}#chb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #chp{position:fixed;left:10px;top:60px;z-index:61;width:min(318px,calc(100vw - 20px));box-sizing:border-box;padding:10px;border-radius:16px;background:linear-gradient(180deg,#16314ef7,#0a1a2cf7);border:1px solid #ffd54a77;box-shadow:0 14px 34px #000b,inset 0 0 0 1px #ffffff12;color:#fff;display:none}#chp.on{display:block;animation:faPop .18s ease backwards}
-#chp small{display:block;font-size:10px;font-weight:900;letter-spacing:1.4px;color:#ffd54a;margin:0 2px 6px}.chg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.chg button{padding:7px 8px;border-radius:10px;border:1px solid #ffffff2e;background:#ffffff14;color:#fff;font-weight:800;font-size:12.5px;text-align:center}.chg button:active,.chf button:active{transform:scale(.95);background:#ffffff2a}.chf{display:flex;justify-content:space-between;gap:4px;margin-top:9px;padding-top:9px;border-top:1px solid #ffffff22}.chf button{flex:1;padding:3px 0;border:0;background:transparent;line-height:0;border-radius:10px}.chf svg{width:36px;height:36px}
+#chp small{display:block;font-size:10px;font-weight:900;letter-spacing:1.4px;color:#ffd54a;margin:0 2px 6px}.chg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.chg button{padding:7px 8px;border-radius:10px;border:1px solid #ffffff2e;background:#ffffff14;color:#fff;font-weight:800;font-size:12.5px;text-align:center}.chg button:active,.chf button:active{transform:scale(.95);background:#ffffff2a}.chf{display:flex;justify-content:space-between;gap:4px;margin-top:9px;padding-top:9px;border-top:1px solid #ffffff22}.chf button{flex:1;padding:3px 0;border:0;background:transparent;line-height:0;border-radius:10px}.chf svg{width:34px;height:34px}.chf{overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.chf button{flex:none;padding:3px 3px}.chf i{flex:none;width:1px;background:#ffffff33;margin:2px 4px}.cht{display:flex;gap:5px;overflow-x:auto;margin:0 0 7px;scrollbar-width:none}.cht button{flex:none;padding:4px 10px;border-radius:9px;border:1px solid #ffffff30;background:#ffffff10;color:#fff;font-size:11px;font-weight:800}.cht button.on{background:#ffd54a;color:#3a2a00;border-color:#ffd54a}
 .chm{position:fixed;z-index:70;pointer-events:none;min-width:84px;max-width:210px;box-sizing:border-box;text-align:center;padding:5px 16px 6px;border-radius:12px;background:linear-gradient(180deg,#1d3a58f7,#0a1c30f7);border:1.5px solid var(--c);box-shadow:0 8px 22px #000a,0 0 16px color-mix(in srgb,var(--c) 55%,transparent),inset 0 0 0 1px #ffffff18;animation:chIn .32s cubic-bezier(.2,1.5,.4,1) backwards;overflow:hidden}.chm small{display:block;font-size:9.5px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase;color:#fff;opacity:.75}.chm b{display:block;font-size:15px;font-weight:800;color:#fff;margin-top:1px;line-height:1.2}.chm::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,#ffffff40 50%,transparent 65%);transform:translateX(-130%);animation:nts .9s .25s ease-out both}.chm.out{opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .3s}@keyframes chIn{from{opacity:0;transform:translateY(-10px) scale(.7)}}
 .chE{position:fixed;left:0;top:0;pointer-events:none;z-index:75;will-change:transform,opacity;filter:drop-shadow(0 4px 8px #0008)}`;
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 const b=document.createElement("button");b.id="chb";b.setAttribute("aria-label","Mesaj");b.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M7.5 10.5h.01M12 10.5h.01M16.5 10.5h.01" stroke-width="2.6"/></svg>';
-const p=document.createElement("div");p.id="chp";p.innerHTML='<small>HIZLI MESAJ</small><div class="chg">'+PH.map((t,i)=>`<button data-p="${i}">${t}</button>`).join("")+'</div><div class="chf">'+FC.map((f,i)=>`<button data-e="${i}" aria-label="Tepki">${FSVG(i,36)}</button>`).join("")+'</div>';
+const p=document.createElement("div");p.id="chp";
 document.body.appendChild(p);
-let last=0;const close=()=>p.classList.remove("on");
-b.onclick=e=>{e.stopPropagation();sfx("tikla");if(!p.classList.contains("on")){const r=b.getBoundingClientRect();p.style.left=Math.max(6,Math.min(innerWidth-p.offsetWidth-6,r.right-p.offsetWidth))+"px";p.style.top=(r.bottom+8)+"px"}p.classList.toggle("on")};
+let last=0,tab=0;const close=()=>p.classList.remove("on");
+const build=()=>{const sps=(window.CHPK?CHPK.sp:[]).map((x,i)=>[x,i]).filter(([x])=>own(x.id)),ems=(window.CHPK?CHPK.em:[]).map((x,i)=>[x,i]).filter(([x])=>own(x.id));
+ if(tab>sps.length)tab=0;
+ const tabs=sps.length?'<div class="cht">'+['Hazır'].concat(sps.map(([x])=>x.n)).map((n,i)=>`<button data-t="${i}" class="${i==tab?"on":""}">${esc(n)}</button>`).join("")+'</div>':"";
+ const list=tab==0?PH.map((t,i)=>[t,"p",i]):sps[tab-1][0].t.map((t,i)=>[t,"q",sps[tab-1][1]*10+i]);
+ const fs=FC.map((f,i)=>`<button data-k="e" data-i="${i}" aria-label="Tepki">${FSVG(i,34)}</button>`).join("")+ems.map(([x,pi])=>'<i></i>'+FX[pi].map((f,j)=>`<button data-k="f" data-i="${pi*10+j}" aria-label="Tepki">${FVG("f",pi*10+j,34)}</button>`).join("")).join("");
+ p.innerHTML='<small>HIZLI MESAJ</small>'+tabs+'<div class="chg">'+list.map(([t,k,i])=>`<button data-k="${k}" data-i="${i}">${esc(t)}</button>`).join("")+'</div><div class="chf">'+fs+'</div>';
+ p.querySelectorAll(".cht [data-t]").forEach(x=>x.onclick=e=>{e.stopPropagation();sfx("tikla");tab=+x.dataset.t;build()});
+ p.querySelectorAll(".chg [data-k],.chf [data-k]").forEach(x=>x.onclick=()=>post(x.dataset.k,+x.dataset.i))};
+const place=()=>{const r=b.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;p.style.left=Math.max(6,Math.min(innerWidth-w-6,r.right-w))+"px";p.style.top=Math.max(4,Math.min(innerHeight-h-4,r.bottom+8))+"px"};
+b.onclick=e=>{e.stopPropagation();sfx("tikla");if(p.classList.contains("on")){close();return}build();p.classList.add("on");place()};
 document.addEventListener("pointerdown",e=>{if(p.classList.contains("on")&&!p.contains(e.target)&&!b.contains(e.target))close()},true);
 const post=(k,i)=>{const n=Date.now();if(n-last<1500)return;last=n;close();CHATSHOW(0,k,i);try{if(OL.on&&typeof OLH!=="undefined"&&OLH.chatSend)OLH.chatSend(k,i)}catch(e){}};
-p.querySelectorAll("[data-p]").forEach(x=>x.onclick=()=>post("p",+x.dataset.p));
-p.querySelectorAll("[data-e]").forEach(x=>x.onclick=()=>post("e",+x.dataset.e));
 const seen={};
 window.CHATSHOW=(s,k,i)=>{try{
  const n=Date.now();if(s!==0&&seen[s]&&n-seen[s]<700)return;seen[s]=n;
  const bar=$("bar"),sc=bar&&bar.querySelector('.sc[data-k="'+s+'"]');if(!sc||!(i>=0))return;
  const r=sc.getBoundingClientRect();
- if(k==="p"){if(!PH[i])return;document.querySelectorAll('.chm[data-s="'+s+'"]').forEach(x=>x.remove());
-  const e=document.createElement("div");e.className="chm";e.dataset.s=s;e.style.setProperty("--c",getComputedStyle(sc).getPropertyValue("--c")||"#fff");e.innerHTML=`<small>${esc(String(NM[s]||""))}</small><b>${PH[i]}</b>`;document.body.appendChild(e);
+ if(k==="p"||k==="q"){const tx=PKT(k,i);if(!tx)return;document.querySelectorAll('.chm[data-s="'+s+'"]').forEach(x=>x.remove());
+  const e=document.createElement("div");e.className="chm";e.dataset.s=s;e.style.setProperty("--c",getComputedStyle(sc).getPropertyValue("--c")||"#fff");e.innerHTML=`<small>${esc(String(NM[s]||""))}</small><b>${esc(tx)}</b>`;document.body.appendChild(e);
   const w=e.offsetWidth;e.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+"px";e.style.top=(r.bottom+8)+"px";sfx("tikla");
   setTimeout(()=>{e.classList.add("out");setTimeout(()=>e.remove(),350)},2800);return}
- if(!FC[i])return;
+ if(!FVG(k,i,8))return;
  const ic=sc.querySelector("i")||sc,ri=ic.getBoundingClientRect(),x0=ri.left+ri.width/2,y0=ri.top+ri.height/2,cx=innerWidth/2,cy=innerHeight/2;
- const mk=z=>{const d=document.createElement("div");d.className="chE";d.style.cssText=`width:${z}px;height:${z}px;margin:${-z/2}px 0 0 ${-z/2}px`;d.innerHTML=FSVG(i,z);document.body.appendChild(d);return d};
+ const mk=z=>{const d=document.createElement("div");d.className="chE";d.style.cssText=`width:${z}px;height:${z}px;margin:${-z/2}px 0 0 ${-z/2}px`;d.innerHTML=FVG(k,i,z);document.body.appendChild(d);return d};
  const mn=mk(84);mn.animate([{transform:`translate(${x0}px,${y0}px) scale(.25) rotate(-14deg)`,opacity:0},{transform:`translate(${x0+(cx-x0)*.3}px,${y0+(cy-y0)*.3}px) scale(.8) rotate(-6deg)`,opacity:1,offset:.2},{transform:`translate(${cx}px,${cy}px) scale(1.3) rotate(4deg)`,opacity:1,offset:.5},{transform:`translate(${cx}px,${cy}px) scale(1.36) rotate(0deg)`,opacity:1,offset:.8},{transform:`translate(${cx}px,${cy-34}px) scale(1.5)`,opacity:0}],{duration:2400,easing:"cubic-bezier(.22,.8,.3,1)",fill:"forwards"}).onfinish=()=>mn.remove();
  const N=document.body.classList.contains("low")?3:7;
  for(let j=0;j<N;j++){const a=-Math.PI/2+(j/(N-1||1)-.5)*Math.PI*1.7+(Math.random()-.5)*.3,d=85+Math.random()*75,z=26+Math.random()*14,m=mk(z),ex=cx+Math.cos(a)*d*1.5,ey=cy+Math.sin(a)*d*.9;
@@ -2548,7 +2584,7 @@ function guestMsg(m){
  switch(d.t){
   case"lobby":OL.auto=!!d.auto;if(menu().style.display!="none")waitScreen(d.names,d.mode);break;case"vfx":voteFx(a[0],1);break;
   case"hbye":sessSet(null);hostGone();break;
-  case"chat":if(window.CHATSHOW&&(a[1]==="p"||a[1]==="e"))CHATSHOW(+a[0],a[1],+a[2]);break;
+  case"chat":if(window.CHATSHOW&&/^[peqf]$/.test(a[1]))CHATSHOW(+a[0],a[1],+a[2]);break;
   case"mres":kupaReport(a[0],a[1],a[2]);break;
   case"msum":SUMD=a[0];sumBtn();try{const m=SUMD[0];if(m)dlRecord(m,m.sc>=Math.max(SUMD[0].sc,SUMD[1].sc,SUMD[2].sc)),dlToast()}catch(e){}break;
   case"init":mirrorInit(a[0]);break;
