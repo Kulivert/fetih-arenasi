@@ -2,6 +2,7 @@
 <html lang="tr"><head><meta charset="utf-8">
 <style>:root{--vh:1vh;--dvh:1dvh;--vw:1vw}@media(orientation:portrait){:root{--vh:1vw;--dvh:1dvw;--vw:1vh}}</style><style>html::before{content:"";position:fixed;z-index:2147483001;left:50%;width:clamp(70px,24vh,130px);height:clamp(70px,24vh,130px);margin-left:calc(clamp(70px,24vh,130px)/-2);top:calc(52vh - clamp(70px,24vh,130px) - 14px);border-radius:22%;background:url(icon-192.png) center/cover;box-shadow:0 10px 30px #0009;transition:opacity .35s,visibility 0s .35s}html::after{content:"Fetih Arenası";position:fixed;inset:0;z-index:2147483000;box-sizing:border-box;padding-top:52vh;text-align:center;color:#fff;font:900 clamp(24px,7vh,40px)/1 system-ui,sans-serif;letter-spacing:1px;text-shadow:0 3px 12px #0009;background:linear-gradient(90deg,#3cbd60,#7be08f) calc(50vw - 100px) calc(52vh + clamp(44px,9vh,60px))/0 6px no-repeat,linear-gradient(#ffffff26,#ffffff26) calc(50vw - 100px) calc(52vh + clamp(44px,9vh,60px))/200px 6px no-repeat,radial-gradient(ellipse at 50% 30%,#1f6a93,#0a2a45 75%);animation:spl 3s cubic-bezier(.1,.7,.3,1) forwards;transition:opacity .35s,visibility 0s .35s}@keyframes spl{to{background-size:190px 6px,200px 6px,auto}}html.rdy::before,html.rdy::after{opacity:0;visibility:hidden;pointer-events:none}#vsp{position:fixed;left:0;right:0;bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px));z-index:2147483002;text-align:center;color:#ffffffb8;font:600 13px/1 system-ui,sans-serif;letter-spacing:.06em;transition:opacity .35s,visibility 0s .35s}html.rdy #vsp{opacity:0;visibility:hidden;pointer-events:none}
 /* v2.69 */
+.pav2{flex:none;display:flex;line-height:0}.pav2 .pfa{width:30px!important;height:30px!important}
 @media(max-height:420px){.jdw .jdi{width:40px!important;height:40px!important;padding:8px!important;border-radius:12px!important}.jdw .jdn{font-size:15px}.jdw .jdt{font-size:10px;padding:2px 10px}}
 .jdw>*:not(.jds){flex:none}
 .jdp{overflow:hidden!important}.jdw{height:100%;min-height:0!important}.jds{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}.jdb,.jdb.jbuy{position:static!important;flex:none;align-self:stretch;box-shadow:0 4px 12px #0005!important}.jdb{margin-top:6px!important}
@@ -20,7 +21,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v2.71 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v2.72 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1110,7 +1111,7 @@ function shopNews(){try{if(localStorage.getItem("fa_shopnews2"))return;if(!(loca
 window.setInterval(shopNews,1500);
 function acctDraw(){const a=$("acc");if(!a)return;if(!(window.claude&&window.claude.__supa)){a.innerHTML=HLP;hlpW();return}let n="";try{n=localStorage.getItem("fa_nick")||""}catch(e){}
  let kc=null;try{kc=JSON.parse(localStorage.getItem("fa_kc")||"null")}catch(e){}
- a.innerHTML=HLP+(n?`<button class="ab pchip" id="ab3"><span class="pav">${escH(n.charAt(0).toLocaleUpperCase("tr"))}</span><span class="pin2"><b>${escH(n)}</b><small>${kc?escH(kc.t)+" · "+kc.c+" kupa":"Profil"}</small></span><i>›</i></button><button class="ab gchip" id="abg" aria-label="Altın ve Mağaza">${GC(20)}<b>${window.walG&&walG()!=null?walG():"…"}</b></button>`:'<button class="ab" id="ab1">Giriş Yap</button><button class="ab ab2" id="ab2">Kayıt Ol</button>');hlpW();
+ a.innerHTML=HLP+(n?`<button class="ab pchip" id="ab3"><span class="pav2">${window.avMe?avMe(30,n):""}</span><span class="pin2"><b>${escH(n)}</b><small>${kc?escH(kc.t)+" · "+kc.c+" kupa":"Profil"}</small></span><i>›</i></button><button class="ab gchip" id="abg" aria-label="Altın ve Mağaza">${GC(20)}<b>${window.walG&&walG()!=null?walG():"…"}</b></button>`:'<button class="ab" id="ab1">Giriş Yap</button><button class="ab ab2" id="ab2">Kayıt Ol</button>');hlpW();
  if(n){$("ab3").onclick=()=>{sfx("tikla");OLH.profile()};$("abg").onclick=()=>{sfx("tikla");window.shopScreen&&window.shopScreen()}}else{$("ab1").onclick=()=>{sfx("tikla");OLH.login(0)};$("ab2").onclick=()=>{sfx("tikla");OLH.login(1)}}}
 async function updRun(ttl){if(window.__updR)return;window.__updR=1;const e=document.createElement("div");e.className="updo";e.innerHTML='<img alt="" src="'+cu("o")+'"><b>'+(ttl||'Uygulama güncelleniyor')+'</b><div class="updb"><i></i></div><small>%0</small>';document.body.appendChild(e);const bar=e.querySelector("i"),pc=e.querySelector("small"),set=x=>{x=Math.max(0,Math.min(100,Math.round(x)));bar.style.width=x+"%";pc.textContent="%"+x};set(4);
  try{const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}set(10);
@@ -1120,7 +1121,8 @@ let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)|
 let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+UPV+' · güncellemek için dokun</small></span>';b.onclick=()=>{sfx("tikla");updRun()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
-  271:["İyileştirme|Başkent kalesinin üzerindeki amblem gösterimi kaldırıldı; Bayrak seçenekleri mağazadan çıkarıldı."],
+  272:["Düzeltme|Ana menüdeki profil düğmesinde seçilen avatar ve profil fotoğrafı gösterilir."],
+ 271:["İyileştirme|Başkent kalesinin üzerindeki amblem gösterimi kaldırıldı; Bayrak seçenekleri mağazadan çıkarıldı."],
  270:["Düzeltme|Joker seçim ekranında \"Seç\" düğmesi açıklama metninin üzerine binmeyecek şekilde sabitlendi.","Düzeltme|Arkadaş listesinde kupa sayısı alt alta kırılmadan tek satırda gösterilir.","İyileştirme|Mağazada ürün seçildiğinde çıkan bildirim metinleri kaldırıldı."],
  269:["Düzeltme|Mağazada kullanılmakta olan avatar \"Kullanılıyor\" olarak gösterilir."],
  267:["Düzeltme|Profil ekranında Hesap Ayarları simgesi yanlış konumda görüntüleniyordu; profil resminin yanına alındı."],
@@ -2211,6 +2213,7 @@ function shopAsk(id,done){const it=SHOP.find(x=>x[0]==id);if(!it)return;const pr
  e.querySelector(".sk").onclick=()=>{sfx("tikla");e.remove()};
  const n=e.querySelector(".nx");if(n)n.onclick=async()=>{sfx("tikla");n.disabled=true;try{await walBuy(id);sfx("badge");e.remove();toast("🎉 "+it[2]+" artık senin!");done&&done()}catch(er){n.disabled=false;toast(String(er&&er.message||er))}}}
 const lkCur=()=>LOOK[WAL.u]||lkSelf();
+window.avMe=(sz,n)=>avH(lkCur(),sz,n);
 // ===== BÖLGE RENGİ & BAYRAK =====
 const RCS={rc_mor:["#9b59d0",277],rc_turuncu:["#f08a1c",32],rc_turkuaz:["#12b5b0",178],rc_pembe:["#ff5fa2",331],rc_altin:["#e0b100",48],rc_gece:["#3b4252",null]};
 const BAYI={bay_kartal:10,bay_aslan:6,bay_kurt:11,bay_kaplan:12,bay_boga:13,bay_ejder:14};
