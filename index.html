@@ -20,7 +20,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v2.70 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v2.71 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1120,7 +1120,8 @@ let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)|
 let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+UPV+' · güncellemek için dokun</small></span>';b.onclick=()=>{sfx("tikla");updRun()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
-  270:["Düzeltme|Joker seçim ekranında \"Seç\" düğmesi açıklama metninin üzerine binmeyecek şekilde sabitlendi.","Düzeltme|Arkadaş listesinde kupa sayısı alt alta kırılmadan tek satırda gösterilir.","İyileştirme|Mağazada ürün seçildiğinde çıkan bildirim metinleri kaldırıldı."],
+  271:["İyileştirme|Başkent kalesinin üzerindeki amblem gösterimi kaldırıldı; Bayrak seçenekleri mağazadan çıkarıldı."],
+ 270:["Düzeltme|Joker seçim ekranında \"Seç\" düğmesi açıklama metninin üzerine binmeyecek şekilde sabitlendi.","Düzeltme|Arkadaş listesinde kupa sayısı alt alta kırılmadan tek satırda gösterilir.","İyileştirme|Mağazada ürün seçildiğinde çıkan bildirim metinleri kaldırıldı."],
  269:["Düzeltme|Mağazada kullanılmakta olan avatar \"Kullanılıyor\" olarak gösterilir."],
  267:["Düzeltme|Profil ekranında Hesap Ayarları simgesi yanlış konumda görüntüleniyordu; profil resminin yanına alındı."],
  266:["İyileştirme|Ana menüdeki Mağaza düğmesi, diğer menü öğeleriyle aynı sırayla yukarıdan aşağıya animasyonlu biçimde görüntülenir.","İyileştirme|Mağaza ekranı açılırken yaşanan ikinci yeniden çizim ve anlık yenilenme hissi giderildi.","İyileştirme|Profil ekranında Hesap Ayarları düğmesi kaldırıldı; ayarlara profil resminin yanındaki simgeden erişilir.","İyileştirme|Profil ve istatistik ekranlarındaki simgeler yeniden çizildi.","Düzeltme|Düello sonuç ekranında oyuncu kartları küçük ekranlarda görüntü alanına sığmıyordu; yerleşim sıkılaştırıldı.","İyileştirme|Şıklarda cevap veren oyuncu işaretleri artık soru kutusunun boyutunu değiştirmez.","İyileştirme|\"Senin sıran\" bildirimi yeniden tasarlandı ve şıklardan ayrıştırıldı.","Düzeltme|Profil resmi seçmemiş oyuncularda isim baş harfi yerine oyuncu simgesi gösterilir.","İyileştirme|Geri Bildirim seçeneği Ayarlar ekranına taşındı.","Yeni|Online oyundan çıkıldığında 20 altın kesilir. Çıkış onay ekranında bu durum belirtilir. Veritabanı güncellemesi gereklidir: supabase-v266.sql.","Düzeltme|Android uygulamasında titreşim izni eklendi. Etkin olması için uygulamanın güncel sürümünün yüklenmesi gerekir."],
@@ -2149,7 +2150,7 @@ const SHOP=[
  ["mu_nese","mu","Neşeli Kutlama","Parlak ve şen bir zafer melodisi",200],
  ["mu_canlar","mu","Zafer Çanları","Çan sesleriyle zafer",250]
 ];
-const SHT=[["jk","Jokerler"],["fr","Çerçeveler"],["av","Avatarlar"],["rc","Takım Rengi"],["bay","Bayrak"],["fx","Fetih Efekti"],["mu","Zafer Müziği"],["info","Altın Kazan"]];
+const SHT=[["jk","Jokerler"],["fr","Çerçeveler"],["av","Avatarlar"],["rc","Takım Rengi"],["fx","Fetih Efekti"],["mu","Zafer Müziği"],["info","Altın Kazan"]];
 const AVPRE={11:"av_kurt",12:"av_kaplan",13:"av_boga",14:"av_ejder"};
 let WAL={g:null,own:[],eq:{},u:null,t:0};
 try{const o=JSON.parse(localStorage.getItem("fa_wal")||"null");if(o&&Array.isArray(o.own))WAL=Object.assign(WAL,{g:o.g,own:o.own,eq:o.eq||{},u:o.u})}catch(e){}
@@ -2216,7 +2217,7 @@ const BAYI={bay_kartal:10,bay_aslan:6,bay_kurt:11,bay_kaplan:12,bay_boga:13,bay_
 const CKH={b:215,r:5,g:125};
 window.rcApply=()=>{const d=RCS[WAL.eq&&WAL.eq.rc];if(!d||typeof COL=="undefined")return;document.documentElement.style.setProperty("--rc",d[0]);COL[0]="--rc"};
 window.rcFilter=()=>{const d=RCS[WAL.eq&&WAL.eq.rc];if(!d)return"";if(d[1]==null)return"filter:grayscale(.9) brightness(.6);";return"filter:hue-rotate("+(((d[1]-(CKH[CK[0]]||215))%360+360)%360)+"deg);"};
-window.bayDraw=(k,o)=>{const id=WAL.eq&&WAL.eq.bay,ix=BAYI[id];if(ix==null||!AVS[ix])return;const x=LP[k][0],r=8.5,y=LP[k][1]-o.h/2-3;const g=mk("g",{class:"cas",style:"pointer-events:none"});g.innerHTML=`<line x1="${x}" y1="${y+r}" x2="${x}" y2="${y+r+5}" stroke="#fff" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="${r+1.6}" fill="#fff"/><g transform="translate(${x-r} ${y-r}) scale(${2*r/64})">${AVS[ix]}</g>`};
+window.bayDraw=(k,o)=>{return;const id=WAL.eq&&WAL.eq.bay,ix=BAYI[id];if(ix==null||!AVS[ix])return;const x=LP[k][0],r=8.5,y=LP[k][1]-o.h/2-3;const g=mk("g",{class:"cas",style:"pointer-events:none"});g.innerHTML=`<line x1="${x}" y1="${y+r}" x2="${x}" y2="${y+r+5}" stroke="#fff" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="${r+1.6}" fill="#fff"/><g transform="translate(${x-r} ${y-r}) scale(${2*r/64})">${AVS[ix]}</g>`};
 // ===== ZAFER MÜZİĞİ (WebAudio ile üretilir, dış dosya yok) =====
 function vicPlay(id){if(mute)return false;id=id||(WAL.eq&&WAL.eq.mu);if(!id||!/^mu_/.test(id))return false;let c;try{c=ac();c.state=="suspended"&&c.resume()}catch(e){return false}
  const T=c.currentTime+.05,out=c.createGain();out.gain.value=.5*Math.max(.25,typeof SV=="number"?SV:1);out.connect(c.destination);
