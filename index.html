@@ -1122,7 +1122,7 @@ let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)|
 let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+UPV+' · güncellemek için dokun</small></span>';b.onclick=()=>{sfx("tikla");updRun()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
-  275:["Düzeltme|Oyun sonu kazanan kartı, içerik eklendiğinde ekrana sığmayacak şekilde büyüyordu; kart artık ekran yüksekliğine göre otomatik küçülür.","Yeni|Arkadaşlık isteği ve oyun daveti artık ekranın üstünden inen bildirim kartı ile gösteriliyor; alıcı kartın üzerindeki Kabul Et ve Reddet düğmeleriyle doğrudan yanıt verebilir.","Yeni|İstek veya davet gönderen oyuncu için gönderim onayı ve alıcının yanıtı aynı bildirim kartı ile gösterilir."],
+  275:["Düzeltme|Daha önce reddedilen bir kullanıcıdan gelen yeni arkadaşlık isteğinde bildirim kartı gösterilmiyordu; her yeni istekte kart gösterilir.","Düzeltme|Oyun sonu kazanan kartı, içerik eklendiğinde ekrana sığmayacak şekilde büyüyordu; kart artık ekran yüksekliğine göre otomatik küçülür.","Yeni|Arkadaşlık isteği ve oyun daveti artık ekranın üstünden inen bildirim kartı ile gösteriliyor; alıcı kartın üzerindeki Kabul Et ve Reddet düğmeleriyle doğrudan yanıt verebilir.","Yeni|İstek veya davet gönderen oyuncu için gönderim onayı ve alıcının yanıtı aynı bildirim kartı ile gösterilir."],
   274:["Düzeltme|Oyun sırasında oyuncunun kendi profil görseline dokunularak profil kartının açılabilmesi sağlandı.","Düzeltme|Sayısal soru sonuç ekranındaki sıralama madalya simgeleri kaldırıldı.","Düzeltme|Mesaj düğmesi, oyuncunun kendi profil kartına taşındı; düğmeye dokunulduğunda mesaj ve tepki paneli kartın altında açılır.","Düzeltme|Oyun sırasında kendi profil resminin seçilen görsel yerine varsayılan görselle gösterilmesi giderildi.","Düzeltme|Varsayılan profil görselinin kart içinde sol üst köşeye kaymasına neden olan yerleşim hatası giderildi."],
   273:["Yeni|Oyun içinde hızlı mesaj ve tepki sistemi eklendi. Profil kartındaki mesaj düğmesinden hazır mesajlar ve yüz ifadeli tepkiler gönderilebilir.","Yeni|Gönderilen mesaj, oyuncunun kartının altında tüm oyuncuların ekranında görüntülenir. Tepkiler gönderenin kartından çıkarak ekranın ortasına doğru yayılır."],
  272:["Düzeltme|Ana menüdeki profil düğmesinde seçilen avatar ve profil fotoğrafı gösterilir."],
@@ -1945,10 +1945,10 @@ function NTF(o){let h=document.getElementById("ntfs");if(!h){h=document.createEl
  h.appendChild(e);sfx(o.snd||"sira");tm=window.setTimeout(rm,ms);if(!(o.btns&&o.btns.length))e.onclick=rm;return rm}
 window.NTF=NTF;
 const FRSEEN={};
-function frIncoming(f){if(!f||FRSEEN[f.id]||f.rel!=="in")return;FRSEEN[f.id]=1;
+function frIncoming(f,force){if(!f||f.rel!=="in"||(FRSEEN[f.id]&&!force))return;FRSEEN[f.id]=1;
  NTF({key:"fr"+f.id,ic:"fr",t:f.nick+" arkadaşlık isteği gönderdi",s:"Kabul edersen arkadaş listene eklenecek",btns:[{l:"Reddet",fn:async()=>{try{await SBX().friendRespond(f.id,false);FR.t=0}catch(e){toast(String(e&&e.message||e))}}},{l:"Kabul Et",c:"ok",fn:async()=>{try{await SBX().friendRespond(f.id,true);FR.t=0;NTF({ic:"ok",t:f.nick+" ile arkadaş oldunuz",snd:"ok"})}catch(e){toast(String(e&&e.message||e))}}}]})}
 async function frNotifyPeer(nick){try{await frLoad(true);const f=FR.list.find(x=>x.nick.toLowerCase()===String(nick).toLowerCase()&&x.rel=="out");if(!f)return;const R=API.room||(API.room=await claude.use("room"));const c=await R.join("fa-u-"+f.id);await c.emit("m",{t:"frq",ts:Date.now()});window.setTimeout(()=>{try{c.leave()}catch(e){}},1500)}catch(e){}}
-async function frPollIn(){try{if(!SBX()||!INV)return;if(OL.on||menu().style.display=="none")return;const l=await frLoad();l.filter(f=>f.rel=="in").forEach(frIncoming)}catch(e){}}
+async function frPollIn(){try{if(!SBX()||!INV)return;if(OL.on||menu().style.display=="none")return;const l=await frLoad();Object.keys(FRSEEN).forEach(k=>{if(!l.some(f=>f.id===k&&f.rel=="in"))delete FRSEEN[k]});l.filter(f=>f.rel=="in").forEach(f=>frIncoming(f))}catch(e){}}
 window.setInterval(frPollIn,9000);window.setTimeout(frPollIn,4000);
 // davet dinleyici
 function invStop(){const i=INV;INV=null;if(i){try{i.rm.leave()}catch(e){}}}
@@ -1956,7 +1956,7 @@ async function invStart(){if(INV||!SBX())return;try{const s=await SBX().session(
 async function invReply(id,ok,why){try{const R=await claude.use("room");const c=await R.join("fa-u-"+id);await c.emit("m",{t:"invr",ok,why:why||"",ts:Date.now()});window.setTimeout(()=>{try{c.leave()}catch(e){}},1200)}catch(e){}}
 const inBusy=()=>menu().style.display=="none"||OL.on;
 async function invMsg(m){const d=m.data;if(!d||m.isMe)return;
- if(d.t=="frq"){if(!m.by||Date.now()-(+d.ts||0)>120000)return;const l=await frLoad(true);frIncoming(l.find(x=>x.id===m.by&&x.rel=="in"));return}
+ if(d.t=="frq"){if(!m.by||Date.now()-(+d.ts||0)>120000)return;const l=await frLoad(true);frIncoming(l.find(x=>x.id===m.by&&x.rel=="in"),true);return}
  if(d.t=="inv"){if(!m.by||Date.now()-(+d.ts||0)>120000)return;await frLoad(true);const f=FR.list.find(x=>x.id===m.by&&x.rel=="friend");if(!f)return;const code=String(d.code||"");if(!/^[a-z0-9]{5}$/.test(code))return;
   if(inBusy())return invReply(f.id,false,"oyunda");invModal(f,code,String(d.pw||"").slice(0,12))}
  else if(d.t=="invr"){await frLoad();const f=FR.list.find(x=>x.id===m.by);NTF({ic:d.ok?"ok":"no",t:(f?f.nick:"Arkadaşın")+(d.ok?" daveti kabul etti":d.why=="oyunda"?" şu an oyunda":" davetini reddetti"),snd:d.ok?"ok":"tikla"})}}
