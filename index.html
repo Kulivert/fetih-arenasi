@@ -21,7 +21,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v2.74 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v2.75 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1121,6 +1121,7 @@ let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)|
 let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+UPV+' · güncellemek için dokun</small></span>';b.onclick=()=>{sfx("tikla");updRun()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
+  275:["Yeni|Arkadaşlık isteği ve oyun daveti artık ekranın üstünden inen bildirim kartı ile gösteriliyor; alıcı kartın üzerindeki Kabul Et ve Reddet düğmeleriyle doğrudan yanıt verebilir.","Yeni|İstek veya davet gönderen oyuncu için gönderim onayı ve alıcının yanıtı aynı bildirim kartı ile gösterilir."],
   274:["Düzeltme|Oyun sırasında oyuncunun kendi profil görseline dokunularak profil kartının açılabilmesi sağlandı.","Düzeltme|Sayısal soru sonuç ekranındaki sıralama madalya simgeleri kaldırıldı.","Düzeltme|Mesaj düğmesi, oyuncunun kendi profil kartına taşındı; düğmeye dokunulduğunda mesaj ve tepki paneli kartın altında açılır.","Düzeltme|Oyun sırasında kendi profil resminin seçilen görsel yerine varsayılan görselle gösterilmesi giderildi.","Düzeltme|Varsayılan profil görselinin kart içinde sol üst köşeye kaymasına neden olan yerleşim hatası giderildi."],
   273:["Yeni|Oyun içinde hızlı mesaj ve tepki sistemi eklendi. Profil kartındaki mesaj düğmesinden hazır mesajlar ve yüz ifadeli tepkiler gönderilebilir.","Yeni|Gönderilen mesaj, oyuncunun kartının altında tüm oyuncuların ekranında görüntülenir. Tepkiler gönderenin kartından çıkarak ekranın ortasına doğru yayılır."],
  272:["Düzeltme|Ana menüdeki profil düğmesinde seçilen avatar ve profil fotoğrafı gösterilir."],
@@ -1914,26 +1915,52 @@ async function friendsScreen(ctx){
 async function inviteTo(f,ctx){
  if(!H){PENDINV=[f];GOCREATE=true;frStop();return open()}
  const ok=await sendInv(f);if(!ok)toast("Davet gönderilemedi")}
-async function sendInv(f){try{const R=API.room||(API.room=await claude.use("room"));const c=await R.join("fa-u-"+f.id);await c.emit("m",{t:"inv",code:H.code,pw:H.pw||"",nick:ME.nick,ts:Date.now()});window.setTimeout(()=>{try{c.leave()}catch(e){}},1500);toast(f.nick+" davet edildi");return true}catch(e){return false}}
+async function sendInv(f){try{const R=API.room||(API.room=await claude.use("room"));const c=await R.join("fa-u-"+f.id);await c.emit("m",{t:"inv",code:H.code,pw:H.pw||"",nick:ME.nick,ts:Date.now()});window.setTimeout(()=>{try{c.leave()}catch(e){}},1500);NTF({ic:"inv",t:"Davet gönderildi",s:f.nick+" yanıt verdiğinde burada görünecek",snd:"ok"});return true}catch(e){return false}}
 function addFriendScreen(msg,ctx,ok){
  const b=shell("Arkadaş Ekle","Kullanıcı adını yaz",`<input class="in" id="fn" maxlength="16" data-na="1" placeholder="Kullanıcı adı"><div class="err" id="er" ${ok?'style="color:#7be495"':""}>${esc(msg||"")}</div>${btn("✔","İstek Gönder","","main")}${btn("‹","Geri")}`);
  wire(b,[async()=>{const v=$("fn").value.trim(),er=$("er");if(v.length<3)return er.textContent="Kullanıcı adını yaz.";er.style.color="";er.textContent="Gönderiliyor…";closeKb();
-  try{const r=await SBX().friendAdd(v);FR.t=0;addFriendScreen(r=="accepted"?"Artık arkadaşsınız! 🎉":"İstek gönderildi. Kabul edince arkadaş olacaksınız.",ctx,1)}catch(e){const e2=$("er");if(e2){e2.style.color="";e2.textContent=String(e&&e.message||e)}}},
+  try{const r=await SBX().friendAdd(v);FR.t=0;NTF({ic:"ok",t:r=="accepted"?v+" ile arkadaş oldunuz":"Arkadaşlık isteği gönderildi",s:r=="accepted"?"":v+" kabul edince listene eklenecek",snd:"ok"});if(r!="accepted")frNotifyPeer(v);addFriendScreen(r=="accepted"?"Artık arkadaşsınız.":"İstek gönderildi. Kabul edince arkadaş olacaksınız.",ctx,1)}catch(e){const e2=$("er");if(e2){e2.style.color="";e2.textContent=String(e&&e.message||e)}}},
   ()=>ctx===false?back():friendsScreen(ctx)])}
+// ---- v2.75 üstten inen bildirim kartı ----
+const NTFI={fr:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 20c.6-4 3.2-6 6.5-6s5.9 2 6.5 6"/><path d="M19 7v6M16 10h6"/></svg>',inv:'<svg viewBox="0 0 24 24"><path d="M5 19L19 5M14 5h5v5M5 5l4 4M15 19l4-4M9 15l-4 4"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',no:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+(()=>{if(document.getElementById("ntfcss"))return;const st=document.createElement("style");st.id="ntfcss";st.textContent=`#ntfs{position:fixed;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);width:min(430px,94vw);z-index:95;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.ntf{position:relative;overflow:hidden;pointer-events:auto;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#17365a,#0b1b30);border:1.5px solid #ffd54a88;box-shadow:0 12px 30px #000a,inset 0 1px 0 #ffffff25;animation:ntfIn .5s cubic-bezier(.2,1.25,.4,1) backwards}
+.ntf.out{animation:ntfOut .32s ease forwards}
+.ntf:before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff22 50%,transparent 65%);transform:translateX(-120%);animation:ntfG 1.4s .35s ease forwards}
+.ntf .ni{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffe27a,#e0a800);color:#3a2a00;box-shadow:0 0 0 0 #ffd54a88;animation:ntfP 1.6s .5s ease-out 2}
+.ntf .ni svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ntf .nx{flex:1;min-width:0}.ntf .nx b{display:block;font-size:14px;line-height:1.2}.ntf .nx small{display:block;font-size:11.5px;opacity:.8;margin-top:2px}
+.ntf .nb{flex:none;display:flex;gap:6px}.ntf .nb button{padding:7px 12px;border-radius:10px;font-weight:800;font-size:12.5px;border:1px solid #ffffff40;background:#ffffff1c;color:#fff}.ntf .nb button.ok{background:linear-gradient(180deg,#3fbf62,#1f8f43);border-color:#8be8a5}.ntf .nb button:active{transform:scale(.94)}
+.ntf .nt{position:absolute;left:0;bottom:0;height:3px;background:#ffd54a;transform-origin:left;animation:ntfT linear forwards}
+@keyframes ntfIn{from{transform:translateY(-130%) scale(.92);opacity:0}to{transform:none;opacity:1}}@keyframes ntfOut{to{transform:translateY(-130%);opacity:0}}@keyframes ntfG{to{transform:translateX(120%)}}@keyframes ntfP{0%{box-shadow:0 0 0 0 #ffd54aaa}100%{box-shadow:0 0 0 14px #ffd54a00}}@keyframes ntfT{from{transform:scaleX(1)}to{transform:scaleX(0)}}`;document.head.appendChild(st)})();
+function NTF(o){let h=document.getElementById("ntfs");if(!h){h=document.createElement("div");h.id="ntfs";document.body.appendChild(h)}
+ if(o.key)h.querySelectorAll('.ntf[data-k="'+o.key+'"]').forEach(x=>x.remove());
+ const e=document.createElement("div");e.className="ntf";if(o.key)e.dataset.k=o.key;
+ e.innerHTML=`<span class="ni">${NTFI[o.ic]||NTFI.ok}</span><div class="nx"><b>${esc(o.t||"")}</b>${o.s?`<small>${esc(o.s)}</small>`:""}</div>${o.btns&&o.btns.length?'<div class="nb"></div>':""}`;
+ const ms=o.ms||(o.btns&&o.btns.length?60000:3200);let tm=0;
+ const rm=()=>{clearTimeout(tm);if(!e.isConnected)return;e.classList.add("out");window.setTimeout(()=>e.remove(),340)};
+ (o.btns||[]).forEach(b=>{const x=document.createElement("button");x.textContent=b.l;if(b.c)x.className=b.c;x.onclick=ev=>{ev.stopPropagation();sfx("tikla");rm();try{b.fn&&b.fn()}catch(er){}};e.querySelector(".nb").appendChild(x)});
+ const t=document.createElement("i");t.className="nt";t.style.animationDuration=ms+"ms";e.appendChild(t);
+ h.appendChild(e);sfx(o.snd||"sira");tm=window.setTimeout(rm,ms);if(!(o.btns&&o.btns.length))e.onclick=rm;return rm}
+window.NTF=NTF;
+const FRSEEN={};
+function frIncoming(f){if(!f||FRSEEN[f.id]||f.rel!=="in")return;FRSEEN[f.id]=1;
+ NTF({key:"fr"+f.id,ic:"fr",t:f.nick+" arkadaşlık isteği gönderdi",s:"Kabul edersen arkadaş listene eklenecek",btns:[{l:"Reddet",fn:async()=>{try{await SBX().friendRespond(f.id,false);FR.t=0}catch(e){toast(String(e&&e.message||e))}}},{l:"Kabul Et",c:"ok",fn:async()=>{try{await SBX().friendRespond(f.id,true);FR.t=0;NTF({ic:"ok",t:f.nick+" ile arkadaş oldunuz",snd:"ok"})}catch(e){toast(String(e&&e.message||e))}}}]})}
+async function frNotifyPeer(nick){try{await frLoad(true);const f=FR.list.find(x=>x.nick.toLowerCase()===String(nick).toLowerCase()&&x.rel=="out");if(!f)return;const R=API.room||(API.room=await claude.use("room"));const c=await R.join("fa-u-"+f.id);await c.emit("m",{t:"frq",ts:Date.now()});window.setTimeout(()=>{try{c.leave()}catch(e){}},1500)}catch(e){}}
+async function frPollIn(){try{if(!SBX()||!INV)return;if(OL.on||menu().style.display=="none")return;const l=await frLoad();l.filter(f=>f.rel=="in").forEach(frIncoming)}catch(e){}}
+window.setInterval(frPollIn,9000);window.setTimeout(frPollIn,4000);
 // davet dinleyici
 function invStop(){const i=INV;INV=null;if(i){try{i.rm.leave()}catch(e){}}}
 async function invStart(){if(INV||!SBX())return;try{const s=await SBX().session();if(!s)return;const R=await claude.use("room");if(!R)return;const rm=await R.join("fa-u-"+s.user.id);INV={rm,id:s.user.id};rm.on("m",invMsg)}catch(e){INV=null}}
 async function invReply(id,ok,why){try{const R=await claude.use("room");const c=await R.join("fa-u-"+id);await c.emit("m",{t:"invr",ok,why:why||"",ts:Date.now()});window.setTimeout(()=>{try{c.leave()}catch(e){}},1200)}catch(e){}}
 const inBusy=()=>menu().style.display=="none"||OL.on;
 async function invMsg(m){const d=m.data;if(!d||m.isMe)return;
+ if(d.t=="frq"){if(!m.by||Date.now()-(+d.ts||0)>120000)return;const l=await frLoad(true);frIncoming(l.find(x=>x.id===m.by&&x.rel=="in"));return}
  if(d.t=="inv"){if(!m.by||Date.now()-(+d.ts||0)>120000)return;await frLoad(true);const f=FR.list.find(x=>x.id===m.by&&x.rel=="friend");if(!f)return;const code=String(d.code||"");if(!/^[a-z0-9]{5}$/.test(code))return;
   if(inBusy())return invReply(f.id,false,"oyunda");invModal(f,code,String(d.pw||"").slice(0,12))}
- else if(d.t=="invr"){await frLoad();const f=FR.list.find(x=>x.id===m.by);toast((f?f.nick:"Arkadaşın")+(d.ok?" daveti kabul etti":d.why=="oyunda"?" şu an oyunda":" davetini reddetti"))}}
-function invModal(f,code,pw){if(INVM)INVM.remove();const e=INVM=document.createElement("div");e.className="cfm";e.innerHTML=`<div class="cfb"><b>${esc(f.nick)} seni oyuna davet ediyor</b><p>Oda ${esc(code.toUpperCase())}</p><div class="tbn"><button class="sk">Reddet</button><button class="nx">Kabul Et</button></div></div>`;document.body.appendChild(e);sfx("sira");
- const done=()=>{if(INVM===e)INVM=null;e.remove()};
- e.querySelector(".sk").onclick=()=>{sfx("tikla");done();invReply(f.id,false,"")};
- e.querySelector(".nx").onclick=()=>{sfx("tikla");done();invReply(f.id,true,"");RES={c:code,pw};open()};
- window.setTimeout(()=>{if(INVM===e)done()},60000)}
+ else if(d.t=="invr"){await frLoad();const f=FR.list.find(x=>x.id===m.by);NTF({ic:d.ok?"ok":"no",t:(f?f.nick:"Arkadaşın")+(d.ok?" daveti kabul etti":d.why=="oyunda"?" şu an oyunda":" davetini reddetti"),snd:d.ok?"ok":"tikla"})}}
+function invModal(f,code,pw){if(INVM)try{INVM()}catch(e){}
+ INVM=NTF({key:"inv",ic:"inv",t:f.nick+" seni oyuna davet ediyor",s:"Oda "+code.toUpperCase(),ms:60000,btns:[{l:"Reddet",fn:()=>{INVM=null;invReply(f.id,false,"")}},{l:"Kabul Et",c:"ok",fn:()=>{INVM=null;invReply(f.id,true,"");RES={c:code,pw};open()}}]})}
 // oyun içi "+ arkadaş ekle"
 function frMarks(){const bar=$("bar");if(!bar||!OL.on||!SBX())return;frLoad();
  [...bar.children].forEach(c=>{const k=+c.dataset.k,n=String(NM[k]||"");let x=c.querySelector(".frb");const known=FR.list.some(f=>f.nick.toLowerCase()===n.toLowerCase());
@@ -1941,7 +1968,7 @@ function frMarks(){const bar=$("bar");if(!bar||!OL.on||!SBX())return;frLoad();
   if(!want){if(x&&!x.classList.contains("ok"))x.remove();return}
   if(x&&x.dataset.n===n)return;if(x)x.remove();
   x=document.createElement("button");x.className="frb";x.dataset.n=n;x.innerHTML="<b>+</b>";x.setAttribute("aria-label","Arkadaş ekle");x.title="Arkadaş ekle";
-  x.onclick=async e=>{e.stopPropagation();sfx("tikla");x.disabled=true;try{const r=await SBX().friendAdd(n);FR.t=0;await frLoad(true);toast(r=="accepted"?n+" ile arkadaş oldunuz":"İstek gönderildi: "+n);sfx("ok");x.className="frb ok";x.innerHTML="<b>✓</b>";window.setTimeout(()=>{try{x.remove()}catch(e){}},1300)}catch(er){toast(String(er&&er.message||er));x.disabled=false}};
+  x.onclick=async e=>{e.stopPropagation();sfx("tikla");x.disabled=true;try{const r=await SBX().friendAdd(n);FR.t=0;await frLoad(true);NTF({ic:"ok",t:r=="accepted"?n+" ile arkadaş oldunuz":"Arkadaşlık isteği gönderildi",s:r=="accepted"?"":n+" kabul edince listene eklenecek",snd:"ok"});if(r!="accepted")frNotifyPeer(n);x.className="frb ok";x.innerHTML="<b>✓</b>";window.setTimeout(()=>{try{x.remove()}catch(e){}},1300)}catch(er){toast(String(er&&er.message||er));x.disabled=false}};
   c.appendChild(x)})}
 window.setInterval(frMarks,1800);
 window.setInterval(async()=>{const sb=SBX();if(!sb)return;try{const s=await sb.session();if(INV&&(!s||s.user.id!==INV.id))invStop();if(!INV&&s)invStart()}catch(e){}},8000);window.setTimeout(invStart,2500);
@@ -2370,7 +2397,7 @@ function seatUid(k){if(k==0)return ME.id||(WAL&&WAL.u)||null;if(BOT[k])return nu
 async function miniProf(uid,nick){if(document.querySelector(".cfm.mpf"))return;const e=document.createElement("div");e.className="cfm mpf";e.innerHTML=`<div class="cfb mpb"><div class="mpa">${avH(LOOK[uid]||null,76,nick)}</div><b>${esc(nick)}</b><p class="mpl">Yükleniyor…</p><div class="tbn"><button class="sk mpc">Kapat</button></div></div>`;document.body.appendChild(e);const close=()=>{try{e.remove()}catch(x){}};e.querySelector(".mpc").onclick=()=>{sfx("tikla");close()};e.onclick=ev=>{if(ev.target===e)close()};
  try{await looksLoad([uid]);const c=await SBX().playerCard(uid);if(!e.isConnected)return;const nk=c.nick||nick;e.querySelector(".mpa").innerHTML=avH(LOOK[uid]||null,76,nk);const wr=c.games?Math.round(c.wins/c.games*100):0;e.querySelector(".mpl").innerHTML=`${esc(tierName(c.tier))} · ${c.cups} kupa<br>${c.games} oyun · %${wr} galibiyet`;
   const me=uid===ME.id||uid===(WAL&&WAL.u);frLoad();const known=FR.list.some(f=>f.id===uid);
-  if(!me&&!known&&!/\(Bot\)$/.test(nk)){const t=e.querySelector(".tbn"),ad=document.createElement("button");ad.className="sk mpa2";ad.textContent="Arkadaş ekle";ad.onclick=async()=>{ad.disabled=true;try{const r=await SBX().friendAdd(nk);FR.t=0;await frLoad(true);toast(r=="accepted"?nk+" ile arkadaş oldunuz":"İstek gönderildi: "+nk);sfx("ok");ad.textContent=r=="accepted"?"Arkadaşsınız":"İstek gönderildi"}catch(er){toast(String(er&&er.message||er));ad.disabled=false}};t.insertBefore(ad,t.firstChild)}
+  if(!me&&!known&&!/\(Bot\)$/.test(nk)){const t=e.querySelector(".tbn"),ad=document.createElement("button");ad.className="sk mpa2";ad.textContent="Arkadaş ekle";ad.onclick=async()=>{ad.disabled=true;try{const r=await SBX().friendAdd(nk);FR.t=0;await frLoad(true);NTF({ic:"ok",t:r=="accepted"?nk+" ile arkadaş oldunuz":"Arkadaşlık isteği gönderildi",s:r=="accepted"?"":nk+" kabul edince listene eklenecek",snd:"ok"});if(r!="accepted")frNotifyPeer(nk);ad.textContent=r=="accepted"?"Arkadaşsınız":"İstek gönderildi"}catch(er){toast(String(er&&er.message||er));ad.disabled=false}};t.insertBefore(ad,t.firstChild)}
  }catch(er){const l=e.querySelector(".mpl");if(l)l.textContent="Profil bilgisi alınamadı."}}
 function barAv(){try{const bar=$("bar");if(!bar)return;[...bar.children].forEach(c=>{const k=+c.dataset.k;if(isNaN(k))return;const i=c.querySelector("i");if(!i)return;
   if(BOT[k]){if(i.dataset.av){delete i.dataset.av;i.classList.remove("avi");i.textContent="🤖";i.onclick=null}return}
