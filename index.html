@@ -21,7 +21,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v2.84 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v2.85 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1122,6 +1122,7 @@ let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)|
 let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+UPV+' · güncellemek için dokun</small></span>';b.onclick=()=>{sfx("tikla");updRun()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
+  285:["Düzeltme|Soru ekranı açıkken mesaj ve tepki düğmesi gizlenir; mesaj ve tepkiler yalnızca soru dışındaki ekranlarda gönderilebilir."],
   284:["Düzeltme|Aktif oyuncunun arkadaş listesinde çevrimdışı görünmesine yol açan, son görülme bilgisini güncelleyen zamanlayıcı çakışmaya dayanıklı hâle getirildi."],
   283:["Düzeltme|Mesaj düğmesi ve oyuncu kartı görselleri, oyun zamanlayıcılarıyla çakışan bir denetim döngüsü nedeniyle zaman zaman çalışmayı bırakıyordu; döngü çakışmaya dayanıklı hâle getirildi."],
   282:["Düzeltme|Mesaj düğmesinin çevrimiçi oyunda görünmemesine yol açan görünürlük denetimi sadeleştirildi."],
@@ -2472,7 +2473,7 @@ const vis=()=>{let vok=false;try{
  vok=mh&&!!sc0&&!(tut&&!ol);
  if(!b.isConnected)document.body.appendChild(b);
  const qq=$("q"),qv=!!qq&&getComputedStyle(qq).display!=="none";
- if(vok){if(qv){b.style.left="8px";b.style.top="6px"}else{const r=sc0.getBoundingClientRect();if(r.width<40||r.height<20||r.bottom<0||r.top>innerHeight)vok=false;else{b.style.left=Math.max(4,r.right-42)+"px";b.style.top=(r.top+r.height/2-17)+"px"}}}
+ if(qv)vok=false;if(vok){if(qv){}else{const r=sc0.getBoundingClientRect();if(r.width<40||r.height<20||r.bottom<0||r.top>innerHeight)vok=false;else{b.style.left=Math.max(4,r.right-42)+"px";b.style.top=(r.top+r.height/2-17)+"px"}}}
 }catch(e){vok=false}
  b.classList.toggle("on",vok);if(!vok)close()};
 const LOOP=(f,ms)=>{let l=0;const w=()=>{try{const n=Date.now();if(n-l>=ms){l=n;f()}}catch(e){}window.requestAnimationFrame(w)};window.requestAnimationFrame(w)};vis();LOOP(vis,250);
