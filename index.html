@@ -3,7 +3,7 @@
 <style>html::before{content:"";position:fixed;z-index:2147483001;left:50%;width:clamp(70px,24vh,130px);height:clamp(70px,24vh,130px);margin-left:calc(clamp(70px,24vh,130px)/-2);top:calc(52vh - clamp(70px,24vh,130px) - 14px);border-radius:22%;background:url(icon-192.png) center/cover;box-shadow:0 10px 30px #0009;transition:opacity .35s,visibility 0s .35s}html::after{content:"Fetih Arenası";position:fixed;inset:0;z-index:2147483000;box-sizing:border-box;padding-top:52vh;text-align:center;color:#fff;font:900 clamp(24px,7vh,40px)/1 system-ui,sans-serif;letter-spacing:1px;text-shadow:0 3px 12px #0009;background:linear-gradient(90deg,#3cbd60,#7be08f) calc(50vw - 100px) calc(52vh + clamp(44px,9vh,60px))/0 6px no-repeat,linear-gradient(#ffffff26,#ffffff26) calc(50vw - 100px) calc(52vh + clamp(44px,9vh,60px))/200px 6px no-repeat,radial-gradient(ellipse at 50% 30%,#1f6a93,#0a2a45 75%);animation:spl 3s cubic-bezier(.1,.7,.3,1) forwards;transition:opacity .35s,visibility 0s .35s}@keyframes spl{to{background-size:190px 6px,200px 6px,auto}}html.rdy::before,html.rdy::after{opacity:0;visibility:hidden;pointer-events:none}#vsp{position:fixed;left:0;right:0;bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px));z-index:2147483002;text-align:center;color:#ffffffb8;font:600 13px/1 system-ui,sans-serif;letter-spacing:.06em;transition:opacity .35s,visibility 0s .35s}html.rdy #vsp{opacity:0;visibility:hidden;pointer-events:none}</style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v2.28 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v2.29 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -975,6 +975,7 @@ let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)|
 let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+UPV+' · güncellemek için dokun</small></span>';b.onclick=()=>{sfx("tikla");updRun()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
+229:["Düzeltme|Online oyunda oda sahibi ayrılıp oyun devredildiğinde maç özetindeki istatistiklerin sıfırlanması düzeltildi.","Düzeltme|Biten bir online oyundan sonra ana menüde “Oturuma Devam Et” seçeneğinin görünmesi düzeltildi."],
 228:["İyileştirme|Küçük düzenlemeler ve iyileştirmeler yapıldı."],
 227:["İyileştirme|Küçük düzenlemeler ve iyileştirmeler yapıldı."],
 226:["İyileştirme|Küçük düzenlemeler ve iyileştirmeler yapıldı."],
@@ -1645,7 +1646,7 @@ const MA={
 function snap(){if(!OL.on||OL.g||!H||!H.started)return;dirty=true;if(!dTm)dTm=setTimeout(()=>{dTm=null;flush()},40)}
 function flush(){if(!dirty)return;dirty=false;if(dTm){clearTimeout(dTm);dTm=null}
  [1,2].forEach(G=>{if(!OL.rem[G])return;const L=x=>pm(x,G),A=a=>[0,1,2].map(i=>a[(i+G)%3]);
-  send(G,{t:"snap",a:[{ph,round,oi,turn:L(turn),ord:ord.map(L),elim:A(elim),bonus:A(bonus),lr,R:RG.map(r=>[L(r.o),r.cap?1:0,r.hp||0,r.v||0,L(r.ruin),r.km?1:0,r.sh?1:0])}]})})}
+  send(G,{t:"snap",a:[{st:A(STS),ph,round,oi,turn:L(turn),ord:ord.map(L),elim:A(elim),bonus:A(bonus),lr,R:RG.map(r=>[L(r.o),r.cap?1:0,r.hp||0,r.v||0,L(r.ruin),r.km?1:0,r.sh?1:0])}]})})}
 function ask(slot,pl,T,cb){flush();const r=OL.rem[slot],gid=GID;if(!r){window.setTimeout(()=>gid===GID&&cb(undefined),0);return}
  const id=++AID,p=PEND[id]={slot,cb,gid};p.t0=performance.now();p.T=T;p.to=()=>{if(PEND[id]){delete PEND[id];if(gid===GID)cb(undefined)}};p.tm=window.setTimeout(p.to,T);send(slot,Object.assign({t:"ask",id},pl))}
 function bn(ex,text){BNON=text!=null;
@@ -1823,7 +1824,7 @@ function sumShow(){if(!SUMD||document.querySelector(".ovl.sm"))return;
  e.innerHTML=`<div class="rpb2"><div class="rphd"><small>MAÇ ÖZETİ</small><b>${w==0?"Kazanan: Sen":"Kazanan: "+esc(nm(w))}</b><span>${my==1?"Birinci oldun":my+". sırada bitirdin"}</span></div>${rows}${hi.length?`<div class="rphi">${hi.map(h=>`<div><i>${h[0]}</i><small>${h[1]}</small><b>${esc(h[2])}</b></div>`).join("")}</div>`:""}<div class="rpbt">${navigator.share||navigator.clipboard?'<button class="rpsh">Sonucu Paylaş</button>':""}<button class="b2">Kapat</button></div></div>`;
  document.body.appendChild(e);const cl=()=>e.remove();e.querySelector(".b2").onclick=()=>{sfx("tikla");cl()};e.onclick=ev=>{if(ev.target===e)cl()};
  const sh=e.querySelector(".rpsh");if(sh)sh.onclick=()=>{sfx("tikla");const tx="Fetih Arenası’nda "+fm(sc(0))+" puanla "+my+". oldum! Sen de dene: https://kulivert.github.io/fetih-arenasi/";if(navigator.share)navigator.share({text:tx}).catch(()=>{});else navigator.clipboard.writeText(tx).then(()=>fbToast("✓ Sonuç panoya kopyalandı")).catch(()=>{})}}
-{const o=window.showEnd;window.showEnd=function(...a){try{kupaHost()}catch(e){}try{if(!OL.g){SUMD=[0,1,2].map(p=>Object.assign({},STS[p],{fr:RG.filter(r=>r.o==p).length,sc:SC(p),el:!!elim[p]}));if(OL.on&&H)[1,2].forEach(k=>OL.rem[k]&&send(k,{t:"msum",a:[sumRot(k)]}))}}catch(e){}const r=o.apply(this,a);try{sumBtn()}catch(e){}return r}}
+{const o=window.showEnd;window.showEnd=function(...a){try{sessSet(null)}catch(e){}try{kupaHost()}catch(e){}try{if(!OL.g){SUMD=[0,1,2].map(p=>Object.assign({},STS[p],{fr:RG.filter(r=>r.o==p).length,sc:SC(p),el:!!elim[p]}));if(OL.on&&H)[1,2].forEach(k=>OL.rem[k]&&send(k,{t:"msum",a:[sumRot(k)]}))}}catch(e){}const r=o.apply(this,a);try{sumBtn()}catch(e){}return r}}
 function kFx(r){const L=[];if(r.tier!=r.tier0&&r.cups>r.before)L.push({k:"rankup",c:r.tier,t:"LİG ATLADIN",s:tierName(r.tier)+" Lig"});(r.badges||[]).filter(k=>BD[k]).forEach(k=>L.push({k:"badge",c:k,t:"YENİ ROZET",s:BD[k][0]}));
  const run=i=>{const x=L[i];if(!x)return;const e=document.createElement("div");e.className="ovl fx";let sp="";for(let j=0;j<22;j++)sp+=`<s style="--a:${j*16.4}deg;--d:${.6+Math.random()*.9}s;animation-delay:${Math.random()*.4}s"></s>`;
   e.innerHTML=`<div class="fxr"></div>${sp}<div class="fxb">${badgeSvg(x.c,96)}<small>${x.t}</small><b>${esc(x.s)}</b></div>`;document.body.appendChild(e);sfx(x.k);
@@ -1952,7 +1953,7 @@ function becomeHost(){
  if(GU[o0])H.gone[GU[o0]]={s:o0,nick:RNK[o0]||String(NM[o0]).replace(/ \(Bot\)$/,"")};
  if(GU[ot]&&!BOT[ot]){const nk=String(NM[ot]).replace(/ \(Bot\)$/,"");H.gone[GU[ot]]={s:ot,nick:nk};BOT[ot]=true;RNK[ot]=nk;NM[ot]=bnm(ot);barNm()}
  subs=[room.on("m",hostMsg),room.onPeers(ch=>ch.left.forEach(p=>peerLeft(p.peer)))];
- stR();GID++;JK=JK0();JK[0]=jkArr(JLD());[1,2].forEach(p=>{if(BJ&&!(OL.on&&OL.rem&&OL.rem[p]))JK[p]=jkArr({mc:rnd([0,1,2,4]).slice(0,3),num:rnd(JNM.filter(k=>k!=18)).slice(0,2),map:rnd([10,11,12]).slice(0,1)})});TRP={};DBL2=[null,null,null];KUMA=[0,0,0];DBX=null;KUM=null;CJ=0;ARM=[0,0,0];GCJ=1;BT=[0,0,0];SHD=[0,0,0];EXPP=null;asked=[];nasked=[];busy=false;stopSel();clearInterval(window.QI);stopTick();
+ stR();try{if(window.STG&&window.STG.length==3)STS=[0,1,2].map(i=>Object.assign({ok:0,q:0,rg:0,fast:0,dw:0},window.STG[i]))}catch(e){}GID++;JK=JK0();JK[0]=jkArr(JLD());[1,2].forEach(p=>{if(BJ&&!(OL.on&&OL.rem&&OL.rem[p]))JK[p]=jkArr({mc:rnd([0,1,2,4]).slice(0,3),num:rnd(JNM.filter(k=>k!=18)).slice(0,2),map:rnd([10,11,12]).slice(0,1)})});TRP={};DBL2=[null,null,null];KUMA=[0,0,0];DBX=null;KUM=null;CJ=0;ARM=[0,0,0];GCJ=1;BT=[0,0,0];SHD=[0,0,0];EXPP=null;asked=[];nasked=[];busy=false;stopSel();clearInterval(window.QI);stopTick();
  document.querySelectorAll(".ovl,.atm,.atr,#pst,.fly").forEach(e=>e.remove());$("q").style.display="none";clr();showBn(null);
  SH=[0,1,2].map(SC);prevSc=SH.slice();renderOrd();draw();startResync();
  note("📡","OYUN SENDE","Oda sahibi olarak devam ediyorsun","#3fb950",2600);
@@ -2015,7 +2016,7 @@ function mirrorInit(d){{const l=JLD();GCJ=l.map.includes(7)?1:0;GMJ={10:+l.map.i
  stopSel();clearInterval(window.QI);stopTick();document.querySelectorAll(".fly").forEach(e=>e.remove());music("game");$("menu").style.display="none";
  prevSc=[0,0,0];lr=-1;SH=[0,0,0];TK=[];RG.forEach(r=>{r.o=-1;r.cap=false;r.v=0;r.hp=0;r.ruin=-1;r.km=0;r.sh=0});elim=[false,false,false];bonus=[0,0,0];GOLD=0;sg="";
  ord=d.ord;renderOrd();oi=0;ph="setup";round=1;busy=true;asked=[];nasked=[];$("q").style.display="none";CURSEL=null;lastJ="";draw0()}
-function applySnap(d){const j=JSON.stringify(d);if(j===lastJ)return;lastJ=j;const old=RG.map(r=>r.o);
+function applySnap(d){const j=JSON.stringify(d);if(j===lastJ)return;lastJ=j;try{if(d.st&&d.st.length==3)window.STG=d.st}catch(e){}const old=RG.map(r=>r.o);
  if(d.turn!=0)cjHide();ph=d.ph;round=d.round;oi=d.oi;turn=d.turn;ord=d.ord;elim=d.elim;bonus=d.bonus;lr=d.lr;
  RG.forEach((r,k)=>{const x=d.R[k];r.o=x[0];r.cap=!!x[1];r.hp=x[2];r.v=x[3];r.ruin=x[4];r.km=x[5]?1:0;r.sh=x[6]?1:0});
  draw();RG.forEach((r,k)=>{if(r.o!=old[k]&&r.o>=0)P.filter(p=>p.rg==k).forEach(p=>{p.g.classList.remove("pop");void p.g.getBoundingClientRect();p.g.classList.add("pop")})});
