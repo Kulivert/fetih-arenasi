@@ -480,7 +480,7 @@ body.qo::before,body.qo::after,html.rs body.qo::before,html.rs body.qo::after{an
 #menu.mm .acc .pchip{padding:0 10px 0 5px!important;border-color:#ffd54a77!important}
 #menu.mm .acc .pchip i{font-size:20px;opacity:.7}
 @media(max-width:700px),(max-height:380px){#menu.mm{padding-top:calc(max(10px,env(safe-area-inset-top)) + 54px)}#menu.mm .mi{min-height:52px;padding:7px 10px}#menu.mm .mi.main{min-height:60px}#menu.mm .mi:not(.main) small{display:none}#menu.mm .acc .ab{height:36px!important;font-size:12px!important}#menu.mm .mi .ic{width:34px;height:34px}}
-#q .qcr .lkb,#q .qcr .skb,#q .qcr .rpt{padding-top:7px!important;padding-bottom:7px!important;margin-top:-6px!important;margin-bottom:-6px!important}</style><script>function gen(S){
+</style><script>function gen(S){
  const R=(s=>()=>(s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296)(20261205);
  const waves=(cnt,m0,m1,ang,spr,ex)=>{const W=[];for(let i=0;i<cnt;i++){const th=ang+(R()+R()+R()-1.5)*spr,m=m0+R()*(m1-m0);let kx=Math.round(m*Math.cos(th)),ky=Math.round(m*Math.sin(th));if(!kx&&!ky)kx=1;W.push([kx,ky,Math.pow(Math.hypot(kx,ky),-ex),R()*6.2832])}return W};
  const field=(N,W)=>{const sx=new Float32Array(N*N),sy=new Float32Array(N*N),T=2*Math.PI/N;W.forEach(([kx,ky,a,ph])=>{const cx=new Float32Array(N),sn=new Float32Array(N),cy=new Float32Array(N),sy2=new Float32Array(N);for(let i=0;i<N;i++){cx[i]=Math.cos(T*kx*i);sn[i]=Math.sin(T*kx*i);cy[i]=Math.cos(T*ky*i+ph);sy2[i]=Math.sin(T*ky*i+ph)}for(let j=0;j<N;j++){const cj=cy[j],sj=sy2[j],o=j*N;for(let i=0;i<N;i++){const c=cx[i]*cj-sn[i]*sj;sx[o+i]+=a*kx*c;sy[o+i]+=a*ky*c}}});let q=0;for(let i=0;i<N*N;i++)q+=sx[i]*sx[i]+sy[i]*sy[i];q=Math.sqrt(q/(N*N));for(let i=0;i<N*N;i++){sx[i]/=q;sy[i]/=q}return[sx,sy]};
@@ -984,7 +984,7 @@ let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)|
 let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+UPV+' · güncellemek için dokun</small></span>';b.onclick=()=>{sfx("tikla");updRun()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
- 246:["Düzeltme|Telefon dikey tutulduğunda sayı tuşları ekrandan taşıyordu, düzeltildi","İyileştirme|Soru ekranındaki 👍 / 🔁 / 🚩 butonları ve Gizlilik Politikası bağlantısı parmakla daha kolay basılıyor","§Yeni|Çoklu cihaz ekran testi (15 boyut × 7 ekran) eklendi: tests/ekran-testi.py, docs/destek-matrisi.md"],
+ 246:["Düzeltme|Telefon dikey tutulduğunda sayı tuşları ekrandan taşıyordu, düzeltildi","İyileştirme|Gizlilik Politikası bağlantısı parmakla daha kolay basılıyor","§Yeni|Çoklu cihaz ekran testi (15 boyut × 7 ekran) eklendi: tests/ekran-testi.py, docs/destek-matrisi.md"],
  245:["Düzeltme|Joker seçiminde dolu kategori rozetinin (✓ 2/2) iki satıra kırılıp yuvarlaklaşması düzeltildi; sekme adları kısaltıldı."],
  244:["İyileştirme|Joker seçim ekranı sadeleştirildi: kategori sekmeleri tek satıra indi, bilgi kutusu küçüldü; joker listesine daha fazla yer kaldı."],
  243:["Düzeltme|Joker seçim ekranındaki ipucu yazısının sıkışıp üst üste binmesi düzeltildi."],
