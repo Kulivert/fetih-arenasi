@@ -21,7 +21,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v2.90 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v2.91 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1122,6 +1122,7 @@ let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)|
 let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+UPV+' · güncellemek için dokun</small></span>';b.onclick=()=>{sfx("tikla");updRun()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
+  291:["Düzeltme|Hızlı mesaj panelinde konuşma paketi sekmesi seçildiğinde sekme listesi başa dönüyordu; kaydırma konumu artık korunur ve seçili sekme görünür alanda tutulur.","Düzeltme|Soru cümlelerine soru işareti eklendi."],
   290:["Düzeltme|Hızlı mesaj paneli ekranın sağ tarafındaki oyuncu kartlarında açıldığında kısmen ekran dışında kalıyordu; panel artık ekrana sığacak şekilde konumlanır.","Yeni|Mağazaya 6 konuşma paketi (her biri 6 hazır mesaj) ve 2 emoji paketi (her biri 5 özel tepki) eklendi. Satın alınan paketler hızlı mesaj panelinde kullanılabilir."],
   289:["Düzeltme|Engellenen hesap ekranında mesaj gönderilemediğinde hata nedeni gösterilir."],
   288:["Düzeltme|Engellenen hesabın yönetime mesaj göndermesi, tablo izinlerinden etkilenmeyecek şekilde yeniden düzenlendi."],
@@ -2215,7 +2216,7 @@ window.CHPK={sp:[
  {id:"sp3",n:"Komik Cümleler",pr:200,t:["Bilemedim ama yazdım","Şansım yaver gitti","Ben de şaşırdım","Ağlama bak","Telefon elimden kaydı","Bu soru zehir"]},
  {id:"sp4",n:"Stratejist",pr:250,t:["Plan yapıyorum","Sabırla bekle","Önce kaleni gör","Tuzağa düştün","Hamle sırası bende","Stratejim hazır"]},
  {id:"sp5",n:"Efsane Sözler",pr:250,t:["Sonunda kazanan ben","Bu bir destandı","Tarih yazıyoruz","Zafer yakın","Fethe devam","Kral burada"]},
- {id:"sp6",n:"Dostluk",pr:150,t:["Gel bir daha oynayalım","Seninle oynamak güzel","Rövanş alalım mı","Bugün şanslı günüm","Kolay gelsin","Arkadaşlık kazandı"]}],
+ {id:"sp6",n:"Dostluk",pr:150,t:["Gel bir daha oynayalım","Seninle oynamak güzel","Rövanş alalım mı?","Bugün şanslı günüm","Kolay gelsin","Arkadaşlık kazandı"]}],
  em:[{id:"em1",n:"Havalı Yüzler",pr:300,d:"Güneş gözlüklü, kral, uykulu, göz kırpan ve dil çıkaran 5 özel tepki"},
  {id:"em2",n:"Muzip Yüzler",pr:300,d:"Yıldız gözlü, düşünen, üşüyen, korkmuş ve şeytan 5 özel tepki"}]};
 CHPK.sp.forEach(x=>SHOP.push([x.id,"sp",x.n,"6 hazır mesaj: "+x.t.join(" · "),x.pr]));CHPK.em.forEach(x=>SHOP.push([x.id,"em",x.n,x.d,x.pr]));
@@ -2485,12 +2486,13 @@ const b=document.createElement("button");b.id="chb";b.setAttribute("aria-label",
 const p=document.createElement("div");p.id="chp";
 document.body.appendChild(p);
 let last=0,tab=0;const close=()=>p.classList.remove("on");
-const build=()=>{const sps=(window.CHPK?CHPK.sp:[]).map((x,i)=>[x,i]).filter(([x])=>own(x.id)),ems=(window.CHPK?CHPK.em:[]).map((x,i)=>[x,i]).filter(([x])=>own(x.id));
+const build=()=>{const o1=p.querySelector(".cht"),o2=p.querySelector(".chf"),x1=o1?o1.scrollLeft:0,x2=o2?o2.scrollLeft:0;const sps=(window.CHPK?CHPK.sp:[]).map((x,i)=>[x,i]).filter(([x])=>own(x.id)),ems=(window.CHPK?CHPK.em:[]).map((x,i)=>[x,i]).filter(([x])=>own(x.id));
  if(tab>sps.length)tab=0;
  const tabs=sps.length?'<div class="cht">'+['Hazır'].concat(sps.map(([x])=>x.n)).map((n,i)=>`<button data-t="${i}" class="${i==tab?"on":""}">${esc(n)}</button>`).join("")+'</div>':"";
  const list=tab==0?PH.map((t,i)=>[t,"p",i]):sps[tab-1][0].t.map((t,i)=>[t,"q",sps[tab-1][1]*10+i]);
  const fs=FC.map((f,i)=>`<button data-k="e" data-i="${i}" aria-label="Tepki">${FSVG(i,34)}</button>`).join("")+ems.map(([x,pi])=>'<i></i>'+FX[pi].map((f,j)=>`<button data-k="f" data-i="${pi*10+j}" aria-label="Tepki">${FVG("f",pi*10+j,34)}</button>`).join("")).join("");
  p.innerHTML='<small>HIZLI MESAJ</small>'+tabs+'<div class="chg">'+list.map(([t,k,i])=>`<button data-k="${k}" data-i="${i}">${esc(t)}</button>`).join("")+'</div><div class="chf">'+fs+'</div>';
+ const n1=p.querySelector(".cht"),n2=p.querySelector(".chf");if(n1){n1.scrollLeft=x1;const a=n1.querySelector(".on");if(a){const l=a.offsetLeft,r=l+a.offsetWidth;if(l<n1.scrollLeft)n1.scrollLeft=l-6;else if(r>n1.scrollLeft+n1.clientWidth)n1.scrollLeft=r-n1.clientWidth+6}}if(n2)n2.scrollLeft=x2;
  p.querySelectorAll(".cht [data-t]").forEach(x=>x.onclick=e=>{e.stopPropagation();sfx("tikla");tab=+x.dataset.t;build()});
  p.querySelectorAll(".chg [data-k],.chf [data-k]").forEach(x=>x.onclick=()=>post(x.dataset.k,+x.dataset.i))};
 const place=()=>{const r=b.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;p.style.left=Math.max(6,Math.min(innerWidth-w-6,r.right-w))+"px";p.style.top=Math.max(4,Math.min(innerHeight-h-4,r.bottom+8))+"px"};
