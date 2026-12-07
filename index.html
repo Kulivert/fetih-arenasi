@@ -21,7 +21,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v2.82 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v2.83 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1122,6 +1122,7 @@ let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)|
 let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+UPV+' · güncellemek için dokun</small></span>';b.onclick=()=>{sfx("tikla");updRun()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
+  283:["Düzeltme|Mesaj düğmesi ve oyuncu kartı görselleri, oyun zamanlayıcılarıyla çakışan bir denetim döngüsü nedeniyle zaman zaman çalışmayı bırakıyordu; döngü çakışmaya dayanıklı hâle getirildi."],
   282:["Düzeltme|Mesaj düğmesinin çevrimiçi oyunda görünmemesine yol açan görünürlük denetimi sadeleştirildi."],
   281:["Düzeltme|Hızlı eşleşme ekranında oyuncu adlarının önündeki üç nokta işareti kaldırıldı; yalnızca onaylayan oyuncunun adının önünde onay işareti gösterilir."],
   280:["Düzeltme|Soru ekranı açıldığında mesaj düğmesi artık eski konumunda kalmaz; ekranın sol üst köşesine geçer ve soru boyunca erişilebilir kalır."],
@@ -1957,7 +1958,7 @@ function frIncoming(f,force){if(!f||f.rel!=="in"||(FRSEEN[f.id]&&!force))return;
 async function frNotifyPeer(nick){try{await frLoad(true);const f=FR.list.find(x=>x.nick.toLowerCase()===String(nick).toLowerCase()&&x.rel=="out");if(!f)return;const R=API.room||(API.room=await claude.use("room"));const c=await R.join("fa-u-"+f.id);await c.emit("m",{t:"frq",ts:Date.now()});window.setTimeout(()=>{try{c.leave()}catch(e){}},1500)}catch(e){}}
 async function frAccNotify(id){try{const R=API.room||(API.room=await claude.use("room"));const c=await R.join("fa-u-"+id);await c.emit("m",{t:"fra",ts:Date.now()});window.setTimeout(()=>{try{c.leave()}catch(e){}},1500)}catch(e){}}
 async function frPollIn(){try{if(!SBX()||!INV)return;if(OL.on||menu().style.display=="none")return;const l=await frLoad();Object.keys(FRSEEN).forEach(k=>{if(!l.some(f=>f.id===k&&f.rel=="in"))delete FRSEEN[k]});l.filter(f=>f.rel=="in").forEach(f=>frIncoming(f))}catch(e){}}
-window.setInterval(frPollIn,9000);window.setTimeout(frPollIn,4000);
+{const LOOP=(f,ms)=>{let l=0;const w=()=>{try{const n=Date.now();if(n-l>=ms){l=n;f()}}catch(e){}window.requestAnimationFrame(w)};window.requestAnimationFrame(w)};LOOP(frPollIn,9000)}window.setTimeout(frPollIn,4000);
 // davet dinleyici
 function invStop(){const i=INV;INV=null;if(i){try{i.rm.leave()}catch(e){}}}
 async function invStart(){if(INV||!SBX())return;try{const s=await SBX().session();if(!s)return;const R=await claude.use("room");if(!R)return;const rm=await R.join("fa-u-"+s.user.id);INV={rm,id:s.user.id};rm.on("m",invMsg)}catch(e){INV=null}}
@@ -1980,7 +1981,7 @@ function frMarks(){const bar=$("bar");if(!bar||!OL.on||!SBX())return;frLoad();
   x=document.createElement("button");x.className="frb";x.dataset.n=n;x.innerHTML="<b>+</b>";x.setAttribute("aria-label","Arkadaş ekle");x.title="Arkadaş ekle";
   x.onclick=async e=>{e.stopPropagation();sfx("tikla");x.disabled=true;try{const r=await SBX().friendAdd(n);FR.t=0;await frLoad(true);NTF({ic:"ok",t:r=="accepted"?n+" ile arkadaş oldunuz":"Arkadaşlık isteği gönderildi",s:r=="accepted"?"":n+" kabul edince listene eklenecek",snd:"ok"});if(r!="accepted")frNotifyPeer(n);x.className="frb ok";x.innerHTML="<b>✓</b>";window.setTimeout(()=>{try{x.remove()}catch(e){}},1300)}catch(er){toast(String(er&&er.message||er));x.disabled=false}};
   c.appendChild(x)})}
-window.setInterval(frMarks,1800);
+{const LOOP=(f,ms)=>{let l=0;const w=()=>{try{const n=Date.now();if(n-l>=ms){l=n;f()}}catch(e){}window.requestAnimationFrame(w)};window.requestAnimationFrame(w)};LOOP(frMarks,1800)}
 window.setInterval(async()=>{const sb=SBX();if(!sb)return;try{const s=await sb.session();if(INV&&(!s||s.user.id!==INV.id))invStop();if(!INV&&s)invStart()}catch(e){}},8000);window.setTimeout(invStart,2500);
 let DMS=0;
  async function devMsgs(){const sb=SBX();if(DMS||!sb||!sb.msgMine)return;let a=[];try{a=await sb.msgMine()}catch(e){}if(!a.length||DMS||$("menu").style.display=="none")return;DMS=1;const e=document.createElement("div");e.className="cfm";e.innerHTML=`<div class="cfb"><b>✉ Geliştiriciden bir mesaj var</b><div style="max-height:46vh;overflow:auto;margin:10px 0;text-align:left">${a.map(m=>`<p style="margin:8px 0;padding:10px 12px;border-radius:12px;background:#ffffff1a;font-size:14px;line-height:1.4">${esc(m.msg)}</p>`).join("")}</div><div class="tbn"><button class="sk">Tamam</button></div></div>`;document.body.appendChild(e);sfx("badge");e.querySelector(".sk").onclick=()=>{sfx("tikla");e.remove();sb.msgDone(a.map(m=>m.id)).catch(()=>{}).then(()=>{DMS=0})}}
@@ -2415,7 +2416,7 @@ function barAv(){try{const bar=$("bar");if(!bar)return;[...bar.children].forEach
   const key=(uid||"")+"|"+(lk?[lk.a,lk.f,lk.p?lk.p.length:0].join(","):"")+"|"+NM[k];
   if(i.dataset.av===key&&i.querySelector(".pfa"))return;
   i.dataset.av=key;i.classList.add("avi");i.innerHTML=avH(lk,30,NM[k]);i.onclick=uid?e=>{e.stopPropagation();sfx("tikla");miniProf(uid,NM[k])}:(k==0?async e=>{e.stopPropagation();sfx("tikla");let u=seatUid(0);if(!u){try{const ss=await SBX().session();u=ss&&ss.user.id}catch(x){}}if(u)miniProf(u,NM[0])}:null)})}catch(x){}}
-window.setInterval(barAv,1000);
+{const LOOP=(f,ms)=>{let l=0;const w=()=>{try{const n=Date.now();if(n-l>=ms){l=n;f()}}catch(e){}window.requestAnimationFrame(w)};window.requestAnimationFrame(w)};LOOP(barAv,1000)}
 (()=>{
 const PH=["Merhaba","İyi oyunlar","Güzel hamle","Hadi bakalım","Tebrikler","Şanslıydın","Bu sefer bende","Teşekkürler"];
 const FS=(b,f)=>`<circle cx="32" cy="32" r="29" fill="${b}" stroke="#7a4a00" stroke-width="2.2"/><ellipse cx="25" cy="16" rx="13" ry="6.5" fill="#fff" opacity=".28" transform="rotate(-18 25 16)"/>${f}`;
@@ -2473,7 +2474,7 @@ const vis=()=>{let vok=false;try{
  if(vok){if(qv){b.style.left="8px";b.style.top="6px"}else{const r=sc0.getBoundingClientRect();if(r.width<40||r.height<20||r.bottom<0||r.top>innerHeight)vok=false;else{b.style.left=Math.max(4,r.right-42)+"px";b.style.top=(r.top+r.height/2-17)+"px"}}}
 }catch(e){vok=false}
  b.classList.toggle("on",vok);if(!vok)close()};
-vis();setInterval(vis,250);
+const LOOP=(f,ms)=>{let l=0;const w=()=>{try{const n=Date.now();if(n-l>=ms){l=n;f()}}catch(e){}window.requestAnimationFrame(w)};window.requestAnimationFrame(w)};vis();LOOP(vis,250);
 })();
 (()=>{const q=document.getElementById("q");if(!q)return;let bz=0;const fix=()=>{if(bz)return;bz=1;try{q.querySelectorAll(".qa button").forEach(b=>{const ws=[...b.children].filter(c=>c.matches&&c.matches("small.who"));if(!ws.length)return;let g=b.querySelector(":scope>.wg");if(!g){g=document.createElement("span");g.className="wg";b.appendChild(g)}ws.forEach(w=>g.appendChild(w));b.style.paddingRight=(g.offsetWidth+18)+"px"})}catch(e){}bz=0};new MutationObserver(fix).observe(q,{childList:true,subtree:true})})();
 function migrate(){
