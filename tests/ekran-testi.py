@@ -54,7 +54,7 @@ with sync_playwright() as p:
         for sc,fn in SCENES:
             pg=b.new_page(viewport={"width":w,"height":h},device_scale_factor=1,has_touch=True,is_mobile=w<800);errs=[]
             pg.on("pageerror",lambda e:errs.append(str(e)[:200]))
-            pg.add_init_script("localStorage.setItem('fa_rn','9999');localStorage.setItem('fa_tut','1');localStorage.setItem('fa_shopnews','1');localStorage.setItem('fa_gqs','1');localStorage.setItem('fa_jl',JSON.stringify({mc:[8,0,1],num:[4,5],map:[7]}))")
+            pg.add_init_script("localStorage.setItem('fa_rn','9999');localStorage.setItem('fa_tut','1');localStorage.setItem('fa_shopnews2','1');localStorage.setItem('fa_gqs','1');localStorage.setItem('fa_jl',JSON.stringify({mc:[8,0,1],num:[4,5],map:[7]}))")
             try:
                 pg.goto("file://"+ROOT+"/index.html");pg.wait_for_timeout(1200)
                 pg.evaluate("()=>{document.querySelectorAll('.ovl,.coach,#tut,.updo').forEach(e=>e.remove())}")
