@@ -22,12 +22,17 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.WebChromeClient;
 import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.PermissionRequest;
+import android.content.pm.PackageManager;
 
 public class MainActivity extends Activity {
   static final String URL = "https://kulivert.github.io/fetih-arenasi/";
   static final String HOST = "kulivert.github.io";
-  static final int NL = 3;
+  static final int NL = 4;
   WebView web;
+  ValueCallback<Uri[]> fileCb;
+  PermissionRequest camReq;
   long dlId = -1;
 
   class Bridge {
@@ -89,7 +94,28 @@ public class MainActivity extends Activity {
     web.addJavascriptInterface(new Bridge(), "FetihNative");
     IntentFilter dlf = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
     if (Build.VERSION.SDK_INT >= 33) registerReceiver(dlRcv, dlf, Context.RECEIVER_EXPORTED); else registerReceiver(dlRcv, dlf);
-    web.setWebChromeClient(new WebChromeClient());
+    web.setWebChromeClient(new WebChromeClient() {
+      @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+        if (fileCb != null) { try { fileCb.onReceiveValue(null); } catch (Exception e) {} }
+        fileCb = cb;
+        try { startActivityForResult(p.createIntent(), 4411); }
+        catch (Exception e) { fileCb = null; return false; }
+        return true;
+      }
+      @Override public void onPermissionRequest(final PermissionRequest r) {
+        runOnUiThread(new Runnable() { public void run() {
+          boolean cam = false;
+          for (String x : r.getResources()) if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(x)) cam = true;
+          if (!cam) { r.deny(); return; }
+          if (Build.VERSION.SDK_INT < 23 || checkSelfPermission(android.Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+            r.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE});
+          } else {
+            camReq = r;
+            requestPermissions(new String[]{android.Manifest.permission.CAMERA}, 4412);
+          }
+        } });
+      }
+    });
     web.setWebViewClient(new WebViewClient() {
       @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
         Uri u = r.getUrl();
@@ -116,6 +142,22 @@ public class MainActivity extends Activity {
         | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
         | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
     }
+  }
+
+  @Override protected void onActivityResult(int rq, int rs, Intent d) {
+    if (rq == 4411) {
+      if (fileCb != null) { fileCb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(rs, d)); fileCb = null; }
+      return;
+    }
+    super.onActivityResult(rq, rs, d);
+  }
+  @Override public void onRequestPermissionsResult(int rq, String[] ps, int[] gr) {
+    if (rq == 4412 && camReq != null) {
+      if (gr.length > 0 && gr[0] == PackageManager.PERMISSION_GRANTED) camReq.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE}); else camReq.deny();
+      camReq = null;
+      return;
+    }
+    super.onRequestPermissionsResult(rq, ps, gr);
   }
 
   @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) immersive(); }
