@@ -21,7 +21,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v2.97 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v2.98 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -338,6 +338,23 @@ body.lite::after{display:none}
 .ovl.dcu{z-index:30;background:radial-gradient(ellipse at center,#000c,#0007 70%);animation:aof 2.2s ease both}
 .dcb{text-align:center;color:#fff;animation:enp .7s cubic-bezier(.2,1.6,.4,1) both}
 .dcb b{display:block;font-size:clamp(24px,calc(8*var(--vh)),44px);font-weight:900;letter-spacing:4px;background:linear-gradient(180deg,#fff,#9fd8ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 10px #000a)}
+.dqs{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,3vh,18px);color:#fff;max-width:96vw}
+.dqt{display:flex;align-items:center;gap:14px;animation:dqT .6s cubic-bezier(.2,.9,.3,1) both}.dqt i{display:block;width:clamp(30px,10vw,90px);height:2px;background:linear-gradient(90deg,transparent,#9fd8ff)}.dqt i:last-child{transform:scaleX(-1)}
+.dqt b{font-size:clamp(20px,calc(7*var(--vh)),38px);font-weight:900;letter-spacing:5px;background:linear-gradient(180deg,#fff,#9fd8ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 10px #000a);white-space:nowrap}
+.dqr{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,22px)}
+.dqp{display:flex;align-items:center;gap:10px;min-width:0;max-width:30vw;padding:clamp(7px,2vh,12px) clamp(12px,2.5vw,20px) clamp(7px,2vh,12px) clamp(7px,2vh,12px);border-radius:16px;background:linear-gradient(180deg,#16304cf2,#0a1a2cf2);border:1px solid #ffffff26;box-shadow:0 12px 30px #000b,0 0 28px color-mix(in srgb,var(--c) 50%,transparent);position:relative;overflow:hidden;animation-duration:.7s;animation-timing-function:cubic-bezier(.18,1.2,.35,1);animation-fill-mode:both;animation-delay:var(--d)}
+.dqp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}.dqp.l{animation-name:dqL}.dqp.r{animation-name:dqR}
+.dqa{flex:none;width:clamp(30px,9vh,44px);height:clamp(30px,9vh,44px);border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:clamp(15px,4.5vh,22px);background:var(--c);color:#fff;text-shadow:0 1px 3px #0007;box-shadow:inset 0 -3px 6px #0004,0 0 0 2px #ffffff40}
+.dqp b{font-size:clamp(13px,4vh,20px);font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dqv{position:relative;flex:none;width:clamp(40px,13vh,64px);height:clamp(40px,13vh,64px);display:grid;place-items:center}.dqv s{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 8px #000a);animation:dqS .55s cubic-bezier(.2,1.5,.4,1) .45s both}
+.dqv u{position:absolute;inset:-6px;border-radius:50%;border:2px solid #ffd54a;opacity:0;animation:dqW .8s ease-out .62s both}
+.dqs p{margin:0;display:flex;align-items:center;gap:8px;font-size:clamp(11px,3vh,14px);font-weight:700;color:#cfe0f0;letter-spacing:.5px;animation:dqT .6s ease .5s both}
+.dqz{width:12px;height:12px;border-radius:50%;border:2px solid #ffd54a;box-shadow:inset 0 0 0 2.5px #0a1a2c,inset 0 0 0 5px #ffd54a}
+@keyframes dqL{from{opacity:0;transform:translateX(-70px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes dqR{from{opacity:0;transform:translateX(70px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes dqS{from{opacity:0;transform:scale(2.4) rotate(-40deg)}to{opacity:1;transform:none}}
+@keyframes dqW{0%{opacity:.95;transform:scale(.6)}100%{opacity:0;transform:scale(2.3)}}
+@keyframes dqT{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
 .dcb p{margin:10px 0 0;font-size:clamp(12px,calc(3.2*var(--vh)),15px);font-weight:700;color:#cfe0f0}
 #q .jkb button{height:40px;min-width:54px;padding:2px 9px;border-radius:11px}
 #q .jkb button i{font-size:16px}#q .jkb button small{font-size:9.5px}
@@ -843,7 +860,8 @@ function expRound(){
   if(ok.length==1){const w=ok[0];note("🗺","BÖLGE KAZANDI","\u0001"+w+"\u0001 tek başına bildi, 3 bölge seçecek",cv(COL[w]),2200);return gt(()=>{exqSet({[w]:3});expPicks(w,3,nxt)},2300)}
   duelCue(ok);
   gt(()=>numStage(ok,rows=>{const seq=rows.filter(x=>x[3]>0);{const o={};seq.forEach(x=>o[x[0]]=x[3]);exqSet(o)}const run=i=>{if(i>=seq.length)return nxt();expPicks(seq[i][0],seq[i][3],()=>run(i+1))};run(0)}),2300)})}
-function duelCue(T){const e=document.createElement("div");e.className="ovl dcu";e.innerHTML=`<div class="dcb"><b>TAHMİN DÜELLOSU</b><div class="gdp">${T.map(p=>`<span style="--c:${cv(COL[p])}">${xe(NM[p])}</span>`).join("<i>VS</i>")}</div><p>Sayı sorusu · en yakın tahmin kazanır</p></div>`;document.body.appendChild(e);sfx("kilic");gt(()=>e.remove(),2200)}
+function duelCue(T){const e=document.createElement("div");e.className="ovl dcu";const sw='<svg viewBox="0 0 64 64" width="100%" height="100%" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#e8f1ff" stroke-width="3.2"><path d="M14 50L46 14"/><path d="M50 50L18 14"/></g><g stroke="#ffd54a" stroke-width="4.5"><path d="M10 46l8 8M54 46l-8 8"/><path d="M42 10l8 8M22 10l-8 8" stroke-width="3"/></g><g stroke="#8fb6e8" stroke-width="2.6"><path d="M13 55l-5 5M51 55l5 5"/></g></svg>';
+e.innerHTML=`<div class="dqs"><div class="dqt"><i></i><b>TAHMİN DÜELLOSU</b><i></i></div><div class="dqr">${T.map((p,k)=>`${k?`<div class="dqv"><u></u><s>${sw}</s></div>`:""}<div class="dqp ${k%2?"r":"l"}" style="--c:${cv(COL[p])};--d:${(k*.12).toFixed(2)}s"><span class="dqa">${xe(String(NM[p]).trim().charAt(0).toLocaleUpperCase("tr")||"?")}</span><b>${xe(NM[p])}</b></div>`).join("")}</div><p><span class="dqz"></span>Sayı sorusu · en yakın tahmin kazanır</p></div>`;document.body.appendChild(e);sfx("sira");gt(()=>sfx("kilic"),620);gt(()=>e.remove(),2200)}
 function goldAnim(T){const e=document.createElement("div");e.className="ovl gold";e.innerHTML=`<div class="gdb"><div class="fxr"></div><div class="gdi">🏆</div><b>ALTIN SORU</b><small>Puanlar eşit</small><div class="gdp">${T.map(p=>`<span style="--c:${cv(COL[p])}">${xe(NM[p])}</span>`).join("<i>VS</i>")}</div></div>`;document.body.appendChild(e);sfx("sira");gt(()=>sfx("kilic"),600);gt(()=>e.remove(),3000)}
 function goldQ(T,done){busy=true;clr();turn=-1;glow();OL.on&&!OL.g&&OLH.snap();goldAnim(T);
  const win=w=>{note("🏆","ALTIN SORU","\u0001"+w+"\u0001 kazandı · +100",cv(COL[w]),2200);gt(()=>done(w),2400)};
@@ -1126,6 +1144,7 @@ let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)|
 let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+UPV+' · güncellemek için dokun</small></span>';b.onclick=()=>{sfx("tikla");updRun()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
+  298:["İyileştirme|Tahmin düellosuna geçiş animasyonu yenilendi: oyuncu kartları iki yandan girer, ortada çapraz kılıç işareti darbe efektiyle belirir."],
   297:["Düzeltme|Tahmin sorusu tuş takımından 19 tuşu kaldırıldı; 0 tuşu alt sırayı tamamen kaplar."],
   296:["Yeni|Tahmin sorusu sonuç ekranında, cevap farkı ve görünen süresi aynı olan oyuncuların süreleri yüzde bir saniye hassasiyetle gösterilir. Diğer durumlarda süre eskisi gibi tek ondalıkla gösterilir."],
   295:["Düzeltme|Tahmin sorusu tuş takımında 00 ve 000 tuşları kaldırıldı; soru havuzundaki cevapların büyük çoğunluğu 100 altı sayılar ve yıllardır. 0 tuşu genişletildi. Dört haneli sayılar (yıllar) ayraçsız gösterilir."],
