@@ -21,7 +21,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v2.91 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v2.92 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -738,7 +738,7 @@ function step(first){draw();turn=ord[oi];glow();OL.on&&!OL.g&&OLH.snap();sfx("si
  if(turn==0){busy=false;hl(t);selTimer();}else if(isRem(turn)){busy=true;OLH.sel(turn,t,"atk")}
  else{busy=true;specBot(t,turn,"atk");gt(()=>{const p=turn,k=rnd(t).sort((a,b)=>(RG[a].o<0?0:1)-(RG[b].o<0?0:1))[0],def=RG[k].o;
    if(BJ&&JK[p]){const own=RG.map((r,j)=>j).filter(j=>RG[j].o===p&&!RG[j].cap&&TRP[j]==null);if(JK[p][10]&&own.length&&Math.random()<.3)trapSet(p,own[Math.random()*own.length|0]);
-    if(!RG[k].cap){if(JK[p][11]&&Math.random()<.45){const o=t.filter(j=>j!==k&&!RG[j].cap&&RG[j].o===RG[k].o);if(o.length)DBL2[p]=o[0]}if(JK[p][12]&&own.length&&Math.random()<.3)KUMA[p]=1}
+    if(!RG[k].cap){if(JK[p][11]&&Math.random()<.45){const o=t.filter(j=>j!==k&&!RG[j].cap&&RG[j].o===RG[k].o);if(o.length)DBL2[p]=o[0]}if(JK[p][12]&&own.length&&!(RG[k].v>=1000)&&Math.random()<.3)KUMA[p]=1}
     return act(p,k)}
    battle(k,turn,def,fin(k))},900)}}
 const fin=k=>(w,dOk)=>{const X=DBX&&DBX.p==turn?DBX:null,KU=KUM&&KUM.p==turn&&KUM.k==k?KUM:null,def=RG[k].o,at=turn;DBX=null;KUM=null;fin0(k)(w,dOk);
@@ -980,7 +980,7 @@ function mjPick(k){
   if(DSEL==null||DSEL===k){DSEL=DSEL===k?null:k;if(DSEL!=null){const o=RG[k].o,n=(OL.g?OLH.cursel():targets(0)).filter(j=>j!==k&&RG[j].o===o&&!RG[j].cap);if(!n.length){DSEL=null;msg(o<0?"Yanında seçilebilecek ikinci boş bölge yok":"Bu oyuncunun saldırabileceğin ikinci bir bölgesi yok");return true}msg(o<0?"İkinci boş bölgeyi seç":"Aynı oyuncunun ikinci bölgesini seç");selTimer(15000,null,null,1)}sfx("isaret");mjRe();return true}if(RG[k].o!==RG[DSEL].o){msg("İkinci bölge aynı oyuncuya ait olmalı");return true}
   const k1=DSEL;DSEL=null;JMODE=null;if(KARM){KARM=0;mjKum()}
   if(OL.g){GMJ[11]=0;OLH.mjSend(11,1,k);OLH.pick(k1)}else{DBL2[0]=k;act(0,k1)}return true}
- if(KARM&&L.includes(k)){if(RG[k].cap){msg("Kumar başkentlere oynanamaz");return true}KARM=0;mjKum()}
+ if(KARM&&L.includes(k)){if(RG[k].cap||RG[k].v>=1000){msg("Kumar başkent ve 1000 puanlık bölgelere oynanamaz");return true}KARM=0;mjKum()}
  return false}
 function shlSet(p,k){if(ph!="war"||turn!==p||!JK[p]||!JK[p][16]||!RG[k]||RG[k].o!==p||RG[k].sh)return false;JK[p][16]=0;RG[k].sh=1;jkAnn(p,16);draw();return true}
 function trapSet(p,k){if(ph!="war"||turn!==p||!JK[p]||!JK[p][10]||!RG[k]||RG[k].o!==p||RG[k].cap||TRP[k]!=null)return false;JK[p][10]=0;TRP[k]=p;jkAnn(p,10);if(p==0)drawTrp();return true}
@@ -1030,7 +1030,7 @@ function act(p,k){
   else if(EXPP&&EXPP.p==p){if(!neut().includes(k)||!exp(p).includes(k))return;busy=true;stopSel();sfx("bayrak");atkMark(p,k,()=>{take(k);expNext()},"🚩")}
   else{if(!(neut().length>capless().length&&exp(p).includes(k)))return;busy=true;stopSel();sfx("bayrak");atkMark(p,k,()=>{pickQ(p,q=>askQ(p,QT(k,q),q,ok=>{if(ok)take(k);else note("✖","BÖLGE ALINAMADI","Yanlış cevap","#e5484d");gt(adv,900)}))},"🚩")}
   return}
- if(!targets(p).includes(k))return;if(BRG[p]){const adj=targets0(p).includes(k);BRG[p]=0;if(!adj&&JK[p]&&JK[p][17]){JK[p][17]=0;jkNote(p,17)}if(p==0)JMODE=null}{const k2=DBL2[p],ku=KUMA[p];DBL2[p]=null;KUMA[p]=0;DBX=null;KUM=null;if(k2!=null&&JK[p][11]&&k2!==k&&targets(p).includes(k2)&&!RG[k].cap&&!RG[k2].cap&&RG[k2].o===RG[k].o){JK[p][11]=0;jkNote(p,11);DBX={p,k2}}if(ku&&JK[p][12]&&!RG[k].cap&&RG.some(r=>r.o===p&&!r.cap)){JK[p][12]=0;jkNote(p,12);KUM={p,k}}}busy=true;stopSel();battle(k,p,RG[k].o,fin(k))}
+ if(!targets(p).includes(k))return;if(BRG[p]){const adj=targets0(p).includes(k);BRG[p]=0;if(!adj&&JK[p]&&JK[p][17]){JK[p][17]=0;jkNote(p,17)}if(p==0)JMODE=null}{const k2=DBL2[p],ku=KUMA[p];DBL2[p]=null;KUMA[p]=0;DBX=null;KUM=null;if(k2!=null&&JK[p][11]&&k2!==k&&targets(p).includes(k2)&&!RG[k].cap&&!RG[k2].cap&&RG[k2].o===RG[k].o){JK[p][11]=0;jkNote(p,11);DBX={p,k2}}if(ku&&JK[p][12]&&!RG[k].cap&&!(RG[k].v>=1000)&&RG.some(r=>r.o===p&&!r.cap)){JK[p][12]=0;jkNote(p,12);KUM={p,k}}}busy=true;stopSel();battle(k,p,RG[k].o,fin(k))}
 const AL={ok:"dogru",no:"yanlis",take:"bolge_alindi",elim:"elenme",win:"zafer",lose:"yenilgi"},GN={tik_tak:.5,soru_ac:.7,sira:.6,tus:.6,isaret:.6,tikla:.7,zafer:.9,yenilgi:.9},SB={};let TS=null;
 function ac(){return AC=AC||new(window.AudioContext||window.webkitAudioContext)()}
 function loadSnd(){const j=JSON.parse($("snd").textContent);Object.keys(j).forEach(k=>{const u=atob(j[k]),a=new Uint8Array(u.length);for(let i=0;i<u.length;i++)a[i]=u.charCodeAt(i);const dec=n=>ac().decodeAudioData(a.slice(0).buffer,b=>{SB[k]=b},()=>{if(n<2)window.setTimeout(()=>dec(n+1),500)});dec(0)})}
@@ -1122,6 +1122,7 @@ let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)|
 let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+UPV+' · güncellemek için dokun</small></span>';b.onclick=()=>{sfx("tikla");updRun()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
+  292:["Düzeltme|Kumar jokeri artık başkent ve 1000 puanlık bölgelerde kullanılamaz.","Düzeltme|Joker seçim ekranında hızlı mesaj düğmesi tüm oyuncularda gizlenir."],
   291:["Düzeltme|Hızlı mesaj panelinde konuşma paketi sekmesi seçildiğinde sekme listesi başa dönüyordu; kaydırma konumu artık korunur ve seçili sekme görünür alanda tutulur.","Düzeltme|Soru cümlelerine soru işareti eklendi."],
   290:["Düzeltme|Hızlı mesaj paneli ekranın sağ tarafındaki oyuncu kartlarında açıldığında kısmen ekran dışında kalıyordu; panel artık ekrana sığacak şekilde konumlanır.","Yeni|Mağazaya 6 konuşma paketi (her biri 6 hazır mesaj) ve 2 emoji paketi (her biri 5 özel tepki) eklendi. Satın alınan paketler hızlı mesaj panelinde kullanılabilir."],
   289:["Düzeltme|Engellenen hesap ekranında mesaj gönderilemediğinde hata nedeni gösterilir."],
@@ -2525,7 +2526,7 @@ const vis=()=>{let vok=false;try{
  vok=mh&&!!sc0&&!(tut&&!ol);
  if(!b.isConnected)document.body.appendChild(b);
  const qq=$("q"),qv=!!qq&&getComputedStyle(qq).display!=="none";
- if(qv)vok=false;if(vok){if(qv){}else{const r=sc0.getBoundingClientRect();if(r.width<40||r.height<20||r.bottom<0||r.top>innerHeight)vok=false;else{b.style.left=Math.max(4,r.right-42)+"px";b.style.top=(r.top+r.height/2-17)+"px"}}}
+ if(qv||document.querySelector(".jsel"))vok=false;if(vok){if(qv){}else{const r=sc0.getBoundingClientRect();if(r.width<40||r.height<20||r.bottom<0||r.top>innerHeight)vok=false;else{b.style.left=Math.max(4,r.right-42)+"px";b.style.top=(r.top+r.height/2-17)+"px"}}}
 }catch(e){vok=false}
  b.classList.toggle("on",vok);if(!vok)close()};
 const LOOP=(f,ms)=>{let l=0;const w=()=>{try{const n=Date.now();if(n-l>=ms){l=n;f()}}catch(e){}window.requestAnimationFrame(w)};window.requestAnimationFrame(w)};vis();LOOP(vis,250);
