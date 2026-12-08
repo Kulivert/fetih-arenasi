@@ -21,7 +21,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v3.01 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v3.02 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1144,6 +1144,7 @@ let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)|
 let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+UPV+' · güncellemek için dokun</small></span>';b.onclick=()=>{sfx("tikla");updRun()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
+  302:["Düzeltme|Emoji paketlerindeki yüz çizimleri yenilendi; konuşma paketlerindeki mesajlar oyunun içeriğine uygun olacak şekilde güncellendi."],
   301:["Yeni|Soru havuzuna 500 yeni soru eklendi. Cevabı soru metninde yer alan sorular havuzdan çıkarıldı veya düzeltildi."],
   300:["Düzeltme|Tahmin düellosu animasyonundaki kılıç çizimi düzeltildi; kılıç uçlarındaki sarı işaret kaldırıldı, sarı siperlik yalnızca sap tarafında gösterilir."],
   299:["İyileştirme|Tahmin düellosu geçiş animasyonundaki alt açıklama metni kaldırıldı."],
@@ -2243,12 +2244,12 @@ const SHOP=[
  ["mu_canlar","mu","Zafer Çanları","Çan sesleriyle zafer",250]
 ];
 window.CHPK={sp:[
- {id:"sp1",n:"Nazik Oyuncu",pr:150,t:["Rica ederim","Çok teşekkürler","Keyifli bir oyundu","Tebrik ederim","İyi şanslar","Sağ ol dostum"]},
- {id:"sp2",n:"Rekabet",pr:200,t:["Seni yenerim","Zor rakipsin","Bu bölge benim","Hadi göster kendini","Kaleni savun","Meydan okuyorum"]},
- {id:"sp3",n:"Komik Cümleler",pr:200,t:["Bilemedim ama yazdım","Şansım yaver gitti","Ben de şaşırdım","Ağlama bak","Telefon elimden kaydı","Bu soru zehir"]},
- {id:"sp4",n:"Stratejist",pr:250,t:["Plan yapıyorum","Sabırla bekle","Önce kaleni gör","Tuzağa düştün","Hamle sırası bende","Stratejim hazır"]},
- {id:"sp5",n:"Efsane Sözler",pr:250,t:["Sonunda kazanan ben","Bu bir destandı","Tarih yazıyoruz","Zafer yakın","Fethe devam","Kral burada"]},
- {id:"sp6",n:"Dostluk",pr:150,t:["Gel bir daha oynayalım","Seninle oynamak güzel","Rövanş alalım mı?","Bugün şanslı günüm","Kolay gelsin","Arkadaşlık kazandı"]}],
+ {id:"sp1",n:"Nazik Oyuncu",pr:150,t:["Güzel oyundu","Tebrikler, hak ettin","İyi şanslar","Sağ ol","Keyifli maçtı","Rica ederim"]},
+ {id:"sp2",n:"Rekabet",pr:200,t:["Bu bölge benim","Başkentini alıyorum","Sınırlarını koru","Meydan okuyorum","Arenaya hoş geldin","Sıra sende"]},
+ {id:"sp3",n:"Komik Cümleler",pr:200,t:["Bilemedim ama yazdım","Süre yetmedi","Bu soru zordu","Şansım yaver gitti","Joker zamanı","Kumara bastım"]},
+ {id:"sp4",n:"Stratejist",pr:250,t:["Plan yapıyorum","Önce başkenti koru","Sınır bölgeyi seçiyorum","Hamle sırası bende","Jokeri saklıyorum","Strateji hazır"]},
+ {id:"sp5",n:"Efsane Sözler",pr:250,t:["Zafer yakın","Fethe devam","Tarih yazıyoruz","Bayrak bizde","Arenanın hakimi benim","Kral burada"]},
+ {id:"sp6",n:"Dostluk",pr:150,t:["Rövanş alalım mı?","Seninle oynamak güzel","Bir el daha","Kolay gelsin","Bugün şanslı günüm","Güzel mücadeleydi"]}],
  em:[{id:"em1",n:"Havalı Yüzler",pr:300,d:"Güneş gözlüklü, kral, uykulu, göz kırpan ve dil çıkaran 5 özel tepki"},
  {id:"em2",n:"Muzip Yüzler",pr:300,d:"Yıldız gözlü, düşünen, üşüyen, korkmuş ve şeytan 5 özel tepki"}]};
 CHPK.sp.forEach(x=>SHOP.push([x.id,"sp",x.n,"6 hazır mesaj: "+x.t.join(" · "),x.pr]));CHPK.em.forEach(x=>SHOP.push([x.id,"em",x.n,x.d,x.pr]));
@@ -2481,7 +2482,7 @@ function barAv(){try{const bar=$("bar");if(!bar)return;[...bar.children].forEach
 {const LOOP=(f,ms)=>{let l=0;const w=()=>{try{const n=Date.now();if(n-l>=ms){l=n;f()}}catch(e){}window.requestAnimationFrame(w)};window.requestAnimationFrame(w)};LOOP(barAv,1000)}
 (()=>{
 const PH=["Merhaba","İyi oyunlar","Güzel hamle","Hadi bakalım","Tebrikler","Şanslıydın","Bu sefer bende","Teşekkürler"];
-const FS=(b,f)=>`<circle cx="32" cy="32" r="29" fill="${b}" stroke="#7a4a00" stroke-width="2.2"/><ellipse cx="25" cy="16" rx="13" ry="6.5" fill="#fff" opacity=".28" transform="rotate(-18 25 16)"/>${f}`;
+const FS=(b,f)=>`<circle cx="32" cy="32" r="29" fill="${b}" stroke="#7a4a00" stroke-width="2.2"/><path d="M57.1 17.5A29 29 0 0 1 17.5 57.1A24 24 0 0 0 57.1 17.5Z" fill="#000" opacity=".12"/><ellipse cx="25" cy="15" rx="13" ry="6" fill="#fff" opacity=".32" transform="rotate(-18 25 15)"/>${f}`;
 const K='stroke="#3a2000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"';
 const HR=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 6C-9 -1-8-9-2.5-9-1-9 0-8 0-6.5 0-8 1-9 2.5-9 8-9 9-1 0 6Z" fill="#e5484d" stroke="#8a1c22" stroke-width="1.2"/>`;
 const FC=[
@@ -2493,17 +2494,19 @@ FS("#ffcf3a",`<path d="M13 15q8-6 16 0M35 15q8-6 16 0" ${K}/><circle cx="22" cy=
 FS("#ff7a45",`<path d="M13 20l15 8M51 20l-15 8" stroke="#3a1000" stroke-width="4.2" stroke-linecap="round" fill="none"/><circle cx="22" cy="33" r="3.4" fill="#3a1000"/><circle cx="42" cy="33" r="3.4" fill="#3a1000"/><path d="M22 51q10-10 20 0" ${K}/>`)];
 const FSVG=(i,z)=>`<svg viewBox="0 0 64 64" width="${z}" height="${z}" aria-hidden="true">${FC[i]}</svg>`;
 const ST=(x,y,z,c)=>`<path transform="translate(${x} ${y}) scale(${z})" d="M0-9L2.6-3 9.5-2.8 4 1.6 6 8.5 0 4.6-6 8.5-4 1.6-9.5-2.8-2.6-3Z" fill="${c}" stroke="#8a4a00" stroke-width="1.3" stroke-linejoin="round"/>`;
+const EY=(x,y,p)=>`<ellipse cx="${x}" cy="${y}" rx="6" ry="7.4" fill="#fff" stroke="#3a2000" stroke-width="1.8"/><circle cx="${x+(p||0)}" cy="${y+1.2}" r="3.7" fill="#2a1500"/><circle cx="${x+(p||0)-1.2}" cy="${y-.4}" r="1.3" fill="#fff"/>`;
+const TT='<path d="M20 41h24q-2 12-12 12t-12-12z" fill="#4a1500" stroke="#3a2000" stroke-width="2.2" stroke-linejoin="round"/><path d="M22.4 42.4h19.2v4H22.4z" fill="#fff"/>';
 const FX=[[
-FS("#ffcf3a",`<rect x="9" y="22" width="21" height="13" rx="5" fill="#1a1a1a"/><rect x="34" y="22" width="21" height="13" rx="5" fill="#1a1a1a"/><path d="M30 26h4" ${K}/><path d="M13 25h8" stroke="#fff" opacity=".45" stroke-width="2" stroke-linecap="round"/><path d="M38 25h8" stroke="#fff" opacity=".45" stroke-width="2" stroke-linecap="round"/><path d="M21 45q11 9 22 0" ${K}/>`),
-FS("#ffcf3a",`<path d="M15 19l4-11 8 8 5-12 5 12 8-8 4 11z" fill="#ff9d1c" stroke="#8a4a00" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="14" r="2.8" fill="#e5484d" stroke="#8a1c22" stroke-width="1"/><circle cx="22" cy="33" r="3.2" fill="#3a2000"/><circle cx="42" cy="33" r="3.2" fill="#3a2000"/><path d="M20 43q12 11 24 0" ${K}/>`),
-FS("#ffcf3a",`<path d="M14 32q6 5 12 0M38 32q6 5 12 0" ${K}/><ellipse cx="32" cy="46" rx="4.5" ry="3.4" fill="#4a1500"/><path d="M45 9h9l-9 10h9" stroke="#2a74c0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
-FS("#ffcf3a",`<circle cx="22" cy="29" r="3.4" fill="#3a2000"/><path d="M37 29q5-6 10 0" ${K}/><ellipse cx="14" cy="39" rx="4.5" ry="3" fill="#ff8a8a" opacity=".55"/><ellipse cx="50" cy="39" rx="4.5" ry="3" fill="#ff8a8a" opacity=".55"/><path d="M17 40q15 16 30 0" ${K}/>`),
-FS("#ffcf3a",`<path d="M13 25l10 4-10 4M51 25l-10 4 10 4" ${K}/><path d="M17 41h30" ${K}/><path d="M26 41v9q6 7 12 0v-9z" fill="#ff6f8a" stroke="#8a1c3a" stroke-width="2" stroke-linejoin="round"/><path d="M32 42v7" stroke="#8a1c3a" stroke-width="1.6" stroke-linecap="round"/>`)],[
-FS("#ffcf3a",`${ST(21,28,1.12,"#ffb300")}${ST(43,28,1.12,"#ffb300")}<path d="M19 41q13 15 26 0z" fill="#4a1500" stroke="#3a2000" stroke-width="2.4" stroke-linejoin="round"/>`),
-FS("#ffcf3a",`<path d="M13 22q7-7 14-2M37 25h13" ${K}/><circle cx="21" cy="32" r="3.4" fill="#3a2000"/><circle cx="43" cy="32" r="3.4" fill="#3a2000"/><path d="M21 47q5-5 11 0t11 0" ${K}/><path d="M48 6q5-3 8 1t-4 8M52 21h.1" stroke="#2a74c0" stroke-width="3" fill="none" stroke-linecap="round"/>`),
-FS("#8fd3ff",`<path d="M14 30q6 4 12 0M38 30q6 4 12 0" ${K}/><ellipse cx="15" cy="40" rx="5" ry="3.2" fill="#4aa8f0" opacity=".6"/><ellipse cx="49" cy="40" rx="5" ry="3.2" fill="#4aa8f0" opacity=".6"/><path d="M18 47l4-4 4 4 4-4 4 4 4-4 4 4 2-2" ${K}/><path d="M50 9v10M45 14h10M46.5 10.5l7 7M53.5 10.5l-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`),
-FS("#ffcf3a",`<path d="M13 15l12 3M51 15l-12 3" ${K}/><circle cx="22" cy="29" r="7.5" fill="#fff" stroke="#3a2000" stroke-width="2"/><circle cx="42" cy="29" r="7.5" fill="#fff" stroke="#3a2000" stroke-width="2"/><circle cx="22" cy="29" r="2.2" fill="#3a2000"/><circle cx="42" cy="29" r="2.2" fill="#3a2000"/><path d="M25 46q7-6 14 0q-2 9-7 9t-7-9z" fill="#4a1500" stroke="#3a2000" stroke-width="2.2" stroke-linejoin="round"/><path d="M53 22c-4 6-4 10 0 12 4-2 4-6 0-12z" fill="#5ab4ff" stroke="#2a74c0" stroke-width="1.4"/>`),
-FS("#c05ad8",`<path d="M13 15L8 2l15 6zM51 15l5-13-15 6z" fill="#e5484d" stroke="#6a1018" stroke-width="2" stroke-linejoin="round"/><path d="M13 21l14 6M51 21l-14 6" ${K}/><circle cx="22" cy="33" r="3.2" fill="#2a0030"/><circle cx="42" cy="33" r="3.2" fill="#2a0030"/><path d="M16 42q16 16 32 0z" fill="#3a0a40" stroke="#2a0030" stroke-width="2.4" stroke-linejoin="round"/><path d="M23 43l3 6 3-6M35 43l3 6 3-6" fill="#fff"/>`)]];
+FS("#ffcf3a",`<path d="M7 29q2-4 6-4M57 29q-2-4-6-4" ${K}/><path d="M11 24h19q1 0 1.4 1.2L29 35q-1.4 4-5.4 4h-5q-4 0-5.4-4zM53 24H34q-1 0-1.4 1.2L35 35q1.4 4 5.4 4h5q4 0 5.4-4z" fill="#14181f" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/><path d="M30 27q2-2 4 0" ${K}/><path d="M14 27l6 0M38 27l6 0" stroke="#fff" opacity=".4" stroke-width="2" stroke-linecap="round"/><path d="M19 44q13 11 26 0" ${K}/>`),
+FS("#ffcf3a",`<path d="M13 20l4-13 8 8 7-11 7 11 8-8 4 13z" fill="#ffb21c" stroke="#8a4a00" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 20h38" stroke="#8a4a00" stroke-width="2"/><circle cx="32" cy="14" r="2.6" fill="#e5484d" stroke="#8a1c22" stroke-width="1"/><circle cx="20" cy="15" r="1.8" fill="#4aa8f0"/><circle cx="44" cy="15" r="1.8" fill="#4aa8f0"/>${EY(22,33)}${EY(42,33)}<path d="M21 47q11 8 22 0" ${K}/>`),
+FS("#ffcf3a",`<path d="M14 32q6 5 12 0M38 32q6 5 12 0" ${K}/><ellipse cx="32" cy="46" rx="4.6" ry="3.8" fill="#4a1500" stroke="#3a2000" stroke-width="1.6"/><path d="M44 8h9l-9 10h9M54 20h6l-6 7h6" stroke="#2a74c0" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
+FS("#ffcf3a",`${EY(22,29)}<path d="M36 30q6-7 12 0" ${K}/><ellipse cx="14" cy="40" rx="4.5" ry="3" fill="#ff7a7a" opacity=".5"/><ellipse cx="50" cy="40" rx="4.5" ry="3" fill="#ff7a7a" opacity=".5"/>${TT}`),
+FS("#ffcf3a",`<path d="M13 24l11 5-11 5M51 24l-11 5 11 5" ${K}/><path d="M16 41h32" ${K}/><path d="M25 41v10q7 8 14 0V41z" fill="#ff6f8a" stroke="#8a1c3a" stroke-width="2" stroke-linejoin="round"/><path d="M32 42v8" stroke="#8a1c3a" stroke-width="1.6" stroke-linecap="round"/>`)],[
+FS("#ffcf3a",`${ST(21,27,1.5,"#ffb300")}${ST(43,27,1.5,"#ffb300")}${TT}`),
+FS("#ffcf3a",`<path d="M13 19q7-7 15-2M36 22h14" ${K}/>${EY(22,31,2)}${EY(42,31,2)}<path d="M22 49q5-4 10 0t10 0" ${K}/><circle cx="50" cy="11" r="2.4" fill="#cfe6ff" stroke="#2a74c0" stroke-width="1.2"/><circle cx="55" cy="5" r="3.4" fill="#cfe6ff" stroke="#2a74c0" stroke-width="1.2"/>`),
+FS("#8fd3ff",`<path d="M13 31q6 4 12 0M39 31q6 4 12 0" ${K}/><ellipse cx="15" cy="41" rx="5" ry="3.2" fill="#4aa8f0" opacity=".6"/><ellipse cx="49" cy="41" rx="5" ry="3.2" fill="#4aa8f0" opacity=".6"/><path d="M17 47l4-4 4 4 4-4 4 4 4-4 4 4 4-4 2 2" ${K}/><path d="M50 8v12M44 14h12M45.6 9.6l8.8 8.8M54.4 9.6l-8.8 8.8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`),
+FS("#ffcf3a",`<path d="M12 15l13 3M52 15l-13 3" ${K}/><ellipse cx="22" cy="29" rx="7.6" ry="8.6" fill="#fff" stroke="#3a2000" stroke-width="2"/><ellipse cx="42" cy="29" rx="7.6" ry="8.6" fill="#fff" stroke="#3a2000" stroke-width="2"/><circle cx="22" cy="29" r="2.2" fill="#2a1500"/><circle cx="42" cy="29" r="2.2" fill="#2a1500"/><path d="M25 46q7-6 14 0q-2 9-7 9t-7-9z" fill="#4a1500" stroke="#3a2000" stroke-width="2.2" stroke-linejoin="round"/><path d="M56 22q3 5 0 8-3-3 0-8z" fill="#5ab4ff" stroke="#2a74c0" stroke-width="1.2"/>`),
+FS("#b45ad0",`<path d="M13 17L8 3l14 7zM51 17l5-14-14 7z" fill="#e5484d" stroke="#6a1018" stroke-width="2" stroke-linejoin="round"/><path d="M13 22l14 6M51 22l-14 6" stroke="#2a0030" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="22" cy="34" rx="4.4" ry="3.6" fill="#ffe14a" stroke="#2a0030" stroke-width="1.6"/><ellipse cx="42" cy="34" rx="4.4" ry="3.6" fill="#ffe14a" stroke="#2a0030" stroke-width="1.6"/><circle cx="22" cy="34" r="1.5" fill="#2a0030"/><circle cx="42" cy="34" r="1.5" fill="#2a0030"/><path d="M16 43q16 15 32 0z" fill="#3a0a40" stroke="#2a0030" stroke-width="2.2" stroke-linejoin="round"/><path d="M22 44l3 6 3-6M36 44l3 6 3-6" fill="#fff"/>`)]];
 const FVG=(k,i,z)=>{i=i|0;if(k==="e")return FC[i]?FSVG(i,z):"";if(k==="f"){const f=FX[Math.floor(i/10)],d=f&&f[i%10];return d?`<svg viewBox="0 0 64 64" width="${z}" height="${z}" aria-hidden="true">${d}</svg>`:""}return""};
 window.CHFACE=(pk,ix,z)=>FVG("f",pk*10+ix,z);
 const PKT=(k,i)=>{i=i|0;if(k==="p")return PH[i]||"";if(k==="q"){const pk=window.CHPK&&CHPK.sp[Math.floor(i/10)];return pk&&pk.t[i%10]||""}return""};
