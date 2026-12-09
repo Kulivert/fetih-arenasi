@@ -21,7 +21,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v3.45 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v3.46 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -75,8 +75,8 @@ body.low *{text-shadow:none!important}
 
 #menu.mm{justify-content:center;padding-bottom:max(110px,calc(31*var(--vh)))!important}
 #menu.mm>.mh{flex:0 1 auto;margin:auto 0}
-#menu.mm .mlogo{height:clamp(70px,calc(27*var(--vh)),160px)!important}
-#menu.mm .msb,#menu.mm .mver{display:none!important}#menu.mm .mtt{font-size:clamp(22px,calc(6.6*var(--vh)),36px)!important;margin-top:2px!important}
+#menu.mm .mlogo{height:clamp(90px,calc(37*var(--vh)),230px)!important;margin-top:-14px}
+#menu.mm .msb,#menu.mm .mver{display:none!important}#menu.mm .mtt{font-size:clamp(24px,calc(7.4*var(--vh)),42px)!important;margin-top:0!important}
 #menu.mm>.mb{position:absolute;inset:0;flex:none;width:auto;max-width:none;display:block;margin:0!important;pointer-events:none;max-height:none}
 #menu.mm>.mb>*{pointer-events:auto}
 #menu.mm .mcl,#menu.mm .mcr{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 54px);display:flex;flex-direction:column;gap:clamp(6px,calc(2*var(--vh)),14px)}
@@ -1297,6 +1297,7 @@ let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)|
 let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+UPV+' · güncellemek için dokun</small></span>';b.onclick=()=>{sfx("tikla");updRun()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
+  346:["İyileştirme|Ana menüdeki kale görseli ve oyun adı büyütüldü."],
   345:["İyileştirme|Arkadaşlarım ekranı yeniden düzenlendi: üstte Arkadaş Ekle ve Sıralama düğmeleri, altında arkadaşlar iki sütunlu kartlar halinde listelenir.","İyileştirme|Profil ekranı yenilendi: solda büyük profil kartı, sağda Kupa Vitrinim, Sıralama, İstatistiklerim ve Ustalık satırları yer alır."],
   344:["İyileştirme|Online Oyna, Arkadaşlar, Yönetim ve diğer alt menü sayfaları baştan düzenlendi: her seçenek, Ayarlar ekranındaki gibi simge, başlık, kısa açıklama ve ok içeren satır olarak gösterilir.","İyileştirme|Güncelleme notlarındaki “Değişiklik” maddeleri “İyileştirme” başlığı altında toplandı.","İyileştirme|Günlük Görevler ekranında “üçü de tamamsa” yazısı kaldırıldı; yerine ilerleme noktaları ve +20 altın rozeti eklendi.","İyileştirme|Ana menüdeki Yönetim düğmesi kaldırıldı; yönetim paneli ortadaki kaleden açılır."],
   343:["İyileştirme|Günlük görev ödülleri düzenlendi: her görev için 10 altın, üç görevin tamamı için ek 20 altın verilir.","Yeni|Günlük seri ödülleri eklendi. Art arda oynanan gün sayısı 3, 7, 14 ve 30 olduğunda sırasıyla 50, 120, 300 ve 700 altın kazanılır. Görev ekranında her görevin, tüm görevlerin ve seri eşiklerinin altın karşılığı gösterilir."],
