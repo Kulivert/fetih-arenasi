@@ -10,7 +10,7 @@ language plpgsql security definer set search_path = public as $$
 declare
   w public.wallet;
   today date := (now() at time zone 'Europe/Istanbul')::date;
-  rw int[] := array[10, 10, 15, 15, 20, 20, 50];
+  rw int[] := array[10, 15, 20, 25, 30, 35, 50];
   pos int; v_add int := 0; v_claimed boolean := false;
 begin
   if auth.uid() is null then raise exception 'Giriş gerekli'; end if;
