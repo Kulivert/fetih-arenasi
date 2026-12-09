@@ -21,7 +21,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v3.27 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v3.28 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1209,6 +1209,7 @@ let UPD=0;async function chkUpd(){try{if(!(window.claude&&window.claude.__supa)|
 let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.querySelector(".mb"),t=m.querySelector(".mtt");if(!mb||!t||t.textContent!=="Fetih Arenası"||$("updb"))return;const b=document.createElement("button");b.className="mi main";b.id="updb";b.innerHTML='<span class="ic">⟳</span><span><b>Yeni sürüm var</b><small>v'+UPV+' · güncellemek için dokun</small></span>';b.onclick=()=>{sfx("tikla");updRun()};mb.insertBefore(b,mb.firstChild)}catch(e){}}
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
+  328:["Düzenleme|Günlük giriş ödülü tutarları güncellendi. Ödül 1. gün 10 altınla başlar, her gün 5 altın artar; 7. gün ödülü 50 altındır."],
   327:["Yeni|Günlük giriş ödülü eklendi. Her gün 00.00-24.00 arasında girildiğinde 7 günlük seride altın verilir; 7. gün ödülü en yüksektir. Bir gün atlanırsa seri 1. günden yeniden başlar.","Yeni|Altın nasıl kazanılır bölümüne günlük giriş ödülü eklendi."],
   326:["Yeni|Yönetim Paneline Hata Bildirimleri bölümü eklendi; oyunun otomatik gönderdiği hata kayıtları ayrı listelenir ve yeni kayıt geldiğinde okunmamış sayısı rozetle gösterilir.","Yeni|Hata kayıtlarına son işlemlerin izleme bilgisi eklendi; ayrıca oyunun takılması ve kural dışı durumlar otomatik olarak bildirilir.","İyileştirme|Geri Bildirim ekranında Hata türü seçildiğinde son işlemlerin kaydı mesaja otomatik eklenir."],
   325:["İyileştirme|Otomatik hata bildirimlerine hatanın oluştuğu ekran, cihaz türü ve kod konumu bilgisi eklendi; hataların bulunması ve düzeltilmesi hızlandırıldı."],
@@ -2380,7 +2381,7 @@ let DLG=0;
 async function dlgLogin(){if(DLG)return;DLG=1;try{const sb=SBX();if(!sb||!sb.dailyLogin){DLG=0;return}let s=null;try{s=await sb.session()}catch(e){}if(!s){DLG=0;return}
  const r=await sb.dailyLogin();if(!r){return}if(r.gold!=null){WAL.g=+r.gold;WAL.t=Date.now();walSave();walMenu()}if(!r.claimed)return;
  let n=0;const go=()=>{if($("menu").style.display!=="flex"&&++n<40)return setTimeout(go,3000);dlgShow(r)};setTimeout(go,1800)}catch(e){DLG=0}}
-function dlgShow(r){const R=r.rewards||[10,10,15,15,20,20,50],p=r.pos||1,e=document.createElement("div");e.className="ovl nws";
+function dlgShow(r){const R=r.rewards||[10,15,20,25,30,35,50],p=r.pos||1,e=document.createElement("div");e.className="ovl nws";
  e.innerHTML=`<div class="nwb"><small class="nwk">GÜNLÜK GİRİŞ ÖDÜLÜ</small><b class="nwt">+${r.added} altın</b><div class="dgr">${R.map((a,i)=>`<div class="dgc${i+1<p?" dn":i+1==p?" nw":""}${i==6?" bg":""}"><small>${i+1}. gün</small><span>${GC(i==6?34:24)}</span><b>${a}</b>${i+1<p?'<i><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>':""}</div>`).join("")}</div><div class="nwa"><button class="nw1">Tamam</button></div></div>`;
  document.body.appendChild(e);try{sfx("badge")}catch(x){}e.querySelector(".nw1").onclick=()=>{sfx("tikla");e.remove()}}
 window.dlgLogin=dlgLogin;window.dlgShow=dlgShow;
