@@ -21,7 +21,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v3.60 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v3.61 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -173,6 +173,12 @@ html{position:fixed;inset:0;width:100%}html,body,body *{-webkit-user-select:none
 .acc .authp button{border:0;margin:0;background:transparent;color:#fff;font-weight:800;font-size:13px;font-family:inherit;padding:0 15px;height:100%;white-space:nowrap}
 .acc .authp button:active{filter:brightness(1.25)}
 .acc .authp .ab2{background:linear-gradient(180deg,#3cbd60,#1b8639);padding:0 16px 0 15px;box-shadow:inset 1px 0 0 #ffffff40}
+/* v3.61 alt sayfalar: ortalı, dar ve dengeli yerleşim */
+#menu:not(.mm):not(.wd){justify-content:center!important;gap:clamp(18px,5vw,48px)!important;padding-left:max(28px,env(safe-area-inset-left))!important;padding-right:max(28px,env(safe-area-inset-right))!important}
+#menu:not(.mm):not(.wd)>.mh{flex:0 0 clamp(190px,32%,250px)!important;padding:0 6px;box-sizing:border-box}
+#menu:not(.mm):not(.wd)>.mb{flex:0 1 clamp(300px,50%,440px)!important;width:auto!important;max-width:440px}
+#menu:not(.mm):not(.wd)>.mb:has(>.mi:not(.bkb)){grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr))}
+#menu:not(.mm):not(.wd)>.mb:has(>.in){flex-basis:clamp(280px,44%,380px)!important}
 /* v3.59 alt sayfalar: sakin ve orantılı görünüm */
 #menu:not(.mm) .mtt{font-size:clamp(20px,calc(6*var(--vh)),26px)!important;line-height:1.15}
 #menu:not(.mm) .msb{font-size:12.5px!important;margin-top:3px}
@@ -1352,6 +1358,7 @@ let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.queryS
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  361:["İyileştirme|Alt menü sayfaları (Online Oyna, Botlarla Oyna, giriş vb.) ortalandı; sol taraftaki kale ve başlık kenardan açıldı, menü düğmeleri gereksiz geniş olmak yerine dar ve derli toplu bir sütunda duruyor."],
   360:["Düzeltme|Arkadaşlar dahil tüm menü sayfalarında basılı tutunca yazıların seçilmesi / kopyalama menüsünün açılması engellendi."],
   359:["İyileştirme|Alt menü sayfalarındaki başlıklar, kale görseli, giriş kutuları ve düğmeler küçültülüp ölçüleri sadeleştirildi; form sayfalarında alanlar tüm genişliğe yayılmak yerine ortada derli toplu durur."],
   358:["Düzeltme|Ana menüde parmağı aşağı ya da yukarı kaydırınca arka plandaki haritanın kayması engellendi."],
