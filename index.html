@@ -21,7 +21,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v3.63 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v3.64 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -173,6 +173,7 @@ html{position:fixed;inset:0;width:100%}html,body,body *{-webkit-user-select:none
 .acc .authp button{border:0;margin:0;background:transparent;color:#fff;font-weight:800;font-size:13px;font-family:inherit;padding:0 15px;height:100%;white-space:nowrap}
 .acc .authp button:active{filter:brightness(1.25)}
 .acc .authp .ab2{background:linear-gradient(180deg,#3cbd60,#1b8639);padding:0 16px 0 15px;box-shadow:inset 1px 0 0 #ffffff40}
+.amw{display:flex;gap:6px;padding:4px;border-radius:14px;background:#0005;border:1px solid #ffffff24;grid-column:1/-1}.am{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 8px;border:0;border-radius:11px;background:transparent;color:#ffffffb0;font-weight:800;font-size:14px;font-family:inherit;cursor:pointer;touch-action:manipulation}.am span,.am svg{flex:none!important;width:auto}.am svg{width:20px}.am.on{background:linear-gradient(180deg,#2ec76a,#1b9a49);color:#fff;box-shadow:0 2px 0 #146b34}
 /* v3.61 alt sayfalar: ortalı, dar ve dengeli yerleşim */
 #menu:not(.mm):not(.wd){justify-content:center!important;gap:clamp(18px,5vw,48px)!important;padding-left:max(28px,env(safe-area-inset-left))!important;padding-right:max(28px,env(safe-area-inset-right))!important}
 #menu:not(.mm):not(.wd)>.mh{flex:0 0 clamp(190px,32%,250px)!important;padding:0 6px;box-sizing:border-box}
@@ -1358,6 +1359,7 @@ let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.queryS
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  364:["Yeni|Yönetici hesabına özel: Yönetim Paneli'nde Yönetici ve Normal mod seçilebilir. Normal modda altın kazandıkça artar, ürünler satın alınca açılır; kayıtlar yönetici modundan ayrı tutulur."],
   363:["Düzeltme|Alt sayfalara girerken Geri düğmesinin önce ekranın ortasında görünüp sonra sol üste kayması düzeltildi."],
   362:["Düzeltme|Düğmelere ilk dokunuşta bazen tepki vermeme sorunu giderildi (parmağın hafif kayması artık dokunuşu iptal etmiyor)."],
   361:["İyileştirme|Alt menü sayfaları (Online Oyna, Botlarla Oyna, giriş vb.) ortalandı; sol taraftaki kale ve başlık kenardan açıldı, menü düğmeleri gereksiz geniş olmak yerine dar ve derli toplu bir sütunda duruyor."],
@@ -1887,6 +1889,7 @@ const SB={
  async looksGet(ids){const r=await cli().rpc("get_looks",{ids});if(r.error)throw fe(r.error);return r.data||[]},
  async lookSet(a,p,f){let r=await cli().rpc("set_my_look",{a:a==null?null:a,p:p||null,fr:f||null});if(r.error&&/function|schema cache|not find|404/i.test(String(r.error.message||""))){r=await cli().rpc("set_my_look",{a:a==null?null:a,p:p||null})}if(r.error)throw fe(r.error)},
  async wallet(){const r=await cli().rpc("my_wallet");if(r.error)throw fe(r.error);return r.data},
+ async adminMode(n){const r=await cli().rpc("set_admin_mode",{nm:!!n});if(r.error)throw fe(r.error);return r.data},
  async goldPenalty(amt){const r=await cli().rpc("gold_penalty",{amt});if(r.error)throw fe(r.error);return r.data},  async dailyLogin(){const r=await cli().rpc("daily_login");if(r.error)throw fe(r.error);return r.data},  async streakClaim(n){const r=await cli().rpc("streak_claim",{n});if(r.error)throw fe(r.error);return r.data},  async goldEarn(kind,amt,k){const r=await cli().rpc("gold_earn",{kind,amt,k:k||null});if(r.error)throw fe(r.error);return r.data},
  async setEquipped(slot,item){const r=await cli().rpc("set_equipped",{slot,item:item||""});if(r.error)throw fe(r.error)},
  async shopBuy(item){const r=await cli().rpc("shop_buy",{item});if(r.error)throw fe(r.error);return r.data},
@@ -2575,7 +2578,7 @@ let WAL={g:null,own:[],eq:{},u:null,t:0};
 try{const o=JSON.parse(localStorage.getItem("fa_wal")||"null");if(o&&Array.isArray(o.own))WAL=Object.assign(WAL,{g:o.g,own:o.own,eq:o.eq||{},u:o.u})}catch(e){}
 const walSave=()=>{try{localStorage.setItem("fa_wal",JSON.stringify({g:WAL.g,own:WAL.own,eq:WAL.eq,u:WAL.u}))}catch(e){}};
 window.walReset=()=>{WAL={g:null,own:[],eq:{},u:null,t:0};LOOK={};LKME=null;try{localStorage.removeItem("fa_wal")}catch(e){}};window.walG=()=>WAL.g;window.walD=()=>WAL.g==null?"…":(WAL.adm?"∞":WAL.g);window.WOWN=id=>WAL.own.includes(id);
-const walApply=r=>{if(!r)return;WAL.g=+r.gold||0;WAL.adm=!!r.admin;WAL.own=WAL.adm?SHOP.map(x=>x[0]):(Array.isArray(r.owned)?r.owned:[]);WAL.eq=r.equipped&&typeof r.equipped=="object"?r.equipped:{};WAL.t=Date.now();walSave();walMenu()};
+const walApply=r=>{if(!r)return;WAL.g=+r.gold||0;WAL.adm=!!r.admin;WAL.nm=!!r.normal;WAL.own=WAL.adm?SHOP.map(x=>x[0]):(Array.isArray(r.owned)?r.owned:[]);WAL.eq=r.equipped&&typeof r.equipped=="object"?r.equipped:{};WAL.t=Date.now();walSave();walMenu()};
 function walMenu(){try{const b=[...document.querySelectorAll("#menu .mi")].find(x=>{const t=x.querySelector("b");return t&&t.textContent=="Mağaza"});if(b){const s=b.querySelector("small");if(s)s.innerHTML=WAL.g==null?"Altınla alışveriş":GC(12)+" "+(WAL.adm?"∞":WAL.g)+" altın"}const g=document.querySelector("#abg b");if(g)g.textContent=WAL.g==null?"…":(WAL.adm?"∞":WAL.g)}catch(e){}}
 async function walLoad(force){const sb=SBX();if(!sb||!sb.wallet)return WAL;if(!force&&Date.now()-WAL.t<20000)return WAL;let s=null,sok=false;try{s=await sb.session();sok=true}catch(e){}if(!s){if(sok&&WAL.u){WAL={g:null,own:[],eq:{},u:null,t:0};try{localStorage.removeItem("fa_wal")}catch(e){}}return WAL}
  if(WAL.u&&WAL.u!==s.user.id){WAL={g:null,own:[],eq:{},u:null,t:0}}WAL.u=s.user.id;
@@ -3100,8 +3103,10 @@ function likesPanel(T){
    c.innerHTML=`<div class="ph" style="cursor:default"><b>${T?"🔁":"👍"} ${g.n}</b><small class="sn">${fd(g.ts)}</small><span class="tag">Soru #${esc(g.id)}</span></div><div class="pd" style="white-space:normal;word-break:break-word">${esc(g.tx)}<div style="margin-top:6px;font-size:12px;opacity:.85">${[...g.who].map(([w,k])=>esc(w)+(k>1?" ×"+k:"")).join(" · ")}</div></div>`;ll.appendChild(c)})};
  try{adminSubs.push(API.db.collection("feedback").onSnapshot(sn=>{docs=sn.docs.map(d=>Object.assign({id:d.id},d.data()));draw()}))}catch(e){$("ll").innerHTML='<div class="pr2"><b>Okunamadı</b></div>'}}
 function adminHub(){
- const b=shell("Yönetim Paneli","Oyuncular ve bildirimler",`${btn("👥","Oyuncu Listesi","Engelle / hesabı sil")}${btn('<svg class="ico" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2m6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1z"/></svg>',"Bildirimler","Geri bildirim, hata, soru raporları, beğeniler")}${btn("‹","Geri")}`);
- wire(b,[()=>{CLS();adminPanel()},()=>{CLS();feedbackPanel()},()=>{CLS();back()}]);try{admBadge()}catch(e){}}
+ const modeH=()=>{const n=!!WAL.nm,ic=(d)=>'<svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="'+d+'"/></svg>';return `<button class="am${n?"":" on"}" data-n="0">${ic("M12 1 3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11z")}<span>Yönetici</span></button><button class="am${n?" on":""}" data-n="1">${ic("M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m0 2c-2.7 0-8 1.34-8 4v2h16v-2c0-2.66-5.3-4-8-4")}<span>Normal</span></button>`};
+ const b=shell("Yönetim Paneli","Oyuncular ve bildirimler",`<div class="amw" id="amw">${modeH()}</div>${btn("👥","Oyuncu Listesi","Engelle / hesabı sil")}${btn('<svg class="ico" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2m6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1z"/></svg>',"Bildirimler","Geri bildirim, hata, soru raporları, beğeniler")}${btn("‹","Geri")}`);
+ wire(b,[()=>{CLS();adminPanel()},()=>{CLS();feedbackPanel()},()=>{CLS();back()}]);try{admBadge()}catch(e){}
+ const aw=$("amw");if(aw){const bind=()=>aw.querySelectorAll("button.am").forEach(x=>x.onclick=async()=>{const n=x.dataset.n=="1";if(!!WAL.nm===n)return;sfx("tikla");aw.style.opacity=.6;try{await SBX().adminMode(n);await walLoad(true)}catch(e){toast(String(e&&e.message||e))}aw.style.opacity=1;aw.innerHTML=modeH();bind();toast(WAL.nm?"Normal mod: herkes gibi oynuyorsun":"Yönetici modu: her şey açık")});aw.innerHTML=modeH();bind();walLoad(true).then(()=>{if($("amw")){aw.innerHTML=modeH();bind()}}).catch(()=>{})}}
 const CLS=()=>{adminSubs.forEach(u=>{try{u()}catch(e){}});adminSubs=[]};
 function adminPanel(){
  const b=shell("Oyuncu Listesi","Ayrıntı için oyuncuya dokun",`<input class="in" id="ps" placeholder="Ara: takma ad veya e-posta" autocomplete="off"><div class="pl" id="pl" style="overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y"><div class="pr2"><b>Yükleniyor…</b></div></div>${btn("‹","Geri")}`);
