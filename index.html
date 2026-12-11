@@ -21,7 +21,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v3.73 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v3.74 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1391,6 +1391,7 @@ let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.queryS
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  374:["Düzeltme|Profil fotoğrafı sunucu tarafından reddedilirse oyun çerçeveyi çıkarıp ya da fotoğrafı küçültüp kaydı otomatik olarak yeniden dener."],
   373:["Düzeltme|Takılı çerçeveye sahip olunmadığında profil resmi ve fotoğrafın kaydedilememesi giderildi; kayıt başarısız olursa nedeni gösterilir."],
   372:["Yeni|Arkadaş listesinde, oyuncu profil kartında ve oyun içindeki oyuncu kartlarında oyuncuların seviyesi avatarın köşesinde görünür.","Düzeltme|Profil resmi seçim ekranında avatarların iPhone’da elips görünmesi giderildi."],
   371:["İyileştirme|Profil resmi seçim ekranı yeniden düzenlendi: solda seçili resim ve Kamera / Galeri / Kaldır düğmeleri, sağda düzenli bir avatar ızgarası. Düğmelerin yazılarla çakışması giderildi."],
@@ -2530,7 +2531,15 @@ async function lookSave(a,p,f){const c=(WAL&&WAL.u&&LOOK[WAL.u])||lkSelf();if(a=
  const sb=SBX();let s=null;try{s=sb&&await sb.session()}catch(e){}
  try{localStorage.setItem("fa_look",JSON.stringify({u:s&&s.user?s.user.id:null,a,p,f}))}catch(e){}
  if(s)LOOK[s.user.id]={a,p,f,t:Date.now()};
- try{if(sb&&sb.lookSet)await sb.lookSet(a,p,f);else throw 0}catch(e){const m=e&&e.message?String(e.message):"";toast("Profil resmi kaydedilemedi"+(m?": "+m:"")+". Şimdilik yalnızca bu cihazda görünür.")}}
+ try{if(!(sb&&sb.lookSet))throw 0;let ok=false,err=null;
+  for(let t=0;t<3&&!ok;t++){try{await sb.lookSet(a,p,f);ok=true}catch(e){err=e;const m=String(e&&e.message||"");
+   if(/çerçeve/i.test(m)&&f){f=null;continue}
+   if(/fotoğraf/i.test(m)&&p){p=await shrinkPh(p);if(p)continue}
+   break}}
+  if(!ok)throw err;
+  if(s){LOOK[s.user.id]={a,p,f,t:Date.now()};try{localStorage.setItem("fa_look",JSON.stringify({u:s.user.id,a,p,f}))}catch(e){}}
+ }catch(e){const m=e&&e.message?String(e.message):"";toast("Profil resmi kaydedilemedi"+(m?": "+m:"")+". Şimdilik yalnızca bu cihazda görünür.")}}
+function shrinkPh(d){return new Promise(r=>{try{const im=new Image();im.onload=()=>{try{const c=document.createElement("canvas");c.width=c.height=120;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,120,120);x.drawImage(im,0,0,120,120);r(c.toDataURL("image/jpeg",.6))}catch(e){r(null)}};im.onerror=()=>r(null);im.src=d}catch(e){r(null)}})}
 // fotoğrafı kare kırpıp küçült
 function photoJpeg(src,w,h){const c=document.createElement("canvas");c.width=c.height=160;const x=c.getContext("2d");const s=Math.min(w,h),sx=(w-s)/2,sy=(h-s)/2;x.fillStyle="#fff";x.fillRect(0,0,160,160);x.drawImage(src,sx,sy,s,s,0,0,160,160);
  let q=.75,d=c.toDataURL("image/jpeg",q);while(d.length>28000&&q>.3){q-=.1;d=c.toDataURL("image/jpeg",q)}return d}
