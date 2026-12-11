@@ -21,7 +21,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v3.78 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v3.79 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -211,6 +211,7 @@ body.low .lvr{animation:none}
 body.low .smk{display:none}
 .cfw .cfx{position:absolute;left:50%;top:62%;width:220px;height:220px;border-radius:50%;pointer-events:none;z-index:4;background:radial-gradient(circle,#fff6c8 0%,#ffc04d 22%,#ff7a22 45%,rgba(255,90,30,.35) 62%,rgba(255,90,30,0) 72%);mix-blend-mode:screen}
 .cfw .dpf{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(214,200,176,.9),rgba(170,154,128,.55) 42%,rgba(140,126,104,0) 70%);z-index:3}
+.stb .ysn{font-style:normal;font-size:9px;font-weight:900;letter-spacing:.3px;margin-left:5px;padding:1px 5px;border-radius:6px;background:#ffd54a;color:#3a2a00;vertical-align:middle}.sbn.soon{background:#ffffff14!important;color:#ffd54a!important;border:1px dashed #ffd54a88!important;opacity:1!important;cursor:default}
 /* v3.61 alt sayfalar: ortalı, dar ve dengeli yerleşim */
 #menu:not(.mm):not(.wd){justify-content:center!important;gap:clamp(18px,5vw,48px)!important;padding-left:max(28px,env(safe-area-inset-left))!important;padding-right:max(28px,env(safe-area-inset-right))!important}
 #menu:not(.mm):not(.wd)>.mh{flex:0 0 clamp(190px,32%,250px)!important;padding:0 6px;box-sizing:border-box}
@@ -1418,6 +1419,7 @@ let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.queryS
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  379:["İyileştirme|Mağazadaki Takım Rengi bölümü “Yakında” olarak işaretlendi ve geçici olarak kapatıldı; renge uygun kale görselleri hazır olunca yeniden açılacak."],
   378:["Düzeltme|Kale dumanları iPhone’da kasmaya yol açmayacak şekilde hafifletildi; görünüm korunarak işlemciyi yoran filtre kaldırıldı."],
   377:["İyileştirme|Kale dumanları daha gerçekçi hale getirildi; çok hasarlı kalede alev titremesi var, tamamen yıkılan kaleden en yoğun duman ve kor kıvılcımları yükselir.","İyileştirme|Başkent tamamen yıkılırken ateş topu, kıvılcım saçılması, büyük toz bulutu ve güçlü sarsıntı efekti gösterilir."],
   376:["Yeni|Hasar alan başkentlerden duman yükselir: hasarlı kalede orta yoğunlukta, yıkılmadan önceki son aşamada kalın duman ve kıvılcımlar çıkar.","Yeni|Kale darbe aldığında toz bulutu, yıkıldığında büyük bir toz patlaması ve sarsıntı efekti eklendi."],
@@ -2659,7 +2661,7 @@ window.CHPK={sp:[
  em:[{id:"em1",n:"Havalı Yüzler",pr:300,d:"Güneş gözlüklü, kral, uykulu, göz kırpan ve dil çıkaran 5 özel tepki"},
  {id:"em2",n:"Muzip Yüzler",pr:300,d:"Yıldız gözlü, düşünen, üşüyen, korkmuş ve şeytan 5 özel tepki"}]};
 CHPK.sp.forEach(x=>SHOP.push([x.id,"sp",x.n,"6 hazır mesaj: "+x.t.join(" · "),x.pr]));CHPK.em.forEach(x=>SHOP.push([x.id,"em",x.n,x.d,x.pr]));
-const SHT=[["jk","Jokerler"],["fr","Çerçeveler"],["av","Avatarlar"],["rc","Takım Rengi"],["fx","Fetih Efekti"],["mu","Zafer Müziği"],["sp","Konuşma Paketleri"],["em","Emoji Paketleri"],["info","Altın Kazan"]];
+const RC_SOON=true;const SHT=[["jk","Jokerler"],["fr","Çerçeveler"],["av","Avatarlar"],["rc","Takım Rengi"],["fx","Fetih Efekti"],["mu","Zafer Müziği"],["sp","Konuşma Paketleri"],["em","Emoji Paketleri"],["info","Altın Kazan"]];
 const AVPRE={11:"av_kurt",12:"av_kaplan",13:"av_boga",14:"av_ejder"};
 let WAL={g:null,own:[],eq:{},u:null,t:0};
 try{const o=JSON.parse(localStorage.getItem("fa_wal")||"null");if(o&&Array.isArray(o.own))WAL=Object.assign(WAL,{g:o.g,own:o.own,eq:o.eq||{},u:o.u})}catch(e){}
@@ -2744,10 +2746,10 @@ async function shopScreen(tab,fid){tab=tab||"jk";const SB=SBX();if(!SB)return;le
    else if(ty=="av")st=own?(eq.a==it[5]&&!eq.p?'<button class="sbn use" disabled>Kullanılıyor</button>':'<button class="sbn ok" data-a="'+it[5]+'">Kullan</button>'):`<button class="sbn buy" data-b="${id}">${GC(13)} ${pr}</button>`;
    else if(ty=="fx"||ty=="mu"||ty=="rc"||ty=="bay"){const sl=ty,cu=WAL.eq[sl]||"",isd=/_(klasik|yok)$/.test(id),on=isd?!cu:cu==id,own2=isd||own;
     const pv=!(ty=="fx"||ty=="mu")||id=="fx_yok"||id=="mu_klasik"?"":`<button class="sbn pv" data-p="${id}" title="Önizle">▶</button>`;
-    st=`<span class="sbs">${pv}${own2?(on?'<button class="sbn use" disabled>Kullanılıyor</button>':`<button class="sbn ok" data-q="${id}" data-s="${sl}">Kullan</button>`):`<button class="sbn buy" data-b="${id}">${GC(13)} ${pr}</button>`}</span>`}
+    st=ty=="rc"&&RC_SOON&&!isd?'<span class="sbs"><button class="sbn soon" disabled>Yakında</button></span>':`<span class="sbs">${pv}${own2?(on?'<button class="sbn use" disabled>Kullanılıyor</button>':`<button class="sbn ok" data-q="${id}" data-s="${sl}">Kullan</button>`):`<button class="sbn buy" data-b="${id}">${GC(13)} ${pr}</button>`}</span>`}
    else st=own?'<button class="sbn use" disabled>Açık ✓</button>':`<button class="sbn buy" data-b="${id}">${GC(13)} ${pr}</button>`;
    return`<div class="sit${own?" own":""}" data-id="${id}">${shopPrev(it)}<div class="sin"><b>${nm}</b><small>${ds}</small></div>${st}</div>`})(it)}).join("");
-  let b=part?menu().querySelector(".mb"):null;if(b&&b.querySelector(".sgr")){b.querySelector(".sgr").innerHTML=IH();b.querySelectorAll(".stb").forEach(x=>x.classList.toggle("on",x.dataset.t==tab));const gg=b.querySelector("#shg");if(gg)gg.textContent=WAL.g==null?"…":(WAL.adm?"∞":WAL.g)}else{b=shell("Mağaza","",`<div class="shh"><button class="jbk" id="bk">‹ Geri</button><div class="sht"><b>Mağaza</b><small>Maç, görev ve lig ödülleriyle altın kazan</small></div><div class="shg">${GC(20)} <b id="shg">${WAL.g==null?"…":(WAL.adm?"∞":WAL.g)}</b></div></div><div class="sht2">${SHT.map(([t,n])=>`<button class="stb${t==tab?" on":""}" data-t="${t}">${n}</button>`).join("")}</div><div class="sgr">${IH()}</div>`);b.parentNode.classList.add("wd")}
+  let b=part?menu().querySelector(".mb"):null;if(b&&b.querySelector(".sgr")){b.querySelector(".sgr").innerHTML=IH();b.querySelectorAll(".stb").forEach(x=>x.classList.toggle("on",x.dataset.t==tab));const gg=b.querySelector("#shg");if(gg)gg.textContent=WAL.g==null?"…":(WAL.adm?"∞":WAL.g)}else{b=shell("Mağaza","",`<div class="shh"><button class="jbk" id="bk">‹ Geri</button><div class="sht"><b>Mağaza</b><small>Maç, görev ve lig ödülleriyle altın kazan</small></div><div class="shg">${GC(20)} <b id="shg">${WAL.g==null?"…":(WAL.adm?"∞":WAL.g)}</b></div></div><div class="sht2">${SHT.map(([t,n])=>`<button class="stb${t==tab?" on":""}" data-t="${t}">${n}${t=="rc"&&RC_SOON?'<i class="ysn">Yakında</i>':""}</button>`).join("")}</div><div class="sgr">${IH()}</div>`);b.parentNode.classList.add("wd")}
   b.querySelector("#bk").onclick=()=>{sfx("tikla");if(window.jsRet){const f=window.jsRet;window.jsRet=null;f()}else showMenu()};
   b.querySelectorAll(".stb").forEach(x=>x.onclick=()=>{sfx("tikla");tab=x.dataset.t;draw(true)});
   b.querySelectorAll("[data-b]").forEach(x=>x.onclick=()=>{sfx("tikla");shopAsk(x.dataset.b,()=>draw(true),()=>{tab="info";draw(true)})});
@@ -2772,8 +2774,8 @@ window.avMe=(sz,n)=>avH(lkCur(),sz,n);
 const RCS={rc_mor:["#9b59d0",277],rc_turuncu:["#f08a1c",32],rc_turkuaz:["#12b5b0",178],rc_pembe:["#ff5fa2",331],rc_altin:["#e0b100",48],rc_gece:["#3b4252",null]};
 const BAYI={bay_kartal:10,bay_aslan:6,bay_kurt:11,bay_kaplan:12,bay_boga:13,bay_ejder:14};
 const CKH={b:215,r:5,g:125};
-window.rcApply=()=>{const d=RCS[WAL.eq&&WAL.eq.rc];if(!d||typeof COL=="undefined")return;document.documentElement.style.setProperty("--rc",d[0]);COL[0]="--rc"};
-window.rcFilter=()=>{const d=RCS[WAL.eq&&WAL.eq.rc];if(!d)return"";if(d[1]==null)return"filter:grayscale(.9) brightness(.6);";return"filter:hue-rotate("+(((d[1]-(CKH[CK[0]]||215))%360+360)%360)+"deg);"};
+window.rcApply=()=>{if(typeof RC_SOON!="undefined"&&RC_SOON)return;const d=RCS[WAL.eq&&WAL.eq.rc];if(!d||typeof COL=="undefined")return;document.documentElement.style.setProperty("--rc",d[0]);COL[0]="--rc"};
+window.rcFilter=()=>{if(typeof RC_SOON!="undefined"&&RC_SOON)return"";const d=RCS[WAL.eq&&WAL.eq.rc];if(!d)return"";if(d[1]==null)return"filter:grayscale(.9) brightness(.6);";return"filter:hue-rotate("+(((d[1]-(CKH[CK[0]]||215))%360+360)%360)+"deg);"};
 window.bayDraw=(k,o)=>{return;const id=WAL.eq&&WAL.eq.bay,ix=BAYI[id];if(ix==null||!AVS[ix])return;const x=LP[k][0],r=8.5,y=LP[k][1]-o.h/2-3;const g=mk("g",{class:"cas",style:"pointer-events:none"});g.innerHTML=`<line x1="${x}" y1="${y+r}" x2="${x}" y2="${y+r+5}" stroke="#fff" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="${r+1.6}" fill="#fff"/><g transform="translate(${x-r} ${y-r}) scale(${2*r/64})">${AVS[ix]}</g>`};
 // ===== ZAFER MÜZİĞİ (WebAudio ile üretilir, dış dosya yok) =====
 function vicPlay(id){if(mute)return false;id=id||(WAL.eq&&WAL.eq.mu);if(!id||!/^mu_/.test(id))return false;let c;try{c=ac();c.state=="suspended"&&c.resume()}catch(e){return false}
