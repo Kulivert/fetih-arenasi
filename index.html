@@ -21,7 +21,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v3.69 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v3.70 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1377,6 +1377,7 @@ let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.queryS
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  370:["Düzeltme|Oyun içinde sıralama değişince mesaj düğmesi artık oyuncu kartıyla birlikte, aynı animasyonla hareket eder."],
   369:["İyileştirme|Seviye göstergesi yenilendi: ana menüdeki profil kartında “Seviye” yazısı ve ilerleme çubuğu, profilde düzgün hizalanmış seviye satırı."],
   368:["Yeni|Seviye sistemi geldi: maçlardan ve günlük görevlerden TP kazanılır, seviye atladıkça altın ödülü verilir. Seviye profil rozetinde ve profil sayfasında görünür."],
   367:["Düzeltme|Yeniçeri Ocağı sorusundaki ifade düzeltildi."],
@@ -2963,6 +2964,7 @@ window.CHATSHOW=(s,k,i)=>{try{
  for(let j=0;j<N;j++){const a=-Math.PI/2+(j/(N-1||1)-.5)*Math.PI*1.7+(Math.random()-.5)*.3,d=85+Math.random()*75,z=26+Math.random()*14,m=mk(z),ex=cx+Math.cos(a)*d*1.5,ey=cy+Math.sin(a)*d*.9;
   m.animate([{transform:`translate(${x0}px,${y0}px) scale(.3)`,opacity:0},{transform:`translate(${x0+(ex-x0)*.5}px,${y0+(ey-y0)*.5}px) scale(.9)`,opacity:1,offset:.35},{transform:`translate(${ex}px,${ey}px) scale(1)`,opacity:1,offset:.7},{transform:`translate(${ex}px,${ey-26}px) scale(.8)`,opacity:0}],{duration:1900,delay:140+j*70,easing:"cubic-bezier(.2,.8,.3,1)",fill:"both"}).onfinish=()=>m.remove()}
  sfx("isaret")}catch(e){}};
+let CHS=null;const posB=()=>{try{if(!CHS||!CHS.isConnected)return;const r=CHS.getBoundingClientRect(),x=Math.round(Math.max(4,r.right-42)),y=Math.round(r.top+r.height/2-17);b.style.left=x+"px";b.style.top=y+"px";if(p.classList.contains("on"))place()}catch(e){}};
 const vis=()=>{let vok=false;try{
  const bar=$("bar"),mn=$("menu");let sc0=null,ol=false,tut=false;
  try{sc0=bar&&(bar.querySelector('[data-k="0"]')||bar.firstElementChild)}catch(e){}
@@ -2972,10 +2974,10 @@ const vis=()=>{let vok=false;try{
  vok=mh&&!!sc0&&!(tut&&!ol);
  if(!b.isConnected)document.body.appendChild(b);
  const qq=$("q"),qv=!!qq&&getComputedStyle(qq).display!=="none";
- if(qv||document.querySelector(".jsel"))vok=false;if(vok){if(qv){}else{const r=sc0.getBoundingClientRect();if(r.width<40||r.height<20||r.bottom<0||r.top>innerHeight)vok=false;else{b.style.left=Math.max(4,r.right-42)+"px";b.style.top=(r.top+r.height/2-17)+"px"}}}
+ if(qv||document.querySelector(".jsel"))vok=false;if(vok){if(qv){}else{const r=sc0.getBoundingClientRect();if(r.width<40||r.height<20||r.bottom<0||r.top>innerHeight)vok=false;else{CHS=sc0;posB()}}}
 }catch(e){vok=false}
  b.classList.toggle("on",vok);if(!vok)close()};
-const LOOP=(f,ms)=>{let l=0;const w=()=>{try{const n=Date.now();if(n-l>=ms){l=n;f()}}catch(e){}window.requestAnimationFrame(w)};window.requestAnimationFrame(w)};vis();LOOP(vis,250);
+const LOOP=(f,ms)=>{let l=0;const w=()=>{try{const n=Date.now();if(n-l>=ms){l=n;f()}}catch(e){}window.requestAnimationFrame(w)};window.requestAnimationFrame(w)};vis();LOOP(vis,250);{const f=()=>{if(b.classList.contains("on"))posB();window.requestAnimationFrame(f)};window.requestAnimationFrame(f)}
 })();
 (()=>{const q=document.getElementById("q");if(!q)return;let bz=0;const fix=()=>{if(bz)return;bz=1;try{q.querySelectorAll(".qa button").forEach(b=>{const ws=[...b.children].filter(c=>c.matches&&c.matches("small.who"));if(!ws.length)return;let g=b.querySelector(":scope>.wg");if(!g){g=document.createElement("span");g.className="wg";b.appendChild(g)}ws.forEach(w=>g.appendChild(w));b.style.paddingRight=(g.offsetWidth+18)+"px"})}catch(e){}bz=0};new MutationObserver(fix).observe(q,{childList:true,subtree:true})})();
 function migrate(){
