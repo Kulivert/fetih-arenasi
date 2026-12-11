@@ -21,7 +21,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v3.74 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v3.75 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1391,6 +1391,7 @@ let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.queryS
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  375:["Düzeltme|Normal moda geçen yönetici hesabında, yönetici modunda takılan ve normal hesapta sahip olunmayan çerçeve otomatik çıkarılır; yönetici moduna dönünce geri takılır."],
   374:["Düzeltme|Profil fotoğrafı sunucu tarafından reddedilirse oyun çerçeveyi çıkarıp ya da fotoğrafı küçültüp kaydı otomatik olarak yeniden dener."],
   373:["Düzeltme|Takılı çerçeveye sahip olunmadığında profil resmi ve fotoğrafın kaydedilememesi giderildi; kayıt başarısız olursa nedeni gösterilir."],
   372:["Yeni|Arkadaş listesinde, oyuncu profil kartında ve oyun içindeki oyuncu kartlarında oyuncuların seviyesi avatarın köşesinde görünür.","Düzeltme|Profil resmi seçim ekranında avatarların iPhone’da elips görünmesi giderildi."],
@@ -2651,7 +2652,10 @@ const walApply=r=>{if(!r)return;WAL.g=+r.gold||0;WAL.adm=!!r.admin;WAL.nm=!!r.no
 function walMenu(){try{const b=[...document.querySelectorAll("#menu .mi")].find(x=>{const t=x.querySelector("b");return t&&t.textContent=="Mağaza"});if(b){const s=b.querySelector("small");if(s)s.innerHTML=WAL.g==null?"Altınla alışveriş":GC(12)+" "+(WAL.adm?"∞":WAL.g)+" altın"}const g=document.querySelector("#abg b");if(g)g.textContent=WAL.g==null?"…":(WAL.adm?"∞":WAL.g)}catch(e){}}
 async function walLoad(force){const sb=SBX();if(!sb||!sb.wallet)return WAL;if(!force&&Date.now()-WAL.t<20000)return WAL;let s=null,sok=false;try{s=await sb.session();sok=true}catch(e){}if(!s){if(sok&&WAL.u){WAL={g:null,own:[],eq:{},u:null,t:0};XP=null;try{localStorage.removeItem("fa_wal");localStorage.removeItem("fa_xp")}catch(e){}xpDraw()}return WAL}
  if(WAL.u&&WAL.u!==s.user.id){WAL={g:null,own:[],eq:{},u:null,t:0}}WAL.u=s.user.id;
- try{walApply(await sb.wallet())}catch(e){}xpLoad();return WAL}
+ try{walApply(await sb.wallet());frGuard()}catch(e){}xpLoad();return WAL}
+let FRG=0;async function frGuard(){if(FRG)return;FRG=1;try{if(!WAL.u)return;await looksLoad([WAL.u]);const l=LOOK[WAL.u]||lkSelf();
+ if(!WAL.adm){if(l&&l.f&&!WAL.own.includes(l.f)){try{localStorage.setItem("fa_admfr",l.f)}catch(e){}await lookSave(undefined,undefined,null);try{acctDraw()}catch(e){}}}
+ else{let f=null;try{f=localStorage.getItem("fa_admfr")}catch(e){}if(f&&l&&!l.f){try{localStorage.removeItem("fa_admfr")}catch(e){}await lookSave(undefined,undefined,f);try{acctDraw()}catch(e){}}}}catch(e){}finally{FRG=0}}
 async function walEarn(kind,amt,key){const sb=SBX();if(!sb||!sb.goldEarn||!(amt>0))return null;let s=null;try{s=await sb.session()}catch(e){}if(!s)return null;
  try{const r=await sb.goldEarn(kind,Math.round(amt),key||null);if(r&&r.gold!=null){WAL.g=+r.gold;WAL.t=Date.now();walSave();walMenu()}return r}catch(e){return null}}
 async function walPen(amt){if(WAL.adm)return null;const sb=SBX();if(!sb||!sb.goldPenalty)return null;try{const r=await sb.goldPenalty(Math.round(amt));if(r&&r.gold!=null){WAL.g=+r.gold;WAL.t=Date.now();walSave();walMenu()}return r}catch(e){return null}}
