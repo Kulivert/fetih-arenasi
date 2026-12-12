@@ -23,7 +23,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.23 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.24 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1493,6 +1493,7 @@ const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){co
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  424:["Düzeltme|Online Oyna menüsünde Odaya Katıl düğmesinin alt yazısı arkadaş bilgisiyle değişiyordu; düzeltildi."],
   423:["İyileştirme|2v2 modu Takım Savaşı olarak yeniden adlandırıldı; menü ve oda kurma ekranlarında 2 takım · 4 oyuncu alt yazısı gösterilir."],
   422:["İyileştirme|Online 2v2 odasındaki takım kartları, maçta o takımların alacağı renklerde gösterilir; renkler oda açılırken belirlenir ve tüm oyuncularda aynıdır."],
   421:["İyileştirme|Ana menüde Online seçiliyken 3 kişilik / 2v2 seçimi gizlendi; format seçimi Online Oyna menüsünden yapılır, botlu modda seçim aynen kalır."],
@@ -2296,7 +2297,7 @@ function home(){if(GOADM){GOADM=false;if(ME.admin)return adminHub()}if(GOCREATE)
  if(!S.open&&!ME.admin){const b=shell("Online Oyna","",`<div class="sr">Online oyun şu an yönetici tarafından kapatılmış.</div>${btn("‹","Geri")}`);return wire(b,[back])}
  const b=shell("Online Oyna","Merhaba "+esc(ME.nick),btn("⚡","Hızlı Eşleş","Online bekleyen ilk 3 kişi eşleşir","main")+btn("⚔","Hızlı Eşleş · Takım Savaşı","2 takım · 4 oyuncu")+btn("🏰","Oda Kur","Arkadaşların koduyla katılır")+btn("🔑","Odaya Katıl","Kod ile gir")+(SBX()?btn("👥","Arkadaşlarım","Çevrimiçi arkadaşını davet et"):"")+btn("✎","Kullanıcı Adını Değiştir")+btn("‹","Geri"));
  wire(b,SBX()?[()=>quickMatch(false),()=>quickMatch(true),createScreen,joinScreen,()=>friendsScreen("play"),()=>register(),back]:[()=>quickMatch(false),()=>quickMatch(true),createScreen,joinScreen,()=>register(),back]);
- if(SBX()){frLoad().then(l=>{const sm=b.querySelectorAll("button.mi")[3];const n=l.filter(f=>f.rel=="friend"&&frOn(f)).length;const iq=l.filter(f=>f.rel=="in").length;if(sm&&sm.querySelector("small"))sm.querySelector("small").textContent=(n?n+" arkadaşın çevrimiçi":"Çevrimiçi arkadaşını davet et")+(iq?" · "+iq+" yeni istek":"")})}}
+ if(SBX()){frLoad().then(l=>{const sm=[...b.querySelectorAll("button.mi")].find(x=>{const t=x.querySelector("b");return t&&t.textContent==="Arkadaşlarım"});const n=l.filter(f=>f.rel=="friend"&&frOn(f)).length;const iq=l.filter(f=>f.rel=="in").length;if(sm&&sm.querySelector("small"))sm.querySelector("small").textContent=(n?n+" arkadaşın çevrimiçi":"Çevrimiçi arkadaşını davet et")+(iq?" · "+iq+" yeni istek":"")})}}
 // ---------- host ----------
 function createScreen(){
  let mode=2;
