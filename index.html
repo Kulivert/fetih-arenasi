@@ -23,7 +23,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.13 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.14 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1485,12 +1485,13 @@ function show(j){if($("bkm")){const e=$("bkm").querySelector(".bkms");if(e&&j.me
  e.addEventListener("touchmove",x=>x.preventDefault(),{passive:false});e.addEventListener("contextmenu",x=>x.preventDefault());
  document.body.appendChild(e);try{document.activeElement&&document.activeElement.blur()}catch(x){}}
 function hide(){const e=$("bkm");if(!e)return;e.classList.add("out");setTimeout(()=>{e.remove()},520);try{UPD=0;chkUpd()}catch(x){}}
-async function chk(){if(Date.now()-last<8000)return;last=Date.now();try{const r=await fetch("version.json?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json();if(j.bakim){on=1;show(j)}else if(on){on=0;hide()}}catch(e){}}
+async function chk(){if(Date.now()-last<8000||(!on&&document.body.classList.contains("ing")))return;last=Date.now();try{const r=await fetch("version.json?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json();if(j.bakim){on=1;show(j)}else if(on){on=0;hide()}}catch(e){}}
 window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
-setInterval(()=>{if(document.visibilityState==="visible")chk()},on?10000:25000);setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},10000);
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk()});setTimeout(chk,1200)})();
+const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
+setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  414:["İyileştirme|Bakım ekranı yalnızca oyun dışındaki oyunculara gösterilir; maç sürerken kontrol yapılmaz, maç bitip menüye dönülünce uygulanır."],
   413:["Yeni|Bakım ekranı eklendi: bakım sırasında oyun, animasyonlu ve kapatılamayan bir bilgilendirme ekranı gösterir; bakım bitince ekran kendiliğinden kapanır."],
   412:["İyileştirme|2v2 modunda maç ödülü düzenlendi: kazanan takıma 40, kaybeden takıma 15 altın verilir."],
   411:["Düzeltme|2v2 modunda rakip takımın ikinci botu tahmin jokerlerini kullanamıyordu; iki rakip bot artık ortak joker havuzunu eşit biçimde kullanmaktadır. Joker duyurularında, şık işaretlerinde ve soru başlığında \"Takımın\" ve \"Rakip Takım\" yerine ilgili oyuncunun adı gösterilmektedir."],
