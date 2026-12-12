@@ -23,7 +23,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.11 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.12 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1471,6 +1471,7 @@ let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.queryS
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  412:["İyileştirme|2v2 modunda maç ödülü düzenlendi: kazanan takıma 40, kaybeden takıma 15 altın verilir."],
   411:["Düzeltme|2v2 modunda rakip takımın ikinci botu tahmin jokerlerini kullanamıyordu; iki rakip bot artık ortak joker havuzunu eşit biçimde kullanmaktadır. Joker duyurularında, şık işaretlerinde ve soru başlığında \"Takımın\" ve \"Rakip Takım\" yerine ilgili oyuncunun adı gösterilmektedir."],
   410:["İyileştirme|2v2 tahmin düellosunda bölge dağılımı güncellendi: kazanan oyuncu 3, takım arkadaşı 1 bölge alır; takım arkadaşı cevap vermediyse kazanan 4 bölge alır. Rakip takım bölge almaz."],
   409:["İyileştirme|Şıklı soruda oyuncu işaretlerinin isim bölümü takım rengiyle gösterilecek şekilde düzenlendi. 2v2 modunda joker seçim ekranına 60 saniyelik süre eklendi."],
@@ -2800,9 +2801,9 @@ async function walBuy(id){const sb=SBX();const r=await sb.shopBuy(id);walApply(r
 function walChip(add,note){const en=document.querySelector(".ovl.end .enb");if(!en||en.querySelector(".gnp"))return;const d=document.createElement("div");d.className="gnp";d.innerHTML=`<span class="gni">${GC(18)}</span><b>+0</b><small>${note||"altın kazandın"}</small>`;en.insertBefore(d,en.querySelector(".eb"));sfx("ok");const b=d.querySelector("b");const t0=performance.now();const tk=n=>{const k=Math.min(1,(n-t0)/900);b.textContent="+"+Math.round(add*k);if(k<1)requestAnimationFrame(tk)};requestAnimationFrame(tk)}
 async function walMatch(a){if(typeof TUT!=="undefined"&&TUT.on)return;const sb=SBX();if(!sb||!sb.goldEarn)return;let s=null;try{s=await sb.session()}catch(e){}if(!s)return;
  const w=a[0],el=a[2];let sc=[0,0,0];try{sc=[0,1,2].map(k=>SC(k))}catch(e){}
- let place=w==0?1:1+[1,2].filter(k=>sc[k]>sc[0]).length;if(place<1)place=1;if(place>3)place=3;
+ let place=w==0?1:1+[1,2].filter(k=>sc[k]>sc[0]).length;if(place<1)place=1;if(place>3)place=3;if(M4)place=w==0?1:2;
  let rg=0;try{rg=RG.filter(r=>r.o===0).length}catch(e){}
- let amt=[0,30,15,8][place]+Math.min(20,rg*2);if(el)amt=Math.min(amt,8);if(OL.on)amt=Math.round(amt*1.5);
+ let amt=(M4?[0,40,15,8]:[0,30,15,8])[place]+Math.min(20,rg*2);if(el)amt=Math.min(amt,8);if(OL.on)amt=Math.round(amt*1.5);
  const r=await walEarn("match",amt,null);if(r&&r.added>0)walChip(r.added,place==1?"zafer ödülü":"maç ödülü");else if(r&&r.capped)walChip(0,"")
  let ok=0;try{ok=+(STS[0]&&STS[0].ok)||0}catch(e){}let tp=[0,50,30,20][place]+Math.min(20,ok*2);if(el)tp=Math.min(tp,20);if(OL.on)tp=Math.round(tp*1.5);
  const x=await xpEarn("match",tp,null);if(x&&x.added>0)xpChip(x)}
