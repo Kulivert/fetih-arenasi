@@ -23,7 +23,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.06 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.07 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -914,7 +914,7 @@ const JKD={"0": {"n": "50/50", "s": "İki yanlış şıkkı eler.", "l": "Dört 
 const $=id=>document.getElementById(id),svg=$("svg"),S="http://www.w3.org/2000/svg";
 const cv=k=>getComputedStyle(document.documentElement).getPropertyValue(k);
 const xe=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const avP=n=>{if(BOT[n])return"🤖";try{if(typeof avH=="function"){const u=seatUid(n),lk=n==0?lkCur():(u?LOOK[u]:null);return avH(lk,24,NM[n])}}catch(e){}return"👤"},pills=(cs,nm)=>cs.length?(nm?`<span class="avs nm">${cs.map((n,i)=>`<span class="avn" data-p="${n}" style="--c:${cv(COL[n])};animation-delay:${i*.1}s"><i class="av">${avP(n)}</i><b>${String(NM[n]).replace(/[&<>"']/g,"").slice(0,12)}</b></span>`).join("")}</span>`:`<span class="avs">${cs.map((n,i)=>`<i class="av" data-p="${n}" style="--c:${cv(COL[n])};animation-delay:${i*.1}s">${avP(n)}</i>`).join("")}</span>`):"";
+const avP=n=>{if(BOT[n])return"🤖";try{if(window.avPill)return window.avPill(n,24)}catch(e){}return"👤"},pills=(cs,nm)=>cs.length?(nm?`<span class="avs nm">${cs.map((n,i)=>`<span class="avn" data-p="${n}" style="--c:${cv(COL[n])};animation-delay:${i*.1}s"><i class="av">${avP(n)}</i><b>${String(NM[n]).replace(/[&<>"']/g,"").slice(0,12)}</b></span>`).join("")}</span>`:`<span class="avs">${cs.map((n,i)=>`<i class="av" data-p="${n}" style="--c:${cv(COL[n])};animation-delay:${i*.1}s">${avP(n)}</i>`).join("")}</span>`):"";
 const vsP=n=>`<span class="vp${n==0?" me":""}" data-p="${n}" style="--c:${cv(COL[n])}"><span class="vn">${xe(NM[n])}</span></span>`;
 function vsHTML(vs,hd){
  if(!vs)return hd?`<span class="chip">${hd}</span>`:"<span></span>";
@@ -1470,6 +1470,7 @@ let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.queryS
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  407:["Düzeltme|Şıklı soruda oyuncu işaretlerinde profil resminin görüntülenmemesi sorunu giderildi."],
   406:["İyileştirme|Şıklı soruda oyuncuların seçtikleri şıkkın yanında gösterilen simgeler, oyuncunun profil resmi ile aynı görünecek şekilde güncellendi."],
   405:["İyileştirme|2v2 tahmin düellosu sonuç ekranında sarı çerçeve, kazanan takımın tüm oyuncuları yerine yalnızca bölge kazanan oyuncular için gösterilecek şekilde düzenlendi."],
   404:["Düzeltme|2v2 modunda takım kartlarındaki oyuncu profilleri üst üste binme ve kırpılma sorunu giderilerek, her takımın iki oyuncusu yan yana gösterilecek şekilde düzenlendi."],
@@ -3012,6 +3013,7 @@ function barAv(){try{const bar=$("bar");if(!bar)return;[...bar.children].forEach
   if(i.dataset.av===key&&i.querySelector(".pfa"))return;
   i.dataset.av=key;i.classList.add("avi");i.innerHTML=avH(lk,30,NM[k])+(window.lvT?lvT(lu):"");i.onclick=uid?e=>{e.stopPropagation();sfx("tikla");miniProf(uid,NM[k])}:(k==0?async e=>{e.stopPropagation();sfx("tikla");let u=seatUid(0);if(!u){try{const ss=await SBX().session();u=ss&&ss.user.id}catch(x){}}if(u)miniProf(u,NM[0])}:null)})}catch(x){}}
 {const LOOP=(f,ms)=>{const w=()=>{try{if(!document.hidden)f()}catch(e){}setTimeout(w,ms)};setTimeout(w,0)};LOOP(barAv,1000)}
+window.avPill=(n,sz)=>{const u=seatUid(n),lk=n==0?lkCur():(u?LOOK[u]:null);if(u&&!LOOK[u])looksLoad([u]).catch(()=>{});return avH(lk,sz,NM[n])};
 (()=>{
 const PH=["Merhaba","İyi oyunlar","Güzel hamle","Hadi bakalım","Tebrikler","Şanslıydın","Bu sefer bende","Teşekkürler"];
 const FS=(b,f)=>`<circle cx="32" cy="32" r="29" fill="${b}" stroke="#7a4a00" stroke-width="2.2"/><path d="M57.1 17.5A29 29 0 0 1 17.5 57.1A24 24 0 0 0 57.1 17.5Z" fill="#000" opacity=".12"/><ellipse cx="25" cy="15" rx="13" ry="6" fill="#fff" opacity=".32" transform="rotate(-18 25 15)"/>${f}`;
