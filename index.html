@@ -23,7 +23,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.05 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.06 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -590,7 +590,7 @@ body.lite::after{display:none}
 /* v1.28 */
 #q .qa .avs.nm{right:96px;flex-direction:row-reverse;gap:6px}.avn{display:flex;align-items:center;gap:5px;background:#0d1522e6;border:2px solid #fff;border-radius:18px;padding:2px 10px 2px 2px;animation:vmp .45s cubic-bezier(.2,1.6,.4,1) both;box-shadow:0 3px 10px #000a}.avn .av{margin:0;width:26px;height:26px;font-size:13px;border-width:2px;animation:none}#q .qa .avn b{font-size:12px!important;line-height:1!important;color:#fff!important;font-weight:800!important;white-space:nowrap;background:none!important;padding:0!important;margin:0!important;opacity:1!important}#q .qa .avn{padding:2px 9px 2px 2px!important}
 .avs{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:row-reverse;z-index:2;pointer-events:none}
-.av{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff55,#0000 60%),var(--c);border:2.5px solid #fff;box-shadow:0 3px 10px #000a;display:grid;place-items:center;font-style:normal;flex:none;color:#fff;font-size:15px;line-height:1}
+.av:has(.pfa){overflow:hidden;background:none;padding:0}.av .pfa{display:block}.av{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff55,#0000 60%),var(--c);border:2.5px solid #fff;box-shadow:0 3px 10px #000a;display:grid;place-items:center;font-style:normal;flex:none;color:#fff;font-size:15px;line-height:1}
 #q .qa .av{margin-left:-9px;animation:vmp .45s cubic-bezier(.2,1.6,.4,1) both}
 .av svg{width:16px;height:16px}
 #q .qa button:has(.avs){padding-right:52px}#q .qa button:has(.av+.av){padding-right:74px}#q .qa button:has(.av+.av+.av){padding-right:96px}
@@ -914,7 +914,7 @@ const JKD={"0": {"n": "50/50", "s": "İki yanlış şıkkı eler.", "l": "Dört 
 const $=id=>document.getElementById(id),svg=$("svg"),S="http://www.w3.org/2000/svg";
 const cv=k=>getComputedStyle(document.documentElement).getPropertyValue(k);
 const xe=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const pills=(cs,nm)=>cs.length?(nm?`<span class="avs nm">${cs.map((n,i)=>`<span class="avn" data-p="${n}" style="--c:${cv(COL[n])};animation-delay:${i*.1}s"><i class="av">${BOT[n]?"🤖":"👤"}</i><b>${String(NM[n]).replace(/[&<>"']/g,"").slice(0,12)}</b></span>`).join("")}</span>`:`<span class="avs">${cs.map((n,i)=>`<i class="av" data-p="${n}" style="--c:${cv(COL[n])};animation-delay:${i*.1}s">${BOT[n]?"🤖":"👤"}</i>`).join("")}</span>`):"";
+const avP=n=>{if(BOT[n])return"🤖";try{if(typeof avH=="function"){const u=seatUid(n),lk=n==0?lkCur():(u?LOOK[u]:null);return avH(lk,24,NM[n])}}catch(e){}return"👤"},pills=(cs,nm)=>cs.length?(nm?`<span class="avs nm">${cs.map((n,i)=>`<span class="avn" data-p="${n}" style="--c:${cv(COL[n])};animation-delay:${i*.1}s"><i class="av">${avP(n)}</i><b>${String(NM[n]).replace(/[&<>"']/g,"").slice(0,12)}</b></span>`).join("")}</span>`:`<span class="avs">${cs.map((n,i)=>`<i class="av" data-p="${n}" style="--c:${cv(COL[n])};animation-delay:${i*.1}s">${avP(n)}</i>`).join("")}</span>`):"";
 const vsP=n=>`<span class="vp${n==0?" me":""}" data-p="${n}" style="--c:${cv(COL[n])}"><span class="vn">${xe(NM[n])}</span></span>`;
 function vsHTML(vs,hd){
  if(!vs)return hd?`<span class="chip">${hd}</span>`:"<span></span>";
@@ -1470,6 +1470,7 @@ let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.queryS
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  406:["İyileştirme|Şıklı soruda oyuncuların seçtikleri şıkkın yanında gösterilen simgeler, oyuncunun profil resmi ile aynı görünecek şekilde güncellendi."],
   405:["İyileştirme|2v2 tahmin düellosu sonuç ekranında sarı çerçeve, kazanan takımın tüm oyuncuları yerine yalnızca bölge kazanan oyuncular için gösterilecek şekilde düzenlendi."],
   404:["Düzeltme|2v2 modunda takım kartlarındaki oyuncu profilleri üst üste binme ve kırpılma sorunu giderilerek, her takımın iki oyuncusu yan yana gösterilecek şekilde düzenlendi."],
   403:["İyileştirme|Cevaplama sırası olmayan oyuncunun ekranında şıkların bulanıklaştırılması yerine soluk görünmesi sağlandı; 2v2 modunda sıra göstergesinde takım arkadaşları yan yana gösterilecek şekilde düzenlendi."],
