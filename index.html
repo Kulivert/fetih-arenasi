@@ -21,7 +21,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v3.95 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v3.96 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1391,7 +1391,7 @@ function music(n){MW=n;const c=ac();if(c.state!="running"){c.resume().then(()=>{
  MN=null;MG=null;MC=null;const b=n&&MU[n];if(!b)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=true;s.loopStart=.15;s.loopEnd=.15+ML[n];g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime((n=="game"?.28:.38)*MV,now+1.2);s.connect(g);g.connect(c.destination);s.start(0,.15);MC=s;MG=g;MN=n}
 let prevSc=[0,0,0],lr=-1,SH=[0,0,0],TK=[];
 function draw(){draw0();drawTrp();flyPts();glow();OL.on&&!OL.g&&OLH.snap()}
-const glow=()=>{barNm();[...$("bar").children].forEach(e=>e.classList.toggle("act",ph!="over"&&+e.dataset.k===turn));[...document.querySelectorAll("#ord .oc")].forEach((e,i)=>{e.classList.toggle("on",ph!="over"&&ord[i]===turn&&(!M4||i===oi));e.classList.toggle("out",!!elim[ord[i]])});const rd=$("rd");if(rd)rd.textContent=ph=="war"?`Tur ${Math.min(round,ROUNDS)}/${ROUNDS}`:""},
+const glow=()=>{barNm();{const od=$("ord");od&&(od.style.visibility=M4&&ph!="war"&&ph!="over"?"hidden":"")}[...$("bar").children].forEach(e=>e.classList.toggle("act",ph!="over"&&+e.dataset.k===turn));[...document.querySelectorAll("#ord .oc")].forEach((e,i)=>{e.classList.toggle("on",ph!="over"&&ord[i]===turn&&(!M4||i===oi));e.classList.toggle("out",!!elim[ord[i]])});const rd=$("rd");if(rd)rd.textContent=ph=="war"?`Tur ${Math.min(round,ROUNDS)}/${ROUNDS}`:""},
 renderOrd=()=>{$("ord").innerHTML=ord.map((k,i)=>`<div class="oc" title="${NM[k]}" style="--c:${cv(COL[k])}">${(M4?i>0:BOT[k])?"🤖":"👤"}</div>`).join('<span class="ar2">›</span>')+'<span class="rd" id="rd"></span>'},PT=()=>matchMedia("(orientation:portrait)").matches,LC=(x,y)=>PT()?[y,innerWidth-x]:[x,y],LD=(x,y)=>PT()?[y,-x]:[x,y];
 const bc=k=>document.querySelector('#bar .sc[data-k="'+k+'"]');
 const esc0=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -1463,6 +1463,7 @@ let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.queryS
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  396:["İyileştirme|2v2 modunda genişleme aşamasında oyuncu sırası göstergesi gizlendi; gösterge savaş aşamasında görüntülenmektedir."],
   395:["İyileştirme|2v2 tahmin düellosuna yalnızca şık sorusunu doğru bilen oyuncular katılıyor."],
   394:["İyileştirme|Ana menüdeki \"Oturuma Devam Et\" düğmesi, güncelleme düğmesiyle aynı konuma (üst orta) taşındı."],
   393:["İyileştirme|2v2 tahmin düellosu sonuç ekranına kazanan takım animasyonu eklendi."],
