@@ -23,7 +23,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.18 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.19 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1493,6 +1493,7 @@ const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){co
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  419:["Yeni|Online 2v2 maçlarında kupa eklendi: dört gerçek oyuncunun katıldığı maçlarda kazanan takıma +20, kaybeden takıma −15 kupa verilir; maçtan ayrılan oyuncu −15 kupa alır. Botlu maçlarda kupa verilmez."],
   418:["Yeni|Online 2v2 oyunu açıldı: Online Oyna menüsünden Hızlı Eşleş 2v2 ile veya Oda Kur içinde 2v2 seçilerek 4 kişilik takım maçı oynanabilir.","İyileştirme|Ana menüde online için 2v2 Takım seçimi etkinleştirildi."],
   417:["Yeni|Online 2v2 için hızlı eşleşme eklendi (henüz kapalı): oyuncular giriş sırasına göre takımlara yerleştirilir; süre dolunca eksik oyuncular botla tamamlanabilir."],
   416:["İyileştirme|Online 2v2 oda ekranına takım seçimi ve botla başlatma onayı eklendi (henüz oyuncuya açık değil)."],
@@ -2068,6 +2069,7 @@ const SB={
  async friends(){const r=await cli().rpc("my_friends");if(r.error)throw fe(r.error);return(r.data||[]).map(x=>({id:x.id,nick:x.nick,rel:x.rel,last:x.last_seen?Date.parse(x.last_seen):0,srv:Date.parse(x.srv)||Date.now()}))},
  async friendAdd(n){const r=await cli().rpc("friend_request",{n:String(n||"")});if(r.error)throw fe(r.error);return r.data},
  async friendRespond(u,okk){const r=await cli().rpc("friend_respond",{u,ok:!!okk});if(r.error)throw fe(r.error)},
+ async reportMatch4(mid,ids,gone){const r=await cli().rpc("report_match4",{mid,ids,gone:gone||[]});if(r.error)throw fe(r.error);return r.data},
  async reportMatch(mid,ids,gone){const r=await cli().rpc("report_match",{mid,ids,gone:gone||[]});if(r.error)throw fe(r.error);return r.data},
  async matchResult(mid){const r=await cli().rpc("match_result",{mid});if(r.error)throw fe(r.error);return r.data},
  async myStats(){const r=await cli().rpc("my_stats");if(r.error)throw fe(r.error);return r.data},
@@ -2608,10 +2610,15 @@ const kHtml=r=>{const up=r.tier!=r.tier0&&r.cups>r.before,sg=r.delta>0?"+":"";
  ((r.bonus>0||r.streak>=2||r.left)?`<small class="kn">${r.left?"Oyundan ayrılma cezası":""}${r.bonus>0?"Bonus +"+r.bonus:""}${r.streak>=2?" · 🔥 "+r.streak+" galibiyet serisi":""}</small>`:"")+
  ((r.badges&&r.badges.length)?`<div class="kb2">${r.badges.filter(k=>BD[k]).map(k=>badgeSvg(k,30)).join("")}</div><small class="kn kn2">Yeni rozet: ${r.badges.filter(k=>BD[k]).map(k=>BD[k][0]).join(", ")}</small>`:"")};
 function kupaShow(r){try{walTier(r)}catch(e){}const en=document.querySelector(".ovl.end .enb");if(en&&!en.querySelector(".kc")){const d=document.createElement("div");d.className="kc";d.innerHTML=kHtml(r);en.insertBefore(d,en.querySelector(".eb"))}else toast("Kupa "+(r.delta>=0?"+":"")+r.delta+" · "+r.cups+" ("+tierName(r.tier)+")");try{kFx(r);const k=ssKey();const o=JSON.parse(localStorage.getItem(k)||"null");if(o)localStorage.setItem(k,JSON.stringify({s:o.s,c:r.cups,t:r.tier}))}catch(e){}}
-async function kupaReport(mid,ids,gone){const sb=SBX();if(!sb||!sb.reportMatch||!mid||!ids)return;let s=null;try{s=await sb.session()}catch(e){}if(!s||!ids.includes(s.user.id))return;
- try{await sb.reportMatch(mid,ids,gone||[])}catch(e){return}
- for(let i=0;i<14;i++){let r=null;try{r=await sb.matchResult(mid)}catch(e){}if(r){kupaShow(r);return}if(i==3||i==8)try{await sb.reportMatch(mid,ids,gone||[])}catch(e){}await new Promise(x=>window.setTimeout(x,1500))}}
-function kupaHost(){if(!OL.on||OL.g||!H||!H.started||!ME.id||M4ON)return;
+async function kupaReport(mid,ids,gone){const sb=SBX();if(!sb||!sb.reportMatch||!mid||!ids)return;const rp=ids.length==4?sb.reportMatch4:sb.reportMatch;if(!rp)return;let s=null;try{s=await sb.session()}catch(e){}if(!s||!ids.includes(s.user.id))return;
+ try{await rp.call(sb,mid,ids,gone||[])}catch(e){return}
+ for(let i=0;i<14;i++){let r=null;try{r=await sb.matchResult(mid)}catch(e){}if(r){kupaShow(r);return}if(i==3||i==8)try{await rp.call(sb,mid,ids,gone||[])}catch(e){}await new Promise(x=>window.setTimeout(x,1500))}}
+function kupaHost(w){if(!OL.on||OL.g||!H||!H.started||!ME.id)return;
+ if(M4ON){if(w!==0&&w!==1)return;const seat=[ME.id,null,null,null],gone=[];RS().forEach(s=>{const sl=H.slots[s];if(sl&&sl.by)seat[s]=sl.by});
+  Object.keys(H.gone||{}).forEach(u=>{const g=H.gone[u];if(g&&g.s>=1&&g.s<=3){seat[g.s]=u;gone.push(u)}});
+  if(seat.some(x=>!x)||new Set(seat).size<4)return;
+  const W=[0,1,2,3].filter(s=>(s&1)==w),L=[0,1,2,3].filter(s=>(s&1)!=w),ids=W.concat(L).map(s=>seat[s]),mid=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+  RS().forEach(s=>OL.rem[s]&&send(s,{t:"mres",a:[mid,ids,gone]}));kupaReport(mid,ids,gone);return}
  const sc=[0,1,2].map(SC),seat=[ME.id,null,null];
  RS().forEach(s=>{const sl=H.slots[s];if(sl&&sl.by&&!BOT[s])seat[s]=sl.by});const gone=[];
  Object.keys(H.gone||{}).forEach(u=>{const g=H.gone[u];if(g&&(g.s==1||g.s==2)){seat[g.s]=u;gone.push(u)}});
@@ -2633,7 +2640,7 @@ function sumShow(){if(!SUMD||document.querySelector(".ovl.sm"))return;
  e.innerHTML=`<div class="rpb2"><div class="rphd"><small>MAÇ ÖZETİ</small><b>${w==0?"Kazanan: Sen":"Kazanan: "+esc(nm(w))}</b><span>${my==1?"Birinci oldun":my+". sırada bitirdin"}</span></div>${rows}${hi.length?`<div class="rphi">${hi.map(h=>`<div><i>${h[0]}</i><small>${h[1]}</small><b>${esc(h[2])}</b></div>`).join("")}</div>`:""}<div class="rpbt">${navigator.share||navigator.clipboard?'<button class="rpsh">Sonucu Paylaş</button>':""}<button class="b2">Kapat</button></div></div>`;
  document.body.appendChild(e);const cl=()=>e.remove();e.querySelector(".b2").onclick=()=>{sfx("tikla");cl()};e.onclick=ev=>{if(ev.target===e)cl()};
  const sh=e.querySelector(".rpsh");if(sh)sh.onclick=()=>{sfx("tikla");const tx="Fetih Arenası’nda "+fm(sc(0))+" puanla "+my+". oldum! Sen de dene: https://kulivert.github.io/fetih-arenasi/";if(navigator.share)navigator.share({text:tx}).catch(()=>{});else navigator.clipboard.writeText(tx).then(()=>fbToast("✓ Sonuç panoya kopyalandı")).catch(()=>{})}}
-{const o=window.showEnd;window.showEnd=function(...a){try{sessSet(null)}catch(e){}try{kupaHost()}catch(e){}try{if(!OL.g){SUMD=M4?null:[0,1,2].map(p=>Object.assign({},STS[p],{fr:RG.filter(r=>r.o==p).length,sc:SC(p),el:!!elim[p]}));if(OL.on&&H)RS().forEach(k=>OL.rem[k]&&send(k,{t:"msum",a:[sumRot(k)]}))}}catch(e){}const r=o.apply(this,a);try{sumBtn()}catch(e){}return r}}
+{const o=window.showEnd;window.showEnd=function(...a){try{sessSet(null)}catch(e){}try{kupaHost(a[0])}catch(e){}try{if(!OL.g){SUMD=M4?null:[0,1,2].map(p=>Object.assign({},STS[p],{fr:RG.filter(r=>r.o==p).length,sc:SC(p),el:!!elim[p]}));if(OL.on&&H)RS().forEach(k=>OL.rem[k]&&send(k,{t:"msum",a:[sumRot(k)]}))}}catch(e){}const r=o.apply(this,a);try{sumBtn()}catch(e){}return r}}
 function kFx(r){const L=[];if(r.tier!=r.tier0&&r.cups>r.before)L.push({k:"rankup",c:r.tier,t:"LİG ATLADIN",s:tierName(r.tier)+" Lig"});(r.badges||[]).filter(k=>BD[k]).forEach(k=>L.push({k:"badge",c:k,t:"YENİ ROZET",s:BD[k][0]}));
  const run=i=>{const x=L[i];if(!x)return;const e=document.createElement("div");e.className="ovl fx";let sp="";for(let j=0;j<22;j++)sp+=`<s style="--a:${j*16.4}deg;--d:${.6+Math.random()*.9}s;animation-delay:${Math.random()*.4}s"></s>`;
   e.innerHTML=`<div class="fxr"></div>${sp}<div class="fxb">${badgeSvg(x.c,96)}<small>${x.t}</small><b>${esc(x.s)}</b></div>`;document.body.appendChild(e);sfx(x.k);
