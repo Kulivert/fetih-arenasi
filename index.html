@@ -23,7 +23,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.15 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.16 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1493,6 +1493,7 @@ const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){co
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  416:["İyileştirme|Online 2v2 oda ekranına takım seçimi ve botla başlatma onayı eklendi (henüz oyuncuya açık değil)."],
   415:["Düzeltme|Oda sahibi oyundan ayrıldığında kalan oyuncuların yeni oda sahibine yeniden bağlanamaması sorunu giderildi.","İyileştirme|Online 2v2 altyapısının dört oyunculu oyun motoru hazırlandı (henüz oyuncuya açık değil)."],
   414:["İyileştirme|Bakım ekranı yalnızca oyun dışındaki oyunculara gösterilir; maç sürerken kontrol yapılmaz, maç bitip menüye dönülünce uygulanır."],
   413:["Yeni|Bakım ekranı eklendi: bakım sırasında oyun, animasyonlu ve kapatılamayan bir bilgilendirme ekranı gösterir; bakım bitince ekran kendiliğinden kapanır."],
@@ -2318,14 +2319,26 @@ async function qStop0(grp,mode){const R=QR;clearInterval(QT);QT=0;if(QU){try{QU(
  await hostRoom(mode,"",true);if(H&&mode==2){H.df=QDF.v;H.bj=QBJ.v;const o=grp.find(x=>x.by!==ME.id),q=o&&QMAP[o.by];H.qv=q?{df:q.df,bj:q.bj}:{df:1,bj:0}}const code=H&&H.code;
  if(R&&code){for(let i=0;i<4;i++){try{await R.emit("m",{t:"found",to:grp.map(x=>x.by).filter(x=>x!==ME.id),code})}catch(e){}await new Promise(r=>setTimeout(r,700))}}
  try{R&&R.leave()}catch(e){}QMAP={}}
+const TMC=["#3b82f6","#ef4444"];
+function tmCss(){if(document.getElementById("tmcss"))return;const e=document.createElement("style");e.id="tmcss";e.textContent=".tmw{display:flex;gap:10px;margin:6px 0 10px;width:100%}.tmc{flex:1;min-width:0;border-radius:16px;padding:9px 8px 10px;border:2px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 26%,#0b2238),#0b2238 85%);cursor:pointer;transition:transform .28s cubic-bezier(.2,1.4,.4,1),box-shadow .3s,filter .3s;filter:saturate(.75) brightness(.9);-webkit-tap-highlight-color:transparent}.tmc.me{transform:scale(1.04);filter:none;box-shadow:0 0 0 3px #ffffff30,0 0 22px color-mix(in srgb,var(--c) 70%,transparent)}.tmc:active{transform:scale(.96)}.tmc h5{margin:0 0 4px;font-size:13px;letter-spacing:.6px;text-align:center;color:#fff;display:flex;align-items:center;justify-content:center;gap:6px}.tmc h5 i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}.tmp{height:34px;border-radius:10px;margin-top:6px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#ffffff80;background:#ffffff0f;border:1.5px dashed #ffffff40;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 6px}.tmp.f{border:0;color:#fff;background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 60%,#000));animation:tpop .38s cubic-bezier(.2,1.7,.4,1)}.tmp.b{opacity:.55;font-weight:700}@keyframes tpop{from{transform:scale(.35) translateY(-16px);opacity:0}to{transform:none;opacity:1}}.tmn{font-size:12px;opacity:.75;text-align:center;margin:0 0 6px}";document.head.appendChild(e)}
+const tmCnt=t=>(H.hT===t?1:0)+RS().filter(x=>H.slots[x]&&H.slots[x].nick&&H.slots[x].tm===t).length;
+function tmHtml(P,mine,bots){tmCss();return'<div class="tmw">'+[0,1].map(t=>{const L=P.filter(x=>x[1]===t);return'<div class="tmc'+(mine===t?" me":"")+'" data-t="'+t+'" style="--c:'+TMC[t]+'"><h5><i></i>TAKIM '+(t+1)+"</h5>"+[0,1].map(i=>L[i]?'<div class="tmp f">'+esc(L[i][0])+(L[i][2]?" (sen)":"")+"</div>":'<div class="tmp'+(bots?" b":"")+'">'+(bots?"Bot":"Boş")+"</div>").join("")+"</div>"}).join("")+"</div>"}
+function tmOvl(msg,yes,no,fy,fn){const e=document.createElement("div");e.className="ovl";e.style.cssText="position:fixed;inset:0;z-index:9000;background:#000a;display:flex;align-items:center;justify-content:center;padding:18px";e.innerHTML='<div style="background:#0f2a45;border:1px solid #ffffff30;border-radius:18px;padding:18px;max-width:340px;width:100%;text-align:center;color:#fff;display:flex;flex-direction:column;gap:10px"><b style="font-size:17px">'+esc(msg)+'</b><button class="mi main" id="tmy" style="justify-content:center">'+esc(yes)+'</button><button class="mi" id="tmn" style="justify-content:center">'+esc(no)+"</button></div>";document.body.appendChild(e);e.querySelector("#tmy").onclick=()=>{sfx("tikla");e.remove();fy()};e.querySelector("#tmn").onclick=()=>{sfx("tikla");e.remove();fn&&fn()};return e}
+function tmBotAsk(){if(!H||H.started||!M4ON||document.getElementById("tmbq"))return;const n=1+RS().filter(x=>H.slots[x]&&H.slots[x].nick).length;if(n<2||n>=4)return;tmOvl("Boş yerlere bot gelsin mi?","Botla Başla","Beklemeye Devam",()=>startHost(true),()=>{H&&(H.botT=window.setTimeout(tmBotAsk,60000))}).id="tmbq"}
 async function hostRoom(mode,pw,auto){
  sessSet(null);const code=rc();
  try{room=await API.room.join("fa-"+code)}catch(e){return createScreen()}
- OL.on=true;OL.g=false;OL.rem=[null,null,null];M4ON=mode==4;H={code,mode,pw,need:mode==4?(H4N||3):mode==2?1:2,slots:{1:null,2:null,3:null},started:false,auto:!!auto};
+ OL.on=true;OL.g=false;OL.rem=[null,null,null];M4ON=mode==4;H={code,mode,pw,need:mode==4?(H4N||3):mode==2?1:2,slots:{1:null,2:null,3:null},started:false,auto:!!auto,hT:0};
+ if(M4ON&&!auto)H.botT=window.setTimeout(tmBotAsk,60000);
  subs=[room.on("m",hostMsg),room.onPeers(ch=>ch.left.forEach(p=>peerLeft(p.peer)))];
  hostLobby();if(PENDINV.length&&!auto){const l=PENDINV;PENDINV=[];l.forEach(f=>sendInv(f))}}
 function hostLobby(){
  if(!H)return;
+ if(M4ON&&!H.auto){const P=[[ME.nick,H.hT,1]].concat(RS().filter(x=>H.slots[x]&&H.slots[x].nick).map(x=>[H.slots[x].nick,H.slots[x].tm,0])),n=P.length;
+  const b=shell("Oda Hazır","Takımını seç",`<div class="code">${H.code.toUpperCase()}</div>${H.pw?`<div class="sr">Oda şifresi: <b>${esc(H.pw)}</b></div>`:""}${tmHtml(P,H.hT,false)}${btn("▶","Oyunu Başlat",n>=2?(n<4?"Boş yerlere bot gelir":""):"En az 2 oyuncu gerekli","main")}${SBX()?btn("👥","Arkadaş Davet Et","Çevrimiçi arkadaşını odaya çağır"):""}${btn("‹","Odayı Kapat")}`);
+  const st=b.querySelector("button.mi.main");if(n<2){st.disabled=true;st.style.opacity=.5}
+  b.querySelectorAll(".tmc").forEach(c=>c.onclick=()=>{const t=+c.dataset.t;if(H.hT===t||tmCnt(t)>=2){sfx("no");return}sfx("tikla");H.hT=t;hostLobby()});
+  wire(b,SBX()?[()=>startHost(false),()=>friendsScreen("lobby"),back]:[()=>startHost(false),back]);lobbySend();return}
  const names=[ME.nick+" (sen)"].concat(RS().slice(0,H.need).map(s=>H.slots[s]?H.slots[s].nick||"…":"— bekleniyor —")),n=RS().filter(s=>H.slots[s]&&H.slots[s].nick).length;
  if(H.auto){const nm=[ME.nick+" (sen)"].concat(RS().slice(0,H.need).map(s=>H.slots[s]?H.slots[s].nick||"…":"— bağlanıyor —"));
   const b=shell("Oyuncular Bağlanıyor","Oyun otomatik başlayacak",`<div class="pl">${nm.map(x=>`<div class="pr2"><b>${esc(x)}</b></div>`).join("")}${H.mode==2?'<div class="pr2"><b>🤖 Bot</b></div>':""}</div>${btn("‹","Ayrıl")}`);
@@ -2337,11 +2350,17 @@ function hostLobby(){
  document.querySelectorAll("#odf button").forEach(x=>x.onclick=()=>{H.df=+x.dataset.i;sfx("tikla");document.querySelectorAll("#odf button").forEach(y=>y.classList.toggle("on",y===x))});document.querySelectorAll("#obj button").forEach(x=>x.onclick=()=>{H.bj=+x.dataset.j;sfx("tikla");document.querySelectorAll("#obj button").forEach(y=>y.classList.toggle("on",y===x))});
  wire(b,SBX()?[startHost,()=>friendsScreen("lobby"),back]:[startHost,back]);if(H.auto&&n>=H.need&&!H.started&&!H.autoT)H.autoT=window.setTimeout(startHost,2500);
  lobbySend()}
-function startHost(){if(!H||H.started)return;const n=RS().filter(s=>H.slots[s]&&H.slots[s].nick).length;if(n<H.need)return;H.started=true;if(window.__DF0==null)window.__DF0=DF;let vr=null;if(H.mode==2){const gv=Object.values(H.vv||{})[0]||H.qv||{df:1,bj:0},sl=RS().find(x=>H.slots[x]&&H.slots[x].nick),rd=voteRes(H.df==null?1:H.df,gv.df==null?1:gv.df,3),rb=voteRes(H.bj?1:0,gv.bj?1:0,2);H.df=rd.v;H.bj=rb.v;vr={d:rd,b:rb,n:[ME.nick,sl?H.slots[sl].nick:""]}}DF=H.mode==2&&H.df!=null?H.df:1;if(window.__BJ0==null)window.__BJ0=BJ;BJ=H.mode==2?(H.bj||0):0;const go=()=>{if(!H)return;menu().style.display="none";startResync();start()};if(vr){const ms=voteFx(vr,0);RS().forEach(k=>OL.rem[k]&&send(k,{t:"vfx",a:[vr]}));window.setTimeout(go,ms)}else go()}
-function lobbySend(){if(!H)return;const names=[ME.nick].concat(RS().map(s=>H.slots[s]&&H.slots[s].nick||null));RS().forEach(s=>{const r=H.slots[s];if(r&&r.nick&&r.peer)room.emit("m",{t:"lobby",to:r.peer,names,mode:H.mode,auto:H.auto?1:0,s:++seq}).catch(()=>{})})}
+function startHost(ok4){if(!H||H.started)return;const n=RS().filter(s=>H.slots[s]&&H.slots[s].nick).length;
+ if(M4ON){if(n<1)return;if(n<3&&!ok4)return tmBotAsk();clearTimeout(H.botT);document.querySelectorAll("#tmbq").forEach(e=>e.remove());
+  const A=RS().filter(x=>H.slots[x]&&H.slots[x].nick&&H.slots[x].tm===H.hT),B=RS().filter(x=>H.slots[x]&&H.slots[x].nick&&H.slots[x].tm!==H.hT),NS={1:null,2:null,3:null},NR=[null,null,null,null],mv=(o,t)=>{NS[t]=H.slots[o];NR[t]=OL.rem[o]};
+  if(A[0]!=null)mv(A[0],2);if(B[0]!=null)mv(B[0],1);if(B[1]!=null)mv(B[1],3);
+  H.slots=NS;OL.rem=NR;OL.rem.length=4}
+ else if(n<H.need)return;H.started=true;if(window.__DF0==null)window.__DF0=DF;let vr=null;if(H.mode==2){const gv=Object.values(H.vv||{})[0]||H.qv||{df:1,bj:0},sl=RS().find(x=>H.slots[x]&&H.slots[x].nick),rd=voteRes(H.df==null?1:H.df,gv.df==null?1:gv.df,3),rb=voteRes(H.bj?1:0,gv.bj?1:0,2);H.df=rd.v;H.bj=rb.v;vr={d:rd,b:rb,n:[ME.nick,sl?H.slots[sl].nick:""]}}DF=H.mode==2&&H.df!=null?H.df:1;if(window.__BJ0==null)window.__BJ0=BJ;BJ=H.mode==2?(H.bj||0):0;const go=()=>{if(!H)return;menu().style.display="none";startResync();start()};if(vr){const ms=voteFx(vr,0);RS().forEach(k=>OL.rem[k]&&send(k,{t:"vfx",a:[vr]}));window.setTimeout(go,ms)}else go()}
+function lobbySend(){if(!H)return;const names=[ME.nick].concat(RS().map(s=>H.slots[s]&&H.slots[s].nick||null)),tm=M4ON?[H.hT].concat(RS().map(s=>H.slots[s]?H.slots[s].tm:null)):undefined;RS().forEach(s=>{const r=H.slots[s];if(r&&r.nick&&r.peer)room.emit("m",{t:"lobby",to:r.peer,names,tm,mode:H.mode,auto:H.auto?1:0,s:++seq}).catch(()=>{})})}
 async function hostMsg(m){
  const d=m.data;if(!d||(m.isMe&&m.sameTab))return;
  if(d.t=="hello")return admit(m,d);
+ if(d.t=="team"){if(!H||H.started||!M4ON)return;const s=RS().find(x=>H.slots[x]&&H.slots[x].peer===m.peer);if(s&&H.slots[s].nick&&(d.x===0||d.x===1)&&H.slots[s].tm!==d.x&&tmCnt(d.x)<2){H.slots[s].tm=d.x;hostLobby()}return}
 if(d.t=="vote"){const s=H&&RS().find(x=>H.slots[x]&&H.slots[x].peer===m.peer);if(s){H.vv=H.vv||{};H.vv[s]={df:[0,1,2].includes(d.df)?d.df:1,bj:d.bj===1?1:0}}return}
 if(d.t=="jk"){const p=PEND[d.id],r=p&&OL.rem[p.slot];if(p&&r&&r.peer===m.peer&&p.gid===GID&&typeof d.k=="number")OLH.jk(p.slot,d.k,d.id,Array.isArray(d.x)?d.x.slice(0,2).map(String):undefined);return}
 if(d.t=="mj"){const s=RS().find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(!s)return;const x=typeof d.x=="number"?d.x:null;if(d.k==12)KUMA[s]=d.v?1:0;else if(d.k==11)DBL2[s]=x;else if(d.k==10&&x!=null)trapSet(s,x);else if(d.k==16&&x!=null)shlSet(s,x);return}if(d.t=="jl"){const s=RS().find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(s&&window.JSR)JSR(s,jlOk(d.jl));return}if(d.t=="chat"){const s=RS().find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(s&&/^[peqf]$/.test(d.k)&&window.CHATSHOW){CHATSHOW(s,d.k,+d.i);RS().forEach(x=>{if(x!=s&&OL.rem[x])send(x,{t:"chat",a:[pm(s,x),d.k,d.i|0]})})}return}if(d.t=="cj"){const s=RS().find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(s&&JK[s]&&JK[s][7])ARM[s]=d.v?1:0;return}
@@ -2361,7 +2380,7 @@ async function admit(m,d){
  if(!m.by)return deny("Kimlik doğrulanamadı.");
  if(H.pw&&d.pw!==H.pw)return deny("Oda şifresi yanlış.");
  const s=RS().slice(0,H.need).find(x=>!H.slots[x]);if(!s)return deny("Oda dolu.");
- H.slots[s]={peer:m.peer,by:m.by,nick:null,sn:seenDec(d.sn)};
+ H.slots[s]={peer:m.peer,by:m.by,nick:null,sn:seenDec(d.sn),tm:M4ON?(tmCnt(0)<=tmCnt(1)&&tmCnt(0)<2?0:1):0};
  try{
   let st={open:true,need:true};try{const sd=await API.db.doc("settings/main").get();if(sd.exists){st.open=sd.data().open!==false;st.need=sd.data().need!==false}}catch(e){}
   const pd=await API.db.doc("players/"+m.by).get(),ad=await API.db.doc("approved/"+m.by).get();
@@ -2991,7 +3010,7 @@ const api={
  m4ref(){M4N=[M4P[0]+" & "+M4P[2],M4P[1]+" & "+M4P[3]]},
  m4bot(s,nick){const f=["Deniz","Ece","Arda","Kaan","Selin","Mert","Defne","Yağız"];B4[s]=true;M4P[s]="Bot "+f[(s*3+(nick||"").length)%f.length];OLH.m4ref()},
  m4nm(k){const P=M4P.slice();P[0]=ME.nick;const r4=a=>[0,1,2,3].map(i=>a[(i+k)%4]);return{t:"nm4",a:[r4(P),r4(B4)]}},
- m4init(k,pm_){const P=M4P.slice();P[0]=ME.nick;const r4=a=>[0,1,2,3].map(i=>a[(i+k)%4]);return{t:"init",a:[{m4:1,pm:[pm_[k&1],pm_[(k&1)^1]],P:r4(P),B:r4(B4),ord:[0,1,2,3].map(i=>pm(ord[(i+k)%4],k)),u:r4(seatU4())}]}},
+ m4init(k,pm_){const P=M4P.slice();P[0]=ME.nick;const r4=a=>[0,1,2,3].map(i=>a[(i+k)%4]);return{t:"init",a:[{m4:1,G:k,pm:[pm_[k&1],pm_[(k&1)^1]],P:r4(P),B:r4(B4),ord:[0,1,2,3].map(i=>pm(ord[(i+k)%4],k)),u:r4(seatU4())}]}},
  sel(p,list,mode){const sd=M4?oi:p,T=15000,br=mode=="atk"&&JK[p]&&JK[p][17]?brList(p):[];selTimer(T,M4?M4P[sd]:NM[p],p);specHl(list,p,mode);OLH.selw(p,T,list,mode);
   ask(sd,{k:"sel",list,mode,T,br},T+2500,v=>{if(typeof v=="number"&&(list.includes(v)||br.includes(v))){if(!list.includes(v))BRG[p]=1;act(p,v)}else{clr();busy=true;sfx("sure_doldu");timeUp();gt(selSkip,1600)}})},
  mc(p,t,q,cb,opp,onpk,dfr,vs){rseen(p,q[0]);const own=!BNON;if(own)bn([p],"\u0001"+p+"\u0001 soruyu yanıtlıyor");
@@ -3199,9 +3218,13 @@ function becomeHost(){
 function hostGone(){if(OL.g&&OL.st&&ME.id&&GU&&GU.some(Boolean)&&room)return migrate();const l=OL.g,rq=OL.auto&&!OL.st;sessSet(null);dropRoom();abortGame();OL.auto=false;OL.st=false;if(rq&&ME.id)return quickMatch();const b=shell("Bağlantı Koptu","Ev sahibi oyundan ayrıldı",btn("‹","Menüye Dön"));wire(b,[back])}
 const ans=(id,v,ms)=>{if(room)room.emit("m",{t:"a",id,v,ms,s:++seq}).catch(()=>{})};
 let GV={df:1,bj:0};
-function waitScreen(names,mode){const vt=mode==2&&!OL.auto,b=shell(OL.auto?"Oyuncular Bağlanıyor":"Odadaki Oyuncular",OL.auto?"Oyun otomatik başlayacak":"Ev sahibi oyunu başlatacak",`<div class="pl">${(names||[]).filter(Boolean).map(x=>`<div class="pr2"><b>${esc(x)}</b></div>`).join("")}${mode==2?'<div class="pr2"><b>🤖 Bot</b></div>':""}</div>${vt?`<div class="sr"><span>Bot zorluğu</span><div class="seg" id="gdf">${["Kolay","Orta","Zor"].map((n,i)=>`<button data-i="${i}" class="${i==GV.df?"on":""}">${n}</button>`).join("")}</div></div><div class="sr"><span>Bot joker kullansın</span><div class="seg" id="gbj">${["Hayır","Evet"].map((n,i)=>`<button data-j="${i}" class="${i==GV.bj?"on":""}">${n}</button>`).join("")}</div></div>`:""}${btn("‹",OL.auto?"Ayrıl":"Odadan Ayrıl")}`);
+let GTM=null;
+function waitScreen(names,mode){if(mode==4&&GTM)return waitTeams(names);const vt=mode==2&&!OL.auto,b=shell(OL.auto?"Oyuncular Bağlanıyor":"Odadaki Oyuncular",OL.auto?"Oyun otomatik başlayacak":"Ev sahibi oyunu başlatacak",`<div class="pl">${(names||[]).filter(Boolean).map(x=>`<div class="pr2"><b>${esc(x)}</b></div>`).join("")}${mode==2?'<div class="pr2"><b>🤖 Bot</b></div>':""}</div>${vt?`<div class="sr"><span>Bot zorluğu</span><div class="seg" id="gdf">${["Kolay","Orta","Zor"].map((n,i)=>`<button data-i="${i}" class="${i==GV.df?"on":""}">${n}</button>`).join("")}</div></div><div class="sr"><span>Bot joker kullansın</span><div class="seg" id="gbj">${["Hayır","Evet"].map((n,i)=>`<button data-j="${i}" class="${i==GV.bj?"on":""}">${n}</button>`).join("")}</div></div>`:""}${btn("‹",OL.auto?"Ayrıl":"Odadan Ayrıl")}`);
  const sv=()=>{try{room&&room.emit("m",{t:"vote",df:GV.df,bj:GV.bj,s:++seq}).catch(()=>{})}catch(e){}};
  b.querySelectorAll("#gdf button,#gbj button").forEach(x=>x.onclick=()=>{sfx("tikla");if(x.dataset.j!=null)GV.bj=+x.dataset.j;else GV.df=+x.dataset.i;b.querySelectorAll("#gdf button").forEach(y=>y.classList.toggle("on",+y.dataset.i===GV.df));b.querySelectorAll("#gbj button").forEach(y=>y.classList.toggle("on",+y.dataset.j===GV.bj));sv()});
+ wire(b,[back])}
+function waitTeams(names){const P=[],G=OL.G;[0,1,2,3].forEach(i=>{if(names[i]&&GTM[i]!=null)P.push([names[i],GTM[i],i==G])});const mine=GTM[G],b=shell("Odadaki Oyuncular","Takımını seç",tmHtml(P,mine,false)+btn("‹","Odadan Ayrıl"));
+ b.querySelectorAll(".tmc").forEach(c=>c.onclick=()=>{const t=+c.dataset.t;if(mine===t||P.filter(x=>x[1]===t).length>=2){sfx("no");return}sfx("tikla");try{room&&room.emit("m",{t:"team",x:t,s:++seq}).catch(()=>{})}catch(e){}});
  wire(b,[back])}
 const voteRes=(a,b,n)=>{const c=Array(n).fill(0);c[a]++;c[b]++;const m=Math.max(...c),t=c.map((x,i)=>x==m?i:-1).filter(i=>i>=0);return{v:t[Math.random()*t.length|0],a,b,t:t.length>1?t:null}};
 function voteFx(vr,me){let tot=3000;try{const LB={d:["Kolay","Orta","Zor"],b:["Hayır","Evet"]},TT={d:"Bot zorluğu",b:"Bot joker kullansın"},nm=i=>i==me?"Sen":String(vr.n&&vr.n[i]||"Oyuncu").replace(/[&<>"']/g,"").slice(0,12),e=document.createElement("div");e.className="ovl vfx";
@@ -3229,7 +3252,7 @@ function guestMsg(m){
  const a=d.a||[];
  {const w=MKU-performance.now();if(w>0&&!d.__d&&["ask","sq","watch","duel","sqn","sj"].includes(d.t)){d.__d=1;window.setTimeout(()=>guestMsg(m),w+30);return}}
  switch(d.t){
-  case"lobby":OL.auto=!!d.auto;if(menu().style.display!="none")waitScreen(d.names,d.mode);break;case"vfx":voteFx(a[0],1);break;
+  case"lobby":OL.auto=!!d.auto;GTM=d.tm||null;if(menu().style.display!="none")waitScreen(d.names,d.mode);break;case"vfx":voteFx(a[0],1);break;
   case"hbye":sessSet(null);hostGone();break;
   case"chat":if(window.CHATSHOW&&/^[peqf]$/.test(a[1]))CHATSHOW(+a[0],a[1],+a[2]);break;
   case"mres":kupaReport(a[0],a[1],a[2]);break;
@@ -3270,7 +3293,7 @@ function onAsk(d){
  else if(d.k=="cat"){busy=true;CURSEL=null;GCJ=0;CJ=0;cjHide();catPick(c=>ans(d.id,c),10000)}
  else if(d.k=="mc"){busy=true;CURSEL=null;askMC(d.tt,d.q,ok=>ans(d.id,ok),d.opp||null,(ok,c)=>{if(room)room.emit("m",{t:"pk",id:d.id,ok,c,s:++seq}).catch(()=>{})},!!d.dfr,{av:d.jk||[0,0,0,0,0,0,0],def:!!d.df,send:(k,x)=>{if(room)room.emit("m",{t:"jk",id:d.id,k,x,s:++seq}).catch(()=>{})}},d.vs||null)}
  else if(d.k=="num"){busy=true;CURSEL=null;askNum(d.tt,(v,ms)=>ans(d.id,v,ms),{av:d.jk||[0,0,0,0,0,0,0],a:d.a,send:k=>{if(room)room.emit("m",{t:"jk",id:d.id,k,s:++seq}).catch(()=>{})}})}}
-function mirrorInit4(d){M4=true;M4ON=true;setMap(22);m4Img(true);GCJ=0;GMJ={};GTRP=new Set();JMODE=null;KARM=0;DSEL=null;jsClose();CJ=0;OL.st=true;SUMD=null;GU=d.u||[null,null,null,null];GPM=d.pm;RPQ.length=0;GID++;showBn(null);$("bar").innerHTML="";document.body.classList.remove("endd");document.querySelectorAll(".ovl,.atm,.atr,#pst").forEach(e=>e.remove());
+function mirrorInit4(d){M4=true;M4ON=true;if(d.G!=null)OL.G=d.G;setMap(22);m4Img(true);GCJ=0;GMJ={};GTRP=new Set();JMODE=null;KARM=0;DSEL=null;jsClose();CJ=0;OL.st=true;SUMD=null;GU=d.u||[null,null,null,null];GPM=d.pm;RPQ.length=0;GID++;showBn(null);$("bar").innerHTML="";document.body.classList.remove("endd");document.querySelectorAll(".ovl,.atm,.atr,#pst").forEach(e=>e.remove());
  COL=[CL[d.pm[0]],CL[d.pm[1]]];CK=["brg"[d.pm[0]],"brg"[d.pm[1]]];window.rcApply&&rcApply();NM=["Takımın","Rakip Takım"];BOT=[false,true];M4P=d.P.slice();M4P[0]="Sen";B4=d.B.slice();M4N=[M4P[0]+" & "+M4P[2],M4P[1]+" & "+M4P[3]];
  stopSel();clearInterval(window.QI);stopTick();document.querySelectorAll(".fly").forEach(e=>e.remove());music("game");$("menu").style.display="none";
  prevSc=[0,0,0];lr=-1;SH=[0,0,0];TK=[];RG.forEach(r=>{r.o=-1;r.cap=false;r.v=0;r.hp=0;r.ruin=-1;r.km=0;r.sh=0});elim=[false,false,false];bonus=[0,0,0];GOLD=0;sg="";
