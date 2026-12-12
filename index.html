@@ -23,7 +23,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.19 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.20 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1086,7 +1086,7 @@ function numStage(L,cb){
  const q=d1(NQ,nasked),a=q[1],hu=x=>x==0||isRem(x),R={},T0=performance.now();let n=0;window.NST={L,R,a,done:0};
  if(OL.on){if(L.some(hu))OLH.psBegin(L);OLH.sqn(L,q[0]);OLH.bn(L.filter(hu),"🎯 Tahmin sorusu · en yakın cevap kazanır")}
  if(!L.some(hu)&&!OL.on)OLH.sqn(L,q[0]);
- let tmq;const cmp=()=>{if(window.NST)NST.done=1;if(OL.on){OLH.psEnd();OLH.bn(null)}const er=p=>R[p][0]==null?Infinity:Math.abs(R[p][0]-a),rk=L.slice().sort((x,y)=>er(x)-er(y)||R[x][1]-R[y][1]),rows=rk.map((p,i)=>[p,R[p][0],R[p][1],R[p][0]==null?0:M4?(tmq=rk.find(y=>y!==rk[0]&&(y&1)==(rk[0]&1)&&R[y][0]!=null),p==rk[0]?(tmq===undefined?4:3):p===tmq?1:0):i==0?2:i==1?1:0]);
+ let tmq;const cmp=()=>{if(window.NST)NST.done=1;if(OL.on){OLH.psEnd();OLH.bn(null)}const er=p=>R[p][0]==null?Infinity:Math.abs(R[p][0]-a),rk=L.slice().sort((x,y)=>er(x)-er(y)||R[x][1]-R[y][1]),rows=rk.map((p,i)=>[p,R[p][0],R[p][1],R[p][0]==null?0:M4?(tmq=rk.find(y=>y!==rk[0]&&(y&1)==(rk[0]&1)&&R[y][0]!=null),p==rk[0]?(tmq===undefined&&!(rk[1]!==undefined&&R[rk[1]][0]!=null)?4:3):p===tmq?1:(tmq===undefined&&p===rk[1])?1:0):i==0?2:i==1?1:0]);
   rows.forEach(x=>x[1]!=null&&stF(x[0],x[2]));if(OL.on)OLH.rank(a,rows);window.RQT=q[0];window.DQT=L.some(hu)?null:q[0];showRank(a,rows,()=>cb(rows))};
  const fin3=()=>{const w=OL.on?Math.max(0,Math.max(0,...L.filter(x=>!hu(x)).map(x=>R[x][1]))-(performance.now()-T0)):L.some(hu)?0:3000;w>80?gt(cmp,w):cmp()};
  L.forEach(p=>{if(hu(p)){n++;askN(p,q[0],(v,ms)=>{R[p]=[v===undefined?null:v,ms==null?20000:ms];OL.on&&OLH.ps(p);if(--n==0)fin3()},a)}else{R[p]=[bgJ(p,a),L.some(hu)?botTime():Math.min(botTime(),2500)];if(OL.on&&R[p][1]<15000)gt(()=>OLH.ps(p),R[p][1])}});
@@ -1493,6 +1493,7 @@ const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){co
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  420:["Düzeltme|2v2 düellosunda yalnızca farklı takımlardan iki oyuncu yarışırsa kazanan 3, ikinci gelen 1 bölge alacak şekilde bölge dağılımı düzenlendi."],
   419:["Yeni|Online 2v2 maçlarında kupa eklendi: dört gerçek oyuncunun katıldığı maçlarda kazanan takıma +20, kaybeden takıma −15 kupa verilir; maçtan ayrılan oyuncu −15 kupa alır. Botlu maçlarda kupa verilmez."],
   418:["Yeni|Online 2v2 oyunu açıldı: Online Oyna menüsünden Hızlı Eşleş 2v2 ile veya Oda Kur içinde 2v2 seçilerek 4 kişilik takım maçı oynanabilir.","İyileştirme|Ana menüde online için 2v2 Takım seçimi etkinleştirildi."],
   417:["Yeni|Online 2v2 için hızlı eşleşme eklendi (henüz kapalı): oyuncular giriş sırasına göre takımlara yerleştirilir; süre dolunca eksik oyuncular botla tamamlanabilir."],
