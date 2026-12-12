@@ -23,7 +23,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.07 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.08 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -980,7 +980,7 @@ function setMap(n){if(MAPN==n)return;if(!MAP18)MAP18={names:RG.map(r=>r.n),lists
  BRD.setAttribute("d",M.BRD);RBS=mkRB(M.SD,M.BRD,RG.length);
  RG.forEach((r,k)=>{const t=mk("text",{x:LP[k][0],y:LP[k][1]+7,style:"font:700 20px system-ui;fill:#fff;text-anchor:middle;pointer-events:none;stroke:#0009;stroke-width:3px;paint-order:stroke"});t.textContent="";r.t=t});
  MAPN=n}
-function start(){M4=!OL.on&&!!M4REQ;setMap(M4?22:18);m4Img(M4);stR();document.body.classList.add("ing");exqDraw({});RPQ.length=0;GID++;$("bar").innerHTML="";document.body.classList.remove("endd");document.querySelectorAll(".ovl,.atm,.atr,#pst").forEach(e=>e.remove());const pm=(window.PMN&&!OL.on)?window.PMN.slice():rnd([0,1,2]);window.PMN=null;COL=pm.map(i=>CL[i]);NM=M4?["Takımın","Rakip Takım"]:["Sen","Bot "+CN[pm[1]],"Bot "+CN[pm[2]]];CK=pm.map(i=>"brg"[i]);if(M4){COL.length=2;CK.length=2}window.rcApply&&rcApply();BOT=M4?[false,true]:[false,true,true];if(OL.on)OLH.names(pm);stopSel();clearInterval(window.QI);stopTick();document.querySelectorAll(".fly").forEach(e=>e.remove());music("game");prevSc=[0,0,0];lr=-1;SH=[0,0,0];TK=[];RG.forEach(r=>{r.o=-1;r.cap=false;r.v=0;r.hp=0;r.ruin=-1;r.km=0;r.sh=0});elim=[false,false,false];bonus=[0,0,0];GOLD=0;BT=[0,0,0];JK=JK0();JK[0]=M4?jkArr(null):jkArr(JLD());[1,2].forEach(p=>{if(BJ&&!M4&&!(OL.on&&OL.rem&&OL.rem[p]))JK[p]=jkArr({mc:rnd([0,2,4]).slice(0,3),num:rnd(JNM.filter(k=>k!=18)).slice(0,2),map:[11]})});TRP={};DBL2=[null,null,null];KUMA=[0,0,0];DBX=null;KUM=null;CJ=0;ARM=[0,0,0];cjHide();SHD=[0,0,0];EXPP=null;sg="";if(M4){const nn=rnd(["Deniz","Ece","Arda","Kaan","Selin","Mert","Defne","Yağız"]);M4N=["Sen & "+nn[0],nn[1]+" & "+nn[2]];M4P=["Sen",nn[1],nn[0],nn[2]]}ord=M4?[0,1,0,1]:rnd([0,1,2]);renderOrd();if(OL.on)OLH.init(pm);oi=0;ph="setup";round=1;busy=false;asked=[];nasked=[];$("q").style.display="none";M4?step(true):jkSelect(()=>step(true))}
+function start(){M4=!OL.on&&!!M4REQ;setMap(M4?22:18);m4Img(M4);stR();document.body.classList.add("ing");exqDraw({});RPQ.length=0;GID++;$("bar").innerHTML="";document.body.classList.remove("endd");document.querySelectorAll(".ovl,.atm,.atr,#pst").forEach(e=>e.remove());const pm=(window.PMN&&!OL.on)?window.PMN.slice():rnd([0,1,2]);window.PMN=null;COL=pm.map(i=>CL[i]);NM=M4?["Takımın","Rakip Takım"]:["Sen","Bot "+CN[pm[1]],"Bot "+CN[pm[2]]];CK=pm.map(i=>"brg"[i]);if(M4){COL.length=2;CK.length=2}window.rcApply&&rcApply();BOT=M4?[false,true]:[false,true,true];if(OL.on)OLH.names(pm);stopSel();clearInterval(window.QI);stopTick();document.querySelectorAll(".fly").forEach(e=>e.remove());music("game");prevSc=[0,0,0];lr=-1;SH=[0,0,0];TK=[];RG.forEach(r=>{r.o=-1;r.cap=false;r.v=0;r.hp=0;r.ruin=-1;r.km=0;r.sh=0});elim=[false,false,false];bonus=[0,0,0];GOLD=0;BT=[0,0,0];JK=JK0();JK[0]=jkArr(JLD());[1,2].forEach(p=>{if(BJ&&(!M4||p==1)&&!(OL.on&&OL.rem&&OL.rem[p]))JK[p]=jkArr({mc:rnd([0,2,4]).slice(0,3),num:rnd(JNM.filter(k=>k!=18)).slice(0,2),map:[11]})});TRP={};DBL2=[null,null,null];KUMA=[0,0,0];DBX=null;KUM=null;CJ=0;ARM=[0,0,0];cjHide();SHD=[0,0,0];EXPP=null;sg="";if(M4){const nn=rnd(["Deniz","Ece","Arda","Kaan","Selin","Mert","Defne","Yağız"]);M4N=["Sen & "+nn[0],nn[1]+" & "+nn[2]];M4P=["Sen",nn[1],nn[0],nn[2]]}ord=M4?[0,1,0,1]:rnd([0,1,2]);renderOrd();if(OL.on)OLH.init(pm);oi=0;ph="setup";round=1;busy=false;asked=[];nasked=[];$("q").style.display="none";jkSelect(()=>step(true))}
 let STPD=0;function step(first){if(ph=="over")return;if(STPD>12){STPD=0;return gt(step,300)}STPD++;try{return step0(first)}finally{STPD--}}
 function step0(first){draw();turn=ord[oi];glow();OL.on&&!OL.g&&OLH.snap();sfx("sira");
  if(ph=="setup"&&(!neut().length||(!capless().length&&!OWN().some(k=>exp(k).length)))){ph="war";oi=0;round=1;busy=true;warStart();gt(step,2700);return}
@@ -997,7 +997,7 @@ function step0(first){draw();turn=ord[oi];glow();OL.on&&!OL.g&&OLH.snap();sfx("s
  {BRG[turn]=0}const t=targets(turn);if(!t.length){adv();return}
  if(turn==0&&hum0()){busy=false;hl(t);selTimer();}else if(isRem(turn)){busy=true;OLH.sel(turn,t,"atk")}
  else{busy=true;specBot(t,turn,"atk");gt(()=>{const p=turn,k=rnd(t).sort((a,b)=>(RG[a].o<0?0:1)-(RG[b].o<0?0:1))[0],def=RG[k].o;
-   if(BJ&&JK[p]){const own=RG.map((r,j)=>j).filter(j=>RG[j].o===p&&!RG[j].cap&&TRP[j]==null);if(JK[p][10]&&own.length&&Math.random()<.3)trapSet(p,own[Math.random()*own.length|0]);
+   if(BJ&&JK[p]&&!(M4&&p==0)){const own=RG.map((r,j)=>j).filter(j=>RG[j].o===p&&!RG[j].cap&&TRP[j]==null);if(JK[p][10]&&own.length&&Math.random()<.3)trapSet(p,own[Math.random()*own.length|0]);
     if(!RG[k].cap){if(JK[p][11]&&Math.random()<.45){const o=t.filter(j=>j!==k&&!RG[j].cap&&RG[j].o===RG[k].o);if(o.length)DBL2[p]=o[0]}if(JK[p][12]&&own.length&&!(RG[k].v>=1000)&&Math.random()<.3)KUMA[p]=1}
     return act(p,k)}
    battle(k,turn,def,fin(k))},900)}}
@@ -1021,9 +1021,9 @@ function catPick(cb,T){T=T||10000;const e=document.createElement("div");e.classN
  e.querySelectorAll("button").forEach(b=>b.onclick=()=>{sfx("tikla");fin(b.dataset.c)})}
 function cjPaint(){const b=$("cjb");if(!b)return;b.className="mjb"+(CJ?" on":"");b.style.setProperty("--jc",JKD[7].c);b.innerHTML=`<i>${JSV(7)}</i><span><b>Kategori</b><small>${CJ?"Hazır · soru açılınca seç":"Dokun ve hazırla"}</small></span><em>1</em>`}
 function cjHide(){const b=$("cjb");if(b)b.remove()}
-function cjShow(){if(!(OL.g?GCJ&&CJQ:JK[0][7]&&!(EXPP&&EXPP.p==0))){cjHide();return}let b=$("cjb");if(!b){b=document.createElement("button");b.id="cjb";b.onclick=()=>{sfx("tikla");CJ=CJ?0:1;cjPaint();OL.g&&typeof OLH!="undefined"&&OLH.cjSend(CJ)};document.body.appendChild(b)}cjPaint()}
+function cjShow(){if(!(OL.g?GCJ&&CJQ:JK[0][7]&&hum0()&&!(EXPP&&EXPP.p==0))){cjHide();return}let b=$("cjb");if(!b){b=document.createElement("button");b.id="cjb";b.onclick=()=>{sfx("tikla");CJ=CJ?0:1;cjPaint();OL.g&&typeof OLH!="undefined"&&OLH.cjSend(CJ)};document.body.appendChild(b)}cjPaint()}
 function pickQ(p,cb){
- if(p==0&&!OL.g&&CJ&&JK[0][7]){CJ=0;JK[0][7]=0;cjHide();OL.on&&OLH.bn([0],"\u0001"+0+"\u0001 kategori seçiyor");return catPick(c=>{OL.on&&OLH.bn(null);cb(d1(Q,asked,c))})}
+ if(p==0&&!OL.g&&CJ&&JK[0][7]&&hum0()){CJ=0;JK[0][7]=0;cjHide();OL.on&&OLH.bn([0],"\u0001"+0+"\u0001 kategori seçiyor");return catPick(c=>{OL.on&&OLH.bn(null);cb(d1(Q,asked,c))})}
  if(p>0&&isRem(p)&&ARM[p]&&JK[p][7]){ARM[p]=0;JK[p][7]=0;OLH.bn([p],"\u0001"+p+"\u0001 kategori seçiyor");return OLH.catAsk(p,c=>{OLH.bn(null);cb(d1(Q,asked,c))})}
  cb(d1(Q,asked))}
 function once(k,att,def,cb0){M4&&(M4H=m4h(att,def));pickQ(att,q=>onceQ(q,k,att,def,cb0))}
@@ -1247,7 +1247,7 @@ function jkUse(p,k,id,x){const J=JK[p];if(!J||!J[k])return false;J[k]=0;jkAnn(p,
 const QT=(k,q)=>sg+`<span class="qq">${q[0]}</span>`;
 function pick(k){if(busy||turn!=0||!hum0())return;if(mjPick(k))return;if(OL.g)return OLH.pick(k);act(0,k)}
 function mjAv(k){return OL.g?!!GMJ[k]:!!(JK[0]&&JK[0][k])}
-function mjWar(){return OL.g?SELM=="atk":ph=="war"&&turn==0&&!EXPP}
+function mjWar(){return OL.g?SELM=="atk":ph=="war"&&turn==0&&hum0()&&!EXPP}
 function mjSel(){if(JMODE=="shield")return mjShO();const L=OL.g?OLH.cursel().concat(JMODE=="bridge"?GBR:[]):targets(0);return JMODE=="dbl"&&DSEL!=null?L.filter(k=>k===DSEL||(RG[k].o===RG[DSEL].o&&!RG[k].cap)):L}
 function mjShO(){return RG.map((r,k)=>k).filter(k=>RG[k].o===0&&!RG[k].sh)}
 function mjOwn(){return RG.map((r,k)=>k).filter(k=>RG[k].o===0&&!RG[k].cap&&(OL.g?!GTRP.has(k):TRP[k]==null))}
@@ -1320,7 +1320,7 @@ function jsUI(root,o){const TY=[["mc","Şıklı Soru",JMC,3],["num","Tahmin Soru
  build();paint();return{r:paint,need:()=>TY.reduce((a,x)=>a+need(x[0]),0)}}
 function jsNeed(go){const e=document.createElement("div");e.className="shq";e.innerHTML='<div class="shc"><b class="shn">Harita slotu gerekli</b><p style="margin:2px 0 6px;font-size:13px;line-height:1.35;opacity:.9">Bu jokeri kullanabilmek için önce Harita Joker Slotunu satın almalısın.</p><div class="shbt"><button class="shx">Vazgeç</button><button class="shy">Slota Git</button></div></div>';document.body.appendChild(e);const cl=()=>{e.classList.add("out");setTimeout(()=>e.remove(),200)};e.onclick=v=>{if(v.target===e){sfx("tikla");cl()}};e.querySelector(".shx").onclick=()=>{sfx("tikla");cl()};e.querySelector(".shy").onclick=()=>{sfx("tikla");cl();go()}}
 function jsClose(){window.jsRet=null;window.jsRefresh=null;const e=document.querySelector(".jsel");if(e)e.remove();document.querySelectorAll(".cfm.jgw").forEach(x=>x.remove());window.jsForce=null}
-function jsPaintRd(rd){const e=$("jrd");if(!e||!rd)return;e.innerHTML=[0,1,2].map(i=>`<span class="jrp${rd[i]?" on":""}" style="--c:${cv(COL[i])}"><i>${rd[i]?"✓":""}</i><b>${xe(String(NM[i]))}</b></span>`).join("")}
+function jsPaintRd(rd){const e=$("jrd");if(!e||!rd)return;e.innerHTML=(M4?[0,1]:[0,1,2]).map(i=>`<span class="jrp${rd[i]?" on":""}" style="--c:${cv(COL[i])}"><i>${rd[i]?"✓":""}</i><b>${xe(String(M4?M4N[i]:NM[i]))}</b></span>`).join("")}
 function jsWarn(n,go,back,t){t=t||6;const e=document.createElement("div");e.className="cfm jgw";e.innerHTML=`<div class="cfb"><div class="jgi">${JSV(4)}</div><b>Jokerlerin tamamı seçili değil</b><p>${t} joker hakkından <em>${n}</em> tanesini seçtin. Eksik jokerlerle oyuna başlayabilir ya da seçimine geri dönebilirsin.</p><div class="tbn"><button class="sk">Seçime Dön</button><button class="nx">Tamam</button></div></div>`;document.body.appendChild(e);e.querySelector(".sk").onclick=()=>{sfx("tikla");e.remove();back&&back()};e.querySelector(".nx").onclick=()=>{sfx("tikla");e.remove();go()}}
 function jsOpen(o){jsClose();ojInit();const L={mc:[],num:[],map:[]},e=document.createElement("div");let done=false;e.className="jsel";e.innerHTML=`<div class="jsw"><div class="jsh2"><button class="jbk">‹ Geri</button><div class="jst"><b>Jokerlerini Seç</b></div>${o.T?'<span class="jtm" id="jtm"></span>':""}<span class="jcn" id="jcn"></span></div><div class="jbody jsx"></div><div class="jinf" id="jinf"></div><div class="jft"><button class="jlast" id="jlast">Son Seçimim</button><button class="jlast" id="jrnd">Rastgele</button><div class="jrd" id="jrd"></div><button class="jgo" id="jgo">Hazır</button></div></div>`;document.body.appendChild(e);sfx("soru_ac");
  const cnt=()=>{const n=L.mc.length+L.num.length+L.map.length,c=$("jcn");if(c){const nd=UI.need();c.innerHTML=`<b>${n}</b>/${nd}`;c.classList.toggle("ok",n>=nd)}};
@@ -1341,7 +1341,7 @@ function jkSelect(go){const on=OL.on&&!OL.g,RD={};[0,1,2].forEach(p=>{if(p!=0&&!
  jsOpen({T,t0,rd:arr(),onReady:jl=>{JK[0]=jkArr(jl);RD[0]=1;bc();chk()}});if(on)gt(bc,600);
  const iv=T?setInterval(()=>{if(fin){clearInterval(iv);return}if(Date.now()-t0>T+4000)[0,1,2].forEach(p=>{if(RD[p])return;if(p==0)window.jsForce&&jsForce();else window.JSR&&JSR(p,{mc:[],num:[],map:[]})})},500):0}
 
-function jkSab(p){const N=window.NST;if(!N||N.done)return;N.L.forEach(x=>{if(x===p)return;if(x===0&&!OL.g)return window.NUMSAB&&NUMSAB();if(isRem(x))return OLH.sab(x);const r=N.R[x];if(!r||r[0]==null)return;const a=N.a,v=r[0],e=(v-a)||(Math.random()<.5?-1:1)*Math.max(1,Math.round(Math.abs(a)*.04));let g=Math.round(a+e*2.2);const Y=new Date().getFullYear();if(Number.isInteger(a)&&a>=1000&&a<=Y&&g>Y)g=Math.round(a-Math.abs(e)*2.2);if(a>=0&&g<0)g=Math.round(Math.abs(e));r[0]=g})}
+function jkSab(p){const N=window.NST;if(!N||N.done)return;N.L.forEach(x=>{if(x===p||(M4&&(x&1)==(p&1)))return;if(x===0&&!OL.g)return window.NUMSAB&&NUMSAB();if(isRem(x))return OLH.sab(x);const r=N.R[x];if(!r||r[0]==null)return;const a=N.a,v=r[0],e=(v-a)||(Math.random()<.5?-1:1)*Math.max(1,Math.round(Math.abs(a)*.04));let g=Math.round(a+e*2.2);const Y=new Date().getFullYear();if(Number.isInteger(a)&&a>=1000&&a<=Y&&g>Y)g=Math.round(a-Math.abs(e)*2.2);if(a>=0&&g<0)g=Math.round(Math.abs(e));r[0]=g})}
 function act(p,k){
  if(ph=="setup"){
   if(capless().includes(p)){if(RG[k].o>=0)return;busy=true;stopSel();atkMark(p,k,()=>{pickQ(p,q=>askQ(p,"Başkent · "+QT(k,q),q,ok=>{if(ok){RG[k].cap=true;take(k)}else note("✖","BAŞKENT KURULAMADI","Sıran gelince yeniden başkent seçeceksin","#e5484d");gt(adv,900)}))},"🚩")}
@@ -1470,6 +1470,7 @@ let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.queryS
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  408:["Yeni|2v2 modunda joker sistemi etkinleştirildi. Joker seçimi, şıklı soru, tahmin ve harita jokerleri takım yapısına uyarlandı; Sabotaj yalnızca rakip takım oyuncularını etkiler, takım arkadaşı bot oyuncunun sırasında oyuncunun jokerleri kullanılmaz."],
   407:["Düzeltme|Şıklı soruda oyuncu işaretlerinde profil resminin görüntülenmemesi sorunu giderildi."],
   406:["İyileştirme|Şıklı soruda oyuncuların seçtikleri şıkkın yanında gösterilen simgeler, oyuncunun profil resmi ile aynı görünecek şekilde güncellendi."],
   405:["İyileştirme|2v2 tahmin düellosu sonuç ekranında sarı çerçeve, kazanan takımın tüm oyuncuları yerine yalnızca bölge kazanan oyuncular için gösterilecek şekilde düzenlendi."],
