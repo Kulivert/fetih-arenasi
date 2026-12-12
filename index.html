@@ -23,7 +23,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.08 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.09 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -588,9 +588,9 @@ body.lite::after{display:none}
 #q .qa button.good{background:#2da44e!important;opacity:1!important}
 #q .qa:has(button.good) button:not(.good)>span{opacity:.75}
 /* v1.28 */
-#q .qa .avs.nm{right:96px;flex-direction:row-reverse;gap:6px}.avn{display:flex;align-items:center;gap:5px;background:#0d1522e6;border:2px solid #fff;border-radius:18px;padding:2px 10px 2px 2px;animation:vmp .45s cubic-bezier(.2,1.6,.4,1) both;box-shadow:0 3px 10px #000a}.avn .av{margin:0;width:26px;height:26px;font-size:13px;border-width:2px;animation:none}#q .qa .avn b{font-size:12px!important;line-height:1!important;color:#fff!important;font-weight:800!important;white-space:nowrap;background:none!important;padding:0!important;margin:0!important;opacity:1!important}#q .qa .avn{padding:2px 9px 2px 2px!important}
+#q .qa .avs.nm{right:96px;flex-direction:row-reverse;gap:6px}.avn{display:flex;align-items:center;gap:5px;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));border:2px solid #fff;border-radius:18px;padding:2px 10px 2px 2px;animation:vmp .45s cubic-bezier(.2,1.6,.4,1) both;box-shadow:0 3px 10px #000a}.avn .av{margin:0;width:26px;height:26px;font-size:13px;border-width:2px;animation:none}#q .qa .avn b{font-size:12px!important;line-height:1!important;color:#fff!important;font-weight:800!important;white-space:nowrap;background:none!important;padding:0!important;margin:0!important;opacity:1!important}#q .qa .avn{padding:2px 9px 2px 2px!important}
 .avs{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:row-reverse;z-index:2;pointer-events:none}
-.av:has(.pfa){overflow:hidden;background:none;padding:0}.av .pfa{display:block}.av{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff55,#0000 60%),var(--c);border:2.5px solid #fff;box-shadow:0 3px 10px #000a;display:grid;place-items:center;font-style:normal;flex:none;color:#fff;font-size:15px;line-height:1}
+.av:has(.pfa){overflow:hidden;background:none;padding:0;border-color:var(--c)}.avn .av:has(.pfa){border-color:#fff}.av .pfa{display:block}.av{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff55,#0000 60%),var(--c);border:2.5px solid #fff;box-shadow:0 3px 10px #000a;display:grid;place-items:center;font-style:normal;flex:none;color:#fff;font-size:15px;line-height:1}
 #q .qa .av{margin-left:-9px;animation:vmp .45s cubic-bezier(.2,1.6,.4,1) both}
 .av svg{width:16px;height:16px}
 #q .qa button:has(.avs){padding-right:52px}#q .qa button:has(.av+.av){padding-right:74px}#q .qa button:has(.av+.av+.av){padding-right:96px}
@@ -1333,7 +1333,7 @@ function jsOpen(o){jsClose();ojInit();const L={mc:[],num:[],map:[]},e=document.c
  $("jgo").onclick=()=>{sfx("tikla");ready()};
  e.querySelector(".jbk").onclick=()=>{sfx("tikla");jsClose();showMenu()};
  if(o.T){const iv=setInterval(()=>{const t=$("jtm");if(!t||!document.body.contains(e)){clearInterval(iv);return}const r=Math.max(0,Math.ceil((o.T-(Date.now()-o.t0))/1000));t.textContent=r;t.classList.toggle("lo",r<=10);if(r<=0){clearInterval(iv);window.jsForce&&jsForce()}},250)}}
-function jkSelect(go){const on=OL.on&&!OL.g,RD={};[0,1,2].forEach(p=>{if(p!=0&&!(on&&OL.rem[p]))RD[p]=1});let fin=false;const T=on?60000:0,t0=Date.now();
+function jkSelect(go){const on=OL.on&&!OL.g,RD={};[0,1,2].forEach(p=>{if(p!=0&&!(on&&OL.rem[p]))RD[p]=1});let fin=false;const T=on||M4?60000:0,t0=Date.now();
  const arr=()=>[0,1,2].map(p=>RD[p]?1:0),bc=()=>{jsPaintRd(arr());on&&OLH.jsRd(arr())},chk=()=>{if(fin||![0,1,2].every(p=>RD[p]))return;fin=true;clearInterval(iv);window.JSR=null;window.JSLEFT=null;gt(()=>{jsClose();on&&OLH.jsGo();go()},700)};
  window.JSR=(p,jl)=>{if(fin||RD[p])return;JK[p]=jkArr(jl);if(OL.rem[p])OL.rem[p].jl=jl;RD[p]=1;bc();chk()};
  window.JSLEFT=p=>{if(fin||RD[p])return;RD[p]=1;bc();chk()};
@@ -1470,6 +1470,7 @@ let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.queryS
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  409:["İyileştirme|Şıklı soruda oyuncu işaretlerinin isim bölümü takım rengiyle gösterilecek şekilde düzenlendi. 2v2 modunda joker seçim ekranına 60 saniyelik süre eklendi."],
   408:["Yeni|2v2 modunda joker sistemi etkinleştirildi. Joker seçimi, şıklı soru, tahmin ve harita jokerleri takım yapısına uyarlandı; Sabotaj yalnızca rakip takım oyuncularını etkiler, takım arkadaşı bot oyuncunun sırasında oyuncunun jokerleri kullanılmaz."],
   407:["Düzeltme|Şıklı soruda oyuncu işaretlerinde profil resminin görüntülenmemesi sorunu giderildi."],
   406:["İyileştirme|Şıklı soruda oyuncuların seçtikleri şıkkın yanında gösterilen simgeler, oyuncunun profil resmi ile aynı görünecek şekilde güncellendi."],
