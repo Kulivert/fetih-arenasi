@@ -23,7 +23,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.09 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.10 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1083,7 +1083,7 @@ function numStage(L,cb){
  const q=d1(NQ,nasked),a=q[1],hu=x=>x==0||isRem(x),R={},T0=performance.now();let n=0;window.NST={L,R,a,done:0};
  if(OL.on){if(L.some(hu))OLH.psBegin(L);OLH.sqn(L,q[0]);OLH.bn(L.filter(hu),"🎯 Tahmin sorusu · en yakın cevap kazanır")}
  if(!L.some(hu)&&!OL.on)OLH.sqn(L,q[0]);
- const cmp=()=>{if(window.NST)NST.done=1;if(OL.on){OLH.psEnd();OLH.bn(null)}const er=p=>R[p][0]==null?Infinity:Math.abs(R[p][0]-a),rk=L.slice().sort((x,y)=>er(x)-er(y)||R[x][1]-R[y][1]),rows=rk.map((p,i)=>[p,R[p][0],R[p][1],R[p][0]==null?0:M4?(p==rk[0]?3:p===rk.find(y=>(y&1)!=(rk[0]&1)&&R[y][0]!=null)?1:0):i==0?2:i==1?1:0]);
+ let tmq;const cmp=()=>{if(window.NST)NST.done=1;if(OL.on){OLH.psEnd();OLH.bn(null)}const er=p=>R[p][0]==null?Infinity:Math.abs(R[p][0]-a),rk=L.slice().sort((x,y)=>er(x)-er(y)||R[x][1]-R[y][1]),rows=rk.map((p,i)=>[p,R[p][0],R[p][1],R[p][0]==null?0:M4?(tmq=rk.find(y=>y!==rk[0]&&(y&1)==(rk[0]&1)&&R[y][0]!=null),p==rk[0]?(tmq===undefined?4:3):p===tmq?1:0):i==0?2:i==1?1:0]);
   rows.forEach(x=>x[1]!=null&&stF(x[0],x[2]));if(OL.on)OLH.rank(a,rows);window.RQT=q[0];window.DQT=L.some(hu)?null:q[0];showRank(a,rows,()=>cb(rows))};
  const fin3=()=>{const w=OL.on?Math.max(0,Math.max(0,...L.filter(x=>!hu(x)).map(x=>R[x][1]))-(performance.now()-T0)):L.some(hu)?0:3000;w>80?gt(cmp,w):cmp()};
  L.forEach(p=>{if(hu(p)){n++;askN(p,q[0],(v,ms)=>{R[p]=[v===undefined?null:v,ms==null?20000:ms];OL.on&&OLH.ps(p);if(--n==0)fin3()},a)}else{R[p]=[bgJ(p,a),L.some(hu)?botTime():Math.min(botTime(),2500)];if(OL.on&&R[p][1]<15000)gt(()=>OLH.ps(p),R[p][1])}});
@@ -1470,6 +1470,7 @@ let UPV=null;function updShow(){try{if(!UPV)return;const m=$("menu"),mb=m.queryS
 setInterval(()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}},15000);document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState==="visible"&&$("menu").style.display==="flex")chkUpd()}catch(e){}});
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  410:["İyileştirme|2v2 tahmin düellosunda bölge dağılımı güncellendi: kazanan oyuncu 3, takım arkadaşı 1 bölge alır; takım arkadaşı cevap vermediyse kazanan 4 bölge alır. Rakip takım bölge almaz."],
   409:["İyileştirme|Şıklı soruda oyuncu işaretlerinin isim bölümü takım rengiyle gösterilecek şekilde düzenlendi. 2v2 modunda joker seçim ekranına 60 saniyelik süre eklendi."],
   408:["Yeni|2v2 modunda joker sistemi etkinleştirildi. Joker seçimi, şıklı soru, tahmin ve harita jokerleri takım yapısına uyarlandı; Sabotaj yalnızca rakip takım oyuncularını etkiler, takım arkadaşı bot oyuncunun sırasında oyuncunun jokerleri kullanılmaz."],
   407:["Düzeltme|Şıklı soruda oyuncu işaretlerinde profil resminin görüntülenmemesi sorunu giderildi."],
