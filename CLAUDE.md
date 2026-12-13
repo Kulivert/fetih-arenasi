@@ -45,7 +45,7 @@ Sürüm artmazsa oyunculara "Güncelle" çıkmaz. Farklı sürümdeki oyuncular 
 - Her oyuncu çevrimiçi oyunda kendi menüdeki "sonraki oyun" renklerini görür. Renkler online'a taşınmaz.
 
 ## Supabase ve gizlilik
-- SQL dosyalarını (`supabase/sql/supabase-vNNN.sql`) kullanıcı kendi Supabase'inde çalıştırır. Asla kendin çalıştırma (yerel deneme Postgres'i olur). Son dosyalar: `supabase-v280.sql` ve `supabase-v281.sql` (çalıştırıldıkları doğrulanmadı).
+- SQL dosyalarını (`supabase/sql/supabase-vNNN.sql`) kullanıcı kendi Supabase'inde çalıştırır. Asla kendin çalıştırma (yerel deneme Postgres'i olur). Son dosya: `supabase-v281.sql`. v280 ve v281 kullanıcı tarafından 14 Aralık 2026'da hatasız çalıştırıldı. Yeni SQL dosyası v282'den devam eder.
 - Temel şema (`profiles` vb.) depoda yok. Kullanıcı `docs/yayin-oncesi.md`'deki adımla dökümü alırsa `supabase/sema.sql` olur.
 - Service-role anahtarı, şifre ya da keystore bilgisi sohbette istenmez, depoya yazılmaz. Depo public.
 - Ücretli bir şey açılmaz. Kart istenirse durup kullanıcıya sorulur.
