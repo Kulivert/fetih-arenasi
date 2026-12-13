@@ -23,7 +23,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.47 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.48 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1496,6 +1496,7 @@ const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){co
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  448:["Yeni|Mağazadaki jokerler artık belirli seviyelerde açılır: Soru Değiştir 2, Kategori 3, Sabotaj 4, Köprü 6, Casus 8, İki Deneme 10, Kalkan 12, Çifte Saldırı 14, Doğru Cevap 16, Tam Cevap 18. Daha önce satın alınmış jokerler etkilenmez."],
   447:["İyileştirme|FPS göstergesi oyundan ve ayarlardan tamamen kaldırıldı.","Düzeltme|Soru bankasında yinelenen 9 soru tespit edilip kaldırıldı.","İyileştirme|Harita üzerindeki bölge puanları daha okunaklı hale getirildi, kale görselleri küçültülerek puan ile çakışması önlendi, saldırı simgesi küçültülüp bölgenin üst kısmına alındı ve yazı boyutu ekrana göre sınırlandırıldı."],
   446:["İyileştirme|Profil ekranındaki ayarlar simgesi, daha anlaşılır bir dişli simgesiyle değiştirildi."],
   445:["Düzeltme|Uygulama ilk açıldığında ana menüdeki profil kutusunda profil resminin geç yüklenmesi sorunu giderildi; resim, sunucudan alınır alınmaz otomatik güncellenir."],
@@ -2941,6 +2942,7 @@ const shopPrev=it=>{const[id,ty,nm,ds,pr,ix]=it;if(ty=="jk"&&id.startsWith("jks"
  if(ty=="sp")return`<span class="spv"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#ffd54a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M7.5 10.5h.01M12 10.5h.01M16.5 10.5h.01" stroke-width="2.6"/></svg></span>`;
  if(ty=="em"){const pk=+id.slice(2)-1;return`<span class="spv">${window.CHFACE?CHFACE(pk,0,52):""}</span>`}
  const l=LOOK[WAL.u]||lkSelf();return`<span class="spv">${avH({a:l.a!=null?l.a:0,p:null,f:id},56,"")}</span>`};
+const JLV={jk9:2,jk7:3,jk13:4,jk17:6,jk8:8,jk18:10,jk16:12,jk11:14,jk4:16,jk5:18},myLv=()=>{try{if(xpOk())return lvOf(XP.x).l}catch(e){}return(window.LVL&&WAL&&WAL.u&&window.LVL[WAL.u])||1},lvLock=id=>!WAL.adm&&JLV[id]&&myLv()<JLV[id]?JLV[id]:0;
 async function shopScreen(tab,fid){tab=tab||"jk";const SB=SBX();if(!SB)return;let s=null;try{s=await SB.session()}catch(e){}if(!s)return api.login(0);
  const draw=(part)=>{const eq=lkCur();const items=SHOP.filter(x=>x[1]==tab);
   const JG={jks1:0,jks2:0,jks3:0,jk4:1,jk8:1,jk9:1,jk5:2,jk13:2,jk18:2,jk7:3,jk11:3,jk16:3,jk17:3},JGN=["Joker Slotları","Şıklı Soru Jokerleri","Tahmin Sorusu Jokerleri","Harita Jokerleri"];
@@ -2950,11 +2952,12 @@ async function shopScreen(tab,fid){tab=tab||"jk";const SB=SBX();if(!SB)return;le
    else if(ty=="fx"||ty=="mu"||ty=="rc"||ty=="bay"){const sl=ty,cu=WAL.eq[sl]||"",isd=/_(klasik|yok)$/.test(id),on=isd?!cu:cu==id,own2=isd||own;
     const pv=!(ty=="fx"||ty=="mu")||id=="fx_yok"||id=="mu_klasik"?"":`<button class="sbn pv" data-p="${id}" title="Önizle">▶</button>`;
     st=ty=="rc"&&RC_SOON&&!isd?'<span class="sbs"><button class="sbn soon" disabled>Yakında</button></span>':`<span class="sbs">${pv}${own2?(on?'<button class="sbn use" disabled>Kullanılıyor</button>':`<button class="sbn ok" data-q="${id}" data-s="${sl}">Kullan</button>`):`<button class="sbn buy" data-b="${id}">${GC(13)} ${pr}</button>`}</span>`}
-   else st=own?'<button class="sbn use" disabled>Açık ✓</button>':`<button class="sbn buy" data-b="${id}">${GC(13)} ${pr}</button>`;
+   else st=own?'<button class="sbn use" disabled>Açık ✓</button>':(lvLock(id)?`<button class="sbn soon" data-lk="${lvLock(id)}">Seviye ${lvLock(id)}</button>`:`<button class="sbn buy" data-b="${id}">${GC(13)} ${pr}</button>`);
    return`<div class="sit${own?" own":""}" data-id="${id}">${shopPrev(it)}<div class="sin"><b>${nm}</b><small>${ds}</small></div>${st}</div>`})(it)}).join("");
   let b=part?menu().querySelector(".mb"):null;if(b&&b.querySelector(".sgr")){b.querySelector(".sgr").innerHTML=IH();b.querySelectorAll(".stb").forEach(x=>x.classList.toggle("on",x.dataset.t==tab));const gg=b.querySelector("#shg");if(gg)gg.textContent=WAL.g==null?"…":(WAL.adm?"∞":WAL.g)}else{b=shell("Mağaza","",`<div class="shh"><button class="jbk" id="bk">‹ Geri</button><div class="sht"><b>Mağaza</b><small>Maç, görev ve lig ödülleriyle altın kazan</small></div><div class="shg">${GC(20)} <b id="shg">${WAL.g==null?"…":(WAL.adm?"∞":WAL.g)}</b></div></div><div class="sht2">${SHT.map(([t,n])=>`<button class="stb${t==tab?" on":""}" data-t="${t}">${n}${t=="rc"&&RC_SOON?'<i class="ysn">Yakında</i>':""}</button>`).join("")}</div><div class="sgr">${IH()}</div>`);b.parentNode.classList.add("wd")}
   b.querySelector("#bk").onclick=()=>{sfx("tikla");if(window.jsRet){const f=window.jsRet;window.jsRet=null;f()}else showMenu()};
   b.querySelectorAll(".stb").forEach(x=>x.onclick=()=>{sfx("tikla");tab=x.dataset.t;draw(true)});
+  b.querySelectorAll("[data-lk]").forEach(x=>x.onclick=()=>{sfx("tikla");toast("Bu joker Seviye "+x.dataset.lk+"'de açılır")});
   b.querySelectorAll("[data-b]").forEach(x=>x.onclick=()=>{sfx("tikla");shopAsk(x.dataset.b,()=>draw(true),()=>{tab="info";draw(true)})});
   b.querySelectorAll("[data-e]").forEach(x=>x.onclick=async()=>{sfx("tikla");await lookSave(undefined,undefined,x.dataset.e);draw(true)});
   b.querySelectorAll("[data-q]").forEach(x=>x.onclick=async()=>{sfx("tikla");try{await walEquip(x.dataset.s,x.dataset.q);draw(true)}catch(er){toast(String(er&&er.message||er))}});
@@ -2962,7 +2965,7 @@ async function shopScreen(tab,fid){tab=tab||"jk";const SB=SBX();if(!SB)return;le
   b.querySelectorAll("[data-a]").forEach(x=>x.onclick=async()=>{sfx("tikla");await lookSave(+x.dataset.a,null);draw()})};
  draw();await walLoad(true);if($("shg")&&menu().querySelector(".sgr"))draw(true);
  if(fid&&menu().querySelector(".sgr")&&!WAL.own.includes(fid)){const r=menu().querySelector(`.sit[data-id="${fid}"]`);if(r)r.scrollIntoView({block:"center"});shopAsk(fid,()=>draw(true),()=>{tab="info";draw(true)})}}
-function shopAsk(id,done,earn){const it=SHOP.find(x=>x[0]==id);if(!it)return;
+function shopAsk(id,done,earn){const it=SHOP.find(x=>x[0]==id);if(!it)return;if(lvLock(id)){toast("Bu joker Seviye "+lvLock(id)+"'de açılır");return}
  if(["jk7","jk11","jk16","jk17"].includes(id)&&!WAL.adm&&!WAL.own.includes("jks3")){const sl=SHOP.find(x=>x[0]=="jks3"),q=document.createElement("div");q.className="shq";q.innerHTML=`<div class="shc"><div class="shp">${shopPrev(sl)}</div><b class="shn">Harita slotu gerekli</b><p style="margin:0 0 4px;font-size:13px;line-height:1.35;opacity:.9">${it[2]} jokerini kullanabilmek için önce Harita Joker Slotunu satın almalısın.</p><div class="shbt"><button class="shx">Vazgeç</button><button class="shy">Slota Git</button></div></div>`;document.body.appendChild(q);const c=()=>{q.classList.add("out");setTimeout(()=>q.remove(),200)};q.onclick=v=>{if(v.target===q){sfx("tikla");c()}};q.querySelector(".shx").onclick=()=>{sfx("tikla");c()};q.querySelector(".shy").onclick=()=>{sfx("tikla");c();shopAsk("jks3",done,earn)};return}const pr=it[4],have=WAL.g||0,ok=have>=pr;
  const e=document.createElement("div");e.className="shq";
  e.innerHTML=`<div class="shc"><div class="shp">${shopPrev(it)}</div><b class="shn">${it[2]}</b><div class="shpc">${GC(20)}<b>${pr}</b></div>${ok?`<div class="shbl"><span>Bakiye</span><b>${have}</b><i>›</i><b class="shnw">${have-pr}</b></div>`:`<div class="shlw"><div class="shbar"><i style="width:${Math.max(4,Math.min(100,have/pr*100))}%"></i></div><span>${pr-have} altın eksik</span></div>`}<div class="shbt"><button class="shx">${ok?"Vazgeç":"Kapat"}</button>${ok?'<button class="shy">Satın Al</button>':(earn?'<button class="shy shw">Altın Kazan</button>':"")}</div></div>`;document.body.appendChild(e);
