@@ -22,6 +22,11 @@ Kaynak: multica-ai/andrej-karpathy-skills (MIT). Küçük, apaçık işlerde sa�
 3. **Cerrahi değişiklik.** Yalnızca gerekeni değiştir. Yanındaki kodu, yorumları ve biçimi "iyileştirme". Bozuk olmayanı yeniden düzenleme, mevcut üsluba uy. İlgisiz ölü kod görürsen söyle ama silme. Kendi değişikliğinin kullanılmaz bıraktığı şeyleri temizle. Değişen her satır doğrudan isteğe bağlanabilmeli.
 4. **Hedefe göre çalış.** İşi doğrulanabilir bir hedefe çevir. Hata düzeltirken önce hatayı yeniden üreten bir test yaz. Yeniden düzenlemede testlerin önce ve sonra geçtiğini göster (`tests/oyun-testi.py`, `tests/ekran-testi.py`). Çok adımlı işlerde kısa bir plan yaz: "adım → doğrulama".
 
+Kaynak: obra/superpowers (MIT), yalnızca ilkeler. Dal/worktree, yardımcı ajan ve zorunlu tasarım aşaması kullanılmaz. Değişiklikler main'e gider.
+5. **Önce kök neden.** Hatayı düzeltmeden önce kök nedeni bul. Hata mesajını tam oku, hatayı yeniden üret, son değişikliklere bak, veriyi geldiği yere kadar izle. Belirtiyi yamalama. Tek bir varsayım kur ve en küçük denemeyle test et. Üç düzeltme denemesi tutmadıysa dur, yapıyı sorgula ve kullanıcıya söyle.
+6. **Kanıt olmadan "bitti" deme.** "Düzeldi", "çalışıyor", "test geçti" demeden önce bunu kanıtlayan komutu o anda baştan çalıştır, çıktısının tamamını oku, sonra söyle. Kanıt yoksa "denemedim" de. Hata düzeltmesinde testin düzeltmeden önce başarısız, sonra başarılı olduğunu gör.
+7. **Geri bildirimi doğrula.** İnceleme ya da öneri geldiğinde önce kodla karşılaştır. Bu projede doğruysa uygula, yanlışsa gerekçesiyle itiraz et. Gösteriş için kabul etme. Kullanılmayacak "profesyonel" özellik ekleme (YAGNI). Maddeleri tek tek uygula ve her birini test et.
+
 ## Oyun arayüzü kuralları
 - Oyunda hiçbir yerde emoji kullanılmaz. Kendi çizdiğimiz SVG simgeler kullanılır. Koddaki emojiler, `index.html`'deki eşleme tablosuyla (`const M={"📈":"trend",…}`) çalışma anında SVG'ye çevrilir. Yeni bir emoji kullanılacaksa önce bu tabloya ve `P` simge listesine eklenmeli. Eklenmezse oyuncu emojiyi görür.
 - Düz/sade mesaj kutusu olmaz. Bildirimler animasyonlu kart olarak gösterilir.
