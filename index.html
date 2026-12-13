@@ -23,7 +23,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.48 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.49 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -49,7 +49,7 @@ svg{overflow:visible;display:block;width:100%;max-height:100%;transform:rotateX(
 .pvn{font-size:11.5px;opacity:.8;text-align:center;line-height:1.35}.pvn a,.pvl{color:#9fd8ff;text-decoration:underline}.pvl{display:block;text-align:center;font-size:12.5px;margin:4px 0 2px;padding:8px 0;min-height:30px;box-sizing:border-box}
 /* v1.57 low graphics */
 body.low::before,body.low::after{display:none!important}
-body.low #q.qth::after{display:none}
+body.low #q.qth::after{display:none}html.awv #q.qth::after{animation:none!important;will-change:auto;inset:0}
 body.low .rbg{display:none!important}
 body.low #q .jkb button.jb i,body.low #q .jkb button.jb::before,body.low #q .jkb button::after,body.low .jci svg,body.low .jci::after,body.low .jdi,body.low .jdi::after,body.low .vfd,body.low .vfd::after,body.low .vfd svg,body.low .va,body.low .vp.me,body.low #cjb,body.low #cjb::after,body.low #mjt .mjb,body.low .fxr,body.low .enb b,body.low .ent,body.low .gdi,body.low .wtq,body.low .spyw,body.low .jrp i,body.low .jgo,body.low .qc::after,body.low .qcue::after,body.low .jkp::after,body.low .ntc::after,body.low .mr,body.low .rim{animation:none!important}
 body.low .sc.act::after,body.low #ord .oc.on::after{animation:none!important;opacity:.55!important}
@@ -865,7 +865,7 @@ body.qo::before,body.qo::after,html.rs body.qo::before,html.rs body.qo::after{an
  const N2=128,[wx,wy]=field(N2,waves(8,1,4,.9,1.4,.6));
  const D2=px(N2,i=>{const v=(wx[i]*.7+wy[i]*.7)*.5;return v>0?[150,215,240,Math.min(1,v)*16]:[0,16,38,Math.min(1,-v)*26]});
  return[N1,D1,N2,D2]}
-(()=>{try{const r=document.documentElement;r.classList.add("rs");const S=Math.min(2,Math.max(1,window.devicePixelRatio||1));let done=0;
+(()=>{try{const r=document.documentElement;r.classList.add("rs");if(window.FetihNative||/Android[^)]*; wv\)/.test(navigator.userAgent))r.classList.add("awv");const S=Math.min(2,Math.max(1,window.devicePixelRatio||1));let done=0;
  const put=(N,D,v)=>{const c=document.createElement("canvas");c.width=c.height=N;c.getContext("2d").putImageData(new ImageData(D,N,N),0,0);const set=u=>{r.style.setProperty(v,"url("+u+")");if(++done==2)requestAnimationFrame(()=>r.classList.add("rs2"))};if(c.toBlob)c.toBlob(b=>set(b?URL.createObjectURL(b):c.toDataURL()));else set(c.toDataURL())};
  const use=a=>{put(a[0],a[1],"--rp");put(a[2],a[3],"--sw")};
  const local=()=>setTimeout(()=>{try{use(gen(S))}catch(e){}},400);
@@ -1496,6 +1496,7 @@ const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){co
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  449:["Düzeltme|Android uygulamasında şıklı soru ekranının arka planında sağ alt tarafın yanıp sönmesi sorunu giderildi; bu cihazlarda arka plan deseni hareketsiz gösterilir."],
   448:["Yeni|Mağazadaki jokerler artık belirli seviyelerde açılır: Soru Değiştir 2, Kategori 3, Sabotaj 4, Köprü 6, Casus 8, İki Deneme 10, Kalkan 12, Çifte Saldırı 14, Doğru Cevap 16, Tam Cevap 18. Daha önce satın alınmış jokerler etkilenmez."],
   447:["İyileştirme|FPS göstergesi oyundan ve ayarlardan tamamen kaldırıldı.","Düzeltme|Soru bankasında yinelenen 9 soru tespit edilip kaldırıldı.","İyileştirme|Harita üzerindeki bölge puanları daha okunaklı hale getirildi, kale görselleri küçültülerek puan ile çakışması önlendi, saldırı simgesi küçültülüp bölgenin üst kısmına alındı ve yazı boyutu ekrana göre sınırlandırıldı."],
   446:["İyileştirme|Profil ekranındaki ayarlar simgesi, daha anlaşılır bir dişli simgesiyle değiştirildi."],
