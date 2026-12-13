@@ -23,7 +23,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.43 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.44 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1498,6 +1498,7 @@ const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){co
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  444:["Düzeltme|İlk girişte seçilen profil resminin ana menüdeki profil kutusunda hemen görünmemesi sorunu giderildi."],
   443:["Düzeltme|Takım Savaşı düellosunda cevap rozetlerinde, rakip veya takım arkadaşı botun yerine oyuncunun kendi profil resminin görünmesi sorunu giderildi."],
   442:["İyileştirme|Takım Savaşı sıra göstergesinde oyuncu kutuları iki satırda tam hizalandı; Sıradaki satırı yalnızca sıra değiştiğinde kısa süreliğine gösterilerek harita görünürlüğü artırıldı."],
   441:["Düzeltme|Takım Savaşı botlu oyunda, saldıran ve savunan botlar olduğunda sorunun gösterilmeden sonucun doğrudan işlenmesi sorunu giderildi; soru artık izlenebilir ve Atla düğmesiyle geçilebilir.","İyileştirme|Sıra göstergesindeki oyuncular iki satırda aynı hizada gösterilir, sıra değişiminde animasyonlu geçiş eklendi, gösterge küçültülüp saydamlaştırıldı ve dokunuşları haritaya iletir."],
@@ -2732,7 +2733,7 @@ const AVS=[
 const avSvg=(i,sz)=>`<svg viewBox="0 0 64 64" width="${sz}" height="${sz}" aria-hidden="true">${AVS[i]}</svg>`;
 const okPh=p=>typeof p=="string"&&p.length<40000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p);
 const okFr=f=>typeof f=="string"&&/^fr_[a-z]+$/.test(f);
-const lkSelf=()=>{try{let o=JSON.parse(localStorage.getItem("fa_look")||"null");const cu=(typeof WAL!="undefined"&&WAL.u)||(typeof MEID!="undefined"&&MEID)||LKU||null;if(!o||!o.u||o.u!==cu)o=null;return{a:o&&o.a!=null&&AVS[o.a]?+o.a:null,p:o&&okPh(o.p)?o.p:null,f:o&&okFr(o.f)?o.f:null}}catch(e){return{a:null,p:null,f:null}}};
+const lkSelf=()=>{try{let o=JSON.parse(localStorage.getItem("fa_look")||"null");const cu=LKU||(typeof WAL!="undefined"&&WAL.u)||(typeof MEID!="undefined"&&MEID)||null;if(!o||!o.u||o.u!==cu)o=null;return{a:o&&o.a!=null&&AVS[o.a]?+o.a:null,p:o&&okPh(o.p)?o.p:null,f:o&&okFr(o.f)?o.f:null}}catch(e){return{a:null,p:null,f:null}}};
 const avH=(lk,sz,nick)=>{sz=sz||46;const st=`width:${sz}px;height:${sz}px`,fc=lk&&okFr(lk.f)?" fr-"+lk.f.slice(3):"";
  if(lk&&lk.p&&okPh(lk.p))return`<span class="pfa${fc}" style="${st}"><img alt="" src="${lk.p}"></span>`;
  if(lk&&lk.a!=null&&AVS[lk.a])return`<span class="pfa${fc}" style="${st}">${avSvg(lk.a,sz)}</span>`;
@@ -2968,7 +2969,7 @@ function shopAsk(id,done,earn){const it=SHOP.find(x=>x[0]==id);if(!it)return;
  e.querySelector(".shx").onclick=()=>{sfx("tikla");cl()};
  const w=e.querySelector(".shw");if(w)w.onclick=()=>{sfx("tikla");cl();earn&&earn()};
  const n=e.querySelector(".shy:not(.shw)");if(n)n.onclick=async()=>{sfx("tikla");n.disabled=true;try{await walBuy(id);sfx("badge");cl();toast(it[2]+" artık senin");done&&done()}catch(er){n.disabled=false;toast(String(er&&er.message||er))}}}
-const lkCur=()=>{const u=WAL.u||MEID||LKU,l=u&&LOOK[u],m=lkSelf();return l&&(l.a!=null||l.p)?l:(m.a!=null||m.p?Object.assign({},l||{},m):(l||m))};
+const lkCur=()=>{const u=LKU||WAL.u||MEID,l=u&&LOOK[u],m=lkSelf();return l&&(l.a!=null||l.p)?l:(m.a!=null||m.p?Object.assign({},l||{},m):(l||m))};
 window.avMe=(sz,n)=>avH(lkCur(),sz,n);
 // ===== BÖLGE RENGİ & BAYRAK =====
 const RCS={rc_mor:["#9b59d0",277],rc_turuncu:["#f08a1c",32],rc_turkuaz:["#12b5b0",178],rc_pembe:["#ff5fa2",331],rc_altin:["#e0b100",48],rc_gece:["#3b4252",null]};
