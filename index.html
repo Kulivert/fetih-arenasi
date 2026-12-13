@@ -23,7 +23,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.42 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.43 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -916,7 +916,7 @@ const JKD={"0": {"n": "50/50", "s": "İki yanlış şıkkı eler.", "l": "Dört 
 const $=id=>document.getElementById(id),svg=$("svg"),S="http://www.w3.org/2000/svg";
 const cv=k=>getComputedStyle(document.documentElement).getPropertyValue(k);
 const xe=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const avP=n=>{if(M4?B4[n]:BOT[n])return"🤖";try{if(window.avPill)return window.avPill(n,24)}catch(e){}return"👤"},pills=(cs,nm)=>cs.length?(nm?`<span class="avs nm">${cs.map((n,i)=>`<span class="avn" data-p="${n}" style="--c:${cv(COL[n])};animation-delay:${i*.1}s"><i class="av">${avP(n)}</i><b>${String(pnm(n)).replace(/[&<>"']/g,"").slice(0,12)}</b></span>`).join("")}</span>`:`<span class="avs">${cs.map((n,i)=>`<i class="av" data-p="${n}" style="--c:${cv(COL[n])};animation-delay:${i*.1}s">${avP(n)}</i>`).join("")}</span>`):"";
+let DSEAT=null;const DS=n=>DSEAT&&DSEAT[n]!=null?DSEAT[n]:n,avP=n=>{if(M4?B4[n]:BOT[n])return"🤖";try{if(window.avPill)return window.avPill(n,24)}catch(e){}return"👤"},pills=(cs,nm)=>cs.length?(nm?`<span class="avs nm">${cs.map((n,i)=>`<span class="avn" data-p="${n}" style="--c:${cv(COL[n])};animation-delay:${i*.1}s"><i class="av">${avP(DS(n))}</i><b>${String(pnm(n)).replace(/[&<>"']/g,"").slice(0,12)}</b></span>`).join("")}</span>`:`<span class="avs">${cs.map((n,i)=>`<i class="av" data-p="${n}" style="--c:${cv(COL[n])};animation-delay:${i*.1}s">${avP(DS(n))}</i>`).join("")}</span>`):"";
 const m4n=w=>M4?(M4P[w]==null?"":M4P[w]):NM[w],pnm=n=>M4&&NM.length==2?m4w(n):NM[n],vsP=n=>`<span class="vp${n==0?" me":""}" data-p="${n}" style="--c:${cv(COL[n])}"><span class="vn">${xe(pnm(n))}</span></span>`;
 function vsHTML(vs,hd){
  if(!vs)return hd?`<span class="chip">${hd}</span>`:"<span></span>";
@@ -1049,7 +1049,7 @@ function watchMC(k,att,def,aOk,dOk,q,cb){clr();const d=$("q"),o=q.slice(1).sort(
  d.innerHTML=`<div class="qh">${vsHTML({r:"a",a:att,d:def,s:sg})}<span class="tm">🤖</span></div><div class="tb"><i id="tf"></i></div><div class="qt">${ct(q[0])}${q[0]}</div><div class="qa" id="qa"></div>`;
  const qa=$("qa");jbDrain();qCue(0);$("tf").style.animation=`tbar ${T}ms linear forwards`;
  o.forEach((a,n)=>{const b=document.createElement("button");b.dataset.a=a;b.disabled=true;b.innerHTML=`<em>${"ABCD"[n]}</em><span>${a}</span>`;qa.appendChild(b)});specTap(d,qa,vsNm({r:"a",a:att,d:def}));
- gt(()=>{qa.classList.add("rv");vsMark({[att]:!!aOk,[def]:!!dOk});[...qa.children].forEach(x=>{const a=x.dataset.a,cs=[];if(a==pa)cs.push(att);if(a==pd)cs.push(def);if(cs.length)x.insertAdjacentHTML("beforeend",pills(cs,1));if(a==q[1])x.classList.add("good");else if(cs.length)x.classList.add("bad");else x.classList.add("dim")})},T);
+ gt(()=>{qa.classList.add("rv");vsMark({[att]:!!aOk,[def]:!!dOk});[...qa.children].forEach(x=>{const a=x.dataset.a,cs=[];if(a==pa)cs.push(att);if(a==pd)cs.push(def);if(cs.length){DSEAT=M4&&M4H&&M4H.as>=0&&M4H.ds>=0?{[att]:M4H.as,[def]:M4H.ds}:null;try{x.insertAdjacentHTML("beforeend",pills(cs,1))}finally{DSEAT=null}}if(a==q[1])x.classList.add("good");else if(cs.length)x.classList.add("bad");else x.classList.add("dim")})},T);
  let fd=0;const go=()=>{if(fd)return;fd=1;d.style.display="none";cb()};d.insertAdjacentHTML("beforeend",'<button class="skp">Atla ⏭</button>');d.querySelector(".skp").onclick=go;gt(go,T+1400)}
 function duel(k,aOk,dOk,att,def,done){
  if(att==0&&(!M4||M4H.a))mstAdd(!!aOk);if(def==0&&(!M4||M4H.d))mstAdd(!!dOk);
@@ -1498,6 +1498,7 @@ const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){co
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  443:["Düzeltme|Takım Savaşı düellosunda cevap rozetlerinde, rakip veya takım arkadaşı botun yerine oyuncunun kendi profil resminin görünmesi sorunu giderildi."],
   442:["İyileştirme|Takım Savaşı sıra göstergesinde oyuncu kutuları iki satırda tam hizalandı; Sıradaki satırı yalnızca sıra değiştiğinde kısa süreliğine gösterilerek harita görünürlüğü artırıldı."],
   441:["Düzeltme|Takım Savaşı botlu oyunda, saldıran ve savunan botlar olduğunda sorunun gösterilmeden sonucun doğrudan işlenmesi sorunu giderildi; soru artık izlenebilir ve Atla düğmesiyle geçilebilir.","İyileştirme|Sıra göstergesindeki oyuncular iki satırda aynı hizada gösterilir, sıra değişiminde animasyonlu geçiş eklendi, gösterge küçültülüp saydamlaştırıldı ve dokunuşları haritaya iletir."],
   440:["İyileştirme|Takım Savaşı savaş aşamasında sağ alttaki sıra göstergesi yenilendi: şimdi kimin kime saldırdığı ve sıradaki saldırı, oyuncu profil resimleri ve isimleriyle gösterilir."],
