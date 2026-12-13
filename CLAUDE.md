@@ -31,6 +31,8 @@ Kaynak: obra/superpowers (MIT), yalnızca ilkeler. Dal/worktree, yardımcı ajan
 - `/grill-me`: Bir plan ya da fikri yapmadan önce kullanıcıyı sorularla netleştirir (`.claude/skills/grill-me`).
 - `/handoff`: Sohbeti `docs/devir-notu.md` dosyasına devir notu olarak yazar (`.claude/skills/handoff`).
 Kaynak: mattpocock/skills (MIT), Türkçeye uyarlandı.
+- `ui-ux-pro-max`: Arayüz rehberi; 141 kullanılabilirlik kuralı, renk, yazı ve hareket verisi. Arayüz işlerinde kendiliğinden devreye girer (`.claude/skills/ui-ux-pro-max`, kaynak nextlevelbuilder/ui-ux-pro-max-skill, MIT). Örnek: `python3 -I .claude/skills/ui-ux-pro-max/scripts/search.py "touch target" --domain ux`.
+  Bu projede yalnızca mevcut tasarıma uygun **denetim ve iyileştirme** için kullanılır. Yeni tasarım sistemi, yeni renk paleti ya da yeni yazı tipi önerilerini kullanıcı onaylamadan uygulama; oyunun görsel kimliği korunur. Çakışmada `CLAUDE.md` kuralları geçerlidir (emoji yok, kısa resmî Türkçe metin).
 
 ## Oyun arayüzü kuralları
 - Oyunda hiçbir yerde emoji kullanılmaz. Kendi çizdiğimiz SVG simgeler kullanılır. Koddaki emojiler, `index.html`'deki eşleme tablosuyla (`const M={"📈":"trend",…}`) çalışma anında SVG'ye çevrilir. Yeni bir emoji kullanılacaksa önce bu tabloya ve `P` simge listesine eklenmeli. Eklenmezse oyuncu emojiyi görür.
