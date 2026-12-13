@@ -23,7 +23,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.35 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.36 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1494,6 +1494,7 @@ const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){co
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  436:["İyileştirme|Oda Kur ekranında 2 Kişi + 1 Bot seçeneği kaldırıldı; 3 Kişi seçeneği 3 Kişilik olarak güncellendi."],
   435:["Düzeltme|Online menüsündeki Takım Savaşı kartında karşı takım renginin kenarlarda görünmesi, iPhone dahil tüm cihazlarda görülmeyecek şekilde yeniden düzeltildi."],
   434:["İyileştirme|Düşük grafik kalitesi seçili cihazlarda online menüsündeki kart animasyonları kapatılır."],
   433:["Düzeltme|Online menüsündeki Takım Savaşı kartının kenarlarında karşı takım renginin görünmesi sorunu giderildi."],
@@ -2326,8 +2327,8 @@ function home(){if(GOADM){GOADM=false;if(ME.admin)return adminHub()}if(GOCREATE)
  if(fr){frLoad().then(l=>{const sm=m.querySelector('[data-a="fr"] small');const n=l.filter(f=>f.rel=="friend"&&frOn(f)).length;const iq=l.filter(f=>f.rel=="in").length;if(sm)sm.textContent=(n?n+" arkadaşın çevrimiçi":"Çevrimiçi arkadaşını davet et")+(iq?" · "+iq+" yeni istek":"")})}}
 // ---------- host ----------
 function createScreen(){
- let mode=2;
- const b=shell("Oda Kur","Oyun türünü seç",`<div class="sr"><span>Oyuncular</span><div class="seg" id="md"><button data-m="2" class="on">2 Kişi + 1 Bot</button><button data-m="3">3 Kişi</button><button data-m="4">Takım Savaşı</button></div></div><input class="in" id="pw" maxlength="12" placeholder="Oda şifresi (isteğe bağlı)"><div class="err" id="er"></div>${btn("▶","Odayı Aç","","main")}${btn("‹","Geri")}`);
+ let mode=3;
+ const b=shell("Oda Kur","Oyun türünü seç",`<div class="sr"><span>Oyuncular</span><div class="seg" id="md"><button data-m="3" class="on">3 Kişilik</button><button data-m="4">Takım Savaşı</button></div></div><input class="in" id="pw" maxlength="12" placeholder="Oda şifresi (isteğe bağlı)"><div class="err" id="er"></div>${btn("▶","Odayı Aç","","main")}${btn("‹","Geri")}`);
  b.querySelectorAll("#md button").forEach(x=>x.onclick=()=>{sfx("tikla");mode=+x.dataset.m;b.querySelectorAll("#md button").forEach(y=>y.classList.toggle("on",y===x))});
  wire(b,[()=>{H4N=+((location.search.match(/dev22=(\d)/)||[])[1]||3);hostRoom(mode,$("pw").value.trim())},home])}
 const CODE="abcdefghjkmnpqrstuvwxyz23456789",rc=()=>Array.from({length:5},()=>CODE[Math.random()*CODE.length|0]).join("");
