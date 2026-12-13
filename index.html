@@ -4,8 +4,8 @@
 @media(orientation:portrait) and (pointer:coarse){#rot{display:flex}}
 #rot .rp{width:120px;height:120px;animation:rotph 3.2s cubic-bezier(.65,0,.35,1) infinite;filter:drop-shadow(0 10px 22px #0008)}
 @keyframes rotph{0%,18%{transform:rotate(0)}48%,78%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
-#rot .ra{width:150px;height:40px;opacity:.9;animation:rotar 3.2s ease-in-out infinite}
-@keyframes rotar{0%,15%{opacity:0;transform:translateX(-14px)}35%,55%{opacity:1;transform:none}75%,100%{opacity:0;transform:translateX(14px)}}
+#rot .ra{width:150px;height:40px;opacity:.9;transform:scaleX(-1);animation:rotar 3.2s ease-in-out infinite}
+@keyframes rotar{0%,15%{opacity:0;transform:scaleX(-1) translateX(-14px)}35%,55%{opacity:1;transform:scaleX(-1)}75%,100%{opacity:0;transform:scaleX(-1) translateX(14px)}}
 #rot b{font-size:26px;font-weight:900;letter-spacing:.3px;text-shadow:0 3px 12px #0009;animation:rotup .7s both}
 #rot .rl{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#ffffff1a;border:1px solid #ffffff38;font-size:15px;font-weight:700;color:#ffe08a;animation:rotup .7s .15s both}
 #rot .rl svg{width:24px;height:24px;flex:none}
@@ -37,7 +37,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.61 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.62 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1504,6 +1504,7 @@ const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){co
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  462:["İyileştirme|Yatay çevirme ekranındaki ok ve hareket yönü sola çevrildi."],
   461:["İyileştirme|Yatay çevirme ekranındaki uyarı metni \"Ekran yönü kilidini açmayı unutma\" olarak güncellendi."],
   460:["Yeni|Telefon dikey konumdayken kapanmayan animasyonlu bir yönlendirme ekranı gösterilir: telefonu yatay çevirme ve ekran yönü kilidini açma uyarısı."],
   459:["Düzeltme|Dikey konumda üst kenardaki içerikler için çentik altındaki bulanık bölgeye ek boşluk bırakıldı."],
