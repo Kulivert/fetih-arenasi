@@ -1,6 +1,6 @@
 -- Fetih Arenası v2.80: yeni fetih efektleri (fiyat) + seviye kilidi. v275 ve v248 çalışmış olmalı.
 insert into public.shop_items(id, price, kind) values
-  ('fx_altin', 350, 'fx'), ('fx_kilic', 350, 'fx'), ('fx_buz', 300, 'fx')
+  ('fx_altin', 350, 'fx'), ('fx_kilic', 350, 'fx'), ('fx_buz', 300, 'fx'), ('jks3', 900, 'jk')
 on conflict (id) do update set price = excluded.price, kind = excluded.kind;
 
 -- v279: Mağaza ürünlerinde seviye şartı (sunucu tarafı: jokerler, çerçeve, avatar, efekt, renk, bayrak, müzik, paketler)
@@ -30,3 +30,17 @@ begin
   return json_build_object('gold', w.gold, 'owned', w.owned, 'equipped', w.equipped);
 end $$;
 grant execute on function public.shop_buy(text) to authenticated;
+
+-- Diğer oyuncuların fetih efekti de görünsün: get_looks artık seçili efekti de döndürür.
+drop function if exists public.get_looks(uuid[]);
+create or replace function public.get_looks(ids uuid[])
+returns table(id uuid, avatar smallint, photo text, frame text, fx text)
+language sql security definer stable set search_path = public as $$
+  select u.id, l.avatar, l.photo, l.frame, w.equipped->>'fx'
+  from unnest(ids) as u(id)
+  left join public.profile_looks l on l.id = u.id
+  left join public.wallet w on w.id = u.id
+  where auth.uid() is not null
+  limit 200
+$$;
+grant execute on function public.get_looks(uuid[]) to authenticated;
