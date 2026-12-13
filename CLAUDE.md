@@ -15,6 +15,13 @@ Türkçe bilgi yarışması ve bölge fethi oyunu. Site GitHub Pages'te, Android
 - Neyin test edildiğini ve edilmediğini açıkça söyle. Testler masaüstü Chrome simülasyonunda yapılır. Gerçek telefon ve gerçek online backend ile test edilmedi, bunu doğrulanmış gibi anlatma.
 - Kullanıcı onay vermeden oyuna yeni özellik ya da yorum ekleme. "Arkadaşla asenkron düello" istenene kadar yapılmaz.
 
+## Kodlama ilkeleri
+Kaynak: multica-ai/andrej-karpathy-skills (MIT). Küçük, apaçık işlerde sağduyu kullan.
+1. **Kodlamadan önce düşün.** Varsayımlarını açıkça söyle. Emin değilsen sor. İsteğin birden fazla anlamı varsa sessizce birini seçme, seçenekleri sun. Daha basit bir yol varsa söyle, gerekirse itiraz et.
+2. **Önce sadelik.** Sorunu çözen en az kodu yaz. İstenmeyen özellik, tek kullanımlık soyutlama, istenmeyen ayar seçeneği ve olamayacak durumlar için hata işleme ekleme. 200 satır 50 olabiliyorsa yeniden yaz.
+3. **Cerrahi değişiklik.** Yalnızca gerekeni değiştir. Yanındaki kodu, yorumları ve biçimi "iyileştirme". Bozuk olmayanı yeniden düzenleme, mevcut üsluba uy. İlgisiz ölü kod görürsen söyle ama silme. Kendi değişikliğinin kullanılmaz bıraktığı şeyleri temizle. Değişen her satır doğrudan isteğe bağlanabilmeli.
+4. **Hedefe göre çalış.** İşi doğrulanabilir bir hedefe çevir. Hata düzeltirken önce hatayı yeniden üreten bir test yaz. Yeniden düzenlemede testlerin önce ve sonra geçtiğini göster (`tests/oyun-testi.py`, `tests/ekran-testi.py`). Çok adımlı işlerde kısa bir plan yaz: "adım → doğrulama".
+
 ## Oyun arayüzü kuralları
 - Oyunda hiçbir yerde emoji kullanılmaz. Kendi çizdiğimiz SVG simgeler kullanılır. Koddaki emojiler, `index.html`'deki eşleme tablosuyla (`const M={"📈":"trend",…}`) çalışma anında SVG'ye çevrilir. Yeni bir emoji kullanılacaksa önce bu tabloya ve `P` simge listesine eklenmeli. Eklenmezse oyuncu emojiyi görür.
 - Düz/sade mesaj kutusu olmaz. Bildirimler animasyonlu kart olarak gösterilir.
