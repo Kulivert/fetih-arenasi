@@ -23,7 +23,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.29 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.30 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1493,6 +1493,7 @@ const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){co
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  430:["Düzeltme|Profil resmi seçildikten sonra ana menüdeki profil düğmesinde yeni resmin görüntülenmemesi sorunu giderildi."],
   429:["Yeni|Profil resmi bulunmayan hesaplara, ilk girişte bir defaya mahsus profil resmi seçme ekranı gösterilir.","İyileştirme|Çevrimiçi menüdeki başlık Takım Savaşı olarak sadeleştirildi.","Düzeltme|Takım Savaşı maçında oda sahibi ayrıldığında ve daha önce ayrılan oyuncular bulunduğunda kupaların doğru işlenmesi sağlandı."],
   428:["Düzeltme|Takım Savaşı çevrimiçi oyunda izleyen oyuncuya \"undefined\" yazan oyuncu adları ve düşünüyor etiketleri düzeltildi; profil resmi simgeleri takım çubuğunda düzgün ortalanıyor."],
   427:["Düzeltme|Takım Savaşı çevrimiçi oyunlarda oyuncu ve bot simgeleri düzeltildi: gerçek oyuncular bot olarak, botlar ise başka oyuncunun profil resmiyle gösterilmiyor; takım çubuğunda tüm oyuncuların profil resimleri görünür.","İyileştirme|Profil resmi olmayan oyuncular için kullanıcı adının baş harfini taşıyan sade bir simge kullanılır."],
@@ -2698,13 +2699,13 @@ const AVS=[
 const avSvg=(i,sz)=>`<svg viewBox="0 0 64 64" width="${sz}" height="${sz}" aria-hidden="true">${AVS[i]}</svg>`;
 const okPh=p=>typeof p=="string"&&p.length<40000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p);
 const okFr=f=>typeof f=="string"&&/^fr_[a-z]+$/.test(f);
-const lkSelf=()=>{try{let o=JSON.parse(localStorage.getItem("fa_look")||"null");const cu=(typeof WAL!="undefined"&&WAL.u)||(typeof MEID!="undefined"&&MEID)||null;if(!o||!o.u||o.u!==cu)o=null;return{a:o&&o.a!=null&&AVS[o.a]?+o.a:null,p:o&&okPh(o.p)?o.p:null,f:o&&okFr(o.f)?o.f:null}}catch(e){return{a:null,p:null,f:null}}};
+const lkSelf=()=>{try{let o=JSON.parse(localStorage.getItem("fa_look")||"null");const cu=(typeof WAL!="undefined"&&WAL.u)||(typeof MEID!="undefined"&&MEID)||LKU||null;if(!o||!o.u||o.u!==cu)o=null;return{a:o&&o.a!=null&&AVS[o.a]?+o.a:null,p:o&&okPh(o.p)?o.p:null,f:o&&okFr(o.f)?o.f:null}}catch(e){return{a:null,p:null,f:null}}};
 const avH=(lk,sz,nick)=>{sz=sz||46;const st=`width:${sz}px;height:${sz}px`,fc=lk&&okFr(lk.f)?" fr-"+lk.f.slice(3):"";
  if(lk&&lk.p&&okPh(lk.p))return`<span class="pfa${fc}" style="${st}"><img alt="" src="${lk.p}"></span>`;
  if(lk&&lk.a!=null&&AVS[lk.a])return`<span class="pfa${fc}" style="${st}">${avSvg(lk.a,sz)}</span>`;
  const ch=nick&&nick!=="Sen"?[...String(nick).trim()][0]:"";if(ch&&/[\p{L}\p{N}]/u.test(ch)){let h=0;for(const c of String(nick))h=(h*31+c.charCodeAt(0))%360;return`<span class="pfa ini" style="${st};background:linear-gradient(145deg,hsl(${h} 52% 52%),hsl(${h} 52% 32%));font:800 ${Math.round(sz*.46)}px/1 system-ui,sans-serif;font-style:normal;transform:none;color:#fff;text-shadow:0 1px 2px #0006">${ch.toLocaleUpperCase("tr")}</span>`}
  return`<span class="pfa ini" style="${st}">${window.ICO?ICO("user",Math.round(sz*.58)):""}</span>`};
-let LOOK={},LKME=null;window.LVL=window.LVL||{};
+let LOOK={},LKME=null,LKU=null;window.LVL=window.LVL||{};
 const lvT=id=>{const l=id&&window.LVL[id];return l?`<span class="lvt">${l}</span>`:""};
 const avL=(id,lk,sz,n)=>`<span class="lvw">${avH(lk,sz,n)}${lvT(id)}</span>`;window.avL=avL;window.lvT=lvT;
 async function looksLoad(ids){const sb=SBX();if(!sb||!sb.looksGet)return;const need=[...new Set(ids)].filter(i=>i&&(!LOOK[i]||Date.now()-LOOK[i].t>60000));if(!need.length)return;
@@ -2714,6 +2715,7 @@ async function looksLoad(ids){const sb=SBX();if(!sb||!sb.looksGet)return;const n
 const meLook=()=>{const l=lkSelf();return l};
 async function lookSave(a,p,f){const c=(WAL&&WAL.u&&LOOK[WAL.u])||lkSelf();if(a===undefined)a=c.a;if(p===undefined)p=c.p;if(f===undefined)f=c.f;
  const sb=SBX();let s=null;try{s=sb&&await sb.session()}catch(e){}
+ if(s&&s.user)LKU=s.user.id;
  try{localStorage.setItem("fa_look",JSON.stringify({u:s&&s.user?s.user.id:null,a,p,f}))}catch(e){}
  if(s)LOOK[s.user.id]={a,p,f,t:Date.now()};
  try{if(!(sb&&sb.lookSet))throw 0;let ok=false,err=null;
@@ -2723,7 +2725,7 @@ async function lookSave(a,p,f){const c=(WAL&&WAL.u&&LOOK[WAL.u])||lkSelf();if(a=
    break}}
   if(!ok)throw err;
   if(s){LOOK[s.user.id]={a,p,f,t:Date.now()};try{localStorage.setItem("fa_look",JSON.stringify({u:s.user.id,a,p,f}))}catch(e){}}
- }catch(e){const m=e&&e.message?String(e.message):"";toast("Profil resmi kaydedilemedi"+(m?": "+m:"")+". Şimdilik yalnızca bu cihazda görünür.")}}
+ }catch(e){const m=e&&e.message?String(e.message):"";toast("Profil resmi kaydedilemedi"+(m?": "+m:"")+". Şimdilik yalnızca bu cihazda görünür.")}try{acctDraw()}catch(e){}}
 function shrinkPh(d){return new Promise(r=>{try{const im=new Image();im.onload=()=>{try{const c=document.createElement("canvas");c.width=c.height=120;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,120,120);x.drawImage(im,0,0,120,120);r(c.toDataURL("image/jpeg",.6))}catch(e){r(null)}};im.onerror=()=>r(null);im.src=d}catch(e){r(null)}})}
 // fotoğrafı kare kırpıp küçült
 function photoJpeg(src,w,h){const c=document.createElement("canvas");c.width=c.height=160;const x=c.getContext("2d");const s=Math.min(w,h),sx=(w-s)/2,sy=(h-s)/2;x.fillStyle="#fff";x.fillRect(0,0,160,160);x.drawImage(src,sx,sy,s,s,0,0,160,160);
@@ -2844,7 +2846,7 @@ async function xpEarn(kind,amt,key){const sb=SBX();if(!sb||!sb.xpEarn||!(amt>0))
  try{const r=await sb.xpEarn(kind,Math.round(amt),key||null);if(r&&r.xp!=null){xpSet(r.xp);if(r.gold!=null&&r.reward>0){WAL.g=+r.gold;WAL.t=Date.now();walSave();walMenu()}if(r.up)setTimeout(()=>lvUp(r.level,r.reward),1400)}return r}catch(e){return null}}
 function lvUp(l,rw){if(document.querySelector(".ovl.lvu"))return;const e=document.createElement("div");e.className="ovl lvu";e.innerHTML=`<div class="lvx"><div class="lvr"></div><small>SEVİYE ATLADIN</small><div class="lvn">${l}</div>${rw>0?`<div class="lvg">${GC(20)}<b>+${rw}</b></div>`:""}</div>`;document.body.appendChild(e);try{sfx("sira")}catch(x){}const c=()=>{if(e.isConnected){e.classList.add("out");setTimeout(()=>e.remove(),300)}};e.onclick=c;setTimeout(c,3600)}
 function xpChip(r){const en=document.querySelector(".ovl.end .enb");if(!en||en.querySelector(".xpn"))return;const v=lvOf(r.xp),v0=lvOf(Math.max(0,r.xp-r.added)),d=document.createElement("div");d.className="xpn";d.innerHTML=`<span class="plb">${v0.l}</span><div class="plr"><small><b>+${r.added} TP</b><em>${v.c} / ${v.n}</em></small><div class="plt"><i style="width:${v0.l<v.l?0:Math.round(v0.c*100/v0.n)}%"></i></div></div>`;en.insertBefore(d,en.querySelector(".eb"));const bar=d.querySelector(".plt i"),nb=d.querySelector(".plb");setTimeout(()=>{bar.style.width=Math.round(v.c*100/v.n)+"%";nb.textContent=v.l},350)}
-window.walReset=()=>{XP=null;try{localStorage.removeItem("fa_xp")}catch(e){}WAL={g:null,own:[],eq:{},u:null,t:0};LOOK={};LKME=null;try{localStorage.removeItem("fa_wal")}catch(e){}};window.walG=()=>WAL.g;window.walD=()=>WAL.g==null?"…":(WAL.adm?"∞":WAL.g);window.WOWN=id=>WAL.own.includes(id);
+window.walReset=()=>{LKU=null;XP=null;try{localStorage.removeItem("fa_xp")}catch(e){}WAL={g:null,own:[],eq:{},u:null,t:0};LOOK={};LKME=null;try{localStorage.removeItem("fa_wal")}catch(e){}};window.walG=()=>WAL.g;window.walD=()=>WAL.g==null?"…":(WAL.adm?"∞":WAL.g);window.WOWN=id=>WAL.own.includes(id);
 const walApply=r=>{if(!r)return;WAL.g=+r.gold||0;WAL.adm=!!r.admin;WAL.nm=!!r.normal;WAL.own=WAL.adm?SHOP.map(x=>x[0]):(Array.isArray(r.owned)?r.owned:[]);WAL.eq=r.equipped&&typeof r.equipped=="object"?r.equipped:{};WAL.t=Date.now();walSave();walMenu()};
 function walMenu(){try{const b=[...document.querySelectorAll("#menu .mi")].find(x=>{const t=x.querySelector("b");return t&&t.textContent=="Mağaza"});if(b){const s=b.querySelector("small");if(s)s.innerHTML=WAL.g==null?"Altınla alışveriş":GC(12)+" "+(WAL.adm?"∞":WAL.g)+" altın"}const g=document.querySelector("#abg b");if(g)g.textContent=WAL.g==null?"…":(WAL.adm?"∞":WAL.g)}catch(e){}}
 async function walLoad(force){const sb=SBX();if(!sb||!sb.wallet)return WAL;if(!force&&Date.now()-WAL.t<20000)return WAL;let s=null,sok=false;try{s=await sb.session();sok=true}catch(e){}if(!s){if(sok&&WAL.u){WAL={g:null,own:[],eq:{},u:null,t:0};XP=null;try{localStorage.removeItem("fa_wal");localStorage.removeItem("fa_xp")}catch(e){}xpDraw()}return WAL}
@@ -2933,7 +2935,7 @@ function shopAsk(id,done,earn){const it=SHOP.find(x=>x[0]==id);if(!it)return;
  e.querySelector(".shx").onclick=()=>{sfx("tikla");cl()};
  const w=e.querySelector(".shw");if(w)w.onclick=()=>{sfx("tikla");cl();earn&&earn()};
  const n=e.querySelector(".shy:not(.shw)");if(n)n.onclick=async()=>{sfx("tikla");n.disabled=true;try{await walBuy(id);sfx("badge");cl();toast(it[2]+" artık senin");done&&done()}catch(er){n.disabled=false;toast(String(er&&er.message||er))}}}
-const lkCur=()=>{const l=WAL.u&&LOOK[WAL.u],m=lkSelf();return l&&(l.a!=null||l.p)?l:(m.a!=null||m.p?Object.assign({},l||{},m):(l||m))};
+const lkCur=()=>{const u=WAL.u||MEID||LKU,l=u&&LOOK[u],m=lkSelf();return l&&(l.a!=null||l.p)?l:(m.a!=null||m.p?Object.assign({},l||{},m):(l||m))};
 window.avMe=(sz,n)=>avH(lkCur(),sz,n);
 // ===== BÖLGE RENGİ & BAYRAK =====
 const RCS={rc_mor:["#9b59d0",277],rc_turuncu:["#f08a1c",32],rc_turkuaz:["#12b5b0",178],rc_pembe:["#ff5fa2",331],rc_altin:["#e0b100",48],rc_gece:["#3b4252",null]};
@@ -3032,7 +3034,7 @@ const api={
   wire(b,[async()=>{const o=$("op").value,a=$("np1").value,c=$("np2").value,er=$("er");er.style.color="";if(!o)return er.textContent="Mevcut şifreni yaz.";if(a.length<6)return er.textContent="Yeni şifre en az 6 karakter olmalı.";if(a!==c)return er.textContent="Yeni şifreler aynı değil.";if(a===o)return er.textContent="Yeni şifre eskisinden farklı olmalı.";er.textContent="Kontrol ediliyor…";
    try{await SB.signIn(em,o)}catch(e){return er.textContent="Mevcut şifre yanlış."}
    try{await SB.setPassword(a);api.account()}catch(e){er.textContent=String(e&&e.message||e)}},()=>forgot(em),()=>api.account()])},
- async logout(){invStop();FR={list:[],t:0};WAL={g:null,own:[],eq:{},u:null,t:0};try{localStorage.removeItem("fa_wal")}catch(e){}try{await window.claude.__supa.signOut()}catch(e){}ME.id=null;ME.admin=false;try{localStorage.setItem("fa_adm","");localStorage.removeItem("fa_sess");localStorage.removeItem("fa_nick")}catch(e){}showMenu()},
+ async logout(){LKU=null;invStop();FR={list:[],t:0};WAL={g:null,own:[],eq:{},u:null,t:0};try{localStorage.removeItem("fa_wal")}catch(e){}try{await window.claude.__supa.signOut()}catch(e){}ME.id=null;ME.admin=false;try{localStorage.setItem("fa_adm","");localStorage.removeItem("fa_sess");localStorage.removeItem("fa_nick")}catch(e){}showMenu()},
  sqb(p,t,q,vs){if(!OL.on||OL.g||!H||!H.started)return null;const ex=[p].concat(api.sqx||[]);RS().forEach(s=>OL.rem[s]&&!ex.includes(s)&&rseen(s,q[0]));
   api.sqE=ex;api.sqL={t,p,vs};if(!ex.includes(0))specQ(t,q,p,vs);RS().forEach(s=>OL.rem[s]&&!ex.includes(s)&&send(s,{t:"sq",a:[t,q,pm(p,s),vsMap(vs,s)]}));
   return (ok,c,pp,op)=>{const pk=c!=null?[[pp,c]]:[];if(op&&op.pk!=null)pk.push([op.c,op.pk]);if(!ex.includes(0))specE(q[1],pk);RS().forEach(s=>OL.rem[s]&&!ex.includes(s)&&send(s,{t:"sqe",a:[q[1],pk.map(x=>[pm(x[0],s),x[1]])]}))}},
