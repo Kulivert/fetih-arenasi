@@ -27,6 +27,11 @@ Kaynak: obra/superpowers (MIT), yalnızca ilkeler. Dal/worktree, yardımcı ajan
 6. **Kanıt olmadan "bitti" deme.** "Düzeldi", "çalışıyor", "test geçti" demeden önce bunu kanıtlayan komutu o anda baştan çalıştır, çıktısının tamamını oku, sonra söyle. Kanıt yoksa "denemedim" de. Hata düzeltmesinde testin düzeltmeden önce başarısız, sonra başarılı olduğunu gör.
 7. **Geri bildirimi doğrula.** İnceleme ya da öneri geldiğinde önce kodla karşılaştır. Bu projede doğruysa uygula, yanlışsa gerekçesiyle itiraz et. Gösteriş için kabul etme. Kullanılmayacak "profesyonel" özellik ekleme (YAGNI). Maddeleri tek tek uygula ve her birini test et.
 
+## Komutlar
+- `/grill-me`: Bir plan ya da fikri yapmadan önce kullanıcıyı sorularla netleştirir (`.claude/skills/grill-me`).
+- `/handoff`: Sohbeti `docs/devir-notu.md` dosyasına devir notu olarak yazar (`.claude/skills/handoff`).
+Kaynak: mattpocock/skills (MIT), Türkçeye uyarlandı.
+
 ## Oyun arayüzü kuralları
 - Oyunda hiçbir yerde emoji kullanılmaz. Kendi çizdiğimiz SVG simgeler kullanılır. Koddaki emojiler, `index.html`'deki eşleme tablosuyla (`const M={"📈":"trend",…}`) çalışma anında SVG'ye çevrilir. Yeni bir emoji kullanılacaksa önce bu tabloya ve `P` simge listesine eklenmeli. Eklenmezse oyuncu emojiyi görür.
 - Düz/sade mesaj kutusu olmaz. Bildirimler animasyonlu kart olarak gösterilir.
