@@ -23,7 +23,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.44 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><title>Fetih Arenası – v4.45 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1464,7 +1464,7 @@ window.setInterval(shopNews,1500);
 function acctDraw(){const a=$("acc");if(!a)return;if(!(window.claude&&window.claude.__supa)){a.innerHTML=HLP;hlpW();return}let n="";try{n=localStorage.getItem("fa_nick")||""}catch(e){}
  let kc=null;try{kc=JSON.parse(localStorage.getItem("fa_kc")||"null")}catch(e){}
  a.innerHTML=HLP+(n?`<button class="ab pchip" id="ab3"><span class="pav2">${window.avMe?avMe(30,n):""}</span><span class="pin2"><b>${escH(n)}</b>${window.xpSmall&&xpSmall()||`<small>${kc?escH(kc.t)+" · "+kc.c+" kupa":"Profil"}</small>`}</span><i>›</i></button><button class="ab gchip" id="abg" aria-label="Altın ve Mağaza">${GC(20)}<b>${window.walD?walD():"…"}</b></button>`:'<div class="ab authp"><button id="ab1">Giriş Yap</button><button id="ab2" class="ab2">Kayıt Ol</button></div>');hlpW();
- if(n){$("ab3").onclick=()=>{sfx("tikla");OLH.profile()};$("abg").onclick=()=>{sfx("tikla");window.shopScreen&&window.shopScreen()}}else{$("ab1").onclick=()=>{sfx("tikla");OLH.login(0)};$("ab2").onclick=()=>{sfx("tikla");OLH.login(1)}}}
+ if(n){try{window.lkEnsure&&lkEnsure()}catch(e){}$("ab3").onclick=()=>{sfx("tikla");OLH.profile()};$("abg").onclick=()=>{sfx("tikla");window.shopScreen&&window.shopScreen()}}else{$("ab1").onclick=()=>{sfx("tikla");OLH.login(0)};$("ab2").onclick=()=>{sfx("tikla");OLH.login(1)}}}
 async function updRun(ttl){if(window.__updR)return;window.__updR=1;const e=document.createElement("div");e.className="updo";e.innerHTML='<img alt="" src="'+cu("o")+'"><b>'+(ttl||'Uygulama güncelleniyor')+'</b><div class="updb"><i></i></div><small>%0</small>';document.body.appendChild(e);const bar=e.querySelector("i"),pc=e.querySelector("small"),set=x=>{x=Math.max(0,Math.min(100,Math.round(x)));bar.style.width=x+"%";pc.textContent="%"+x};set(4);
  try{const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}set(10);
  try{const r=await fetch(location.href.split("#")[0],{cache:"reload"}),tot=+r.headers.get("content-length")||3.7e6,rd=r.body&&r.body.getReader();if(rd){let n=0;for(;;){const o=await rd.read();if(o.done)break;n+=o.value.length;set(10+Math.min(.95,n/tot)*85)}}else await r.arrayBuffer()}catch(e){}
@@ -1498,6 +1498,7 @@ const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){co
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
   355:["Yeni|Geri Bildirim düğmesi ana menüye eklendi."],
+  445:["Düzeltme|Uygulama ilk açıldığında ana menüdeki profil kutusunda profil resminin geç yüklenmesi sorunu giderildi; resim, sunucudan alınır alınmaz otomatik güncellenir."],
   444:["Düzeltme|İlk girişte seçilen profil resminin ana menüdeki profil kutusunda hemen görünmemesi sorunu giderildi."],
   443:["Düzeltme|Takım Savaşı düellosunda cevap rozetlerinde, rakip veya takım arkadaşı botun yerine oyuncunun kendi profil resminin görünmesi sorunu giderildi."],
   442:["İyileştirme|Takım Savaşı sıra göstergesinde oyuncu kutuları iki satırda tam hizalandı; Sıradaki satırı yalnızca sıra değiştiğinde kısa süreliğine gösterilerek harita görünürlüğü artırıldı."],
@@ -2747,6 +2748,7 @@ async function looksLoad(ids){const sb=SBX();if(!sb||!sb.looksGet)return;const n
  try{const r=await sb.looksGet(need);need.forEach(i=>{LOOK[i]={a:null,p:null,f:null,t:Date.now()}});(r||[]).forEach(x=>{LOOK[x.id]={a:x.avatar==null?null:+x.avatar,p:okPh(x.photo)?x.photo:null,f:okFr(x.frame)?x.frame:null,t:Date.now()}})}catch(e){need.forEach(i=>{LOOK[i]=old[i]||{a:null,p:null,t:Date.now()}})}
  try{if(sb.levelsGet){const r=await sb.levelsGet(need);need.forEach(i=>{window.LVL[i]=1});(r||[]).forEach(x=>{window.LVL[x.id]=+x.lvl||1});if(WAL&&WAL.u&&XP&&XP.x!=null)window.LVL[WAL.u]=lvOf(XP.x).l}}catch(e){}}
 const meLook=()=>{const l=lkSelf();return l};
+window.lkEnsure=async f=>{if(window.__lke)return;window.__lke=1;try{const sb=SBX();if(!sb)return;const s=await sb.session();if(!s)return;LKU=s.user.id;const o=LOOK[LKU];if(o&&Date.now()-o.t<60000){f&&acctDraw();return}await looksLoad([LKU]);acctDraw()}catch(e){}finally{window.__lke=0}};setTimeout(()=>window.lkEnsure(1),400);setTimeout(()=>window.lkEnsure(1),2500);
 async function lookSave(a,p,f){const c=(WAL&&WAL.u&&LOOK[WAL.u])||lkSelf();if(a===undefined)a=c.a;if(p===undefined)p=c.p;if(f===undefined)f=c.f;
  const sb=SBX();let s=null;try{s=sb&&await sb.session()}catch(e){}
  if(s&&s.user)LKU=s.user.id;
