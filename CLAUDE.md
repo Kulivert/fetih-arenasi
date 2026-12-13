@@ -38,6 +38,12 @@ Kaynak: mattpocock/skills (MIT), Türkçeye uyarlandı.
 - Amatör, uzun açıklama metinleri eklenmez. Arayüz metni kısa ve resmî olur.
 - "Triviador" ve "Bil ve Fethet" adları oyunda geçmez.
 
+## Web kuralları
+Kaynak: affaan-m/everything-claude-code (MIT), yalnızca web kuralları.
+- Yeni animasyonlarda yalnızca `transform` ve `opacity` canlandırılır. `box-shadow`, `filter`, `width`, `left`, `background-position` gibi özellikler telefonda her karede yeniden çizim gerektirir. Parlama gerekiyorsa gölgeli bir katmanın `opacity` değeri canlandırılır. Mevcut 8 sonsuz animasyon bu kurala uymuyor: `srd`, `dlpl`, `dsP`, `frbp`, `frbs`, `frfi`, `frgo`, `frdi`.
+- `innerHTML`'e giren her dinamik değer (oyuncu adı, sunucudan gelen metin) `esc()` ile kaçışlanır.
+- Dış kitaplıklar CDN'den değil, `vendor/` altından yüklenir.
+
 ## Her değişiklikte yapılacaklar (main'e gider)
 1. Değişikliği yap (`index.html` ve/veya `data/*.js`).
 2. `python3 -I tools/surum.py X.YY "Yeni|… eklendi." "Düzeltme|… sorunu düzeltildi."`
