@@ -17,6 +17,12 @@ Denetlenenler: ekran dışına taşma, 22 px altı dokunma alanı, kesilen yazı
 
 Kapsam dışı (elle/gerçek cihaz): çevrimiçi/arkadaş ekranları, Supabase, ses, performans.
 
+## Oyun testi (her sürümde)
+
+`python3 -I tests/oyun-testi.py` (hızlı: `--hızlı`)
+
+Soru bankası denetimi, 3 kişilik ve 2v2 botlu oyunda sayfa hatası, kare hızı ve bellek ölçümü, service worker ile çevrimdışı açılış. Gerçek cihaz ölçümü için `docs/yayin-oncesi.md`.
+
 ## Bilinen kurallar
 
 - Dikey modda `vh/vw` birimleri döndürülmüş ekranla uyuşmaz; bu yüzden CSS'te `calc(N*var(--vh))` / `var(--vw)` kullanılır (dikeyde yer değiştirir). Yeni CSS'te çıplak `vh/vw` kullanma.

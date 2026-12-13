@@ -1,1 +1,18 @@
-const V="fa-4.77-5216501";
+const V="fa-4.78-1001314";
+/* Bu dosya tools/surum.py ile üretilir, elle düzenleme. */
+const PRE=["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable.png", "apple-touch-icon.png", "data/bank.js?v=2b9b2df5e4", "data/img.js?v=8585641363", "data/img2.js?v=812fcbb756", "data/img3.js?v=56b52c0bba", "data/img4.js?v=2bafcfbb76", "data/map22.js?v=680c85e577", "data/mus.js?v=51d21128d1", "data/snd.js?v=e98927eab1", "vendor/supabase/supabase.js?v=8596965fe9", "vendor/supabase/591.supabase.js"];
+const isAsset=u=>/[?&]v=/.test(u.search)&&/\/(data|vendor)\//.test(u.pathname);
+self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>Promise.all(PRE.map(p=>{
+  const r=new Request(p,{cache:p==="./"||p==="index.html"?"no-cache":"default"});
+  return (isAsset(new URL(r.url))?caches.match(r):Promise.resolve(null)).then(m=>m||fetch(r)).then(res=>{if(res&&res.ok)return c.put(r,res)}).catch(()=>{})}))))});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+const put=(r,res)=>{if(res&&res.status===200){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp)).catch(()=>{})}return res};
+self.addEventListener("fetch",e=>{const r=e.request,u=new URL(r.url);
+  if(r.method!=="GET"||u.origin!==location.origin||u.pathname.endsWith("/version.json"))return;
+  if(isAsset(u)){e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>put(r,res))));return}
+  const nav=r.mode==="navigate"||/\/(index\.html)?$/.test(u.pathname);
+  e.respondWith(new Promise(ok=>{let d=0;const use=x=>{if(!d&&x){d=1;ok(x)}};
+    const fb=()=>caches.match(r,{ignoreSearch:nav}).then(m=>m||(nav?caches.match("index.html"):null));
+    const net=fetch(r,{cache:"no-cache"}).then(res=>{put(r,res);use(res)}).catch(()=>fb().then(m=>{if(m)use(m);else if(!d){d=1;ok(Response.error())}}).catch(()=>{}));
+    setTimeout(()=>{if(!d)fb().then(use).catch(()=>{})},3500);
+    e.waitUntil(net)}))});

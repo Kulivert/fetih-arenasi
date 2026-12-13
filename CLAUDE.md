@@ -1,6 +1,14 @@
 # Fetih Arenası – Çalışma Kuralları
 
-Tek dosyalık Türkçe bilgi yarışması ve bölge fethi oyunu. Kaynak: `index.html` (içinde soru bankası var, ~5 MB). Site GitHub Pages'te, Android uygulaması WebView kabuğu. Online taraf Supabase.
+Türkçe bilgi yarışması ve bölge fethi oyunu. Site GitHub Pages'te, Android uygulaması siteyi yükleyen bir WebView kabuğu. Online taraf Supabase.
+
+## Dosya yapısı
+- `index.html` (~1 MB): arayüz, CSS ve oyun kodu.
+- `data/*.js`: soru bankası (`bank`), görseller (`img`, `img2`, `img3`, `img4`), 2v2 haritası (`map22`), sesler (`snd`) ve müzik (`mus`). Her dosya `(self.FA_D=self.FA_D||{}).AD=<JSON>;` biçiminde. Kod bunları `FA_D.AD` olarak okur. `snd` ve `mus` açılıştan sonra `FA_get` ile yüklenir, diğerleri açılışta yüklenir.
+- `vendor/supabase/`: Supabase kitaplığı 2.45.4 (yerel kopya, CDN kullanılmıyor).
+- `sw.js`: çevrimdışı önbellek. `tools/surum.py` üretir, elle düzenlenmez.
+- `tools/surum.py`: sürüm aracı. `tools/veri.py`: data dosyalarını okuma/yazma.
+- `supabase/sql/`: SQL dosyaları. `docs/`: destek matrisi ve yayın öncesi adımlar.
 
 ## İletişim
 - Cevaplar kısa ve Türkçe. Öneriler "istersen" diye sunulur.
@@ -8,35 +16,44 @@ Tek dosyalık Türkçe bilgi yarışması ve bölge fethi oyunu. Kaynak: `index.
 - Kullanıcı onay vermeden oyuna yeni özellik ya da yorum ekleme. "Arkadaşla asenkron düello" istenene kadar yapılmaz.
 
 ## Oyun arayüzü kuralları
-- Oyunda hiçbir yerde emoji kullanılmaz. Kendi çizdiğimiz SVG simgeler kullanılır.
+- Oyunda hiçbir yerde emoji kullanılmaz. Kendi çizdiğimiz SVG simgeler kullanılır. Koddaki emojiler, `index.html`'deki eşleme tablosuyla (`const M={"📈":"trend",…}`) çalışma anında SVG'ye çevrilir. Yeni bir emoji kullanılacaksa önce bu tabloya ve `P` simge listesine eklenmeli. Eklenmezse oyuncu emojiyi görür.
 - Düz/sade mesaj kutusu olmaz. Bildirimler animasyonlu kart olarak gösterilir.
 - Amatör, uzun açıklama metinleri eklenmez. Arayüz metni kısa ve resmî olur.
 - "Triviador" ve "Bil ve Fethet" adları oyunda geçmez.
 
 ## Her değişiklikte yapılacaklar (main'e gider)
-1. `index.html` başlığındaki sürümü artır: `Fetih Arenası – vX.YY Beta`.
-2. Güncelleme notunu (RELN) listenin en üstüne ekle: `  NNN:["Yeni|metin","İyileştirme|metin","Düzeltme|metin"],`. NNN, sürümün noktasız hâli (4.77 → 477). Resmî dil: "… eklendi.", "… sorunu düzeltildi."
-3. `sw.js` ilk satırı: `const V="fa-X.YY-<index.html bayt sayısı>";`. Sayıyı index.html'deki SON düzenlemeden sonra hesapla. `sw.js`'i önce oku, sonra yaz. Dosyayı okumadan `open('sw.js','w')` ile açma, dosya boşalır.
-4. `version.json`: `{"v":"X.YY","apk":4}` (apk numarasını artırmadan önce aynı imzalı APK siteye konmalı).
-5. Sözdizimi kontrolü: JSON olmayan `<script>` bloklarını çıkarıp `node --check` ile çalıştır (şu an 9 blok).
-6. `jtest_tmp.html` varsa sil.
-7. `git add -A`, commit, `git push origin main`.
+1. Değişikliği yap (`index.html` ve/veya `data/*.js`).
+2. `python3 -I tools/surum.py X.YY "Yeni|… eklendi." "Düzeltme|… sorunu düzeltildi."`
+   Araç sırasıyla şunları yapar:
+   - başlıktaki sürümü değiştirir ve RELN notunu ekler (NNN = sürümün noktasız hâli);
+   - `data/` ve `vendor/` dosyalarının `?v=` özetlerini günceller;
+   - `sw.js`'i üretir ve `version.json`'daki `v` alanını yazar;
+   - 10 betik bloğu ile veri dosyalarını `node --check` ile denetler;
+   - `jtest_tmp.html` dosyasını siler.
+   Sözdizimi hatası varsa hiçbir dosyayı yazmaz. Notlar resmî dilde olmalı.
+3. `python3 -I tests/oyun-testi.py --hızlı` (arayüz değiştiyse `tests/ekran-testi.py ... --hızlı` da).
+4. `git add -A`, commit, `git push origin main`.
 
-Sürüm artmazsa oyunculara "Güncelle" çıkmaz. Farklı sürümdeki oyuncular online eşleşmez.
+Sürüm artmazsa oyunculara "Güncelle" çıkmaz. Farklı sürümdeki oyuncular online eşleşmez. `version.json`'daki `apk` numarası, aynı imzalı APK siteye konmadan artırılmaz.
 
 ## Dikkat
-- `index.html` içinde 4 MB'lık base64/JSON satırları var. Bunların üstünde grep/regex çalıştırma, python ile dilimle.
-- Soru bankası `<script type="application/json" id="bank">` içinde: `{mc:[...],num:[...]}`. Kimlikler benzersiz, yeni kimlik = en büyük + 1. Kesme işareti olarak ’ kullanılır. Zorluk `d` (yoksa kolay, 2 orta, 3 zor).
-- Ana betiğin üst düzey sembolleri global, ama online/mağaza/profil kodu (OLH) kapalı bir blok içinde. Dışarıdan erişim gerekirse `window`'a aç.
+- `data/*.js` dosyaları tek satırlık büyük JSON'lar. Bunlarda grep/regex çalıştırma, `tools/veri.py` ile oku/yaz.
+- Soru bankası `data/bank.js`: `{mc:[...],num:[...]}`. Kimlikler benzersiz, yeni kimlik = en büyük + 1. Kesme işareti olarak ’ kullanılır. Zorluk `d` (yoksa kolay, 2 orta, 3 zor).
+- Ana betiğin üst düzey sembolleri global, ama online/mağaza/profil kodu (OLH) kapalı bir blok içinde ve menüden sonra tanımlanır. Dışarıdan erişim gerekirse `window`'a aç, erken çağrılarda `typeof OLH!="undefined"` ile koru.
+- Boş `catch` yazma: `catch(e){__ce(e)}` kullan. `__ce` son 10 yutulan hatayı tutar, otomatik hata raporu bunları "Yutulan:" diye ekler. İstisna: `gen()` fonksiyonu Worker'a metin olarak gönderilir, orada `__ce` yok.
 - Takım Savaşı (2v2) değişkenleri: `M4`, `B4[]`, `M4P[]`. Botlar 2v2'de her zaman Orta zorlukta ve joker kullanır.
 - Her oyuncu çevrimiçi oyunda kendi menüdeki "sonraki oyun" renklerini görür. Renkler online'a taşınmaz.
 
 ## Supabase ve gizlilik
-- SQL dosyalarını (`supabase-vNNN.sql`) kullanıcı kendi Supabase'inde çalıştırır. Asla kendin çalıştırma. Son dosya: `supabase-v280.sql` (çalıştırıldığı doğrulanmadı).
+- SQL dosyalarını (`supabase/sql/supabase-vNNN.sql`) kullanıcı kendi Supabase'inde çalıştırır. Asla kendin çalıştırma (yerel deneme Postgres'i olur). Son dosyalar: `supabase-v280.sql` ve `supabase-v281.sql` (çalıştırıldıkları doğrulanmadı).
+- Temel şema (`profiles` vb.) depoda yok. Kullanıcı `docs/yayin-oncesi.md`'deki adımla dökümü alırsa `supabase/sema.sql` olur.
 - Service-role anahtarı, şifre ya da keystore bilgisi sohbette istenmez, depoya yazılmaz. Depo public.
 - Ücretli bir şey açılmaz. Kart istenirse durup kullanıcıya sorulur.
 - Hukuki/vergi konularında mali müşavire ya da avukata yönlendir.
 
 ## Test
-- Yerel sunucu: `python3 -m http.server 8765` (aynı komutta başlat, kabuk dizini sıfırlanır).
-- Depodaki test: `tests/ekran-testi.py`. Botlu oyun duman testi depoda yok, gerekirse playwright ile sayfayı açıp botlu oyun başlatıp sayfa hatası olup olmadığına bak. Proxy'nin accounts.google.com ve cdn.jsdelivr.net için verdiği 403'ler zararsızdır.
+- Python playwright gerekir: `pip install playwright` (tarayıcı olarak sistemdeki Chrome kullanılır).
+- `tests/oyun-testi.py`: soru bankası denetimi, 3 kişilik ve 2v2 botlu oyun (sayfa hatası, kare hızı, bellek), çevrimdışı açılış. Kendi yerel sunucusunu açar.
+- `tests/ekran-testi.py`: 15 ekran boyutunda taşma/kesilme/üst üste binme. Sonucu, değişiklikten önceki çalıştırmayla karşılaştır (bilinen 10 küçük dokunma alanı uyarısı var).
+- Elle deneme için yerel sunucu: `python3 -m http.server 8765` (aynı komutta başlat, kabuk dizini sıfırlanır). Service worker yalnızca http üzerinden çalışır, `file://` ile çalışmaz.
+- Proxy'nin accounts.google.com için verdiği 403'ler zararsızdır.
