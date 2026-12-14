@@ -37,7 +37,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="vendor/supabase/supabase.js?v=8596965fe9"></script><title>Fetih Arenası – v4.87 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="vendor/supabase/supabase.js?v=8596965fe9"></script><title>Fetih Arenası – v4.88 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1505,6 +1505,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  488:["İyileştirme|Odaya Katıl ekranındaki şifre kutusunun yazısı Şifre (varsa) olarak değiştirildi."],
   487:["Düzeltme|Odaya Katıl ve Oda Kur ekranlarında klavye açıldığında oda kodu ve şifre kutularının klavyenin altında kalması sorunu düzeltildi."],
   486:["İyileştirme|Oda Kur, Odaya Katıl ve oda bekleme ekranları yeniden tasarlandı: oyun modu kartları, kutulu oda kodu girişi, oda kodu kartı ve oyuncu listesi online menüsüyle aynı görünüme kavuştu."],
   485:["Düzeltme|Online oyunda bağlantı kopup oyun devredildiğinde ya da oyuncu geri katıldığında jokerlerin sıfırlanması sorunu düzeltildi."],
@@ -3316,7 +3317,7 @@ const api={
 api.num=(p,t,cb,a)=>{rseen(p,t);const gid=GID;const id=++AID,r=OL.rem[p];if(!r)return window.setTimeout(()=>gid===GID&&cb(null,20000),0);flush();const pe=PEND[id]={slot:p,gid,cb:(v,ms)=>cb(v==null?null:v,ms==null?20000:ms)};pe.t0=performance.now();pe.T=24000;pe.to=()=>{if(PEND[id]){delete PEND[id];if(gid===GID)cb(null,20000)}};pe.tm=window.setTimeout(pe.to,24000);send(p,{t:"ask",id,k:"num",tt:t,a,jk:JK[p].slice()})};
 // ---------- guest ----------
 function joinScreen(msg){
- const b=rshell("Odaya Katıl","Arkadaşının paylaştığı kodu gir",`<div class="rl2">Oda Kodu</div><label class="rcd"><input class="in" id="cd" data-nc="1" maxlength="5" autocapitalize="characters" autocomplete="off" aria-label="Oda kodu">${"<i></i>".repeat(5)}</label><div class="rl2">Oda Şifresi<em>Varsa</em></div><div class="rrow"><label class="rin">${RLK}<input class="in" id="pw" maxlength="12" placeholder="Şifresiz oda"></label>${btn("➜","Katıl","","main")}</div><div class="err" id="er">${esc(msg||"")}</div>${btn("‹","Geri")}`);
+ const b=rshell("Odaya Katıl","Arkadaşının paylaştığı kodu gir",`<div class="rl2">Oda Kodu</div><label class="rcd"><input class="in" id="cd" data-nc="1" maxlength="5" autocapitalize="characters" autocomplete="off" aria-label="Oda kodu">${"<i></i>".repeat(5)}</label><div class="rl2">Oda Şifresi<em>Varsa</em></div><div class="rrow"><label class="rin">${RLK}<input class="in" id="pw" maxlength="12" placeholder="Şifre (varsa)"></label>${btn("➜","Katıl","","main")}</div><div class="err" id="er">${esc(msg||"")}</div>${btn("‹","Geri")}`);
  {const cd=$("cd"),cs=[...b.querySelectorAll(".rcd i")],up=()=>{const v=cd.value.replace(/[^a-z0-9]/gi,"").slice(0,5);if(v!==cd.value)cd.value=v;const f=document.activeElement===cd;cs.forEach((c,i)=>{c.textContent=(v[i]||"").toUpperCase();c.classList.toggle("f",!!v[i]);c.classList.toggle("rc",f&&i==Math.min(v.length,4))})};["input","focus","blur"].forEach(e=>cd.addEventListener(e,up));up()}
  wire(b,[()=>{const c=$("cd").value.trim().toLowerCase();if(!/^[a-z0-9]{5}$/.test(c))return $("er").textContent="5 karakterlik kodu yaz.";joinRoom(c,$("pw").value.trim())},home])}
 async function joinRoom(code,pw,rs){GV={df:1,bj:0};if(!rs)sessSet(null);SESS={c:code,pw:pw||"",t:Date.now()};if(!window.__sk)window.__sk=setInterval(()=>{if(OL.on&&SESS&&sessGet())sessSet({c:SESS.c,pw:SESS.pw,t:Date.now()})},20000);
