@@ -91,18 +91,23 @@ def oyun(b, url, m4, sure, kopan=None):
     if kopan:
         # Ortada 15 sn bağlantı kesilir; diğer taraf onu "ayrıldı" görür
         h.wait_for_timeout(sure * 400)
+        # Bütün jokerler kullanılmış sayılır; kopmadan sonra geri gelmemeli
+        h.evaluate("()=>{JK.forEach(a=>a.fill(0));OLH.snap()}"); h.wait_for_timeout(5000)
         k, o = (h, g) if kopan == "ev sahibi" else (g, h)
         k.evaluate("()=>window.__cut=true"); o.evaluate("()=>__left()")
         k.wait_for_timeout(15000)
         k.evaluate("()=>window.__cut=false")
         h.wait_for_timeout(sure * 600)
-        d = [p.evaluate("()=>({on:OL.on,g:OL.g,ph,round,ad:(M4?M4P:NM).map(String),bot:(M4?B4:BOT).slice()})") for p in sayfalar]
+        d = [p.evaluate("()=>({on:OL.on,g:OL.g,ph,round,ad:(M4?M4P:NM).map(String),bot:(M4?B4:BOT).slice(),jk:OL.g?Object.values(GMJ).reduce((a,b)=>a+(+b||0),0):JK.slice(0,4).reduce((a,x)=>a+x.reduce((u,v)=>u+(+v||0),0),0)})") for p in sayfalar]
         print("  kopma sonrası:", d)
         if sum(1 for x in d if x["on"] and not x["g"]) != 1 or sum(1 for x in d if x["on"] and x["g"]) != 1:
             bad("kopmadan sonra tek ev sahibi + tek misafir yok: %s" % d)
         for x, diger in ((d[0], "Emre"), (d[1], "Ali")):
             if diger not in x["ad"] or x["bot"][x["ad"].index(diger)]:
                 bad("kopmadan sonra %s oyuncu olarak geri gelmedi: %s" % (diger, x))
+        for x, kim in zip(d, ("Ali", "Emre")):
+            if x["jk"]:
+                bad("kopmadan sonra %s ekranında kullanılmış jokerler geri geldi (%d)" % (kim, x["jk"]))
         if (d[0]["ph"], d[0]["round"]) != (d[1]["ph"], d[1]["round"]):
             bad("kopmadan sonra iki ekran farklı oyunda: %s" % d)
     else:
