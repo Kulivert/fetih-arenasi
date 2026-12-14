@@ -71,6 +71,7 @@ Sürüm artmazsa oyunculara "Güncelle" çıkmaz. Farklı sürümdeki oyuncular 
 
 ## Supabase ve gizlilik
 - SQL dosyalarını (`supabase/sql/supabase-vNNN.sql`) kullanıcı kendi Supabase'inde çalıştırır. Asla kendin çalıştırma (yerel deneme Postgres'i olur). Son dosya: `supabase-v281.sql`. v280 ve v281 kullanıcı tarafından 14 Aralık 2026'da hatasız çalıştırıldı. Yeni SQL dosyası v282'den devam eder.
+- Güvenlik denetimi (14 Aralık 2026, kullanıcının çalıştırdığı sorgu sonucuyla): `profiles`, `feedback`, `reports`, `dev_msgs` ve `settings` tablolarında RLS açık. Okuma yalnızca kişinin kendi satırına ya da `is_admin()`'e izinli. Güncelleme ve silme yalnızca `is_admin()`. Anonim erişim yok. `admin_delete_user` fonksiyonu `is_admin()` kontrol ediyor ve yönetici hesabını silmiyor. İstemcideki `fa_adm` kaydı yalnızca menüyü gösterir, yetki vermez. `settings` tablosunu giriş yapan herkes okuyabilir, buraya gizli bilgi konmaz. Yeni tablo eklenirse RLS ve kural aynı düzende yazılmalı.
 - Temel şema (`profiles` vb.) depoda yok. Kullanıcı `docs/yayin-oncesi.md`'deki adımla dökümü alırsa `supabase/sema.sql` olur.
 - Service-role anahtarı, şifre ya da keystore bilgisi sohbette istenmez, depoya yazılmaz. Depo public.
 - Ücretli bir şey açılmaz. Kart istenirse durup kullanıcıya sorulur.

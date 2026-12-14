@@ -6,6 +6,7 @@ Bu adımları yalnızca kullanıcı yapabilir. Hepsi gerçek cihaz, hesap ya da 
 
 - SQL dosyaları `supabase/sql/` klasöründe. Sırayla, Supabase panelindeki SQL Editor'de çalıştırılır.
 - `supabase-v280.sql` (seviye kilidi, fx fiyatları, `jks3`) ve `supabase-v281.sql` (sunucuda kullanıcı adı kuralı) 14 Aralık 2026'da hatasız çalıştırıldı.
+- Yetki denetimi 14 Aralık 2026'da yapıldı: yönetici işlemleri sunucuda `is_admin()` ile korunuyor. Ayrıntısı `CLAUDE.md` > Supabase bölümünde.
 - **Tam şema yedeği (tek dosya):** Depoda yalnızca sonradan eklenen parçalar var. `profiles` tablosu ve temel fonksiyonların ilk hâli depoda yok. Tam şemayı almak için:
   1. Bilgisayara Supabase CLI kurulur.
   2. `supabase login`, ardından `supabase link --project-ref <proje-kimliği>`.
