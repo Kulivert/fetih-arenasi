@@ -66,7 +66,7 @@ Sürüm artmazsa oyunculara "Güncelle" çıkmaz. Farklı sürümdeki oyuncular 
 - Soru bankası `data/bank.js`: `{mc:[...],num:[...]}`. Kimlikler benzersiz, yeni kimlik = en büyük + 1. Kesme işareti olarak ’ kullanılır. Zorluk `d` (yoksa kolay, 2 orta, 3 zor).
 - Ana betiğin üst düzey sembolleri global, ama online/mağaza/profil kodu (OLH) kapalı bir blok içinde ve menüden sonra tanımlanır. Dışarıdan erişim gerekirse `window`'a aç, erken çağrılarda `typeof OLH!="undefined"` ile koru.
 - Boş `catch` yazma: `catch(e){__ce(e)}` kullan. `__ce` son 10 yutulan hatayı tutar, otomatik hata raporu bunları "Yutulan:" diye ekler. İstisna: `gen()` fonksiyonu Worker'a metin olarak gönderilir, orada `__ce` yok.
-- Takım Savaşı (2v2) değişkenleri: `M4`, `B4[]`, `M4P[]`. 2v2'de iki tür numara var: takım (0/1, `NM` ve `COL` 2 elemanlı) ve koltuk (0-3, `M4P` ve `B4`). Ev sahibinden misafire giderken takım `pm`, koltuk `pq` ile çevrilir. Koltuk listesi gösteren ekranlar (Bölge Yarışı, tahmin sıralaması, Tahmin Düellosu) misafirde `SW4` ile koltuk düzenine geçer. Botlar 2v2'de her zaman Orta zorlukta ve joker kullanır.
+- Takım Savaşı (2v2) değişkenleri: `M4`, `B4[]`, `M4P[]`. 2v2'de iki tür numara var: takım (0/1, `NM` ve `COL` 2 elemanlı) ve koltuk (0-3, `M4P` ve `B4`). Ev sahibinden misafire giderken takım `pm`, koltuk `pq` ile çevrilir. Ev sahibi oyun sırasında her 4 sn'de odaya `hb` (dönem `ep` ve oyuncu kimlikleri) yollar. Oyunu devralan misafirin dönemi bir artar. Kendinden yüksek dönemli bir ev sahibi gören eski ev sahibi, ya da listede adını göremeyen misafir `rejoin()` ile odaya yeniden katılır. Koltuk listesi gösteren ekranlar (Bölge Yarışı, tahmin sıralaması, Tahmin Düellosu) misafirde `SW4` ile koltuk düzenine geçer. Botlar 2v2'de her zaman Orta zorlukta ve joker kullanır.
 - Her oyuncu çevrimiçi oyunda kendi menüdeki "sonraki oyun" renklerini görür. Renkler online'a taşınmaz.
 
 ## Supabase ve gizlilik
@@ -80,7 +80,7 @@ Sürüm artmazsa oyunculara "Güncelle" çıkmaz. Farklı sürümdeki oyuncular 
 ## Test
 - Python playwright gerekir: `pip install playwright` (tarayıcı olarak sistemdeki Chrome kullanılır).
 - `tests/oyun-testi.py`: soru bankası denetimi, 3 kişilik ve 2v2 botlu oyun (sayfa hatası, kare hızı, bellek), çevrimdışı açılış. Kendi yerel sunucusunu açar.
-- `tests/online-testi.py`: iki sekmeli sahte online oyun (3 kişilik ve 2v2). Oda, veritabanı ve kullanıcı sahtedir, gerçek Supabase'e bağlanmaz. Düello başlığında yinelenen isim, ekranda "undefined" ve sayfa hatası arar. Online koda dokunulduysa çalıştır (`--hızlı` ~5 dk).
+- `tests/online-testi.py`: iki sekmeli sahte online oyun (3 kişilik ve 2v2). Oda, veritabanı ve kullanıcı sahtedir, gerçek Supabase'e bağlanmaz. Düello başlığında yinelenen isim, ekranda "undefined" ve sayfa hatası arar. Ayrıca 2v2 ve 3 kişilikte ev sahibinin ve misafirin 15 sn bağlantı kopmasını dener (`--kopma` yalnızca bunları çalıştırır). Online koda dokunulduysa çalıştır (`--hızlı` ~17 dk).
 - `tests/ekran-testi.py`: 15 ekran boyutunda taşma/kesilme/üst üste binme. Sonucu, değişiklikten önceki çalıştırmayla karşılaştır (bilinen 10 küçük dokunma alanı uyarısı var).
 - Elle deneme için yerel sunucu: `python3 -m http.server 8765` (aynı komutta başlat, kabuk dizini sıfırlanır). Service worker yalnızca http üzerinden çalışır, `file://` ile çalışmaz.
 - Proxy'nin accounts.google.com için verdiği 403'ler zararsızdır.

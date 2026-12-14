@@ -5,7 +5,7 @@ Gerçek Supabase kullanılmaz. Oda, veritabanı ve kullanıcı, BroadcastChannel
 sahtelenir. Denetlenen: düello başlığında aynı ismin iki tarafta görünmesi,
 ekranda "undefined" yazısı ve sayfa hataları.
 
-Kullanım: python3 -I tests/online-testi.py [--hızlı]
+Kullanım: python3 -I tests/online-testi.py [--hızlı] [--kopma: yalnızca bağlantı kopması senaryoları]
 """
 import os, sys, threading, functools, re
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -16,10 +16,11 @@ HATA = []
 
 MOCK = r"""([UID,NICK,USERS])=>{
  const rid=()=>Math.random().toString(36).slice(2,10);
- const room={async join(name){const peer=rid(),H=[],bc=new BroadcastChannel("r-"+name);
-  bc.onmessage=e=>{const p=e.data;H.forEach(f=>{try{f({data:p.data,peer:p.peer,by:p.by,isMe:false,sameTab:false})}catch(x){console.error(x)}})};
-  return{peer,async emit(t,data){bc.postMessage({data,peer,by:UID});H.forEach(f=>{try{f({data,peer,by:UID,isMe:true,sameTab:true})}catch(x){console.error(x)}})},
-   on(t,fn){H.push(fn);return()=>{const i=H.indexOf(fn);if(i>=0)H.splice(i,1)}},onPeers(){return()=>{}},presence(){},leave(){bc.close()}}}};
+ const room={async join(name){const peer=rid(),H=[],P=[],bc=new BroadcastChannel("r-"+name);window.__seen=new Set();window.__me=peer;
+  window.__left=()=>[...__seen].filter(x=>x!==peer).forEach(x=>P.forEach(f=>{try{f({left:[{peer:x}],joined:[]})}catch(e){console.error(e)}}));
+  bc.onmessage=e=>{if(window.__cut)return;const p=e.data;__seen.add(p.peer);H.forEach(f=>{try{f({data:p.data,peer:p.peer,by:p.by,isMe:false,sameTab:false})}catch(x){console.error(x)}})};
+  return{peer,async emit(t,data){if(!window.__cut)bc.postMessage({data,peer,by:UID});H.forEach(f=>{try{f({data,peer,by:UID,isMe:true,sameTab:true})}catch(x){console.error(x)}})},
+   on(t,fn){H.push(fn);return()=>{const i=H.indexOf(fn);if(i>=0)H.splice(i,1)}},onPeers(fn){P.push(fn);return()=>{const i=P.indexOf(fn);if(i>=0)P.splice(i,1)}},presence(){},leave(){bc.close()}}}};
  const D={"settings/main":{open:true,need:false}};
  Object.keys(USERS).forEach(u=>{D["players/"+u]={nick:USERS[u]};D["approved/"+u]={ok:true,nick:USERS[u]}});
  const snap=(id,d)=>({id,exists:d!=null,data:()=>d});
@@ -61,8 +62,8 @@ def menu_tikla(p, metin):
     p.wait_for_timeout(1200)
 
 
-def oyun(b, url, m4, sure):
-    ad = "2v2" if m4 else "3 kişilik"
+def oyun(b, url, m4, sure, kopan=None):
+    ad = ("2v2" if m4 else "3 kişilik") + (", %s bağlantısı kopuyor" % kopan if kopan else "")
     print("[%s online, %d sn]" % (ad, sure))
     ctx = b.new_context(viewport={"width": 900, "height": 700})
     U = {"u-ev": "Ali", "u-mis": "Emre"}
@@ -87,7 +88,25 @@ def oyun(b, url, m4, sure):
     h.wait_for_timeout(3000)
     for p in sayfalar:
         p.evaluate(OYNA)
-    h.wait_for_timeout(sure * 1000)
+    if kopan:
+        # Ortada 15 sn bağlantı kesilir; diğer taraf onu "ayrıldı" görür
+        h.wait_for_timeout(sure * 400)
+        k, o = (h, g) if kopan == "ev sahibi" else (g, h)
+        k.evaluate("()=>window.__cut=true"); o.evaluate("()=>__left()")
+        k.wait_for_timeout(15000)
+        k.evaluate("()=>window.__cut=false")
+        h.wait_for_timeout(sure * 600)
+        d = [p.evaluate("()=>({on:OL.on,g:OL.g,ph,round,ad:(M4?M4P:NM).map(String),bot:(M4?B4:BOT).slice()})") for p in sayfalar]
+        print("  kopma sonrası:", d)
+        if sum(1 for x in d if x["on"] and not x["g"]) != 1 or sum(1 for x in d if x["on"] and x["g"]) != 1:
+            bad("kopmadan sonra tek ev sahibi + tek misafir yok: %s" % d)
+        for x, diger in ((d[0], "Emre"), (d[1], "Ali")):
+            if diger not in x["ad"] or x["bot"][x["ad"].index(diger)]:
+                bad("kopmadan sonra %s oyuncu olarak geri gelmedi: %s" % (diger, x))
+        if (d[0]["ph"], d[0]["round"]) != (d[1]["ph"], d[1]["round"]):
+            bad("kopmadan sonra iki ekran farklı oyunda: %s" % d)
+    else:
+        h.wait_for_timeout(sure * 1000)
     for p, kim in ((h, "ev sahibi"), (g, "misafir")):
         st = p.evaluate("()=>({ph,round,vs:[...__vs].map(x=>JSON.parse(x)),und:[...__und]})")
         if st["ph"] not in ("setup", "war", "end"):
@@ -107,8 +126,11 @@ def main():
     url = "http://127.0.0.1:%d/index.html" % srv.server_address[1]
     with sync_playwright() as pw:
         b = pw.chromium.launch(executable_path="/usr/bin/google-chrome") if os.path.exists("/usr/bin/google-chrome") else pw.chromium.launch()
-        for m4 in (False, True):
+        for m4 in ((False, True) if "--kopma" not in sys.argv else ()):
             oyun(b, url, m4, sure)
+        for m4 in (True, False):
+            for kopan in ("ev sahibi", "misafir"):
+                oyun(b, url, m4, sure, kopan)
         b.close()
     srv.shutdown()
     print("SONUÇ:", "BAŞARISIZ (%d)" % len(HATA) if HATA else "TAMAM")

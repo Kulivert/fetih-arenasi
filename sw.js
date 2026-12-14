@@ -1,4 +1,4 @@
-const V="fa-4.83-1002547";
+const V="fa-4.84-1003550";
 /* Bu dosya tools/surum.py ile üretilir, elle düzenleme. */
 const PRE=["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable.png", "apple-touch-icon.png", "data/bank.js?v=328d6f590f", "data/img.js?v=8585641363", "data/img2.js?v=812fcbb756", "data/img3.js?v=56b52c0bba", "data/img4.js?v=2bafcfbb76", "data/map22.js?v=680c85e577", "data/mus.js?v=51d21128d1", "data/snd.js?v=e98927eab1", "vendor/supabase/supabase.js?v=8596965fe9", "vendor/supabase/591.supabase.js"];
 const isAsset=u=>/[?&]v=/.test(u.search)&&/\/(data|vendor)\//.test(u.pathname);

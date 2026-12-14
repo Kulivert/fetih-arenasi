@@ -37,7 +37,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="vendor/supabase/supabase.js?v=8596965fe9"></script><title>Fetih Arenası – v4.83 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="vendor/supabase/supabase.js?v=8596965fe9"></script><title>Fetih Arenası – v4.84 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1505,6 +1505,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  484:["Düzeltme|Online oyunda ev sahibinin bağlantısı kısa süre kopup geri geldiğinde oyunun ikiye bölünmesi sorunu düzeltildi.","Düzeltme|Online oyunda bağlantısı kısa süre kopan oyuncunun oyuna otomatik olarak geri katılamaması sorunu düzeltildi."],
   483:["Düzeltme|Takım Savaşı’nda sağ alttaki sıra göstergesinde oyuncu adlarının kesilmesi sorunu düzeltildi."],
   482:["Düzeltme|Takım Savaşı’nda savunan oyuncunun adı yerine saldıranın adının görünmesi sorunu düzeltildi.","Düzeltme|Takım Savaşı’nda misafir oyuncunun ekranında Bölge Yarışı ve tahmin sıralamasında isimlerin yanlış ya da boş görünmesi sorunu düzeltildi."],
   481:["Düzeltme|İtfaiye ve jandarma acil numarası sorularının cevabı 112 olarak düzeltildi."],
@@ -2458,6 +2459,7 @@ function startHost(ok4){if(!H||H.started)return;const n=RS().filter(s=>H.slots[s
 function lobbySend(){if(!H)return;if(M4ON&&!H.pc)H.pc=rnd([0,1,2]);if(M4ON)TMP=H.pc;const names=[ME.nick].concat(RS().map(s=>H.slots[s]&&H.slots[s].nick||null)),tm=M4ON?[H.hT].concat(RS().map(s=>H.slots[s]?H.slots[s].tm:null)):undefined;RS().forEach(s=>{const r=H.slots[s];if(r&&r.nick&&r.peer)room.emit("m",{t:"lobby",to:r.peer,names,tm,pc:M4ON?H.pc:undefined,mode:H.mode,auto:H.auto?1:0,s:++seq}).catch(()=>{})})}
 async function hostMsg(m){
  const d=m.data;if(!d||(m.isMe&&m.sameTab))return;
+ if(d.t=="hb"){if(H&&H.started&&H.code&&m.by&&m.by!==ME.id&&((d.ep|0)>(H.ep|0)||((d.ep|0)==(H.ep|0)&&String(m.by)<String(ME.id))))rejoin(H.code,H.pw);return}
  if(d.t=="hello")return admit(m,d);
  if(d.t=="team"){if(!H||H.started||!M4ON)return;const s=RS().find(x=>H.slots[x]&&H.slots[x].peer===m.peer);if(s&&H.slots[s].nick&&(d.x===0||d.x===1)&&H.slots[s].tm!==d.x&&tmCnt(d.x)<2){H.slots[s].tm=d.x;hostLobby()}return}
 if(d.t=="vote"){const s=H&&RS().find(x=>H.slots[x]&&H.slots[x].peer===m.peer);if(s){H.vv=H.vv||{};H.vv[s]={df:[0,1,2].includes(d.df)?d.df:1,bj:d.bj===1?1:0}}return}
@@ -2501,7 +2503,7 @@ function peerLeft(peer){
  note("📡",nick.toUpperCase()+" AYRILDI","Yerine bot devam ediyor","#8a8f98",2400)}
 const RNK={},bnm=s=>"Bot "+CN[+String(COL[s]).slice(-1)];
 const nmFor=G=>[0,1,2].map(i=>i==0?"Sen":(i+G)%3==0?ME.nick:NM[(i+G)%3]),botFor=G=>[0,1,2].map(i=>BOT[(i+G)%3]);
-function startResync(){clearInterval(resync);resync=setInterval(()=>{if(OL.on&&!OL.g&&H&&H.started){dirty=true;flush()}},4000)}
+function startResync(){clearInterval(resync);resync=setInterval(()=>{if(OL.on&&!OL.g&&H&&H.started){dirty=true;flush();if(room)room.emit("m",{t:"hb",ep:H.ep||0,hu:[ME.id].concat(RS().map(x=>H.slots[x]&&H.slots[x].by).filter(Boolean)),s:++seq}).catch(()=>{})}},4000)}
 const send=(slot,o)=>{const r=OL.rem[slot];if(!r||!room)return;room.emit("m",Object.assign({s:++seq,to:r.peer},o)).catch(()=>{})};
 const ev=(t,a)=>RS().forEach(s=>OL.rem[s]&&send(s,{t,a:MA[t]?MA[t](a,s):a}));
 const MA={
@@ -3263,7 +3265,7 @@ const api={
  m4names(){const f=rnd(["Deniz","Ece","Arda","Kaan","Selin","Mert","Defne","Yağız"].slice()),P=["Sen"];for(let i=1;i<4;i++){const r=OL.rem[i];P[i]=r?r.nick:"Bot "+f[i];B4[i]=!r}M4P=P;M4N=[P[0]+" & "+P[2],P[1]+" & "+P[3]]},
  init(pm_){H&&(H.pm=pm_);if(M4ON)return RS().forEach(k=>OL.rem[k]&&send(k,OLH.m4init(k,pm_)));const nm=NM.slice();nm[0]=ME.nick;RS().forEach(k=>OL.rem[k]&&send(k,{t:"init",a:[{pm:pm_,nm,bot:BOT.slice(),ord:ord.map(x=>pm(x,k)),u:seatU(k)}]}));dirty=true;flush()},
  m4ref(){M4N=[M4P[0]+" & "+M4P[2],M4P[1]+" & "+M4P[3]]},
- m4bot(s,nick){const f=["Deniz","Ece","Arda","Kaan","Selin","Mert","Defne","Yağız"];B4[s]=true;M4P[s]="Bot "+f[(s*3+(nick||"").length)%f.length];OLH.m4ref()},
+ m4bot(s,nick){const f=["Deniz","Ece","Arda","Kaan","Selin","Mert","Defne","Yağız"];B4[s]=true;const i0=(s*3+(nick||"").length)%f.length;let j=0;while(j<f.length-1&&M4P.some((x,k)=>k!=s&&x==="Bot "+f[(i0+j)%f.length]))j++;M4P[s]="Bot "+f[(i0+j)%f.length];OLH.m4ref()},
  m4nm(k){const P=FNM(M4P,B4);P[0]=ME.nick||"Oyuncu";const r4=a=>[0,1,2,3].map(i=>a[(i+k)%4]);return{t:"nm4",a:[r4(P),r4(B4),r4(seatU4())]}},
  m4init(k,pm_){const P=FNM(M4P,B4);P[0]=ME.nick||"Oyuncu";const r4=a=>[0,1,2,3].map(i=>a[(i+k)%4]);return{t:"init",a:[{m4:1,G:k,pm:[pm_[k&1],pm_[(k&1)^1]],P:r4(P),B:r4(B4),ord:[0,1,2,3].map(i=>pm(ord[(i+k)%4],k)),u:r4(seatU4())}]}},
  sel(p,list,mode){const sd=M4?oi:p,T=15000,br=mode=="atk"&&JK[p]&&JK[p][17]?brList(p):[];selTimer(T,M4?M4P[sd]:NM[p],p);specHl(list,p,mode);OLH.selw(p,T,list,mode);
@@ -3457,7 +3459,7 @@ function becomeHost(){
  if(!room||!OL.g||hostPeer)return;clearInterval(hello);
  if(M4ON){const G=OL.G,o0=(4-G)%4;subs.forEach(u=>{try{u()}catch(e){__ce(e)}});
   OL.g=false;OL.G=0;OL.on=true;OL.st=false;OL.rem=[null,null,null,null];MIG=false;
-  H={code:SESS?SESS.c:"",mode:4,pw:SESS?SESS.pw:"",need:3,slots:{1:null,2:null,3:null},started:true,auto:OL.auto,gone:{},pm:GPM?GPM.slice():[0,1]};
+  H={code:SESS?SESS.c:"",mode:4,pw:SESS?SESS.pw:"",need:3,slots:{1:null,2:null,3:null},started:true,auto:OL.auto,gone:{},ep:HEP+1,pm:GPM?GPM.slice():[0,1]};
   [1,2,3].forEach(i=>{if(GU[i]){H.gone[GU[i]]={s:i,nick:i==o0?(RNK[o0]||"Oyuncu"):String(M4P[i]).replace(/ \(Bot\)$/,"")};if(i!=o0&&!B4[i])OLH.m4bot(i,M4P[i])}});
   subs=[room.on("m",hostMsg),room.onPeers(ch=>ch.left.forEach(p=>peerLeft(p.peer)))];
   stR();GID++;JK=JK0();JK[0]=jkArr(JLD());TRP={};DBL2=[null,null,null];KUMA=[0,0,0];DBX=null;KUM=null;CJ=0;ARM=[0,0,0];GCJ=1;BT=[0,0,0];SHD=[0,0,0];EXPP=null;asked=[];nasked=[];busy=false;stopSel();clearInterval(window.QI);stopTick();
@@ -3466,7 +3468,7 @@ function becomeHost(){
  const G=OL.G,o0=(3-G)%3,ot=3-o0,mode=GMODE||2;
  subs.forEach(u=>{try{u()}catch(e){__ce(e)}});
  OL.g=false;OL.G=0;OL.on=true;OL.st=false;OL.rem=[null,null,null];MIG=false;
- H={code:SESS?SESS.c:"",mode,pw:SESS?SESS.pw:"",need:mode==2?1:2,slots:{1:null,2:null},started:true,auto:OL.auto,gone:{},pm:GPM?[0,1,2].map(i=>GPM[(i+G)%3]):[0,1,2]};
+ H={code:SESS?SESS.c:"",mode,pw:SESS?SESS.pw:"",need:mode==2?1:2,slots:{1:null,2:null},started:true,auto:OL.auto,gone:{},ep:HEP+1,pm:GPM?[0,1,2].map(i=>GPM[(i+G)%3]):[0,1,2]};
  if(GU[o0])H.gone[GU[o0]]={s:o0,nick:RNK[o0]||String(NM[o0]).replace(/ \(Bot\)$/,"")};
  if(GU[ot]&&!BOT[ot]){const nk=String(NM[ot]).replace(/ \(Bot\)$/,"");H.gone[GU[ot]]={s:ot,nick:nk};BOT[ot]=true;RNK[ot]=nk;NM[ot]=bnm(ot);barNm()}
  subs=[room.on("m",hostMsg),room.onPeers(ch=>ch.left.forEach(p=>peerLeft(p.peer)))];
@@ -3501,11 +3503,13 @@ function voteFx(vr,me){let tot=3000;try{const LB={d:["Kolay","Orta","Zor"],b:["H
    gt(()=>{let i=0,d=100;const tk=()=>{if(!el.isConnected)return;if(d<330){el.textContent=LB[k][r.t[i++%r.t.length]];sfx("tik_tak");d*=1.17;gt(tk,d)}else{el.className="fin";el.textContent=LB[k][r.v];em.textContent="Kura sonucu";sfx("ok")}};tk()},a+2100)}
   t0+=dur(r)});
  tot=t0+1500;gt(()=>{e.classList.add("out");gt(()=>e.remove(),400)},tot-400)}catch(x){__ce(x)}return tot}
-let MKU=0,GU=[null,null,null],GPM=null,GMODE=2,MIG=false;
+let MKU=0,GU=[null,null,null],GPM=null,GMODE=2,MIG=false,HEP=0,RJT=0;
+function rejoin(c,pw){if(!c||Date.now()-RJT<15000)return;RJT=Date.now();Object.keys(PEND).forEach(id=>{clearTimeout(PEND[id].tm);delete PEND[id]});dropRoom();abortGame();joinRoom(c,pw||"",1)}
 const SW4=f=>{if(!M4)return f();const c=COL,n=NM,b=BOT;COL=[c[0],c[1],c[0],c[1]];NM=M4P.slice();BOT=B4.slice();try{f()}finally{COL=c;NM=n;BOT=b}};
 function guestMsg(m){
  const d=m.data;if(!d)return;
  if(m.isMe&&m.sameTab){if(d.t=="hello")myPeer=m.peer;return}
+ if(d.t=="hb"){if(OL.g&&OL.st&&SESS&&m.by!==ME.id){if(m.peer===hostPeer){HEP=d.ep|0;if(Array.isArray(d.hu)&&ME.id&&!d.hu.includes(ME.id))rejoin(SESS.c,SESS.pw)}else if((d.ep|0)>HEP)rejoin(SESS.c,SESS.pw)}return}
  if(d.to!==mine())return;
  if(d.t=="welcome"){if(hostPeer)return;if(d.v!==VER){clearInterval(hello);sessSet(null);dropRoom();return joinScreen("Sürümler eşleşmiyor (oda: v"+(d.v||"?")+", sen: v"+VER+"). Odaya katılan tüm oyuncuların oyunu güncel sürümde olduğundan emin olun.")}QJ=false;MIG=false;GMODE=d.mode||2;M4ON=GMODE==4;hostPeer=m.peer;clearInterval(hello);OL.G=d.slot;OL.g=true;OL.on=true;if(SESS)sessSet({c:SESS.c,pw:SESS.pw,t:Date.now()});waitScreen([]);return}
  if(d.t=="deny"){const w=d.why;clearInterval(hello);sessSet(null);dropRoom();return joinScreen(w||"Katılamadın.")}
