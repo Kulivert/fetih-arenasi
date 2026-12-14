@@ -26,6 +26,7 @@ Kodla üretilen sesler (zafer müzikleri, fetih efektleri): sorun yok.
 ## Görseller
 - Gemini ile üretilenler: Google'ın koşulları üretilen görselin kullanımına izin veriyor. Sorun beklenmiyor.
 - **Kale görseli:** İnternetten bulunan bir görselin Gemini ile renk ve hasar türevleri. Asıl görselin sahibinin izni yoksa türevler de sorunlu. Asıl görselin kaynağı bulunmalı ya da kale tamamen yeni üretilmeli (yalnızca yazıyla tarif edilerek veya SVG olarak çizilerek).
+  Kaynak (kullanıcı beyanı): Dreamstime stok görseli 385748231 ("Blue castle 3d render fantasy architecture"). Dreamstime ücretli lisansla satılan bir stok sitesi. Lisans satın alınmadıysa kale ve bütün türevleri **değiştirilmeli**.
 
 ## Harita (`data/map22.js`)
 Kaynak: simplemaps.com, Türkiye SVG haritası (kullanıcı beyanı). Simplemaps SVG lisansı ticari kullanıma izin veriyor, bağlantı isteğe bağlı: https://simplemaps.com/resources/svg-license — Uygun. "Lisanslar" notunda anılması iyi olur.
