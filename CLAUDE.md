@@ -86,3 +86,6 @@ Karar (14 Aralık 2026): Google Play'e çıkınca sitedeki APK dağıtımı kald
 - `tests/ekran-testi.py`: 15 ekran boyutunda taşma/kesilme/üst üste binme. Sonucu, değişiklikten önceki çalıştırmayla karşılaştır (bilinen 10 küçük dokunma alanı uyarısı var).
 - Elle deneme için yerel sunucu: `python3 -m http.server 8765` (aynı komutta başlat, kabuk dizini sıfırlanır). Service worker yalnızca http üzerinden çalışır, `file://` ile çalışmaz.
 - Proxy'nin accounts.google.com için verdiği 403'ler zararsızdır.
+
+
+Telif ve lisans kontrolü: `docs/telif-kontrol.md`.
