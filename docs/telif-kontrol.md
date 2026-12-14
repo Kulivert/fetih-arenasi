@@ -8,17 +8,17 @@ Lisanslar Freesound hesabındaki "Attribution" (atıf) listesinden doğrulanacak
 
 | Dosya | Dosyanın içindeki bilgi | Durum |
 |---|---|---|
-| tik_tak | Eski: ultradust/Timbre, CC BY-NC | **Uygun**: v4.89'da kodla üretilen yeni sesle değiştirildi |
+| tik_tak | Eski: ultradust/Timbre, CC BY-NC | **Değiştirilmeli**: v4.90'da kullanıcı isteğiyle eski ses geri kondu, yeni ses bekleniyor |
 | yanlis | Beetlemuse, "Dat's Wrong!", "Did you remember to credit me?" | İsim verilmeli, lisans doğrulanacak |
 | ok_isabet | Bartosz Debski | Lisans doğrulanacak |
 | sure_doldu | "Negative Beeps" | Lisans doğrulanacak |
 | bolge_alindi | "ZOOM0014_LR" | Lisans doğrulanacak |
-| tus | Eski: muhtemelen Mellau, CC BY-NC | **Uygun**: v4.89'da kendi sesimizle değiştirildi |
+| tus | Eski: muhtemelen Mellau, CC BY-NC | **Değiştirilmeli**: v4.90'da eski ses geri kondu, yeni ses bekleniyor |
 | kilic | Pro Tools, 2021-01-09 | Lisans doğrulanacak |
 | yenilgi | Pro Tools, 2015-03-10 | Lisans doğrulanacak |
 | isaret | Cubase, 2025-01-25 | Lisans doğrulanacak |
 | puan_say | "1" | Lisans doğrulanacak |
-| soru_ac | Eski: Mellau adayı | **Uygun**: v4.89'da kendi sesimizle değiştirildi |
+| soru_ac | Eski: Mellau adayı | **Değiştirilmeli**: v4.90'da eski ses geri kondu, yeni ses bekleniyor |
 | dogru, baskent, elenme, savunma, sira, bayrak, tikla, zafer, kazandi_duello | Bilgi yok | Lisans doğrulanacak |
 | mus: menu, game | Bilgi yok | Lisans doğrulanacak |
 
@@ -29,8 +29,8 @@ Kodla üretilen sesler (zafer müzikleri, fetih efektleri): sorun yok.
 - Downford Abbey: Episode 5 (Beneath the Depths), Tomentum+, CC BY-NC 4.0 → büyük ihtimalle `mus.menu` (30,7 sn)
 - Medieval/Fantasy RPG Loop, sonically_sound, CC BY-NC 4.0 → `mus.game` (32,1 sn, "32 sn'de döngü")
 - remix of 167385 ultradust tick-tock, Timbre, CC BY-NC 4.0 → `tik_tak`
-- Button Click 1.wav, Mellau, CC BY-NC 4.0 → adaylar `tus` ve `soru_ac`; ikisi de v4.89'da değiştirildi
-- `tik_tak` da v4.89'da değiştirildi. Kalan NC: iki müzik (menü, oyun). Seçenek: sahiplerinden ticari kullanım izni istemek.
+- Button Click 1.wav, Mellau, CC BY-NC 4.0 → adaylar `tus` ve `soru_ac`; ikisi de değiştirilecek (v4.90'da geçici olarak eski sesler)
+- `tik_tak` da değiştirilecek. Kullanıcı CC0 yerine geçecek sesleri bulup yükleyecek. Mağaza yayınından önce bu üç ses ve iki müzik çözülmüş olmalı. Seçenek: sahiplerinden ticari kullanım izni istemek.
 
 **CC BY 4.0, isim verilmeli** (Lisanslar notunda: başlık, sahibi, lisans bağlantısı, "kısaltıldı/dönüştürüldü"):
 Jingle_Lose_00.wav (LittleRobotSoundFactory), Music: Orchestral Victory Fanfare (Sheyvan), Dat's Wrong! (Beetlemuse),
