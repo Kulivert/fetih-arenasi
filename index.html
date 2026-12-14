@@ -37,7 +37,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="vendor/supabase/supabase.js?v=8596965fe9"></script><title>Fetih Arenası – v4.81 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="vendor/supabase/supabase.js?v=8596965fe9"></script><title>Fetih Arenası – v4.82 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -923,21 +923,21 @@ const cv=k=>getComputedStyle(document.documentElement).getPropertyValue(k);
 const xe=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 function tstShow(t,ms){try{document.querySelectorAll(".tst").forEach(e=>e.remove());const d=document.createElement("div");d.className="tst";d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffd54a"/><path d="M12 7v6" stroke="#2b2f3a" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="17" r="1.5" fill="#2b2f3a"/></svg><span></span>';d.lastChild.textContent=t;document.body.appendChild(d);setTimeout(()=>{d.classList.add("out");setTimeout(()=>d.remove(),300)},Math.max(900,(ms||3000)-300))}catch(e){__ce(e)}}
 let DSEAT=null;const DS=n=>DSEAT&&DSEAT[n]!=null?DSEAT[n]:n,avP=n=>{if(M4?B4[n]:BOT[n])return'<svg viewBox="0 0 24 24" style="width:100%!important;height:100%!important;padding:15%;box-sizing:border-box" fill="none" stroke="#e8f2ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4.5M10.5 4.5h3"/><circle cx="9.3" cy="13" r="1.2" fill="#e8f2ff"/><circle cx="14.7" cy="13" r="1.2" fill="#e8f2ff"/><path d="M9.5 16.5h5"/></svg>';try{if(window.avPill)return window.avPill(n,24)}catch(e){__ce(e)}return'<svg viewBox="0 0 24 24" style="width:100%!important;height:100%!important;padding:15%;box-sizing:border-box" fill="none" stroke="#e8f2ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-4 3.6-6 7-6s6.2 2 7 6"/></svg>'},pills=(cs,nm)=>cs.length?(nm?`<span class="avs nm">${cs.map((n,i)=>`<span class="avn" data-p="${n}" style="--c:${cv(COL[n])};animation-delay:${i*.1}s"><i class="av">${avP(DS(n))}</i><b>${String(pnm(n)).replace(/[&<>"']/g,"").slice(0,12)}</b></span>`).join("")}</span>`:`<span class="avs">${cs.map((n,i)=>`<i class="av" data-p="${n}" style="--c:${cv(COL[n])};animation-delay:${i*.1}s">${avP(DS(n))}</i>`).join("")}</span>`):"";
-const FNM=(a,b)=>(Array.isArray(a)?a:[]).concat([null,null,null,null]).slice(0,4).map((x,i)=>(x==null||x===""||x==="undefined")?(b&&b[i]===false?"Oyuncu":"Bot "+["Deniz","Ece","Arda","Kaan"][i%4]):String(x));window.FNM=FNM;const m4n=w=>M4?(M4P[w]==null?"":M4P[w]):NM[w],pnm=n=>M4&&NM.length==2?m4w(n):NM[n],vsP=n=>`<span class="vp${n==0?" me":""}" data-p="${n}" style="--c:${cv(COL[n])}">${M4&&NM.length==2?"":`<i class="av">${avP(n)}</i>`}<span class="vn">${xe(pnm(n))}</span></span>`;
+const FNM=(a,b)=>(Array.isArray(a)?a:[]).concat([null,null,null,null]).slice(0,4).map((x,i)=>(x==null||x===""||x==="undefined")?(b&&b[i]===false?"Oyuncu":"Bot "+["Deniz","Ece","Arda","Kaan"][i%4]):String(x));window.FNM=FNM;const m4n=w=>M4?(M4P[w]==null?"":M4P[w]):NM[w],pnm=n=>M4&&NM.length==2?m4w(n):NM[n],vsP=n=>`<span class="vp${n==0?" me":""}" data-p="${n}" style="--c:${cv(COL[n])}">${M4&&NM.length==2?"":`<i class="av">${avP(n)}</i>`}<span class="vn">${xe(pnm(n))}</span></span>`,vsS=n=>M4&&NM.length==2?`<span class="vp${n==0?" me":""}" data-p="${n}" style="--c:${cv(COL[n&1])}"><i class="av">${avP(n)}</i><span class="vn">${xe(n==0?"Sen":M4P[n]==null?"":M4P[n])}</span></span>`:vsP(n);
 function vsHTML(vs,hd){
  if(!vs)return hd?`<span class="chip">${hd}</span>`:"<span></span>";
  let role=hd||"";
  if(vs.r=="a")role=vs.a==0?"⚔ Saldırı":vs.d==0?"🛡 Savunma":"👁 İzliyorsun";else if(vs.r=="w")role="👁 İzliyorsun";
  const sx=vs.r!="g"&&vs.s?String(vs.s).replace(/<br>/g," · ").replace(/[\s:·]+$/,""):"";
  if(sx)role+=" · "+sx;
- const body=vs.r=="a"?(vs.a>=0?vsP(vs.a):"")+(vs.a>=0?'<span class="va">⚔</span>':"")+(vs.d>=0?vsP(vs.d):'<span class="vp" style="--c:#8a8f98"><span class="vn">Tarafsız</span></span>'):(vs.l||[]).map(vsP).join("");
+ const body=vs.r=="a"?(vs.a>=0?vsP(vs.a):"")+(vs.a>=0?'<span class="va">⚔</span>':"")+(vs.d>=0?vsP(vs.d):'<span class="vp" style="--c:#8a8f98"><span class="vn">Tarafsız</span></span>'):(vs.l||[]).map(vsS).join("");
  return `<span class="qhl">${role?`<span class="chip">${role}</span>`:""}<span class="vs">${body}</span></span>`}
 function vsMark(res){const d=$("q");if(!d||!res)return;d.querySelectorAll(".vs .vp").forEach(e=>{if(e.dataset.p==null||e.querySelector(".vm"))return;const ok=!!res[e.dataset.p];e.insertAdjacentHTML("beforeend",`<u class="vm ${ok?"ok":"no"}">${ok?"✓":"✖"}</u>`)})}
 let JBQ=[];
 const jkTxt=(p,k)=>`<span class="jn">${xe(NM[p])}</span> · ${JN[k]} kullan${p==0?"dın":"dı"}`;
 function jbShow(e,k){e.insertAdjacentHTML("beforeend",`<u class="vj">${JI[k]}</u>`);const h=e.closest(".qh");if(!h)return;let c=h.querySelector(".vjt");if(!c){c=document.createElement("div");c.className="vjt";h.appendChild(c)}const t=document.createElement("s");t.className="vjl";t.innerHTML=jkTxt(+e.dataset.p,k);c.appendChild(t);gt(()=>t.remove(),2500)}
 function jkBadge(p,k){return jkPop(p,k)}
-function m4w(p){if(p==0)return hum0()?"Sen":M4P[oi];let x=oi;if(ord[x]!=p)for(let j=1;j<=ord.length;j++){const y=(oi+j)%ord.length;if(ord[y]==p){x=y;break}}return M4P[x]}
+function m4w(p){let x=oi;if(ord[x]!=p)for(let j=1;j<=ord.length;j++){const y=(oi+j)%ord.length;if(ord[y]==p){x=y;break}}return M4P[x]}
 function jkPop(p,k){const nmx=M4&&NM.length==2?(p==0?"Sen":m4w(p)):NM[p];let c=document.querySelector(".jkps");if(!c){c=document.createElement("div");c.className="jkps";document.body.appendChild(c)}const q=$("q");c.classList.toggle("qo",!!(q&&q.style.display!="none"));const e=document.createElement("div");e.className="jkp";e.style.setProperty("--c",cv(COL[p]));e.innerHTML=`<i class="jki" style="--jc:${JKD[k]?JKD[k].c:"#f0990c"}">${JSV(k)}</i><span><small>${nmx==="Sen"?"Joker kullandın":`<em>${xe(nmx)}</em> joker kullandı`}</small><b>${JKD[k]?JKD[k].n+(k==1||k==14?" · +10 sn":""):""}</b></span>`;c.appendChild(e);jkPos(c);sfx("isaret");gt(()=>e.classList.add("out"),2000);gt(()=>{e.remove();jkPos(c)},2350)}
 function jkPos(c){const q=$("q"),qo=q&&q.style.display!="none";c.style.cssText="";c.classList.remove("jkl2","jkr2","jkrow");c.classList.add("jkrow");if(!qo){const x=$("exq"),xb=x&&x.style.display!="none"&&x.offsetHeight?innerHeight-x.getBoundingClientRect().top+8:10;c.style.top="auto";c.style.bottom="max("+xb+"px,var(--sib))";c.classList.add("jkmap");return}c.classList.remove("jkmap");const qr=q.getBoundingClientRect(),els=[...q.querySelectorAll(".qa,.nl,.qt,.ndw,.rkw,.rkl,.rcs")].filter(x=>x.offsetParent),bt=els.length?Math.max(...els.map(x=>x.getBoundingClientRect().bottom)):qr.top+qr.height*.6,lim=Math.min(innerHeight,qr.bottom)-8,h=c.offsetHeight||48,gap=lim-bt;
  if(gap>=h+10){c.style.top=(bt+(gap-h)/2)+"px";const cu=q.querySelector(".qcue");if(cu){const r=cu.getBoundingClientRect(),w=c.offsetWidth||240;c.style.transform="none";let L=qr.left+16;if(L+w>r.left-8)L=qr.right-16-w;c.style.left=Math.max(8,L)+"px"}}else{c.style.top="auto";c.style.bottom="max(8px,var(--sib))";c.style.left="50%"}}
@@ -1505,6 +1505,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  482:["Düzeltme|Takım Savaşı’nda savunan oyuncunun adı yerine saldıranın adının görünmesi sorunu düzeltildi.","Düzeltme|Takım Savaşı’nda misafir oyuncunun ekranında Bölge Yarışı ve tahmin sıralamasında isimlerin yanlış ya da boş görünmesi sorunu düzeltildi."],
   481:["Düzeltme|İtfaiye ve jandarma acil numarası sorularının cevabı 112 olarak düzeltildi."],
   480:["Düzeltme|110 soruda doğru cevabı ele veren parantez içi açıklamalar kaldırıldı.","Düzeltme|İztuzu Plajı sorusunun cevabı Ortaca olarak düzeltildi."],
   479:["Düzeltme|“Türkiye’de polis imdat hattı kaçtır?” sorusunun cevabı 112 olarak düzeltildi.","Düzeltme|Çocuk doktoru sorusunda cevabı ele veren açıklama kaldırıldı."],
@@ -2262,7 +2263,7 @@ try{if(typeof acctDraw==="function")acctDraw()}catch(e){__ce(e)}
 <script>
 const OLH=(()=>{
 const pm=(x,G)=>x<0?x:M4ON?(x^(G&1)):(x-G+3)%3,pq=(x,G)=>x<0?x:M4ON?(x-G+4)%4:(x-G+3)%3,esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),TK1=/\u0001(\d)\u0001/g,mapTok=(s,G)=>String(s).replace(TK1,(m,i)=>"\u0001"+pm(+i,G)+"\u0001");
-const vsMap=(v,G)=>v?{r:v.r,a:v.a==null?-1:pm(v.a,G),d:v.d==null?-1:pm(v.d,G),l:v.l?v.l.map(x=>pm(x,G)):null,s:v.s||""}:null;
+const vsMap=(v,G)=>v?{r:v.r,a:v.a==null?-1:pm(v.a,G),d:v.d==null?-1:pm(v.d,G),l:v.l?v.l.map(x=>pq(x,G)):null,s:v.s||""}:null;
 const API={room:null,db:null,user:null},ME={id:null,name:"",nick:"",admin:false},S={open:true,need:true};
 const fbW=window.fbW=d=>{try{if(!(window.claude&&window.claude.__supa))return;Promise.resolve(API.db||window.claude.use("db")).then(db=>db.doc("feedback/"+Date.now()+"_"+Math.random().toString(36).slice(2,5)).set(Object.assign({n:ME.nick||""},d))).catch(x=>{try{window.__erep&&__erep(d.k+" kaydı yazılamadı: "+(x&&x.message||x),"kayit")}catch(y){__ce(y)}})}catch(e){__ce(e)}};
 {window.__bc=[];const bcp=window.__bcp=t=>{try{const a=window.__bc;a.push(Math.round(performance.now()/1000)+"s "+String(t).slice(0,38));if(a.length>30)a.shift()}catch(e){__ce(e)}};
@@ -2526,8 +2527,8 @@ function bn(ex,text){BNON=text!=null;
  RS().forEach(s=>OL.rem[s]&&(ex.includes(s)?send(s,{t:"bn",a:[null]}):send(s,{t:"bn",a:[mapTok(text,s)]})))}
 function showBn(t){if(t==null){if(bnEl){bnEl.remove();bnEl=null}return}if(!bnEl){bnEl=document.createElement("div");bnEl.className="wtb";document.body.appendChild(bnEl)}bnEl.textContent="⏳ "+NX(t)}
 let SPQ=0,DFR=null,PSS=null,SWS=[],SPYW=null;
-function psShow(l){let e=$("pst");if(bnEl)bnEl.style.display=l?"none":"";if(!l){if(e)e.remove();return}if(!e){e=document.createElement("div");e.id="pst";document.body.appendChild(e)}const wq=document.querySelector("#q .wtq"),tbr=document.querySelector("#q .tb");if(e.parentNode!==document.body||e.classList.contains("in")){e.classList.remove("in");document.body.appendChild(e)}e.innerHTML=l.filter(x=>x[0]!=0).map(([w,d])=>`<span class="${d?"dn":""}" style="--c:${cv(COL[w])}"><i>${(M4?B4[w]:BOT[w])?"🤖":"👤"}</i>${esc(m4n(w))} ${d?"✓ cevapladı":"⏳ düşünüyor"}</span>`).join("")}
-function psSend(){psShow(PSS);RS().forEach(s=>OL.rem[s]&&send(s,{t:"ps",a:[PSS?PSS.map(x=>[pm(x[0],s),x[1]]):null]}))}
+function psShow(l){let e=$("pst");if(bnEl)bnEl.style.display=l?"none":"";if(!l){if(e)e.remove();return}if(!e){e=document.createElement("div");e.id="pst";document.body.appendChild(e)}const wq=document.querySelector("#q .wtq"),tbr=document.querySelector("#q .tb");if(e.parentNode!==document.body||e.classList.contains("in")){e.classList.remove("in");document.body.appendChild(e)}e.innerHTML=l.filter(x=>x[0]!=0).map(([w,d])=>`<span class="${d?"dn":""}" style="--c:${cv(COL[M4?w&1:w])}"><i>${(M4?B4[w]:BOT[w])?"🤖":"👤"}</i>${esc(m4n(w))} ${d?"✓ cevapladı":"⏳ düşünüyor"}</span>`).join("")}
+function psSend(){psShow(PSS);RS().forEach(s=>OL.rem[s]&&send(s,{t:"ps",a:[PSS?PSS.map(x=>[pq(x[0],s),x[1]]):null]}))}
 function dreveal(){const D=DFR;if(!D)return;SPYW=null;clearTimeout(D.tm);DFR=null;OLH.psEnd();const a=D.q[1],picks=D.ps.map(x=>[x,D.pk[x]==null?null:D.pk[x]]).filter(x=>x[1]!=null);
  D.ps.forEach(p=>{if(p==0)window.RVL&&window.RVL({a,picks});else if(OL.rem[p])send(p,{t:"rv",a:[{a,picks:picks.map(x=>[pm(x[0],p),x[1]])}]})});
  [0,1,2].forEach(s=>{if(D.ps.includes(s))return;if(s==0)specE(a,picks);else if(OL.rem[s])send(s,{t:"sqe",a:[a,picks.map(x=>[pm(x[0],s),x[1]])]})})}
@@ -3500,6 +3501,7 @@ function voteFx(vr,me){let tot=3000;try{const LB={d:["Kolay","Orta","Zor"],b:["H
   t0+=dur(r)});
  tot=t0+1500;gt(()=>{e.classList.add("out");gt(()=>e.remove(),400)},tot-400)}catch(x){__ce(x)}return tot}
 let MKU=0,GU=[null,null,null],GPM=null,GMODE=2,MIG=false;
+const SW4=f=>{if(!M4)return f();const c=COL,n=NM,b=BOT;COL=[c[0],c[1],c[0],c[1]];NM=M4P.slice();BOT=B4.slice();try{f()}finally{COL=c;NM=n;BOT=b}};
 function guestMsg(m){
  const d=m.data;if(!d)return;
  if(m.isMe&&m.sameTab){if(d.t=="hello")myPeer=m.peer;return}
@@ -3534,14 +3536,14 @@ function guestMsg(m){
   case"sfx":sfx(a[0]);break;
   case"watch":watchMC(a[0],a[1],a[2],a[3],a[4],a[5],()=>{});break;
   case"exq":exqDraw(a[0]);break;
-  case"rank":showRank(a[0],a[1],()=>{});break;
+  case"rank":SW4(()=>showRank(a[0],a[1],()=>{}));break;
   case"duel":showDuel(a[0],a[1],a[2],a[3],a[4],a[5],a[6],()=>{},a[7]);break;
   case"bn":showBn(a[0]);break;
   case"ps":psShow(a[0]);break;
   case"sq":specQ(a[0],a[1],a[2],a[3]);break;
   case"jkBadge":jkBadge(a[0],a[1]);break;
   case"goldAnim":goldAnim(a[0]);break;
-  case"duelCue":duelCue(a[0]);break;
+  case"duelCue":SW4(()=>duelCue(a[0]));break;
   case"sj":specJ(a[0],a[1]);break;case"qsw":window.QSWAP&&QSWAP(a[0]);break;case"spy":window.SPYF&&SPYF(a[0],a[1]);break;case"sab":window.NUMSAB&&NUMSAB();break;case"jsel":jsOpen({T:a[0]||60000,t0:Date.now(),onReady:jl=>{OLH.jlSend(jl);GCJ=jl.map.includes(7)?1:0;GMJ={10:+jl.map.includes(10),11:+jl.map.includes(11),12:+jl.map.includes(12)}}});break;case"jrd":jsPaintRd(a[0]);break;case"jgo":jsClose();break;
   case"sqe":specE(a[0],a[1]);break;
   case"rv":window.RVL&&window.RVL(a[0]);break;
