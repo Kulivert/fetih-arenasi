@@ -8,17 +8,18 @@ Lisanslar Freesound hesabındaki "Attribution" (atıf) listesinden doğrulanacak
 
 | Dosya | Dosyanın içindeki bilgi | Durum |
 |---|---|---|
-| tik_tak | freesound.org/people/ultradust/sounds/167385, CC BY-NC 3.0 | **Değiştirilmeli** (ticari olmayan lisans) |
+| tik_tak | Eski: ultradust/Timbre, CC BY-NC | **Uygun**: v4.89'da kodla üretilen yeni sesle değiştirildi |
 | yanlis | Beetlemuse, "Dat's Wrong!", "Did you remember to credit me?" | İsim verilmeli, lisans doğrulanacak |
 | ok_isabet | Bartosz Debski | Lisans doğrulanacak |
 | sure_doldu | "Negative Beeps" | Lisans doğrulanacak |
 | bolge_alindi | "ZOOM0014_LR" | Lisans doğrulanacak |
-| tus | "111122_22", "My Recording" | Lisans doğrulanacak |
+| tus | Eski: muhtemelen Mellau, CC BY-NC | **Uygun**: v4.89'da kendi sesimizle değiştirildi |
 | kilic | Pro Tools, 2021-01-09 | Lisans doğrulanacak |
 | yenilgi | Pro Tools, 2015-03-10 | Lisans doğrulanacak |
 | isaret | Cubase, 2025-01-25 | Lisans doğrulanacak |
 | puan_say | "1" | Lisans doğrulanacak |
-| dogru, baskent, elenme, savunma, sira, bayrak, tikla, soru_ac, zafer, kazandi_duello | Bilgi yok | Lisans doğrulanacak |
+| soru_ac | Eski: Mellau adayı | **Uygun**: v4.89'da kendi sesimizle değiştirildi |
+| dogru, baskent, elenme, savunma, sira, bayrak, tikla, zafer, kazandi_duello | Bilgi yok | Lisans doğrulanacak |
 | mus: menu, game | Bilgi yok | Lisans doğrulanacak |
 
 Kodla üretilen sesler (zafer müzikleri, fetih efektleri): sorun yok.
@@ -28,7 +29,8 @@ Kodla üretilen sesler (zafer müzikleri, fetih efektleri): sorun yok.
 - Downford Abbey: Episode 5 (Beneath the Depths), Tomentum+, CC BY-NC 4.0 → büyük ihtimalle `mus.menu` (30,7 sn)
 - Medieval/Fantasy RPG Loop, sonically_sound, CC BY-NC 4.0 → `mus.game` (32,1 sn, "32 sn'de döngü")
 - remix of 167385 ultradust tick-tock, Timbre, CC BY-NC 4.0 → `tik_tak`
-- Button Click 1.wav, Mellau, CC BY-NC 4.0 → kesin eşleşme yok; adaylar `tus` ve `soru_ac` (ikisi de 0,18 sn)
+- Button Click 1.wav, Mellau, CC BY-NC 4.0 → adaylar `tus` ve `soru_ac`; ikisi de v4.89'da değiştirildi
+- `tik_tak` da v4.89'da değiştirildi. Kalan NC: iki müzik (menü, oyun). Seçenek: sahiplerinden ticari kullanım izni istemek.
 
 **CC BY 4.0, isim verilmeli** (Lisanslar notunda: başlık, sahibi, lisans bağlantısı, "kısaltıldı/dönüştürüldü"):
 Jingle_Lose_00.wav (LittleRobotSoundFactory), Music: Orchestral Victory Fanfare (Sheyvan), Dat's Wrong! (Beetlemuse),
