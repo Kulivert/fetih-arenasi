@@ -49,6 +49,8 @@ def bank_test():
             bad("şıklı %s: aynı şık iki kez var" % x["i"])
         if x.get("d", 1) not in (1, 2, 3):
             bad("şıklı %s: geçersiz zorluk %r" % (x["i"], x.get("d")))
+        if "(" in str(x["a"]) and not any("(" in str(o) for o in w):
+            bad("şıklı %s: parantez yalnızca doğru cevapta, ipucu veriyor" % x["i"])
     for x in num:
         if not x.get("q") or not isinstance(x.get("a"), (int, float)):
             bad("sayı %s: soru boş ya da cevap sayı değil" % x["i"])

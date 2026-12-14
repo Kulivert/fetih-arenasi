@@ -1,6 +1,6 @@
-const V="fa-4.79-1001507";
+const V="fa-4.80-1001679";
 /* Bu dosya tools/surum.py ile üretilir, elle düzenleme. */
-const PRE=["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable.png", "apple-touch-icon.png", "data/bank.js?v=e094d4d617", "data/img.js?v=8585641363", "data/img2.js?v=812fcbb756", "data/img3.js?v=56b52c0bba", "data/img4.js?v=2bafcfbb76", "data/map22.js?v=680c85e577", "data/mus.js?v=51d21128d1", "data/snd.js?v=e98927eab1", "vendor/supabase/supabase.js?v=8596965fe9", "vendor/supabase/591.supabase.js"];
+const PRE=["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable.png", "apple-touch-icon.png", "data/bank.js?v=5c45ea8b3f", "data/img.js?v=8585641363", "data/img2.js?v=812fcbb756", "data/img3.js?v=56b52c0bba", "data/img4.js?v=2bafcfbb76", "data/map22.js?v=680c85e577", "data/mus.js?v=51d21128d1", "data/snd.js?v=e98927eab1", "vendor/supabase/supabase.js?v=8596965fe9", "vendor/supabase/591.supabase.js"];
 const isAsset=u=>/[?&]v=/.test(u.search)&&/\/(data|vendor)\//.test(u.pathname);
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>Promise.all(PRE.map(p=>{
   const r=new Request(p,{cache:p==="./"||p==="index.html"?"no-cache":"default"});
