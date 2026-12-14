@@ -61,6 +61,8 @@ Kaynak: affaan-m/everything-claude-code (MIT), yalnızca web kuralları.
 
 Sürüm artmazsa oyunculara "Güncelle" çıkmaz. Farklı sürümdeki oyuncular online eşleşmez. `version.json`'daki `apk` numarası, aynı imzalı APK siteye konmadan artırılmaz.
 
+Karar (14 Aralık 2026): Google Play'e çıkınca sitedeki APK dağıtımı kaldırılacak, tüm oyuncular Play sürümüne geçecek. Play sürümünde kendi kendini güncelleme (`REQUEST_INSTALL_PACKAGES`) olmayacak. Mağaza hazırlık raporu: https://claude.ai/artifact/KXXQRk8GgnqC3CLNarJcNY
+
 ## Dikkat
 - `data/*.js` dosyaları tek satırlık büyük JSON'lar. Bunlarda grep/regex çalıştırma, `tools/veri.py` ile oku/yaz.
 - Soru bankası `data/bank.js`: `{mc:[...],num:[...]}`. Kimlikler benzersiz, yeni kimlik = en büyük + 1. Kesme işareti olarak ’ kullanılır. Zorluk `d` (yoksa kolay, 2 orta, 3 zor).
