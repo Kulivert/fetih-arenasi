@@ -23,6 +23,24 @@ Lisanslar Freesound hesabındaki "Attribution" (atıf) listesinden doğrulanacak
 
 Kodla üretilen sesler (zafer müzikleri, fetih efektleri): sorun yok.
 
+### Freesound atıf listesi (kullanıcının hesabından, 14 Aralık 2026)
+**Ticari olmayan (NC), değiştirilmeli:**
+- Downford Abbey: Episode 5 (Beneath the Depths), Tomentum+, CC BY-NC 4.0 → büyük ihtimalle `mus.menu` (30,7 sn)
+- Medieval/Fantasy RPG Loop, sonically_sound, CC BY-NC 4.0 → `mus.game` (32,1 sn, "32 sn'de döngü")
+- remix of 167385 ultradust tick-tock, Timbre, CC BY-NC 4.0 → `tik_tak`
+- Button Click 1.wav, Mellau, CC BY-NC 4.0 → kesin eşleşme yok; adaylar `tus` ve `soru_ac` (ikisi de 0,18 sn)
+
+**CC BY 4.0, isim verilmeli** (Lisanslar notunda: başlık, sahibi, lisans bağlantısı, "kısaltıldı/dönüştürüldü"):
+Jingle_Lose_00.wav (LittleRobotSoundFactory), Music: Orchestral Victory Fanfare (Sheyvan), Dat's Wrong! (Beetlemuse),
+Shield Bash Impact (Hybrid_V), Sword Swipe5.wav (LukeSharples), Drawing Garden Trowel Down Workbench 2.wav (F.M.Audio),
+pop.wav (deathbyfairydust), Bubble wrap single pop 5 (jheyns)
+
+**CC0, serbest:** Bonus Points – Success Reward SFX - 02 (boynet), Item Get (Qvantor), arrow_damage.wav (braqoon),
+negative_beeps.wav (themusicalnomad), correct (ertfelda), Sound Design Elements Impact SFX PS 092 (AudioPapkin),
+Drawing Sword Sound 03 (Robhog), result-7.mp3 (DZeDeNZ), hits_bathroomStomp5.wav (jasinski), Water_Drip_UI-03 (SignatureSoundsOrg), Woosh (1bob)
+
+Listede olmayan oyun sesi yok sayılır: 22 dosyanın hepsi bu 23 indirmeden geliyor (kullanıcı beyanı).
+
 ## Görseller
 - Gemini ile üretilenler: Google'ın koşulları üretilen görselin kullanımına izin veriyor. Sorun beklenmiyor.
 - **Kale görseli:** İnternetten bulunan bir görselin Gemini ile renk ve hasar türevleri. Asıl görselin sahibinin izni yoksa türevler de sorunlu. Asıl görselin kaynağı bulunmalı ya da kale tamamen yeni üretilmeli (yalnızca yazıyla tarif edilerek veya SVG olarak çizilerek).
