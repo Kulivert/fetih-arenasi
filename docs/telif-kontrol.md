@@ -49,7 +49,13 @@ Listede olmayan oyun sesi yok sayılır: 22 dosyanın hepsi bu 23 indirmeden gel
 - UI Click Soft Wood V04 by zenosounds -- https://freesound.org/s/885316/ -- License: Attribution 4.0 (v4.95'ten beri tus)
 - Jingle_Lose_00.wav by LittleRobotSoundFactory -- https://freesound.org/s/270403/ -- License: Attribution 4.0
 - Music: Orchestral Victory Fanfare by Sheyvan -- https://freesound.org/s/470083/ -- License: Attribution 4.0
-- Eksik (6): Dat's Wrong! (Beetlemuse), Shield Bash Impact (Hybrid_V), Sword Swipe5.wav (LukeSharples), Drawing Garden Trowel Down Workbench 2.wav (F.M.Audio), pop.wav (deathbyfairydust), Bubble wrap single pop 5 (jheyns).
+- Dat's Wrong! by Beetlemuse -- https://freesound.org/s/587253/ -- License: Attribution 4.0
+- Shield Bash Impact by Hybrid_V -- https://freesound.org/s/319590/ -- License: Attribution 4.0
+- Sword Swipe5.wav by LukeSharples -- https://freesound.org/s/209127/ -- License: Attribution 4.0
+- Drawing Garden Trowel Down Workbench 2.wav by F.M.Audio -- https://freesound.org/s/554083/ -- License: Attribution 4.0
+- pop.wav by deathbyfairydust -- https://freesound.org/s/658431/ -- License: Attribution 4.0
+- Bubble wrap single pop 5 by jheyns -- https://freesound.org/s/786510/ -- License: Attribution 4.0
+- Tüm CC BY atıf metinleri tamam (11 ses).
 
 ## Görseller
 - Gemini ile üretilenler: Google'ın koşulları üretilen görselin kullanımına izin veriyor. Sorun beklenmiyor.
