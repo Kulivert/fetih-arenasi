@@ -61,6 +61,8 @@ Kaynak: affaan-m/everything-claude-code (MIT), yalnızca web kuralları.
 
 Sürüm artmazsa oyunculara "Güncelle" çıkmaz. Farklı sürümdeki oyuncular online eşleşmez. `version.json`'daki `apk` numarası, aynı imzalı APK siteye konmadan artırılmaz.
 
+Android güncellemesi (15 Aralık 2026'dan beri otomatik): `MainActivity.java`'daki `NL` bir artırılır, main'e gönderilir, sonra `gh workflow run apk.yml --ref main`. Derleme APK'yı GitHub gizli ayarlarındaki anahtarla (`FETIH_JKS`, `FETIH_JKS_SIFRE`) imzalar, sertifikanın eskisiyle aynı olduğunu (SHA-256 `1ee4…4b61`) kontrol eder, `fetih-arenasi.apk`'yı değiştirir ve `version.json`'daki `apk`'yı `NL` yapar. Bunu iş akışı kendisi main'e gönderir; ardından `git pull` gerekir. versionCode = derleme numarası. Son: APK 5 (derleme 6, yeni kale simgesi).
+
 Karar (14 Aralık 2026): Google Play'e çıkınca sitedeki APK dağıtımı kaldırılacak, tüm oyuncular Play sürümüne geçecek. Play sürümünde kendi kendini güncelleme (`REQUEST_INSTALL_PACKAGES`) olmayacak. Mağaza hazırlık raporu: https://claude.ai/artifact/KXXQRk8GgnqC3CLNarJcNY
 
 ## Dikkat
