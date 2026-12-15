@@ -31,6 +31,7 @@ Kodla üretilen sesler (zafer müzikleri, fetih efektleri): sorun yok.
 - remix of 167385 ultradust tick-tock, Timbre, CC BY-NC 4.0 → `tik_tak`
 - Button Click 1.wav, Mellau, CC BY-NC 4.0 → adaylar `tus` ve `soru_ac`; ikisi de değiştirilecek (v4.90'da geçici olarak eski sesler)
 - `tik_tak` v4.93'te değiştirildi (nightcustard, CC BY 4.0). `soru_ac` v4.94'te değiştirildi (Vilkas_Sound, CC BY 4.0). `tus` v4.95'te değiştirildi (zenosounds, CC BY 4.0). Kalan NC: yalnızca iki müzik. Mağaza yayınından önce bu üç ses ve iki müzik çözülmüş olmalı. Seçenek: sahiplerinden ticari kullanım izni istemek.
+- 15 Aralık 2026: Kullanıcı iki müziğin sahiplerine (Tomentum+, sonically_sound) Freesound'dan izin mesajı gönderdi. Birkaç gün içinde cevap gelmezse yerlerine CC0/CC BY müzik bulunacak. İzin gelirse kanıt (ekran görüntüsü) saklanır ve `lisanslar.html`'e "izinle kullanılmaktadır" eklenir.
 
 **CC BY 4.0, isim verilmeli** (Lisanslar notunda: başlık, sahibi, lisans bağlantısı, "kısaltıldı/dönüştürüldü"):
 Jingle_Lose_00.wav (LittleRobotSoundFactory), Music: Orchestral Victory Fanfare (Sheyvan), Dat's Wrong! (Beetlemuse),
