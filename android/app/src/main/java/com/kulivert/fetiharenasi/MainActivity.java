@@ -25,6 +25,8 @@ import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.PermissionRequest;
 import android.content.pm.PackageManager;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 
 public class MainActivity extends Activity {
   static final String URL = "https://kulivert.github.io/fetih-arenasi/";
@@ -36,8 +38,9 @@ public class MainActivity extends Activity {
   long dlId = -1;
 
   class Bridge {
-    @JavascriptInterface public int lv() { return NL; }
-    @JavascriptInterface public void install(final String url) { runOnUiThread(new Runnable() { public void run() { startUpdate(url); } }); }
+    // Play sürümünde kabuk güncellemesi Play'den gelir: oyun güncelleme kartını hiç göstermez.
+    @JavascriptInterface public int lv() { return BuildConfig.SELF_UPDATE ? NL : 1000000; }
+    @JavascriptInterface public void install(final String url) { if (!BuildConfig.SELF_UPDATE) return; runOnUiThread(new Runnable() { public void run() { startUpdate(url); } }); }
   }
 
   void st(final String c) {
@@ -92,8 +95,12 @@ public class MainActivity extends Activity {
     s.setCacheMode(WebSettings.LOAD_DEFAULT);
     s.setUserAgentString(s.getUserAgentString() + " FetihApp/1");
     web.addJavascriptInterface(new Bridge(), "FetihNative");
-    IntentFilter dlf = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
-    if (Build.VERSION.SDK_INT >= 33) registerReceiver(dlRcv, dlf, Context.RECEIVER_EXPORTED); else registerReceiver(dlRcv, dlf);
+    if (BuildConfig.SELF_UPDATE) {
+      IntentFilter dlf = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
+      if (Build.VERSION.SDK_INT >= 33) registerReceiver(dlRcv, dlf, Context.RECEIVER_EXPORTED); else registerReceiver(dlRcv, dlf);
+    }
+    // Android 16 hedefinde onBackPressed çağrılmaz; geri hareketi bu geri çağrıyla yakalanır.
+    if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, new OnBackInvokedCallback() { public void onBackInvoked() { back(); } });
     web.setWebChromeClient(new WebChromeClient() {
       @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
         if (fileCb != null) { try { fileCb.onReceiveValue(null); } catch (Exception e) {} }
@@ -165,7 +172,8 @@ public class MainActivity extends Activity {
   @Override protected void onDestroy() { try { unregisterReceiver(dlRcv); } catch (Exception e) {} super.onDestroy(); }
   @Override protected void onPause() { super.onPause(); web.onPause(); }
   @Override protected void onResume() { super.onResume(); web.onResume(); }
-  @Override public void onBackPressed() {
+  @Override public void onBackPressed() { back(); }
+  void back() {
     web.evaluateJavascript("(function(){try{var b=document.querySelector('.bkb,.jbk,#bk');if(b&&b.offsetParent!==null){b.click();return 1}var c=document.querySelector('.cfm .sk');if(c){c.click();return 1}}catch(e){}return 0})()", r -> {
       if (!"1".equals(r)) moveTaskToBack(true);
     });

@@ -1,13 +1,20 @@
 plugins { id 'com.android.application' }
 android {
   namespace 'com.kulivert.fetiharenasi'
-  compileSdk 34
+  compileSdk 36
   defaultConfig {
     applicationId 'com.kulivert.fetiharenasi'
     minSdk 24
-    targetSdk 34
+    targetSdk 36
     versionCode((System.getenv('APK_VC') ?: '1') as int)
     versionName '1.0'
+  }
+  buildFeatures { buildConfig true }
+  // site: sitedeki APK, kendini günceller. play: Google Play, güncellemeler Play'den gelir.
+  flavorDimensions 'dagitim'
+  productFlavors {
+    site { dimension 'dagitim'; buildConfigField 'boolean', 'SELF_UPDATE', 'true' }
+    play { dimension 'dagitim'; buildConfigField 'boolean', 'SELF_UPDATE', 'false' }
   }
   buildTypes { release { minifyEnabled false } }
   compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
