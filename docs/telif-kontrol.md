@@ -43,6 +43,11 @@ Drawing Sword Sound 03 (Robhog), result-7.mp3 (DZeDeNZ), hits_bathroomStomp5.wav
 
 Listede olmayan oyun sesi yok sayılır: 22 dosyanın hepsi bu 23 indirmeden geliyor (kullanıcı beyanı).
 
+### Lisanslar notunda kullanılacak atıf metinleri (Freesound'un "Get attribution text" biçimi)
+- Ticking Smiths car clock by nightcustard -- https://freesound.org/s/675681/ -- License: Attribution 4.0
+- VS_Short Whoosh 5.mp3 by Vilkas_Sound -- https://freesound.org/s/460476/ -- License: Attribution 4.0 (soru açılış sesi adayı)
+- Diğer 8 CC BY ses için bağlantılar eksik: kullanıcının Freesound atıf listesinden düz metin olarak alınacak.
+
 ## Görseller
 - Gemini ile üretilenler: Google'ın koşulları üretilen görselin kullanımına izin veriyor. Sorun beklenmiyor.
 - **Kale görseli:** İnternetten bulunan bir görselin Gemini ile renk ve hasar türevleri. Asıl görselin sahibinin izni yoksa türevler de sorunlu. Asıl görselin kaynağı bulunmalı ya da kale tamamen yeni üretilmeli (yalnızca yazıyla tarif edilerek veya SVG olarak çizilerek).
