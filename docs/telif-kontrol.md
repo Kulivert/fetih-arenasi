@@ -13,7 +13,7 @@ Lisanslar Freesound hesabındaki "Attribution" (atıf) listesinden doğrulanacak
 | ok_isabet | Bartosz Debski | Lisans doğrulanacak |
 | sure_doldu | "Negative Beeps" | Lisans doğrulanacak |
 | bolge_alindi | "ZOOM0014_LR" | Lisans doğrulanacak |
-| tus | Eski: muhtemelen Mellau, CC BY-NC | **Değiştirilmeli**: v4.90'da eski ses geri kondu, yeni ses bekleniyor |
+| tus | "UI Click Soft Wood V04", zenosounds, freesound.org/s/885316, CC BY 4.0 | **Uygun** (v4.95), Lisanslar notunda isim verilmeli |
 | kilic | Pro Tools, 2021-01-09 | Lisans doğrulanacak |
 | yenilgi | Pro Tools, 2015-03-10 | Lisans doğrulanacak |
 | isaret | Cubase, 2025-01-25 | Lisans doğrulanacak |
@@ -30,7 +30,7 @@ Kodla üretilen sesler (zafer müzikleri, fetih efektleri): sorun yok.
 - Medieval/Fantasy RPG Loop, sonically_sound, CC BY-NC 4.0 → `mus.game` (32,1 sn, "32 sn'de döngü")
 - remix of 167385 ultradust tick-tock, Timbre, CC BY-NC 4.0 → `tik_tak`
 - Button Click 1.wav, Mellau, CC BY-NC 4.0 → adaylar `tus` ve `soru_ac`; ikisi de değiştirilecek (v4.90'da geçici olarak eski sesler)
-- `tik_tak` v4.93'te değiştirildi (nightcustard, CC BY 4.0). `soru_ac` v4.94'te değiştirildi (Vilkas_Sound, CC BY 4.0). `tus` için yeni ses bekleniyor. Mağaza yayınından önce bu üç ses ve iki müzik çözülmüş olmalı. Seçenek: sahiplerinden ticari kullanım izni istemek.
+- `tik_tak` v4.93'te değiştirildi (nightcustard, CC BY 4.0). `soru_ac` v4.94'te değiştirildi (Vilkas_Sound, CC BY 4.0). `tus` v4.95'te değiştirildi (zenosounds, CC BY 4.0). Kalan NC: yalnızca iki müzik. Mağaza yayınından önce bu üç ses ve iki müzik çözülmüş olmalı. Seçenek: sahiplerinden ticari kullanım izni istemek.
 
 **CC BY 4.0, isim verilmeli** (Lisanslar notunda: başlık, sahibi, lisans bağlantısı, "kısaltıldı/dönüştürüldü"):
 Jingle_Lose_00.wav (LittleRobotSoundFactory), Music: Orchestral Victory Fanfare (Sheyvan), Dat's Wrong! (Beetlemuse),
@@ -46,7 +46,10 @@ Listede olmayan oyun sesi yok sayılır: 22 dosyanın hepsi bu 23 indirmeden gel
 ### Lisanslar notunda kullanılacak atıf metinleri (Freesound'un "Get attribution text" biçimi)
 - Ticking Smiths car clock by nightcustard -- https://freesound.org/s/675681/ -- License: Attribution 4.0
 - VS_Short Whoosh 5.mp3 by Vilkas_Sound -- https://freesound.org/s/460476/ -- License: Attribution 4.0 (v4.94'ten beri soru_ac)
-- Diğer 8 CC BY ses için bağlantılar eksik: kullanıcının Freesound atıf listesinden düz metin olarak alınacak.
+- UI Click Soft Wood V04 by zenosounds -- https://freesound.org/s/885316/ -- License: Attribution 4.0 (v4.95'ten beri tus)
+- Jingle_Lose_00.wav by LittleRobotSoundFactory -- https://freesound.org/s/270403/ -- License: Attribution 4.0
+- Music: Orchestral Victory Fanfare by Sheyvan -- https://freesound.org/s/470083/ -- License: Attribution 4.0
+- Eksik (6): Dat's Wrong! (Beetlemuse), Shield Bash Impact (Hybrid_V), Sword Swipe5.wav (LukeSharples), Drawing Garden Trowel Down Workbench 2.wav (F.M.Audio), pop.wav (deathbyfairydust), Bubble wrap single pop 5 (jheyns).
 
 ## Görseller
 - Gemini ile üretilenler: Google'ın koşulları üretilen görselin kullanımına izin veriyor. Sorun beklenmiyor.
