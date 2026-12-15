@@ -63,6 +63,8 @@ Sürüm artmazsa oyunculara "Güncelle" çıkmaz. Farklı sürümdeki oyuncular 
 
 Android güncellemesi (15 Aralık 2026'dan beri otomatik): `MainActivity.java`'daki `NL` bir artırılır, main'e gönderilir, sonra `gh workflow run apk.yml --ref main`. Derleme APK'yı GitHub gizli ayarlarındaki anahtarla (`FETIH_JKS`, `FETIH_JKS_SIFRE`) imzalar, sertifikanın eskisiyle aynı olduğunu (SHA-256 `1ee4…4b61`) kontrol eder, `fetih-arenasi.apk`'yı değiştirir ve `version.json`'daki `apk`'yı `NL` yapar. Bunu iş akışı kendisi main'e gönderir; ardından `git pull` gerekir. versionCode = derleme numarası. Son: APK 5 (derleme 6, yeni kale simgesi).
 
+İki derleme türü var (`android/app/build.gradle`, 15 Aralık 2026'dan beri): `site` sitedeki APK, kendini günceller (`REQUEST_INSTALL_PACKAGES` yalnızca `src/site/AndroidManifest.xml`'de). `play` Google Play içindir: kendini güncellemez, `lv()` 1000000 döndürür, böylece oyun güncelleme kartını hiç göstermez. Her derleme ikisini de üretir. İmzalı Play dosyası GitHub'daki `build` sürümünde `fetih-arenasi-play.aab` adıyla durur (aynı anahtar, aynı sertifika kontrolü). Sitedeki APK yalnızca `NL`, `version.json`'daki `apk`'dan farklıysa değişir. Hedef API 36 (AGP 8.10.1, Gradle 8.11.1). Android 16'da `onBackPressed` çağrılmadığı için geri hareketi `OnBackInvokedCallback` ile yakalanır.
+
 Karar (14 Aralık 2026): Google Play'e çıkınca sitedeki APK dağıtımı kaldırılacak, tüm oyuncular Play sürümüne geçecek. Play sürümünde kendi kendini güncelleme (`REQUEST_INSTALL_PACKAGES`) olmayacak. Mağaza hazırlık raporu: https://claude.ai/artifact/KXXQRk8GgnqC3CLNarJcNY
 
 ## Dikkat
