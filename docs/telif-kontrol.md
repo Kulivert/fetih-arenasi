@@ -73,5 +73,8 @@ Kaynak: simplemaps.com, Türkiye SVG haritası (kullanıcı beyanı). Simplemaps
 - Kategori simgeleri: Material Design Icons (Pictogrammers). Serbest lisans. Uygun, "Lisanslar" notunda anılmalı.
 - Sorular: Olgular telifle korunmaz. Bir kitaptan veya uygulamadan birebir kopya olmamalı.
 
+## Marka
+- 15 Aralık 2026: Kullanıcı TÜRKPATENT'te "Fetih Arenası" aradı, kayıtlı ya da başvurusu yapılmış bir marka çıkmadı.
+
 ## Lisanslar sayfası
 `lisanslar.html` (v4.96'dan beri Ayarlar → Lisanslar). Yeni CC BY ses, görsel ya da kitaplık eklenirse bu sayfaya da eklenmeli.
