@@ -47,6 +47,7 @@ Listede olmayan oyun sesi yok sayılır: 22 dosyanın hepsi bu 23 indirmeden gel
 - Gemini ile üretilenler: Google'ın koşulları üretilen görselin kullanımına izin veriyor. Sorun beklenmiyor.
 - **Kale görseli:** İnternetten bulunan bir görselin Gemini ile renk ve hasar türevleri. Asıl görselin sahibinin izni yoksa türevler de sorunlu. Asıl görselin kaynağı bulunmalı ya da kale tamamen yeni üretilmeli (yalnızca yazıyla tarif edilerek veya SVG olarak çizilerek).
   Kaynak (kullanıcı beyanı): Dreamstime stok görseli 385748231 ("Blue castle 3d render fantasy architecture"). Dreamstime ücretli lisansla satılan bir stok sitesi. Lisans satın alınmadıysa kale ve bütün türevleri **değiştirilmeli**.
+  **Çözüldü (v4.91):** Bütün kale görselleri, kullanıcının Gemini'de yalnızca yazıyla ürettiği 16 yeni görselle değiştirildi (menü kalesi; kırmızı, mavi, yeşil için sağlam, az hasarlı, hasarlı, yıkık, enkaz). Dreamstime türevleri ve kullanılmayan `assets/kale-az-hasarli/` silindi. Eski görseller yalnızca git geçmişinde duruyor.
 
 ## Harita (`data/map22.js`)
 Kaynak: simplemaps.com, Türkiye SVG haritası (kullanıcı beyanı). Simplemaps SVG lisansı ticari kullanıma izin veriyor, bağlantı isteğe bağlı: https://simplemaps.com/resources/svg-license — Uygun. "Lisanslar" notunda anılması iyi olur.
