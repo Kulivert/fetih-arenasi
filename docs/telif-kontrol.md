@@ -71,3 +71,6 @@ Kaynak: simplemaps.com, Türkiye SVG haritası (kullanıcı beyanı). Simplemaps
 - Supabase JS kitaplığı: MIT, lisans dosyası `vendor/supabase/LICENSE`. Uygun.
 - Kategori simgeleri: Material Design Icons (Pictogrammers). Serbest lisans. Uygun, "Lisanslar" notunda anılmalı.
 - Sorular: Olgular telifle korunmaz. Bir kitaptan veya uygulamadan birebir kopya olmamalı.
+
+## Lisanslar sayfası
+`lisanslar.html` (v4.96'dan beri Ayarlar → Lisanslar). Yeni CC BY ses, görsel ya da kitaplık eklenirse bu sayfaya da eklenmeli.
