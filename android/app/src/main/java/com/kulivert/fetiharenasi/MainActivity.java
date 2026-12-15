@@ -29,7 +29,7 @@ import android.content.pm.PackageManager;
 public class MainActivity extends Activity {
   static final String URL = "https://kulivert.github.io/fetih-arenasi/";
   static final String HOST = "kulivert.github.io";
-  static final int NL = 4;
+  static final int NL = 5;
   WebView web;
   ValueCallback<Uri[]> fileCb;
   PermissionRequest camReq;
