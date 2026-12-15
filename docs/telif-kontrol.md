@@ -8,7 +8,7 @@ Lisanslar Freesound hesabındaki "Attribution" (atıf) listesinden doğrulanacak
 
 | Dosya | Dosyanın içindeki bilgi | Durum |
 |---|---|---|
-| tik_tak | Eski: ultradust/Timbre, CC BY-NC | **Değiştirilmeli**: v4.90'da kullanıcı isteğiyle eski ses geri kondu, yeni ses bekleniyor |
+| tik_tak | "Ticking Smiths car clock", nightcustard, freesound.org/s/675681, CC BY 4.0 | **Uygun** (v4.93), Lisanslar notunda isim verilmeli |
 | yanlis | Beetlemuse, "Dat's Wrong!", "Did you remember to credit me?" | İsim verilmeli, lisans doğrulanacak |
 | ok_isabet | Bartosz Debski | Lisans doğrulanacak |
 | sure_doldu | "Negative Beeps" | Lisans doğrulanacak |
@@ -30,12 +30,12 @@ Kodla üretilen sesler (zafer müzikleri, fetih efektleri): sorun yok.
 - Medieval/Fantasy RPG Loop, sonically_sound, CC BY-NC 4.0 → `mus.game` (32,1 sn, "32 sn'de döngü")
 - remix of 167385 ultradust tick-tock, Timbre, CC BY-NC 4.0 → `tik_tak`
 - Button Click 1.wav, Mellau, CC BY-NC 4.0 → adaylar `tus` ve `soru_ac`; ikisi de değiştirilecek (v4.90'da geçici olarak eski sesler)
-- `tik_tak` da değiştirilecek. Kullanıcı CC0 yerine geçecek sesleri bulup yükleyecek. Mağaza yayınından önce bu üç ses ve iki müzik çözülmüş olmalı. Seçenek: sahiplerinden ticari kullanım izni istemek.
+- `tik_tak` v4.93'te değiştirildi (nightcustard, CC BY 4.0). `tus` ve `soru_ac` için yeni ses bekleniyor. Mağaza yayınından önce bu üç ses ve iki müzik çözülmüş olmalı. Seçenek: sahiplerinden ticari kullanım izni istemek.
 
 **CC BY 4.0, isim verilmeli** (Lisanslar notunda: başlık, sahibi, lisans bağlantısı, "kısaltıldı/dönüştürüldü"):
 Jingle_Lose_00.wav (LittleRobotSoundFactory), Music: Orchestral Victory Fanfare (Sheyvan), Dat's Wrong! (Beetlemuse),
 Shield Bash Impact (Hybrid_V), Sword Swipe5.wav (LukeSharples), Drawing Garden Trowel Down Workbench 2.wav (F.M.Audio),
-pop.wav (deathbyfairydust), Bubble wrap single pop 5 (jheyns)
+pop.wav (deathbyfairydust), Bubble wrap single pop 5 (jheyns), Ticking Smiths car clock (nightcustard, v4.93'ten beri tik_tak)
 
 **CC0, serbest:** Bonus Points – Success Reward SFX - 02 (boynet), Item Get (Qvantor), arrow_damage.wav (braqoon),
 negative_beeps.wav (themusicalnomad), correct (ertfelda), Sound Design Elements Impact SFX PS 092 (AudioPapkin),
