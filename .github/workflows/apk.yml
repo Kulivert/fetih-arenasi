@@ -25,3 +25,28 @@ jobs:
           cp $BT/lib/apksigner.jar out/apksigner.jar
           gh release delete build -y --cleanup-tag || true
           gh release create build out/unsigned.apk out/apksigner.jar --title "build" --notes "Ara derleme çıktısı" --prerelease
+      - name: Sign and publish
+        env:
+          FETIH_JKS: '${{ secrets.FETIH_JKS }}'
+          KS_PASS: '${{ secrets.FETIH_JKS_SIFRE }}'
+          KEY_PASS: '${{ secrets.FETIH_ANAHTAR_SIFRE }}'
+        run: |
+          if [ -z "$FETIH_JKS" ] || [ -z "$KS_PASS" ]; then echo "Anahtar gizli ayarlarda yok, imzasız çıktı yalnızca 'build' sürümünde."; exit 0; fi
+          [ -n "$KEY_PASS" ] || KEY_PASS="$KS_PASS"; export KEY_PASS
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          KS=$RUNNER_TEMP/fetih.jks
+          echo "$FETIH_JKS" | tr -d ' \r\n' | base64 -d > $KS
+          $BT/apksigner sign --ks $KS --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out $RUNNER_TEMP/signed.apk out/unsigned.apk
+          rm -f $KS
+          # Eski APK ile aynı anahtar mı? (değilse telefonlar güncellemeyi kurmaz)
+          SHA=$($BT/apksigner verify --print-certs $RUNNER_TEMP/signed.apk | grep -m1 'SHA-256 digest' | awk '{print $NF}')
+          if [ "$SHA" != "1ee478805c07e31d04b1ecba64df16ce03f6a5d3c1f77a9fb08f597521c14b61" ]; then echo "HATA: imza anahtarı eski APK ile aynı değil ($SHA)"; exit 1; fi
+          NL=$(grep -oP 'static final int NL = \K[0-9]+' android/app/src/main/java/com/kulivert/fetiharenasi/MainActivity.java)
+          git pull -q --ff-only origin main
+          cp $RUNNER_TEMP/signed.apk fetih-arenasi.apk
+          python3 -c "import json;p='version.json';j=json.load(open(p));j['apk']=int('$NL');open(p,'w').write(json.dumps(j,separators=(',',':')))"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fetih-arenasi.apk version.json
+          git commit -m "APK $NL (derleme ${{ github.run_number }}) imzalandı ve yayımlandı"
+          git push origin HEAD:main
