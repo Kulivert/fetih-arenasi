@@ -37,7 +37,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="vendor/supabase/supabase.js?v=8596965fe9"></script><title>Fetih Arenası – v4.96 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="vendor/supabase/supabase.js?v=8596965fe9"></script><title>Fetih Arenası – v4.97 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1505,6 +1505,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  497:["İyileştirme|Geçici bağlantı kesintilerinden kaynaklanan hatalar otomatik hata raporlarına eklenmez."],
   496:["Yeni|Ayarlar bölümüne Lisanslar sayfası eklendi.","İyileştirme|Gizlilik Politikası güncellendi."],
   495:["Düzeltme|Tuş sesi yenilendi."],
   494:["Düzeltme|Soru açılış sesi yenilendi."],
@@ -2283,7 +2284,7 @@ const fbW=window.fbW=d=>{try{if(!(window.claude&&window.claude.__supa))return;Pr
 {window.__bc=[];const bcp=window.__bcp=t=>{try{const a=window.__bc;a.push(Math.round(performance.now()/1000)+"s "+String(t).slice(0,38));if(a.length>30)a.shift()}catch(e){__ce(e)}};
 addEventListener("click",e=>{try{const t=e.target&&e.target.closest&&e.target.closest("button,[data-k],[data-i],.jtl,.jcd")||e.target,c=t.className&&t.className.baseVal!==undefined?t.className.baseVal:t.className;bcp("tık "+(t.id||String(c||"").split(" ")[0]||t.tagName)+" "+String(t.textContent||"").trim().slice(0,12))}catch(x){__ce(x)}},true);
 let lph="";setInterval(()=>{try{const p=(typeof ph!=="undefined"?ph:"")+"|"+(OL.on?"on":"bot");if(p!==lph){lph=p;bcp("faz "+p)}}catch(e){__ce(e)}},1000);
-const es=new Set(),cn={},rp=(tag,m,src,stk,lim)=>{try{m=String(m||"").slice(0,160);if(!m||/audio device|AudioContext|NotAllowedError|play\(\) request/i.test(m)||es.has(tag+m)||(cn[tag]||0)>=(lim||3)||!(window.claude&&window.claude.__supa)||!API.db)return;es.add(tag+m);cn[tag]=(cn[tag]||0)+1;const v=(document.title.match(/v(\d+\.\d+)/)||[])[1]||"?",ua=navigator.userAgent,bc=(window.__bc||[]).slice(-6).join(" > ").slice(0,170);
+const es=new Set(),cn={},rp=(tag,m,src,stk,lim)=>{try{m=String(m||"").slice(0,160);if(!m||/audio device|AudioContext|NotAllowedError|play\(\) request|Load failed|Failed to fetch|NetworkError|network connection was lost/i.test(m)||es.has(tag+m)||(cn[tag]||0)>=(lim||3)||!(window.claude&&window.claude.__supa)||!API.db)return;es.add(tag+m);cn[tag]=(cn[tag]||0)+1;const v=(document.title.match(/v(\d+\.\d+)/)||[])[1]||"?",ua=navigator.userAgent,bc=(window.__bc||[]).slice(-6).join(" > ").slice(0,170);
  Promise.resolve(API.db.doc("feedback/"+Date.now()).set({k:"hata",t:("[Otomatik] "+tag+" v"+v+" · "+(/FetihApp/.test(ua)?"uygulama":"web")+" · "+(/Android/i.test(ua)?"Android":/iPhone|iPad/i.test(ua)?"iOS":"diğer")+" · "+(()=>{try{return (OL.on?"online":"bot")+"/"+(ph||"menü")+(document.querySelector(".jsel")?"/joker":"")+($("menu").style.display=="flex"?"/menü":"")}catch(e){return ""}})()+" · "+(src||"")+" · "+m+(stk?" · "+String(stk).replace(/\s+/g," ").slice(0,110):"")+((window.__ce&&__ce.a&&__ce.a.length)?" · Yutulan: "+__ce.a.slice(-3).map(x=>x.t+"s "+x.m).join(" | ").slice(0,150):"")+(bc?" · İzleme: "+bc:"")).slice(0,590),n:ME.nick||""})).catch(()=>{})}catch(e){__ce(e)}};
 window.__rp=rp;window.__erep=(m,src,stk)=>rp("HATA",m,src,stk,5);
 addEventListener("error",e=>window.__erep(e.message,String(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno,e.error&&e.error.stack&&String(e.error.stack).split("\n").slice(1,3).join(" ")));addEventListener("unhandledrejection",e=>window.__erep(e.reason&&e.reason.message||e.reason,"promise",e.reason&&e.reason.stack&&String(e.reason.stack).split("\n").slice(1,3).join(" ")));
