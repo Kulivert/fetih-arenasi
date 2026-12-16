@@ -18,6 +18,10 @@ import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
+import android.webkit.WebResourceError;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -37,12 +41,11 @@ public class MainActivity extends Activity {
   ValueCallback<Uri[]> fileCb;
   PermissionRequest camReq;
   long dlId = -1;
+  volatile boolean offline = false;
 
   class Bridge {
     // Play sürümünde kabuk güncellemesi Play'den gelir: oyun güncelleme kartını hiç göstermez.
     @JavascriptInterface public int lv() { return BuildConfig.SELF_UPDATE ? NL : 1000000; }
-    // Play sürümünde oyun dosyaları uygulamanın içindedir; oyun kendini siteden güncellemez.
-    @JavascriptInterface public boolean bundled() { return BuildConfig.BUNDLED; }
     @JavascriptInterface public void install(final String url) { if (!BuildConfig.SELF_UPDATE) return; runOnUiThread(new Runnable() { public void run() { startUpdate(url); } }); }
   }
 
@@ -127,10 +130,11 @@ public class MainActivity extends Activity {
       }
     });
     web.setWebViewClient(new WebViewClient() {
-      // Play sürümü: siteye giden istekleri uygulamanın içindeki dosyalardan karşılar (adres ve çıkış aynı kalır, internet gerekmez).
-      // version.json bakım ekranı için siteden okunur, bulunamayan dosya siteye gider.
+      // Play sürümü: internet varsa oyun siteden açılır (güncellemeler anında gelir). İnternet yoksa ya da site açılmazsa
+      // uygulamanın içindeki kopya (assets/web) kullanılır. version.json ve sw.js her zaman siteden okunur.
       @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
         if (!BuildConfig.BUNDLED || !"GET".equals(r.getMethod())) return null;
+        if (!offline && online()) return null;
         Uri u = r.getUrl();
         String p = u.getPath();
         if (!HOST.equals(u.getHost()) || p == null || !(p.equals("/fetih-arenasi") || p.startsWith("/fetih-arenasi/"))) return null;
@@ -143,6 +147,10 @@ public class MainActivity extends Activity {
           return new WebResourceResponse(mime(f), "utf-8", in);
         } catch (Exception e) { return null; }
       }
+      @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
+        // İnternet var görünüp site açılmazsa bir kez yerel kopyayla yeniden dene.
+        if (BuildConfig.BUNDLED && r.isForMainFrame() && !offline) { offline = true; v.reload(); }
+      }
       @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
         Uri u = r.getUrl();
         if (HOST.equals(u.getHost()) && u.getPath() != null && u.getPath().startsWith("/fetih-arenasi")) return false;
@@ -152,6 +160,16 @@ public class MainActivity extends Activity {
     });
     if (b != null) web.restoreState(b); else web.loadUrl(URL);
     immersive();
+  }
+
+  boolean online() {
+    try {
+      ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+      Network n = cm.getActiveNetwork();
+      if (n == null) return false;
+      NetworkCapabilities c = cm.getNetworkCapabilities(n);
+      return c != null && c.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+    } catch (Exception e) { return true; }
   }
 
   static String mime(String f) {
