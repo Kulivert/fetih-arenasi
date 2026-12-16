@@ -46,6 +46,9 @@ public class MainActivity extends Activity {
   class Bridge {
     // Play sürümünde kabuk güncellemesi Play'den gelir: oyun güncelleme kartını hiç göstermez.
     @JavascriptInterface public int lv() { return BuildConfig.SELF_UPDATE ? NL : 1000000; }
+    // Play sürümünde uygulamanın derlendiği oyun sürümü (örn. "5.07"); sitedeki APK'da boş.
+    @JavascriptInterface public String pv() { return BuildConfig.SELF_UPDATE ? "" : BuildConfig.GAME_V; }
+    @JavascriptInterface public void playUpdate() { if (BuildConfig.SELF_UPDATE) return; runOnUiThread(new Runnable() { public void run() { PlayUpdater.start(MainActivity.this); } }); }
     @JavascriptInterface public void install(final String url) { if (!BuildConfig.SELF_UPDATE) return; runOnUiThread(new Runnable() { public void run() { startUpdate(url); } }); }
   }
 
@@ -226,7 +229,7 @@ public class MainActivity extends Activity {
   @Override protected void onSaveInstanceState(Bundle o) { super.onSaveInstanceState(o); web.saveState(o); }
   @Override protected void onDestroy() { try { unregisterReceiver(dlRcv); } catch (Exception e) {} super.onDestroy(); }
   @Override protected void onPause() { super.onPause(); web.onPause(); }
-  @Override protected void onResume() { super.onResume(); web.onResume(); }
+  @Override protected void onResume() { super.onResume(); web.onResume(); if (!BuildConfig.SELF_UPDATE) PlayUpdater.resume(this); }
   @Override public void onBackPressed() { back(); }
   void back() {
     web.evaluateJavascript("(function(){try{var b=document.querySelector('.bkb,.jbk,#bk');if(b&&b.offsetParent!==null){b.click();return 1}var c=document.querySelector('.cfm .sk');if(c){c.click();return 1}}catch(e){}return 0})()", r -> {
