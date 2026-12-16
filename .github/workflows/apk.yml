@@ -12,6 +12,13 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.11.1' }
+      - name: Oyun dosyalarini Play surumune koy
+        # Play sürümü oyunu uygulamanın içinden açar (internetsiz de açılır). version.json ve sw.js siteden okunur, buraya konmaz.
+        run: |
+          W=android/app/src/play/assets/web
+          mkdir -p $W
+          cp -r index.html data vendor gizlilik.html hesap-sil.html lisanslar.html manifest.webmanifest icon-192.png icon-512.png icon-maskable.png apple-touch-icon.png $W/
+          echo "Uygulamaya konan dosyalar:"; find $W -type f | wc -l; du -sh $W
       - name: Build
         working-directory: android
         env: { APK_VC: '${{ github.run_number }}' }

@@ -17,6 +17,7 @@ import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -40,6 +41,8 @@ public class MainActivity extends Activity {
   class Bridge {
     // Play sürümünde kabuk güncellemesi Play'den gelir: oyun güncelleme kartını hiç göstermez.
     @JavascriptInterface public int lv() { return BuildConfig.SELF_UPDATE ? NL : 1000000; }
+    // Play sürümünde oyun dosyaları uygulamanın içindedir; oyun kendini siteden güncellemez.
+    @JavascriptInterface public boolean bundled() { return BuildConfig.BUNDLED; }
     @JavascriptInterface public void install(final String url) { if (!BuildConfig.SELF_UPDATE) return; runOnUiThread(new Runnable() { public void run() { startUpdate(url); } }); }
   }
 
@@ -124,6 +127,22 @@ public class MainActivity extends Activity {
       }
     });
     web.setWebViewClient(new WebViewClient() {
+      // Play sürümü: siteye giden istekleri uygulamanın içindeki dosyalardan karşılar (adres ve çıkış aynı kalır, internet gerekmez).
+      // version.json bakım ekranı için siteden okunur, bulunamayan dosya siteye gider.
+      @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+        if (!BuildConfig.BUNDLED || !"GET".equals(r.getMethod())) return null;
+        Uri u = r.getUrl();
+        String p = u.getPath();
+        if (!HOST.equals(u.getHost()) || p == null || !(p.equals("/fetih-arenasi") || p.startsWith("/fetih-arenasi/"))) return null;
+        String f = p.substring("/fetih-arenasi".length());
+        if (f.startsWith("/")) f = f.substring(1);
+        if (f.isEmpty()) f = "index.html";
+        if (f.contains("..") || f.equals("version.json") || f.equals("sw.js")) return null;
+        try {
+          java.io.InputStream in = getAssets().open("web/" + f);
+          return new WebResourceResponse(mime(f), "utf-8", in);
+        } catch (Exception e) { return null; }
+      }
       @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
         Uri u = r.getUrl();
         if (HOST.equals(u.getHost()) && u.getPath() != null && u.getPath().startsWith("/fetih-arenasi")) return false;
@@ -133,6 +152,24 @@ public class MainActivity extends Activity {
     });
     if (b != null) web.restoreState(b); else web.loadUrl(URL);
     immersive();
+  }
+
+  static String mime(String f) {
+    String x = f.substring(f.lastIndexOf('.') + 1).toLowerCase();
+    switch (x) {
+      case "html": return "text/html";
+      case "js": return "application/javascript";
+      case "css": return "text/css";
+      case "json": return "application/json";
+      case "webmanifest": return "application/manifest+json";
+      case "png": return "image/png";
+      case "webp": return "image/webp";
+      case "svg": return "image/svg+xml";
+      case "ico": return "image/x-icon";
+      case "mp3": return "audio/mpeg";
+      case "txt": return "text/plain";
+      default: return "application/octet-stream";
+    }
   }
 
   void immersive() {

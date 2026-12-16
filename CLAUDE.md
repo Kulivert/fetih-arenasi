@@ -1,6 +1,6 @@
 # Fetih Arenası – Çalışma Kuralları
 
-Türkçe bilgi yarışması ve bölge fethi oyunu. Site GitHub Pages'te, Android uygulaması siteyi yükleyen bir WebView kabuğu. Online taraf Supabase.
+Türkçe bilgi yarışması ve bölge fethi oyunu. Site GitHub Pages'te. Android uygulaması bir WebView kabuğu: sitedeki APK siteyi yükler, Play sürümü oyun dosyalarını kendi içinden açar. Online taraf Supabase.
 
 ## Dosya yapısı
 - `index.html` (~1 MB): arayüz, CSS ve oyun kodu.
@@ -64,6 +64,8 @@ Sürüm artmazsa oyunculara "Güncelle" çıkmaz. Farklı sürümdeki oyuncular 
 Android güncellemesi (15 Aralık 2026'dan beri otomatik): `MainActivity.java`'daki `NL` bir artırılır, main'e gönderilir, sonra `gh workflow run apk.yml --ref main`. Derleme APK'yı GitHub gizli ayarlarındaki anahtarla (`FETIH_JKS`, `FETIH_JKS_SIFRE`) imzalar, sertifikanın eskisiyle aynı olduğunu (SHA-256 `1ee4…4b61`) kontrol eder, `fetih-arenasi.apk`'yı değiştirir ve `version.json`'daki `apk`'yı `NL` yapar. Bunu iş akışı kendisi main'e gönderir; ardından `git pull` gerekir. versionCode = derleme numarası. Son: APK 5 (derleme 6, yeni kale simgesi).
 
 İki derleme türü var (`android/app/build.gradle`, 15 Aralık 2026'dan beri): `site` sitedeki APK, kendini günceller (`REQUEST_INSTALL_PACKAGES` yalnızca `src/site/AndroidManifest.xml`'de). `play` Google Play içindir: kendini güncellemez, `lv()` 1000000 döndürür, böylece oyun güncelleme kartını hiç göstermez. Her derleme ikisini de üretir. İmzalı Play dosyası GitHub'daki `build` sürümünde `fetih-arenasi-play.aab` adıyla durur (aynı anahtar, aynı sertifika kontrolü). Sitedeki APK yalnızca `NL`, `version.json`'daki `apk`'dan farklıysa değişir. Hedef API 36 (AGP 8.10.1, Gradle 8.11.1). Android 16'da `onBackPressed` çağrılmadığı için geri hareketi `OnBackInvokedCallback` ile yakalanır.
+
+Play sürümü oyunu içinden açar (17 Aralık 2026, v5.04): iş akışı `index.html`, `data/`, `vendor/`, `gizlilik.html`, `hesap-sil.html`, `lisanslar.html`, `manifest.webmanifest` ve simgeleri `android/app/src/play/assets/web/` altına kopyalar (depoya girmez, `.gitignore`'da). `MainActivity.shouldInterceptRequest`, `https://kulivert.github.io/fetih-arenasi/...` isteklerini bu dosyalardan karşılar. Adres ve çıkış aynı kalır, yani localStorage, Supabase ve CORS değişmez. `version.json` ve `sw.js` siteden okunur (bakım ekranı `bakim` için). `FetihNative.bundled()` true iken oyun service worker kaydetmez (varsa siler) ve `chkUpd` ile kendini güncellemez. Sonuç: oyun kodundaki her değişiklik Play'e yeni AAB yüklemeyi gerektirir. Yalnızca Supabase tarafı (SQL, `settings`) ve bakım ekranı anında değişir. Site APK (`site`) eskisi gibi siteden yüklenir.
 
 Karar (14 Aralık 2026): Google Play'e çıkınca sitedeki APK dağıtımı kaldırılacak, tüm oyuncular Play sürümüne geçecek. Play sürümünde kendi kendini güncelleme (`REQUEST_INSTALL_PACKAGES`) olmayacak. Mağaza hazırlık raporu: https://claude.ai/artifact/KXXQRk8GgnqC3CLNarJcNY
 

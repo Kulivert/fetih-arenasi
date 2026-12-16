@@ -10,11 +10,11 @@ android {
     versionName '1.0'
   }
   buildFeatures { buildConfig true }
-  // site: sitedeki APK, kendini günceller. play: Google Play, güncellemeler Play'den gelir.
+  // site: sitedeki APK, kendini günceller, oyunu siteden yükler. play: Google Play, güncellemeler Play'den gelir, oyun dosyaları uygulamanın içindedir (assets/web).
   flavorDimensions 'dagitim'
   productFlavors {
-    site { dimension 'dagitim'; buildConfigField 'boolean', 'SELF_UPDATE', 'true' }
-    play { dimension 'dagitim'; buildConfigField 'boolean', 'SELF_UPDATE', 'false' }
+    site { dimension 'dagitim'; buildConfigField 'boolean', 'SELF_UPDATE', 'true'; buildConfigField 'boolean', 'BUNDLED', 'false' }
+    play { dimension 'dagitim'; buildConfigField 'boolean', 'SELF_UPDATE', 'false'; buildConfigField 'boolean', 'BUNDLED', 'true' }
   }
   buildTypes { release { minifyEnabled false } }
   compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
