@@ -37,7 +37,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="vendor/supabase/supabase.js?v=8596965fe9"></script><title>Fetih Arenası – v4.98 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="vendor/supabase/supabase.js?v=8596965fe9"></script><title>Fetih Arenası – v4.99 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1505,6 +1505,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  499:["İyileştirme|Engellenen oyuncular artık hesaba bağlıdır; başka bir cihazdan giriş yapıldığında da geçerlidir.","İyileştirme|Gizlilik Politikası güncellendi."],
   498:["Yeni|Oyuncu kartlarına Bildir / Engelle seçeneği eklendi. Engellenen oyuncunun profil fotoğrafı gösterilmez; arkadaşlığı ve istekleri kaldırılır.","Yeni|Küfür ve hakaret içeren kullanıcı adları kabul edilmez.","Yeni|Hesap Silme sayfası yayımlandı.","İyileştirme|Gizlilik Politikası güncellendi."],
   497:["İyileştirme|Geçici bağlantı kesintilerinden kaynaklanan hatalar otomatik hata raporlarına eklenmez."],
   496:["Yeni|Ayarlar bölümüne Lisanslar sayfası eklendi.","İyileştirme|Gizlilik Politikası güncellendi."],
@@ -2179,7 +2180,7 @@ const SB={
  async goldEarn(kind,amt,k){const r=await cli().rpc("gold_earn",{kind,amt,k:k||null});if(r.error)throw fe(r.error);return r.data},
  async setEquipped(slot,item){const r=await cli().rpc("set_equipped",{slot,item:item||""});if(r.error)throw fe(r.error)},
  async shopBuy(item){const r=await cli().rpc("shop_buy",{item});if(r.error)throw fe(r.error);return r.data},
- async friendRemove(u){const r=await cli().rpc("friend_remove",{u});if(r.error)throw fe(r.error)},
+ async friendRemove(u){const r=await cli().rpc("friend_remove",{u});if(r.error)throw fe(r.error)},  async blkList(){const r=await cli().rpc("my_blocks");if(r.error)throw fe(r.error);return r.data||[]},  async blkAdd(t,n){const r=await cli().rpc("block_player",{t,n:String(n||"").slice(0,16)});if(r.error)throw fe(r.error)},  async blkDel(t){const r=await cli().rpc("unblock_player",{t});if(r.error)throw fe(r.error)},
  tr
 };
 // ---- db ----
@@ -2653,7 +2654,7 @@ function frIncoming(f,force){if(!f||f.rel!=="in"||(FRSEEN[f.id]&&!force))return;
  NTF({key:"fr"+f.id,ic:"fr",t:f.nick+" arkadaşlık isteği gönderdi",s:"Kabul edersen arkadaş listene eklenecek",btns:[{l:"Reddet",fn:async()=>{try{await SBX().friendRespond(f.id,false);FR.t=0}catch(e){toast(String(e&&e.message||e))}}},{l:"Kabul Et",c:"ok",fn:async()=>{try{await SBX().friendRespond(f.id,true);FR.t=0;frAccNotify(f.id);NTF({ic:"ok",t:f.nick+" ile arkadaş oldunuz",snd:"ok"})}catch(e){toast(String(e&&e.message||e))}}}]})}
 async function frNotifyPeer(nick){try{await frLoad(true);const f=FR.list.find(x=>x.nick.toLowerCase()===String(nick).toLowerCase()&&x.rel=="out");if(!f)return;const R=API.room||(API.room=await claude.use("room"));const c=await R.join("fa-u-"+f.id);await c.emit("m",{t:"frq",ts:Date.now()});window.setTimeout(()=>{try{c.leave()}catch(e){__ce(e)}},1500)}catch(e){__ce(e)}}
 async function frAccNotify(id){try{const R=API.room||(API.room=await claude.use("room"));const c=await R.join("fa-u-"+id);await c.emit("m",{t:"fra",ts:Date.now()});window.setTimeout(()=>{try{c.leave()}catch(e){__ce(e)}},1500)}catch(e){__ce(e)}}
-async function frPollIn(){try{if(!SBX()||!INV)return;if(OL.on||menu().style.display=="none")return;const l=await frLoad();Object.keys(FRSEEN).forEach(k=>{if(!l.some(f=>f.id===k&&f.rel=="in"))delete FRSEEN[k]});l.filter(f=>f.rel=="in").forEach(f=>frIncoming(f))}catch(e){__ce(e)}}
+async function frPollIn(){try{blkSync();if(!SBX()||!INV)return;if(OL.on||menu().style.display=="none")return;const l=await frLoad();Object.keys(FRSEEN).forEach(k=>{if(!l.some(f=>f.id===k&&f.rel=="in"))delete FRSEEN[k]});l.filter(f=>f.rel=="in").forEach(f=>frIncoming(f))}catch(e){__ce(e)}}
 {const LOOP=(f,ms)=>{const w=()=>{try{if(!document.hidden)f()}catch(e){__ce(e)}setTimeout(w,ms)};setTimeout(w,0)};LOOP(frPollIn,9000)}window.setTimeout(frPollIn,4000);
 // davet dinleyici
 function invStop(){const i=INV;INV=null;if(i){try{i.rm.leave()}catch(e){__ce(e)}}}
@@ -2827,6 +2828,14 @@ const avL=(id,lk,sz,n)=>`<span class="lvw">${avH(lk,sz,n)}${lvT(id)}</span>`;win
 const BLK=(()=>{try{const a=JSON.parse(localStorage.getItem("fa_blk")||"[]");return Array.isArray(a)?a:[]}catch(e){__ce(e);return[]}})();
 const blkHas=id=>!!id&&BLK.some(x=>x.id===id);window.blkHas=blkHas;
 function blkSave(){try{localStorage.setItem("fa_blk",JSON.stringify(BLK.slice(-200)))}catch(e){__ce(e)}}
+let BLKU="";
+async function blkSync(){const sb=SBX();if(!sb||!sb.blkList)return;let s=null;try{s=await sb.session()}catch(e){__ce(e)}const u=s&&s.user&&s.user.id||"";if(!u||BLKU===u)return;BLKU=u;
+ try{let own="";try{own=localStorage.getItem("fa_blkown")||""}catch(e){__ce(e)}
+  const m=new Map();((await sb.blkList())||[]).forEach(x=>m.set(x.target,{id:x.target,n:String(x.nick||"").slice(0,16)}));
+  if(!own||own===u){for(const x of BLK.slice()){if(m.has(x.id))continue;m.set(x.id,x);try{await sb.blkAdd(x.id,x.n)}catch(e){__ce(e)}}}
+  BLK.length=0;m.forEach(v=>BLK.push(v));blkSave();try{localStorage.setItem("fa_blkown",u)}catch(e){__ce(e)}
+  BLK.forEach(x=>{if(LOOK[x.id])LOOK[x.id].p=null})}catch(e){__ce(e)}}
+window.blkSync=blkSync;
 async function looksLoad(ids){const sb=SBX();if(!sb||!sb.looksGet)return;const need=[...new Set(ids)].filter(i=>i&&(!LOOK[i]||Date.now()-LOOK[i].t>60000));if(!need.length)return;
  const old={};need.forEach(i=>{old[i]=LOOK[i]});
  try{const r=await sb.looksGet(need);need.forEach(i=>{LOOK[i]={a:null,p:null,f:null,t:Date.now()}});(r||[]).forEach(x=>{LOOK[x.id]={a:x.avatar==null?null:+x.avatar,p:okPh(x.photo)&&!blkHas(x.id)?x.photo:null,f:okFr(x.frame)?x.frame:null,x:/^fx_[a-z]+$/.test(x.fx||"")?x.fx:null,t:Date.now()}})}catch(e){need.forEach(i=>{LOOK[i]=old[i]||{a:null,p:null,t:Date.now()}})}
@@ -3350,10 +3359,12 @@ function leave(){if(room){try{room.emit("m",OL.g?{t:"bye",s:++seq}:{t:"hbye",s:+
 function seatU4(){const U=[ME.id,null,null,null];if(H){RS().forEach(s=>{const sl=H.slots[s];if(sl&&sl.by&&!B4[s])U[s]=sl.by});Object.keys(H.gone||{}).forEach(u=>{const g=H.gone[u];if(g&&g.s>=1&&g.s<=3&&!U[g.s])U[g.s]=u})}return U}
 function seatU(G){const U=[ME.id,null,null];if(H){RS().forEach(s=>{const sl=H.slots[s];if(sl&&sl.by&&!BOT[s])U[s]=sl.by});Object.keys(H.gone||{}).forEach(u=>{const g=H.gone[u];if(g&&(g.s==1||g.s==2))U[g.s]=u})}return[0,1,2].map(i=>U[(i+G)%3])}
 function seatUid(k){if(k==0)return ME.id||(WAL&&WAL.u)||null;if(M4?B4[k]:BOT[k])return null;if(H&&H.slots&&H.slots[k]&&H.slots[k].by)return H.slots[k].by;return GU[k]||null}
-async function blkSet(uid,nick,on){const i=BLK.findIndex(x=>x.id===uid);
+async function blkSet(uid,nick,on){const i=BLK.findIndex(x=>x.id===uid),sb=SBX();
  if(on){if(i<0)BLK.push({id:uid,n:String(nick||"").slice(0,16)});blkSave();if(LOOK[uid])LOOK[uid].p=null;
-  try{const sb=SBX();await frLoad(true);const f=FR.list.find(x=>x.id===uid);if(f&&sb){if(f.rel=="in")await sb.friendRespond(uid,false);else await sb.friendRemove(uid)}FR.t=0}catch(e){__ce(e)}}
- else{if(i>=0)BLK.splice(i,1);blkSave();if(LOOK[uid])LOOK[uid].t=0}}
+  try{sb&&sb.blkAdd&&await sb.blkAdd(uid,nick)}catch(e){__ce(e)}
+  try{await frLoad(true);const f=FR.list.find(x=>x.id===uid);if(f&&sb){if(f.rel=="in")await sb.friendRespond(uid,false);else await sb.friendRemove(uid)}FR.t=0}catch(e){__ce(e)}return true}
+ try{sb&&sb.blkDel&&await sb.blkDel(uid)}catch(e){__ce(e);return false}
+ if(i>=0)BLK.splice(i,1);blkSave();if(LOOK[uid])LOOK[uid].t=0;return true}
 const PREP=new Set();
 function pMod(uid,nick){if(!uid||document.querySelector(".cfm.pmd"))return;const R=["Uygunsuz kullanıcı adı","Uygunsuz profil fotoğrafı","Hile veya oyunu bozma","Diğer"];let sel=-1;
  const e=document.createElement("div");e.className="cfm pmd";const bl=blkHas(uid);
@@ -3365,7 +3376,7 @@ function pMod(uid,nick){if(!uid||document.querySelector(".cfm.pmd"))return;const
   if(PREP.has(uid)){close();NTF({ic:"ok",t:"Bu oyuncuyu zaten bildirdin",snd:"ok"});return}
   const n=String(e.querySelector("#pmn").value||"").trim();PREP.add(uid);
   fbW({k:"oyuncu",t:("Oyuncu bildirimi: "+nick+" ("+uid+") · "+R[sel]+(n?" · "+n:"")).slice(0,590)});close();NTF({ic:"ok",t:"Bildirim gönderildi",s:"Yönetici inceleyecek",snd:"ok"})};
- const bb=e.querySelector(".pmb");bb.onclick=async()=>{sfx("tikla");if(!bl&&bb.dataset.s!="1"){bb.dataset.s="1";bb.textContent="Emin misin? Engelle";return}bb.disabled=true;await blkSet(uid,nick,!bl);close();NTF({ic:"ok",t:bl?nick+" için engel kaldırıldı":nick+" engellendi",snd:"ok"})}}
+ const bb=e.querySelector(".pmb");bb.onclick=async()=>{sfx("tikla");if(!bl&&bb.dataset.s!="1"){bb.dataset.s="1";bb.textContent="Emin misin? Engelle";return}bb.disabled=true;const ok=await blkSet(uid,nick,!bl);close();if(!ok){toast("İşlem yapılamadı, tekrar dene.");return}NTF({ic:"ok",t:bl?nick+" için engel kaldırıldı":nick+" engellendi",snd:"ok"})}}
 window.pMod=pMod;
 async function miniProf(uid,nick){if(document.querySelector(".cfm.mpf"))return;const e=document.createElement("div");e.className="cfm mpf";e.innerHTML=`<div class="cfb mpb"><div class="mpa">${avL(uid,LOOK[uid]||null,76,nick)}</div><b>${esc(nick)}</b><p class="mpl">Yükleniyor…</p><div class="tbn"><button class="sk mpc">Kapat</button></div></div>`;document.body.appendChild(e);const close=()=>{try{e.remove()}catch(x){__ce(x)}};e.querySelector(".mpc").onclick=()=>{sfx("tikla");close()};e.onclick=ev=>{if(ev.target===e)close()};
  try{await looksLoad([uid]);const c=await SBX().playerCard(uid);if(!e.isConnected)return;const nk=c.nick||nick;e.querySelector(".mpa").innerHTML=avL(uid,LOOK[uid]||null,76,nk);const wr=c.games?Math.round(c.wins/c.games*100):0;e.querySelector(".mpl").innerHTML=`${esc(tierName(c.tier))} · ${c.cups} kupa<br>${c.games} oyun · %${wr} galibiyet`;
