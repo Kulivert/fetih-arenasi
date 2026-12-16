@@ -19,7 +19,8 @@ Lisanslar Freesound hesabındaki "Attribution" (atıf) listesinden doğrulanacak
 | isaret | Cubase, 2025-01-25 | Lisans doğrulanacak |
 | puan_say | "1" | Lisans doğrulanacak |
 | soru_ac | "VS_Short Whoosh 5", Vilkas_Sound, freesound.org/s/460476, CC BY 4.0 | **Uygun** (v4.94), Lisanslar notunda isim verilmeli |
-| dogru, baskent, elenme, savunma, sira, bayrak, tikla, zafer, kazandi_duello | Bilgi yok | Lisans doğrulanacak |
+| tikla | "Button Click 1.wav", Mellau, CC BY-NC 4.0 (freesound.org/s/506054). 17 Aralık 2026'da kullanıcının yüklediği orijinal dosyayla dalga biçimi karşılaştırıldı: ilişki 0,94, diğer tüm sesler 0,36 ve altında | **Ticari kullanıma kapalı, değiştirilmeli** (Play'den önce) |
+| dogru, baskent, elenme, savunma, sira, bayrak, zafer, kazandi_duello | Bilgi yok | Lisans doğrulanacak |
 | mus: menu, game | Bilgi yok | Lisans doğrulanacak |
 
 Kodla üretilen sesler (zafer müzikleri, fetih efektleri): sorun yok.
@@ -29,7 +30,7 @@ Kodla üretilen sesler (zafer müzikleri, fetih efektleri): sorun yok.
 - Downford Abbey: Episode 5 (Beneath the Depths), Tomentum+, CC BY-NC 4.0 → büyük ihtimalle `mus.menu` (30,7 sn)
 - Medieval/Fantasy RPG Loop, sonically_sound, CC BY-NC 4.0 → `mus.game` (32,1 sn, "32 sn'de döngü")
 - remix of 167385 ultradust tick-tock, Timbre, CC BY-NC 4.0 → `tik_tak`
-- Button Click 1.wav, Mellau, CC BY-NC 4.0 → adaylar `tus` ve `soru_ac`; ikisi de değiştirilecek (v4.90'da geçici olarak eski sesler)
+- Button Click 1.wav, Mellau, CC BY-NC 4.0 → **`tikla`** (kesinleşti, 17 Aralık 2026). `tus` ve `soru_ac` zaten değiştirildi. `tikla` oyundaki tüm buton sesi (168 yerde), Play'den önce değiştirilmeli. Seçenek: CC0/CC BY tıklama sesi bulmak ya da `tus`u kullanmak
 - `tik_tak` v4.93'te değiştirildi (nightcustard, CC BY 4.0). `soru_ac` v4.94'te değiştirildi (Vilkas_Sound, CC BY 4.0). `tus` v4.95'te değiştirildi (zenosounds, CC BY 4.0). Kalan NC: yalnızca iki müzik. Mağaza yayınından önce bu üç ses ve iki müzik çözülmüş olmalı. Seçenek: sahiplerinden ticari kullanım izni istemek.
 - 15 Aralık 2026: Kullanıcı iki müziğin sahiplerine (Tomentum+, sonically_sound) Freesound'dan izin mesajı gönderdi. Birkaç gün içinde cevap gelmezse yerlerine CC0/CC BY müzik bulunacak. İzin gelirse kanıt (ekran görüntüsü) saklanır ve `lisanslar.html`'e "izinle kullanılmaktadır" eklenir.
 
