@@ -2,7 +2,7 @@
 const OLH=(()=>{
 const pm=(x,G)=>x<0?x:M4ON?(x^(G&1)):(x-G+3)%3,pq=(x,G)=>x<0?x:M4ON?(x-G+4)%4:(x-G+3)%3,esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),TK1=/\u0001(\d)\u0001/g,mapTok=(s,G)=>String(s).replace(TK1,(m,i)=>"\u0001"+pm(+i,G)+"\u0001");
 const vsMap=(v,G)=>v?{r:v.r,a:v.a==null?-1:pm(v.a,G),d:v.d==null?-1:pm(v.d,G),l:v.l?v.l.map(x=>pq(x,G)):null,s:v.s||""}:null;
-const API={room:null,db:null,user:null},ME={id:null,name:"",nick:"",admin:false},S={open:true,need:true};
+const API={room:null,db:null,user:null},ME={id:null,name:"",nick:"",admin:false},S={open:true,need:true};window.meReset=()=>{ME.id=null;ME.admin=false};
 const fbW=window.fbW=d=>{try{if(!(window.claude&&window.claude.__supa))return;Promise.resolve(API.db||window.claude.use("db")).then(db=>db.doc("feedback/"+Date.now()+"_"+Math.random().toString(36).slice(2,5)).set(Object.assign({n:ME.nick||""},d))).catch(x=>{try{window.__erep&&__erep(d.k+" kaydı yazılamadı: "+(x&&x.message||x),"kayit")}catch(y){__ce(y)}})}catch(e){__ce(e)}};
 {window.__bc=[];const bcp=window.__bcp=t=>{try{const a=window.__bc;a.push(Math.round(performance.now()/1000)+"s "+String(t).slice(0,38));if(a.length>30)a.shift()}catch(e){__ce(e)}};
 addEventListener("click",e=>{try{const t=e.target&&e.target.closest&&e.target.closest("button,[data-k],[data-i],.jtl,.jcd")||e.target,c=t.className&&t.className.baseVal!==undefined?t.className.baseVal:t.className;bcp("tık "+(t.id||String(c||"").split(" ")[0]||t.tagName)+" "+String(t.textContent||"").trim().slice(0,12))}catch(x){__ce(x)}},true);
@@ -307,7 +307,7 @@ async function report(i,tx,note){const r={i,q:String(tx).slice(0,300),ts:Date.no
 async function repFlush(){const a=repQ();if(!a.length)return;const rest=[];for(const r of a){try{await repSend(r)}catch(e){rest.push(r)}}repSave(rest)}
 
 // ---------- arkadaşlar ----------
-const SBX=()=>window.claude&&window.claude.__supa&&window.claude.__supa.friends?window.claude.__supa:null;
+const SBX=()=>window.claude&&window.claude.__supa&&window.claude.__supa.friends?window.claude.__supa:null;window.SBX=SBX;
 let FR={list:[],t:0},FRT=0,PENDINV=[],INV=null,INVM=null;
 const toast=t=>tstShow(t,3500);
 async function frLoad(force){const sb=SBX();if(!sb)return FR.list;if(!force&&Date.now()-FR.t<8000)return FR.list;try{FR.list=await sb.friends();FR.t=Date.now();FR.list.filter(f=>f.rel=="in"&&blkHas(f.id)).forEach(f=>{sb.friendRespond(f.id,false).catch(()=>{})});FR.list=FR.list.filter(f=>!(f.rel=="in"&&blkHas(f.id)))}catch(e){FR.t=Date.now()-6000}return FR.list}
@@ -801,6 +801,7 @@ const BAYI={bay_kartal:10,bay_aslan:6,bay_kurt:11,bay_kaplan:12,bay_boga:13,bay_
 const CKH={b:215,r:5,g:125};
 window.rcApply=()=>{if(typeof RC_SOON!="undefined"&&RC_SOON)return;const d=RCS[WAL.eq&&WAL.eq.rc];if(!d||typeof COL=="undefined")return;document.documentElement.style.setProperty("--rc",d[0]);COL[0]="--rc"};
 window.rcFilter=()=>{if(typeof RC_SOON!="undefined"&&RC_SOON)return"";const d=RCS[WAL.eq&&WAL.eq.rc];if(!d)return"";if(d[1]==null)return"filter:grayscale(.9) brightness(.6);";return"filter:hue-rotate("+(((d[1]-(CKH[CK[0]]||215))%360+360)%360)+"deg);"};
+/* eslint-disable-next-line no-unreachable -- bu özellik bilerek kapalı */
 window.bayDraw=(k,o)=>{return;const id=WAL.eq&&WAL.eq.bay,ix=BAYI[id];if(ix==null||!AVS[ix])return;const x=LP[k][0],r=8.5,y=LP[k][1]-o.h/2-3;const g=mk("g",{class:"cas",style:"pointer-events:none"});g.innerHTML=`<line x1="${x}" y1="${y+r}" x2="${x}" y2="${y+r+5}" stroke="#fff" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="${r+1.6}" fill="#fff"/><g transform="translate(${x-r} ${y-r}) scale(${2*r/64})">${AVS[ix]}</g>`};
 // ===== ZAFER MÜZİĞİ (WebAudio ile üretilir, dış dosya yok) =====
 function vicPlay(id){if(mute)return false;id=id||(WAL.eq&&WAL.eq.mu);if(!id||!/^mu_/.test(id))return false;let c;try{c=ac();c.state=="suspended"&&c.resume()}catch(e){return false}
@@ -989,7 +990,7 @@ async function kupaOvertake(){const sb=SBX();if(!sb||!sb.friendBoard)return;let 
  try{localStorage.setItem(key,JSON.stringify({a:above,s:D.season}))}catch(e){__ce(e)}if(!old||old.s!==D.season)return;
  const ps=rows.slice(0,i).filter(x=>!old.a.includes(x.id)&&x.games>0);if(ps.length)toast(ps[0].nick+(ps.length>1?" ve "+(ps.length-1)+" kişi daha":"")+" seni sıralamada geçti")}
 const api={
- open,join:joinRoom,snap,bn,ev,closeKb,sqx:[],profile:profileScreen,kFx,season:kupaSeason,vitrin(){vitrinScreen(null,null)},rank(){rankScreen("f",null)},
+ open,join:joinRoom,snap,bn,ev,closeKb,sqx:[],profile:profileScreen,kFx,season:kupaSeason,vitrin(){vitrinScreen(null,null)},rankOpen(){rankScreen("f",null)},
  friends(){friendsScreen(null)},async addFriend(){if(!(await frAuth()))return;addFriendScreen("",false,0)},frBadge,
  needGame(){return needLogin(3)},
  login(m){supaLogin(m).then(async ok=>{if(!ok)return;try{const us=await window.claude.use("user"),v=await us.me();localStorage.setItem("fa_adm",v&&v.isOwner?"1":"")}catch(e){__ce(e)}showMenu()})},

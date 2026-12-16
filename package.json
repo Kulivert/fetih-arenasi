@@ -1,0 +1,7 @@
+{
+  "name": "fetih-arenasi",
+  "private": true,
+  "description": "Yalnızca geliştirme araçları (kod denetimi). Oyun ve uygulama bunları kullanmaz.",
+  "scripts": { "lint": "eslint js" },
+  "devDependencies": { "eslint": "^9.39.0", "globals": "^15.14.0" }
+}

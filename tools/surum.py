@@ -12,7 +12,8 @@ Yaptıkları:
      dosyalarının özetini index.html'de günceller.
   4. sw.js'i baştan üretir (önbellek adı + önceden yüklenecek dosya listesi).
   5. version.json'daki "v" alanını yazar ("apk" alanına dokunmaz).
-  6. JSON olmayan <script> bloklarını, js/*.js ve data/*.js dosyalarını node --check ile denetler.
+  6. JSON olmayan <script> bloklarını, js/*.js ve data/*.js dosyalarını node --check ile, js/*.js dosyalarını ayrıca
+     ESLint ile (tanımsız ad, tekrar eden anahtar vb. hata türleri) denetler. İlk çalıştırmada araç `npm install` ile kurulur.
   7. jtest_tmp.html varsa siler.
 Commit ve push yapmaz.
 """
@@ -102,6 +103,22 @@ def syntax_check(s, js):
     return bad == 0
 
 
+def lint():
+    """js/*.js için ESLint (eslint.config.mjs). Araç kurulamazsa uyarır, atlar; hata bulursa False döner."""
+    if not os.path.isdir(os.path.join(ROOT, "node_modules", "eslint")):
+        r = subprocess.run(["npm", "install", "--no-audit", "--no-fund", "--silent"], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode:
+            print("UYARI: kod denetim aracı kurulamadı, denetim atlandı:", (r.stderr or r.stdout)[-200:].strip())
+            return True
+    r = subprocess.run(["npx", "--no-install", "eslint", "js"], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode:
+        print((r.stdout or r.stderr)[-4000:])
+        print("Kod denetimi: HATA bulundu")
+        return False
+    print("Kod denetimi: temiz")
+    return True
+
+
 def write_sw(ver, size, assets):
     pre = STATIC + [a + "?v=" + h10(a) for a in assets + local_files()]
     lazy_chunk = "vendor/supabase/591.supabase.js"
@@ -169,6 +186,7 @@ def main():
             die("RELN'de %s notu yok; notları komuta ekle" % key)
     s, js, assets = update_assets(s, js)
     ok = syntax_check(s, js)
+    ok = lint() and ok
     if check_only:
         print("Sürüm v%s, %d veri/kitaplık dosyası, index.html %d bayt" % (ver, len(assets), len(s.encode("utf-8"))))
         sys.exit(0 if ok else 1)

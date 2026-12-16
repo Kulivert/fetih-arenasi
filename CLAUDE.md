@@ -93,6 +93,13 @@ Karar (14 Aralık 2026): Google Play'e çıkınca sitedeki APK dağıtımı kald
 - Ücretli bir şey açılmaz. Kart istenirse durup kullanıcıya sorulur.
 - Hukuki/vergi konularında mali müşavire ya da avukata yönlendir.
 
+## Kod denetimi (ESLint)
+- `eslint.config.mjs` ve `package.json` (yalnızca geliştirme aracı, `node_modules/` depoya girmez). `tools/surum.py` her sürümde `npx eslint js` çalıştırır, hata varsa sürümü durdurur. İlk çalıştırmada `npm install` kendiliğinden yapılır. Elle: `npm install && npx eslint js`.
+- Yalnızca hata türü kurallar açık: tanımsız ad (`no-undef`), tekrar eden anahtar, erişilemeyen kod vb. Stil kuralı yok.
+- Dosyalar aynı genel kapsamı paylaştığı için, yapılandırma tüm `js/*.js` ve `index.html` satır içi betiklerindeki üst düzey tanımları (`function x`, `const x`, `window.x=`) toplayıp genel değişken sayar. Başka bir dosyada tanımlı ad kullanmak sorun değildir. Hiçbir yerde tanımlı olmayan ad hata verir. `OLH` bloğu (cevrimici.js) kapalıdır: içindeki bir adı `oyun.js` ya da `sunucu.js`'ten kullanacaksan `window.ad=ad` ile dışarı aç (tek örnek: `window.SBX`, `window.meReset`).
+- Bilerek kapalı iki özellik için `eslint-disable-next-line no-unreachable` yorumu var (`qCue`, `bayDraw`).
+- **Bilinen hata (17 Aralık 2026, karar bekliyor):** `dlToast()` (oyun.js) `walDaily(k)`'ı çağırıyor ama `walDaily` yalnızca `OLH` içinde tanımlı. ReferenceError yutuluyor (`try/catch`). Sonuç: günlük görev altını/TP'si ve giriş seri ödülü (`dls:`) hiç verilmiyor. Düzeltmesi tek satır (`window.walDaily=walDaily`) ama oyundaki altın ekonomisini açar, kullanıcı onayı olmadan yapılmaz. Düzeltilince `eslint.config.mjs`'teki `ad.add("walDaily")` satırı silinir.
+
 ## Test
 - Python playwright gerekir: `pip install playwright` (tarayıcı olarak sistemdeki Chrome kullanılır).
 - `tests/oyun-testi.py`: soru bankası denetimi, 3 kişilik ve 2v2 botlu oyun (sayfa hatası, kare hızı, bellek), çevrimdışı açılış. Kendi yerel sunucusunu açar.
