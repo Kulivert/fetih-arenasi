@@ -3,10 +3,14 @@
 Türkçe bilgi yarışması ve bölge fethi oyunu. Site GitHub Pages'te. Android uygulaması bir WebView kabuğu: siteyi yükler, Play sürümü internet yokken kendi içindeki kopyayı açar. Online taraf Supabase.
 
 ## Dosya yapısı
-- `index.html` (~1 MB): arayüz, CSS ve oyun kodu.
+- `index.html` (~14 KB): sayfa iskeleti, küçük açılış betikleri ve diğer dosyalara bağlantılar (`?v=` özetleriyle).
+- `css/oyun.css`: tüm arayüz stili.
+- `js/oyun.js`: oyun kodu (harita, sorular, botlar, jokerler, 3 kişilik ve 2v2 oyun, ayarlar). `RELN` (sürüm notları) burada.
+- `js/simgeler.js`: SVG simge tablosu. `js/sunucu.js`: Supabase istemcisi (`window.claude.__supa`). `js/cevrimici.js`: `OLH` bloğu (online oda, mağaza, profil, arkadaşlar, engelleme).
+- Bu `js/` dosyaları klasik betiktir ve `index.html`'de bu sırayla yüklenir (`oyun`, `simgeler`, `sunucu`, `cevrimici`). Hepsi aynı genel kapsamı paylaşır. Modül (`import/export`) değildir. Sırayı değiştirme.
 - `data/*.js`: soru bankası (`bank`), görseller (`img`, `img2`, `img3`, `img4`), 2v2 haritası (`map22`), sesler (`snd`) ve müzik (`mus`). Her dosya `(self.FA_D=self.FA_D||{}).AD=<JSON>;` biçiminde. Kod bunları `FA_D.AD` olarak okur. `snd` ve `mus` açılıştan sonra `FA_get` ile yüklenir, diğerleri açılışta yüklenir.
 - `vendor/supabase/`: Supabase kitaplığı 2.45.4 (yerel kopya, CDN kullanılmıyor).
-- `sw.js`: çevrimdışı önbellek. `tools/surum.py` üretir, elle düzenlenmez.
+- `sw.js`: çevrimdışı önbellek. `tools/surum.py` üretir, elle düzenlenmez (`css/`, `js/`, `data/`, `vendor/` dosyalarını `?v=` özetiyle önbelleğe alır).
 - `tools/surum.py`: sürüm aracı. `tools/veri.py`: data dosyalarını okuma/yazma.
 - `supabase/sql/`: SQL dosyaları. `docs/`: destek matrisi ve yayın öncesi adımlar.
 
@@ -47,13 +51,13 @@ Kaynak: affaan-m/everything-claude-code (MIT), yalnızca web kuralları.
 - Dış kitaplıklar CDN'den değil, `vendor/` altından yüklenir.
 
 ## Her değişiklikte yapılacaklar (main'e gider)
-1. Değişikliği yap (`index.html` ve/veya `data/*.js`).
+1. Değişikliği yap (`js/*.js`, `css/oyun.css`, `index.html` ve/veya `data/*.js`).
 2. `python3 -I tools/surum.py X.YY "Yeni|… eklendi." "Düzeltme|… sorunu düzeltildi."`
    Araç sırasıyla şunları yapar:
-   - başlıktaki sürümü değiştirir ve RELN notunu ekler (NNN = sürümün noktasız hâli);
-   - `data/` ve `vendor/` dosyalarının `?v=` özetlerini günceller;
+   - başlıktaki sürümü `index.html`'de değiştirir ve RELN notunu `js/oyun.js`'e ekler (NNN = sürümün noktasız hâli);
+   - `data/` ve `vendor/` dosyalarının `?v=` özetlerini `index.html` ve `js/*.js` içinde, `js/` ve `css/` dosyalarının özetlerini `index.html`'de günceller;
    - `sw.js`'i üretir ve `version.json`'daki `v` alanını yazar;
-   - 10 betik bloğu ile veri dosyalarını `node --check` ile denetler;
+   - satır içi betikleri, `js/*.js` ve veri dosyalarını `node --check` ile denetler;
    - `jtest_tmp.html` dosyasını siler.
    Sözdizimi hatası varsa hiçbir dosyayı yazmaz. Notlar resmî dilde olmalı.
 3. `python3 -I tests/oyun-testi.py --hızlı` (arayüz değiştiyse `tests/ekran-testi.py ... --hızlı`, online kod değiştiyse `tests/online-testi.py --hızlı` da).

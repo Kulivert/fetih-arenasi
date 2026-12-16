@@ -7,11 +7,12 @@ Kullanım:
 
 Yaptıkları:
   1. index.html başlığındaki sürümü yazar (Fetih Arenası – vX.YY Beta).
-  2. Notlar verildiyse RELN listesinin en üstüne ekler (yoksa var olanı ister).
-  3. data/*.js ve vendor/ dosyalarının içerik özetini (?v=) index.html'de günceller.
+  2. Notlar verildiyse RELN listesinin en üstüne ekler (js/oyun.js içinde; yoksa var olanı ister).
+  3. data/*.js ve vendor/ dosyalarının içerik özetini (?v=) index.html ve js/*.js içinde, js/*.js ve css/*.css
+     dosyalarının özetini index.html'de günceller.
   4. sw.js'i baştan üretir (önbellek adı + önceden yüklenecek dosya listesi).
   5. version.json'daki "v" alanını yazar ("apk" alanına dokunmaz).
-  6. JSON olmayan <script> bloklarını ve data/*.js dosyalarını node --check ile denetler.
+  6. JSON olmayan <script> bloklarını, js/*.js ve data/*.js dosyalarını node --check ile denetler.
   7. jtest_tmp.html varsa siler.
 Commit ve push yapmaz.
 """
@@ -24,6 +25,17 @@ VJ = os.path.join(ROOT, "version.json")
 STATIC = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png",
           "icon-maskable.png", "apple-touch-icon.png"]
 ASSET_RX = re.compile(r"((?:data|vendor/supabase)/[\w.\-]+\.js)\?v=[0-9a-f]+")
+LOCAL_RX = re.compile(r"((?:js|css)/[\w.\-]+\.(?:js|css))\?v=[0-9a-f]+")
+JSDIR = os.path.join(ROOT, "js")
+CSSDIR = os.path.join(ROOT, "css")
+
+
+def local_files():
+    out = []
+    for d, ext in ((CSSDIR, ".css"), (JSDIR, ".js")):
+        if os.path.isdir(d):
+            out += [os.path.basename(d) + "/" + f for f in sorted(os.listdir(d)) if f.endswith(ext)]
+    return out
 
 
 def h10(path):
@@ -35,7 +47,7 @@ def die(msg):
     sys.exit(1)
 
 
-def update_assets(s):
+def update_assets(s, js):
     seen = set()
 
     def sub(m):
@@ -45,21 +57,37 @@ def update_assets(s):
         seen.add(p)
         return "%s?v=%s" % (p, h10(p))
     s = ASSET_RX.sub(sub, s)
+    for k in js:
+        js[k] = ASSET_RX.sub(sub, js[k])
     for f in sorted(os.listdir(os.path.join(ROOT, "data"))):
         if f.endswith(".js") and "data/" + f not in seen:
-            die("data/%s index.html'de kullanılmıyor" % f)
-    return s, sorted(seen)
+            die("data/%s index.html ya da js/ altında kullanılmıyor" % f)
+    return s, js, sorted(seen)
 
 
-def syntax_check(s):
+def update_local(s):
+    def sub(m):
+        p = m.group(1)
+        if not os.path.exists(os.path.join(ROOT, p)):
+            die("index.html şu dosyaya bağlı ama dosya yok: " + p)
+        return "%s?v=%s" % (p, h10(p))
+    return LOCAL_RX.sub(sub, s)
+
+
+def syntax_check(s, js):
     blocks = []
     for m in re.finditer(r"<script([^>]*)>(.*?)</script>", s, re.S):
         attrs, body = m.group(1), m.group(2)
         if "src=" in attrs or "json" in attrs:
             continue
         blocks.append(body)
-    files = [os.path.join(ROOT, "data", f) for f in sorted(os.listdir(os.path.join(ROOT, "data"))) if f.endswith(".js")]
+    data = [os.path.join(ROOT, "data", f) for f in sorted(os.listdir(os.path.join(ROOT, "data"))) if f.endswith(".js")]
+    files = list(data)
     with tempfile.TemporaryDirectory() as d:
+        for k, t in sorted(js.items()):
+            p = os.path.join(d, k.replace("/", "_"))
+            open(p, "w", encoding="utf-8").write(t)
+            files.append(p)
         for i, b in enumerate(blocks):
             p = os.path.join(d, "b%d.js" % i)
             open(p, "w", encoding="utf-8").write(b)
@@ -70,12 +98,12 @@ def syntax_check(s):
             if r.returncode:
                 bad += 1
                 print("Sözdizimi hatası:", os.path.basename(p), r.stderr.strip()[:400])
-    print("Sözdizimi: %d betik bloğu + %d veri dosyası, %d hata" % (len(blocks), len(files) - len(blocks), bad))
+    print("Sözdizimi: %d satır içi betik + %d js dosyası + %d veri dosyası, %d hata" % (len(blocks), len(js), len(data), bad))
     return bad == 0
 
 
 def write_sw(ver, size, assets):
-    pre = STATIC + [a + "?v=" + h10(a) for a in assets]
+    pre = STATIC + [a + "?v=" + h10(a) for a in assets + local_files()]
     lazy_chunk = "vendor/supabase/591.supabase.js"
     if os.path.exists(os.path.join(ROOT, lazy_chunk)):
         pre.append(lazy_chunk)
@@ -86,7 +114,7 @@ def write_sw(ver, size, assets):
 SW_TEMPLATE = r'''const V="__V__";
 /* Bu dosya tools/surum.py ile üretilir, elle düzenleme. */
 const PRE=__PRE__;
-const isAsset=u=>/[?&]v=/.test(u.search)&&/\/(data|vendor)\//.test(u.pathname);
+const isAsset=u=>/[?&]v=/.test(u.search)&&/\/(data|vendor|js|css)\//.test(u.pathname);
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>Promise.all(PRE.map(p=>{
   const r=new Request(p,{cache:p==="./"||p==="index.html"?"no-cache":"default"});
   return (isAsset(new URL(r.url))?caches.match(r):Promise.resolve(null)).then(m=>m||fetch(r)).then(res=>{if(res&&res.ok)return c.put(r,res)}).catch(()=>{})}))))});
@@ -108,6 +136,11 @@ def main():
     args = sys.argv[1:]
     check_only = args[:1] == ["--kontrol"]
     s = open(IDX, encoding="utf-8").read()
+    js = {f: open(os.path.join(ROOT, f), encoding="utf-8").read() for f in local_files() if f.endswith(".js")}
+    rk = [f for f, t in js.items() if "RELN={" in t]
+    if len(rk) != 1:
+        die("RELN listesi tam bir js dosyasında olmalı (bulunan: %d)" % len(rk))
+    rk = rk[0]
     cur = re.search(r"Fetih Arenası – v(\d+\.\d+) Beta", s)
     if not cur:
         die("başlıkta sürüm bulunamadı")
@@ -120,29 +153,32 @@ def main():
         notes = args[1:]
         s = s.replace(cur.group(0), "Fetih Arenası – v%s Beta" % ver)
         key = ver.replace(".", "")
-        has = re.search(r"\n\s*%s:\[" % key, s)
+        has = re.search(r"\n\s*%s:\[" % key, js[rk])
         if notes:
             for n in notes:
                 if not re.match(r"^(Yeni|İyileştirme|Düzeltme)\|", n):
                     die("not biçimi 'Yeni|…', 'İyileştirme|…' ya da 'Düzeltme|…' olmalı: " + n)
             if has:
                 die("RELN'de %s zaten var" % key)
-            m = re.search(r"RELN=\{\n?", s)
+            m = re.search(r"RELN=\{\n?", js[rk])
             if not m:
                 die("RELN listesi bulunamadı")
             line = "  %s:[%s],\n" % (key, ",".join(json.dumps(n, ensure_ascii=False) for n in notes))
-            s = s[:m.end()] + line + s[m.end():]
+            js[rk] = js[rk][:m.end()] + line + js[rk][m.end():]
         elif not has:
             die("RELN'de %s notu yok; notları komuta ekle" % key)
-    s, assets = update_assets(s)
-    ok = syntax_check(s)
+    s, js, assets = update_assets(s, js)
+    ok = syntax_check(s, js)
     if check_only:
         print("Sürüm v%s, %d veri/kitaplık dosyası, index.html %d bayt" % (ver, len(assets), len(s.encode("utf-8"))))
         sys.exit(0 if ok else 1)
     if not ok:
         die("sözdizimi hatası var, hiçbir dosya yazılmadı")
+    for f, t in js.items():
+        open(os.path.join(ROOT, f), "w", encoding="utf-8").write(t)
+    s = update_local(s)
     open(IDX, "w", encoding="utf-8").write(s)
-    size = os.path.getsize(IDX)
+    size = os.path.getsize(IDX) + sum(os.path.getsize(os.path.join(ROOT, f)) for f in local_files())
     write_sw(ver, size, assets)
     vj = json.load(open(VJ, encoding="utf-8"))
     vj["v"] = ver
@@ -150,8 +186,8 @@ def main():
     jt = os.path.join(ROOT, "jtest_tmp.html")
     if os.path.exists(jt):
         os.remove(jt)
-    print("Hazır: v%s · index.html %d bayt · sw.js %d dosya önbelleğe alır · version.json %s" % (
-        ver, size, len(STATIC) + len(assets), json.dumps(vj, ensure_ascii=False)))
+    print("Hazır: v%s · toplam %d bayt (index.html + js + css) · sw.js %d dosya önbelleğe alır · version.json %s" % (
+        ver, size, len(STATIC) + len(assets) + len(local_files()), json.dumps(vj, ensure_ascii=False)))
 
 
 if __name__ == "__main__":

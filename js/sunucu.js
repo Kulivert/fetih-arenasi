@@ -1,0 +1,154 @@
+(function(){
+if(window.claude)return;
+const URL_="https://qggjowbuskkzjghblkwh.supabase.co",KEY="sb_publishable_1b_MbIV0D2BtF6WMCRyMGw_mDVtu81R";
+const remOn=()=>{try{return localStorage.getItem("fa_rem")!=="0"}catch(e){return true}};
+const FAST={getItem:k=>{try{const a=localStorage.getItem(k),c=sessionStorage.getItem(k);return remOn()?(a!=null?a:c):(c!=null?c:a)}catch(e){return null}},setItem:(k,v)=>{try{if(remOn()){localStorage.setItem(k,v);sessionStorage.removeItem(k)}else{sessionStorage.setItem(k,v);localStorage.removeItem(k)}}catch(e){__ce(e)}},removeItem:k=>{try{localStorage.removeItem(k)}catch(e){__ce(e)}try{sessionStorage.removeItem(k)}catch(e){__ce(e)}}};
+window.__faST=FAST;window.faSetRem=v=>{try{localStorage.setItem("fa_rem",v?"1":"0")}catch(e){__ce(e)}};
+let sb=null;
+const cli=()=>{if(sb)return sb;if(!window.supabase||!window.supabase.createClient)throw new Error("Sunucu kitaplığı yüklenemedi. İnternet bağlantını kontrol et.");sb=window.supabase.createClient(URL_,KEY,{auth:{storage:FAST,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},realtime:{heartbeatIntervalMs:15000,timeout:15000}});try{sb.auth.onAuthStateChange((ev,ses)=>{const u=ses&&ses.user?ses.user.id:null;if(window.__au!==undefined&&window.__au!==u){try{window.walReset&&window.walReset()}catch(e){__ce(e)}}window.__au=u})}catch(e){__ce(e)}return sb};
+const ok=r=>{if(r&&r.error)throw r.error;return r?r.data:null};
+const sess=async()=>{const r=await cli().auth.getSession();return r&&r.data&&r.data.session||null};
+window.setTimeout(async()=>{try{if(localStorage.getItem("fa_rem")==="0"){const s=await sess();if(!s){localStorage.removeItem("fa_nick");localStorage.setItem("fa_adm","");window.acctDraw&&acctDraw()}}}catch(e){__ce(e)}},900);
+const uid=async()=>{const s=await sess();if(!s)throw new Error("Giriş yapılmamış");return s.user.id};
+const tr=m=>{m=String(m||"");const t={"Invalid login credentials":"E-posta veya şifre yanlış.","Email not confirmed":"E-postanı doğrulaman gerekiyor. Gelen kutundaki bağlantıya tıkla.","User already registered":"Bu e-posta zaten kayıtlı. Giriş yapmayı dene.","Password should be at least 6 characters":"Şifre en az 6 karakter olmalı.","New password should be different":"Yeni şifre eskisinden farklı olmalı.","Unable to validate email address: invalid format":"E-posta adresi geçersiz.","Token has expired or is invalid":"Kod yanlış veya süresi dolmuş.","Failed to fetch":"Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.","Token has expired":"Kodun süresi dolmuş. Yeni kod iste.","Signups not allowed":"Yeni kayıtlar şu an kapalı.","Email address":"E-posta adresi geçersiz veya kullanılamıyor.","Error sending":"E-posta gönderilemedi. Biraz sonra tekrar dene."};for(const k in t)if(m.includes(k))return t[k];const w=m.match(/after (\d+) seconds?/i);if(w)return"Güvenlik nedeniyle yeni istek için "+w[1]+" saniye beklemelisin.";
+ if(/email rate limit|rate limit|too many requests|over_.*rate/i.test(m))return"Kısa sürede çok fazla e-posta istedin. Birkaç dakika bekleyip tekrar dene.";return m};
+const FE={bulunamadi:"Bu kullanıcı adıyla oyuncu bulunamadı.",kendin:"Kendini ekleyemezsin.",zaten:"Zaten arkadaşsınız.",bekliyor:"İstek zaten gönderilmiş, yanıt bekleniyor.",cok_fazla:"Çok fazla istek gönderdin. Biraz sonra tekrar dene.",engelli:"Bu oyuncuyu engelledin. İstek göndermek için önce Ayarlar > Engellenenler bölümünden engeli kaldır.",giris:"Giriş yapman gerekir.",nick_alinmis:"Bu kullanıcı adı alınmış. Başka bir ad dene.",nick_kisa:"Kullanıcı adı en az 3 karakter olmalı."};
+const fe=e=>{const m=String(e&&e.message||e||"");for(const k in FE)if(m.indexOf(k)>=0)return new Error(FE[k]);if(/function|schema cache|not find|404/i.test(m))return new Error("Bu özellik için Supabase kurulumu eksik (son SQL dosyası çalıştırılmamış).");return new Error(m)};
+const nk=u=>{try{localStorage.setItem("fa_nick",(u.user_metadata&&u.user_metadata.nick)||String(u.email||"").split("@")[0])}catch(e){__ce(e)}};
+const GDOM="@misafir.fetiharenasi.app",gEm=n=>"m-"+[...new TextEncoder().encode(String(n).trim().toLocaleLowerCase("tr"))].map(b=>b.toString(16).padStart(2,"0")).join("")+GDOM;
+const SB={
+ session:sess,
+ async syncGet(){const r=await cli().auth.getUser();const u=r&&r.data&&r.data.user;return(u&&u.user_metadata&&u.user_metadata.fa)||null},
+ async syncSet(o){const r=await cli().auth.updateUser({data:{fa:o}});if(r.error)throw new Error(r.error.message)},
+ isGuestEmail(e){return String(e||"").endsWith(GDOM)},
+ async guestSignIn(n,p){try{return await SB.signIn(gEm(n),p)}catch(e){const m=String(e&&e.message||e);throw new Error(/yanlış/i.test(m)?"Kullanıcı adı veya şifre yanlış.":m)}},
+ async guestSignUp(n,p){if(!(await SB.nickFree(n)))throw new Error(FE.nick_alinmis);let r;try{r=await cli().functions.invoke("misafir-kayit",{body:{nick:String(n).trim(),password:p}})}catch(e){throw new Error("Misafir kaydı şu an yapılamıyor. İnternet bağlantını kontrol et.")}
+  if(r.error){let m="",st=0,raw="";try{st=r.error.context&&r.error.context.status||0;raw=await r.error.context.text();const j=JSON.parse(raw);m=j&&j.error}catch(e){__ce(e)}if(!m){if(st==401||/jwt/i.test(raw))m="Misafir kaydı yapılamadı (sunucu ayarı: fonksiyonda “Verify JWT” kapalı olmalı).";else if(st==404||/not found/i.test(raw))m="Misafir kaydı yapılamadı (sunucuda “misafir-kayit” fonksiyonu bulunamadı).";else if(/Failed to send|FunctionsFetchError|FunctionsRelayError/i.test(String(r.error.name)+" "+String(r.error.message)))m="Misafir kaydı yapılamadı (sunucuya ulaşılamadı).";else m="Misafir kaydı yapılamadı (hata kodu: "+(st||"?")+").";}throw new Error(m)}
+  if(r.data&&r.data.error)throw new Error(r.data.error);return SB.guestSignIn(n,p)},
+ async msgSend(uids,t){const rows=[...new Set(uids)].filter(Boolean).map(u=>({uid:u,msg:String(t).slice(0,500)}));if(!rows.length)return;ok(await cli().from("dev_msgs").insert(rows))},
+ async msgMine(){const s=await sess();if(!s)return[];const r=await cli().from("dev_msgs").select("id,msg,created_at").eq("uid",s.user.id).order("created_at");return r.error?[]:(r.data||[])},
+ async msgDone(ids){if(ids&&ids.length)await cli().from("dev_msgs").delete().in("id",ids)},
+ async signIn(e,p){const r=await cli().auth.signInWithPassword({email:e,password:p});if(r.error)throw new Error(tr(r.error.message));try{nk(r.data.user);const i=await info(r.data.user.id);if(i&&i.nick)localStorage.setItem("fa_nick",i.nick)}catch(e){__ce(e)}return true},
+ async nickFree(n){try{const r=await cli().rpc("nick_free",{n:String(n||"")});if(r.error)return true;return r.data!==false}catch(e){return true}},
+ async signUp(e,p,nick){if(!(await SB.nickFree(nick)))throw new Error(FE.nick_alinmis);const r=await cli().auth.signUp({email:e,password:p,options:{data:{nick},emailRedirectTo:location.origin+location.pathname}});if(r.error)throw new Error(tr(r.error.message));return !!(r.data&&r.data.session)},
+ async reset(e){const r=await cli().auth.resetPasswordForEmail(e);if(r.error)throw new Error(tr(r.error.message));return true},
+ async verifyCode(e,t){const r=await cli().auth.verifyOtp({email:e,token:String(t).trim(),type:"recovery"});if(r.error)throw new Error(tr(r.error.message));return true},
+ async setPassword(pw){const r=await cli().auth.updateUser({password:pw});if(r.error)throw new Error(tr(r.error.message));return true},
+ async deleteAccount(){const r=await cli().rpc("delete_my_account");if(r.error){const m=String(r.error.message||"");throw new Error(/function|schema cache|not find|404/i.test(m)?"Hesap silme için Supabase kurulumu eksik (supabase-v66.sql çalıştırılmamış).":"Hesap silinemedi: "+m)}try{await cli().auth.signOut()}catch(e){__ce(e)}try{localStorage.removeItem("fa_nick");localStorage.removeItem("fa_sess");localStorage.setItem("fa_adm","")}catch(e){__ce(e)}return true},
+ async signOut(){try{await cli().auth.signOut()}catch(e){__ce(e)}try{localStorage.removeItem("fa_nick");localStorage.removeItem("fa_look");localStorage.removeItem("fa_wal");localStorage.setItem("fa_adm","")}catch(e){__ce(e)}try{window.walReset&&window.walReset()}catch(e){__ce(e)}},
+ async friends(){const r=await cli().rpc("my_friends");if(r.error)throw fe(r.error);return(r.data||[]).map(x=>({id:x.id,nick:x.nick,rel:x.rel,last:x.last_seen?Date.parse(x.last_seen):0,srv:Date.parse(x.srv)||Date.now()}))},
+ async friendAdd(n){const r=await cli().rpc("friend_request",{n:String(n||"")});if(r.error)throw fe(r.error);return r.data},
+ async friendRespond(u,okk){const r=await cli().rpc("friend_respond",{u,ok:!!okk});if(r.error)throw fe(r.error)},
+ async reportMatch4(mid,ids,gone){const r=await cli().rpc("report_match4",{mid,ids,gone:gone||[]});if(r.error)throw fe(r.error);return r.data},
+ async reportMatch(mid,ids,gone){const r=await cli().rpc("report_match",{mid,ids,gone:gone||[]});if(r.error)throw fe(r.error);return r.data},
+ async matchResult(mid){const r=await cli().rpc("match_result",{mid});if(r.error)throw fe(r.error);return r.data},
+ async myStats(){const r=await cli().rpc("my_stats");if(r.error)throw fe(r.error);return r.data},
+ async playerCard(u){const r=await cli().rpc("player_card",{u});if(r.error)throw fe(r.error);return r.data},
+ async seasonBoard(){const r=await cli().rpc("season_board");if(r.error)throw fe(r.error);return r.data},
+ async friendBoard(){const r=await cli().rpc("friend_board");if(r.error)throw fe(r.error);return r.data},
+ async looksGet(ids){const r=await cli().rpc("get_looks",{ids});if(r.error)throw fe(r.error);return r.data||[]},
+ async lookSet(a,p,f){let r=await cli().rpc("set_my_look",{a:a==null?null:a,p:p||null,fr:f||null});if(r.error&&/function|schema cache|not find|404/i.test(String(r.error.message||""))){r=await cli().rpc("set_my_look",{a:a==null?null:a,p:p||null})}if(r.error)throw fe(r.error)},
+ async wallet(){const r=await cli().rpc("my_wallet");if(r.error)throw fe(r.error);return r.data},
+ async adminMode(n){const r=await cli().rpc("set_admin_mode",{nm:!!n});if(r.error)throw fe(r.error);return r.data},
+ async goldPenalty(amt){const r=await cli().rpc("gold_penalty",{amt});if(r.error)throw fe(r.error);return r.data},  async dailyLogin(){const r=await cli().rpc("daily_login");if(r.error)throw fe(r.error);return r.data},  async streakClaim(n){const r=await cli().rpc("streak_claim",{n});if(r.error)throw fe(r.error);return r.data},  async levelsGet(ids){const r=await cli().rpc("get_levels",{ids});if(r.error)throw fe(r.error);return r.data||[]},
+ async xpMe(){const r=await cli().rpc("my_xp");if(r.error)throw fe(r.error);return r.data},
+ async xpEarn(kind,amt,k){const r=await cli().rpc("xp_earn",{kind,amt,k:k||null});if(r.error)throw fe(r.error);return r.data},
+ async goldEarn(kind,amt,k){const r=await cli().rpc("gold_earn",{kind,amt,k:k||null});if(r.error)throw fe(r.error);return r.data},
+ async setEquipped(slot,item){const r=await cli().rpc("set_equipped",{slot,item:item||""});if(r.error)throw fe(r.error)},
+ async shopBuy(item){const r=await cli().rpc("shop_buy",{item});if(r.error)throw fe(r.error);return r.data},
+ async friendRemove(u){const r=await cli().rpc("friend_remove",{u});if(r.error)throw fe(r.error)},  async blkList(){const r=await cli().rpc("my_blocks");if(r.error)throw fe(r.error);return r.data||[]},  async blkAdd(t,n){const r=await cli().rpc("block_player",{t,n:String(n||"").slice(0,16)});if(r.error)throw fe(r.error)},  async blkDel(t){const r=await cli().rpc("unblock_player",{t});if(r.error)throw fe(r.error)},
+ tr
+};
+// ---- db ----
+const snap=(id,d)=>({id,exists:d!=null,data:()=>d});
+const csnap=a=>({docs:a.map(x=>({id:x.id,data:()=>x.d}))});
+const poll=(fn,cb,ms)=>{let last=null,stop=false,busy=false;const run=async()=>{if(stop||busy)return;busy=true;try{const v=await fn(),j=JSON.stringify(v);if(j!==last){last=j;if(!stop)cb(v)}}catch(e){__ce(e)}busy=false};run();const iv=setInterval(run,ms||3000);return()=>{stop=true;clearInterval(iv)}};
+async function info(u){const r=await cli().rpc("player_info",{u});const a=ok(r);return a&&a[0]||null}
+const docs={
+ settings:{
+  async get(){const a=ok(await cli().from("settings").select("key,value"));const m={};(a||[]).forEach(x=>m[x.key]=x.value);return{open:true,need:false}},
+  async set(d){const c=cli();return}
+ },
+ players:{
+  async get(id){const p=await info(id);return p?{nick:p.nick}:null},
+  async set(id,d){const r=await cli().rpc("set_my_nick",{n:String(d.nick||"")});if(r.error)throw fe(r.error)},
+  async del(id){const r=await cli().rpc("admin_delete_user",{u:id});if(r.error)throw new Error("Hesap silinemedi: "+r.error.message)}
+ },
+ approved:{
+  async get(id){const p=await info(id);if(!p)return null;return{ok:p.status!=="blocked",nick:p.nick}},
+  async set(id,d){ok(await cli().from("profiles").update({status:d.ok?"approved":"blocked"}).eq("id",id))},
+  async del(id){ok(await cli().from("profiles").update({status:"approved"}).eq("id",id))}
+ },
+ feedback:{
+  async get(){return null},
+  async set(id,d){const u=await uid();const r=await cli().from("feedback").insert({uid:u,nick:String(d.n||"").slice(0,16),kind:String(d.k||"oneri").slice(0,10),msg:String(d.t||"").slice(0,600)});if(r.error)throw new Error(r.error.message)},
+  async del(id){ok(await cli().from("feedback").delete().eq("id",id))}
+ },
+ reports:{
+  async get(){return null},
+  async set(id,d){const u=await uid();ok(await cli().from("reports").upsert({qid:+d.i,uid:u,nick:String(d.n||"").slice(0,16),q:String(d.q||"").slice(0,300),note:String(d.note||"").slice(0,200)}))},
+  async del(id){const k=String(id).split("_");ok(await cli().from("reports").delete().eq("qid",+k[0]).eq("uid",k.slice(1).join("_")))}
+ }
+};
+const lists={
+ players:async()=>{let r=await cli().from("profiles").select("id,nick,email,status,created_at,last_seen,play_secs");if(r.error)r=await cli().from("profiles").select("id,nick,email,status,created_at,last_seen");if(r.error)r=await cli().from("profiles").select("id,nick,email,status,created_at");const a=ok(r)||[];return a.map(x=>({id:x.id,d:{nick:x.nick,email:x.email,status:x.status,created:Date.parse(x.created_at)||0,last:Date.parse(x.last_seen)||0,play:+x.play_secs||0}}))},
+ approved:async()=>{const a=ok(await cli().from("profiles").select("id,nick,status"))||[];return a.map(x=>({id:x.id,d:{ok:x.status!=="blocked",nick:x.nick}}))},
+ feedback:async()=>{const a=ok(await cli().from("feedback").select("id,nick,kind,msg,created_at").order("created_at",{ascending:false}))||[];return a.map(x=>({id:x.id,d:{n:x.nick,k:x.kind,t:x.msg,ts:Date.parse(x.created_at)||0}}))},
+ reports:async()=>{const a=ok(await cli().from("reports").select("qid,uid,nick,q,note,created_at"))||[];return a.map(x=>({id:x.qid+"_"+x.uid,d:{i:x.qid,q:x.q,u:x.uid,n:x.nick,ts:Date.parse(x.created_at)||0,note:x.note||""}}))}
+};
+const db={
+ doc(path){const [c,id]=path.split("/"),h=docs[c];if(!h)throw new Error("Bilinmeyen yol: "+path);
+  return{
+   async get(){const d=await h.get(id);return snap(id,d)},
+   async set(d){await h.set(id,d)},
+   async update(d){await h.set(id,d)},
+   async delete(){await(h.del||h.set)(id)},
+   onSnapshot(cb){return poll(async()=>await h.get(id),d=>cb(snap(id,d)),3000)}
+  }},
+ collection(c){const f=lists[c];if(!f)throw new Error("Bilinmeyen koleksiyon: "+c);
+  return{async get(){return csnap(await f())},onSnapshot(cb){return poll(f,a=>cb(csnap(a)),4000)}}}
+};
+// ---- user ----
+const user={
+ async id(){return await uid()},
+ async me(){const s=await sess();if(!s)return null;let adm=false;try{adm=ok(await cli().rpc("is_admin"))===true}catch(e){__ce(e)}return{name:(s.user.user_metadata&&s.user.user_metadata.nick)||s.user.email||"",isOwner:adm}},
+ async profiles(ids){const o={};try{const a=ok(await cli().from("profiles").select("id,email").in("id",ids))||[];a.forEach(x=>o[x.id]={name:x.email})}catch(e){__ce(e)}return o}
+};
+// ---- room ----
+const rid=()=>Math.random().toString(36).slice(2,10);
+async function join(name){
+ const c=cli(),peer=rid(),by=await uid(),H=[],P=[],seen={},pend={},GRACE=9000;
+ const ch=c.channel(name,{config:{broadcast:{self:true,ack:false},presence:{key:peer}}});
+ ch.on("broadcast",{event:"m"},({payload})=>{if(!payload)return;const me=payload.peer===peer;if(payload.peer)seen[payload.peer]=Date.now();H.forEach(f=>{try{f({data:payload.data,peer:payload.peer,by:payload.by,isMe:me,sameTab:me})}catch(e){console.error(e)}})});
+ ch.on("presence",{event:"join"},({newPresences})=>{(newPresences||[]).forEach(p=>{if(pend[p.peer]){clearTimeout(pend[p.peer]);delete pend[p.peer];try{window.OLWAIT&&window.OLWAIT(p.peer,0)}catch(e){__ce(e)}}})});
+ ch.on("presence",{event:"leave"},({leftPresences})=>{(leftPresences||[]).forEach(p=>{if(!p||!p.peer||p.peer===peer||pend[p.peer])return;const t0=Date.now();try{window.OLWAIT&&window.OLWAIT(p.peer,1)}catch(e){__ce(e)}pend[p.peer]=setTimeout(()=>{delete pend[p.peer];try{window.OLWAIT&&window.OLWAIT(p.peer,0)}catch(e){__ce(e)}if((seen[p.peer]||0)>t0)return;const left=[{peer:p.peer}];P.forEach(f=>{try{f({left,joined:[]})}catch(e){console.error(e)}})},GRACE)})});
+ await new Promise((res,rej)=>{let done=false;const tm=setTimeout(()=>{if(!done){done=true;rej(new Error("zaman aşımı"))}},9000);ch.subscribe(st=>{if(done){if(st==="SUBSCRIBED"){try{ch.track({peer})}catch(e){__ce(e)}}return}if(st==="SUBSCRIBED"){done=true;clearTimeout(tm);res()}else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"||st==="CLOSED"){done=true;clearTimeout(tm);rej(new Error(st))}})});
+ try{await ch.track({peer})}catch(e){__ce(e)}
+ return{
+  peer,
+  async emit(topic,data){const r=await ch.send({type:"broadcast",event:topic,payload:{data,peer,by}});if(r&&r!=="ok")throw new Error(String(r))},
+  on(topic,fn){H.push(fn);return()=>{const i=H.indexOf(fn);if(i>=0)H.splice(i,1)}},
+  onPeers(fn){P.push(fn);return()=>{const i=P.indexOf(fn);if(i>=0)P.splice(i,1)}},
+  presence(){},
+  leave(){Object.keys(pend).forEach(k=>clearTimeout(pend[k]));try{c.removeChannel(ch)}catch(e){__ce(e)}}
+ }
+}
+const room={join};
+const kick=async why=>{try{await cli().auth.signOut({scope:"local"})}catch(e){__ce(e)}try{localStorage.removeItem("fa_nick");localStorage.removeItem("fa_sess");localStorage.removeItem("fa_look");localStorage.removeItem("fa_wal");localStorage.setItem("fa_adm","")}catch(e){__ce(e)}try{window.walReset&&window.walReset()}catch(e){__ce(e)}try{if(typeof ME!=="undefined"){ME.id=null;ME.admin=false}}catch(e){__ce(e)}try{showMenu()}catch(e){__ce(e)}try{tstShow(why==="blocked"?"Hesabın engellendi.":"Hesabın silindi, oyundan çıkarıldın.",5000)}catch(e){__ce(e)}};
+const blkUI=async(nick,uidv)=>{if(document.getElementById("blkov"))return;
+ let sent=false;try{sent=localStorage.getItem("fa_blkmsg")===uidv}catch(e){__ce(e)}
+ const e=document.createElement("div");e.id="blkov";
+ e.style.cssText="position:fixed;inset:0;z-index:100000;background:linear-gradient(160deg,#2a0d12,#0b0608);color:#fff;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;pointer-events:auto;font-family:inherit";
+ e.innerHTML=`<div style="width:min(440px,100%);max-height:100%;overflow:auto;text-align:center"><svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="#e5484d" stroke-width="4.5" stroke-linecap="round"><circle cx="32" cy="32" r="24"/><path d="M15 49L49 15"/></svg><div style="font-size:22px;font-weight:900;margin:8px 0 4px;letter-spacing:.5px">Hesabın Engellendi</div><div style="font-size:13px;opacity:.8;line-height:1.4">Bu hesap oyuna erişimden çıkarıldı. Bir yanlışlık olduğunu düşünüyorsan bize mesaj gönderebilirsin.</div><div id="blkf" style="margin-top:14px">${sent?'<div style="padding:12px;border-radius:12px;background:#ffffff1a;font-size:13px">Mesajın iletildi. Değerlendirme sonucu bu ekranda yer alacaktır.</div>':'<textarea id="blkt" maxlength="500" placeholder="Bize ulaşın: mesajını yaz" style="width:100%;box-sizing:border-box;height:84px;border-radius:12px;border:1px solid #ffffff44;background:#ffffff14;color:#fff;padding:10px;font-size:14px;font-family:inherit;resize:none"></textarea><button id="blks" style="margin-top:8px;width:100%;padding:11px;border-radius:12px;border:0;background:linear-gradient(180deg,#3fbf62,#1f8f43);color:#fff;font-weight:800;font-size:15px">Gönder</button><div id="blke" style="font-size:12px;margin-top:6px;color:#ffb3b3;min-height:14px"></div>'}</div><button id="blko" style="margin-top:12px;padding:9px 18px;border-radius:12px;border:1px solid #ffffff44;background:transparent;color:#fff;font-weight:700">Çıkış Yap</button></div>`;
+ document.body.appendChild(e);
+ const so=e.querySelector("#blko");so.onclick=async()=>{try{await cli().auth.signOut({scope:"local"})}catch(x){__ce(x)}try{localStorage.removeItem("fa_nick");localStorage.removeItem("fa_sess");localStorage.removeItem("fa_look");localStorage.removeItem("fa_wal");localStorage.setItem("fa_adm","")}catch(x){__ce(x)}try{window.walReset&&window.walReset()}catch(x){__ce(x)}try{if(typeof ME!=="undefined"){ME.id=null;ME.admin=false}}catch(x){__ce(x)}e.remove();try{showMenu()}catch(x){__ce(x)}};
+ const sb=e.querySelector("#blks");if(sb)sb.onclick=async()=>{const t=String(e.querySelector("#blkt").value||"").trim(),er=e.querySelector("#blke");if(t.length<3){er.textContent="Lütfen mesajını yaz.";return}sb.disabled=true;er.textContent="";try{{const r=await cli().rpc("contact_blocked",{n:String(nick||"").slice(0,16),t:t.slice(0,600)});if(r.error){if(/Zaten/.test(r.error.message||"")){}else throw r.error}}try{localStorage.setItem("fa_blkmsg",uidv)}catch(x){__ce(x)}e.querySelector("#blkf").innerHTML='<div style="padding:12px;border-radius:12px;background:#ffffff1a;font-size:13px">Mesajın iletildi. Değerlendirme sonucu bu ekranda yer alacaktır.</div>'}catch(x){sb.disabled=false;er.textContent="Mesaj gönderilemedi: "+String(x&&x.message||x).slice(0,160)}}};
+const blkOff=()=>{const e=document.getElementById("blkov");if(e)e.remove()};
+const blkChk=async()=>{try{const s=await sess();if(!s){blkOff();return}const r=await cli().from("profiles").select("status,nick").eq("id",s.user.id);if(r.error)return;const a=r.data||[];if(a.length&&a[0].status==="blocked"){let nk="";try{nk=localStorage.getItem("fa_nick")||a[0].nick||""}catch(x){nk=a[0].nick||""}try{if(typeof showMenu==="function"&&!document.getElementById("blkov"))showMenu()}catch(x){__ce(x)}blkUI(nk,s.user.id)}else blkOff()}catch(e){__ce(e)}};
+let miss=0;setInterval(async()=>{try{const s=await sess();if(!s){miss=0;blkOff();return}const r=await cli().from("profiles").select("status").eq("id",s.user.id);if(r.error)return;const a=r.data||[];if(!a.length){if(++miss<3)return;miss=0;kick("deleted")}else{miss=0;if(a[0].status==="blocked")blkChk();else blkOff()}}catch(e){__ce(e)}},10000);window.setTimeout(blkChk,2500);
+const touch=async()=>{try{if(document.visibilityState!=="visible")return;const s=await sess();if(s)await cli().rpc("touch_seen")}catch(e){__ce(e)}};setInterval(()=>{if(!document.hidden)touch()},45000);document.addEventListener("visibilitychange",touch);document.addEventListener("pointerdown",()=>{if(Date.now()-(window.__tl2||0)>30000){window.__tl2=Date.now();touch()}},true);
+const boot=()=>{touch();sess().then(async s=>{try{if(s){if(!localStorage.getItem("fa_nick"))nk(s.user);const v=await user.me();localStorage.setItem("fa_adm",v&&v.isOwner?"1":"")}else{localStorage.removeItem("fa_nick");localStorage.setItem("fa_adm","")}}catch(e){__ce(e)}try{if(typeof acctDraw==="function")acctDraw()}catch(e){__ce(e)}}).catch(()=>{});try{if(/type=recovery/.test(location.hash))window.__faRecovery=true;cli().auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY"){window.__faRecovery=true;window.dispatchEvent(new Event("fa-recovery"))}})}catch(e){__ce(e)}};
+if(document.readyState==="complete")boot();else addEventListener("load",boot);
+window.claude={__supa:SB,async use(n){if(n==="db")return db;if(n==="user")return user;if(n==="room")return room;return null}};
+try{if(typeof acctDraw==="function")acctDraw()}catch(e){__ce(e)}
+})();

@@ -17,7 +17,7 @@ jobs:
         run: |
           W=android/app/src/play/assets/web
           mkdir -p $W
-          cp -r index.html data vendor gizlilik.html hesap-sil.html lisanslar.html manifest.webmanifest icon-192.png icon-512.png icon-maskable.png apple-touch-icon.png $W/
+          cp -r index.html css js data vendor gizlilik.html hesap-sil.html lisanslar.html manifest.webmanifest icon-192.png icon-512.png icon-maskable.png apple-touch-icon.png $W/
           echo "Uygulamaya konan dosyalar:"; find $W -type f | wc -l; du -sh $W
       - name: Oyun surumunu al
         run: echo "FETIH_V=$(python3 -c "import json;print(json.load(open('version.json'))['v'])")" >> $GITHUB_ENV
