@@ -35,9 +35,6 @@ for (const kod of kaynaklar) {
   }
 }
 
-// Bilinen hata, karar bekliyor: oyun.js dlToast() "walDaily"i çağırıyor ama fonksiyon cevrimici.js içinde kapalı
-// bloktan dışarı açılmamış. Günlük görev altını ve seri ödülü bu yüzden verilmiyor. Düzeltilince bu satır silinir.
-ad.add("walDaily");
 const ortak = Object.fromEntries([...ad].map((n) => [n, "writable"]));
 
 export default [

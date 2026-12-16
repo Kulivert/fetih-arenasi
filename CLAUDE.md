@@ -98,7 +98,7 @@ Karar (14 Aralık 2026): Google Play'e çıkınca sitedeki APK dağıtımı kald
 - Yalnızca hata türü kurallar açık: tanımsız ad (`no-undef`), tekrar eden anahtar, erişilemeyen kod vb. Stil kuralı yok.
 - Dosyalar aynı genel kapsamı paylaştığı için, yapılandırma tüm `js/*.js` ve `index.html` satır içi betiklerindeki üst düzey tanımları (`function x`, `const x`, `window.x=`) toplayıp genel değişken sayar. Başka bir dosyada tanımlı ad kullanmak sorun değildir. Hiçbir yerde tanımlı olmayan ad hata verir. `OLH` bloğu (cevrimici.js) kapalıdır: içindeki bir adı `oyun.js` ya da `sunucu.js`'ten kullanacaksan `window.ad=ad` ile dışarı aç (tek örnek: `window.SBX`, `window.meReset`).
 - Bilerek kapalı iki özellik için `eslint-disable-next-line no-unreachable` yorumu var (`qCue`, `bayDraw`).
-- **Bilinen hata (17 Aralık 2026, karar bekliyor):** `dlToast()` (oyun.js) `walDaily(k)`'ı çağırıyor ama `walDaily` yalnızca `OLH` içinde tanımlı. ReferenceError yutuluyor (`try/catch`). Sonuç: günlük görev altını/TP'si ve giriş seri ödülü (`dls:`) hiç verilmiyor. Düzeltmesi tek satır (`window.walDaily=walDaily`) ama oyundaki altın ekonomisini açar, kullanıcı onayı olmadan yapılmaz. Düzeltilince `eslint.config.mjs`'teki `ad.add("walDaily")` satırı silinir.
+- **Günlük ödüller (v5.11, 16 Aralık 2026):** `walDaily` artık `window.walDaily` olarak dışa açık, `dlToast()` çağırınca çalışır. Tutarlar: her görev 10 altın + 25 TP, üç görev tamamlanınca ek 20 altın + 50 TP (günde en çok 50 altın, 125 TP). Giriş serisi ödülü `DLR={3:50,7:120,14:300,30:700}` (`sb.streakClaim`). Sunucudaki `goldEarn` görev sınırları gerçek Supabase'de doğrulanmadı.
 
 ## Test
 - Python playwright gerekir: `pip install playwright` (tarayıcı olarak sistemdeki Chrome kullanılır).

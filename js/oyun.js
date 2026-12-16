@@ -617,6 +617,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  511:["Düzeltme|Günlük görev altını ve TP'si ile giriş serisi ödülü artık veriliyor."],
   510:["Düzeltme|Verileri Sil işlemi sunucudaki oturumu da kapatır.","Düzeltme|Hesap silindiğinde ya da engellendiğinde oyun içi oturum bilgisi temizlenir."],
   509:["İyileştirme|Oyunun kodu ve stil dosyaları ayrı dosyalara bölündü; oyuncular için görünür bir değişiklik yok."],
   508:["İyileştirme|Büyük güncellemelerde Google Play'in güncelleme ekranı açılır; küçük değişiklikler oyun içi güncellemeyle gelir."],
