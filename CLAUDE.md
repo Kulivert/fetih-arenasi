@@ -110,3 +110,5 @@ Karar (14 Aralık 2026): Google Play'e çıkınca sitedeki APK dağıtımı kald
 
 
 Telif ve lisans kontrolü: `docs/telif-kontrol.md`.
+
+**Müzik kararı (16 Aralık 2026):** Tomentum+ ve sonically_sound'dan cevap gelmedi. Dahili/kapalı test bu iki müzikle sürer. **Üretime (herkese açık yayın) geçmeden ÖNCE** izin gelmediyse ikisi CC0/CC BY parçalarla değiştirilecek. Üretime başvurusu istenirse önce bunu hatırlat, müzik çözülmeden "üretime çıkalım" deme.

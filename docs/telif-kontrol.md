@@ -79,3 +79,7 @@ Kaynak: simplemaps.com, Türkiye SVG haritası (kullanıcı beyanı). Simplemaps
 
 ## Lisanslar sayfası
 `lisanslar.html` (v4.96'dan beri Ayarlar → Lisanslar). Yeni CC BY ses, görsel ya da kitaplık eklenirse bu sayfaya da eklenmeli.
+
+
+## Karar (16 Aralık 2026)
+Tomentum+ ve sonically_sound'dan cevap gelmedi. Dahili/kapalı test bu iki müzikle devam eder. Üretime geçmeden önce izin gelmediyse ikisi de CC0/CC BY parçalarla değiştirilecek (kullanıcı kararı).
