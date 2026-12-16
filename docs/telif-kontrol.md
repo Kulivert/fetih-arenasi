@@ -83,3 +83,7 @@ Kaynak: simplemaps.com, Türkiye SVG haritası (kullanıcı beyanı). Simplemaps
 
 ## Karar (16 Aralık 2026)
 Tomentum+ ve sonically_sound'dan cevap gelmedi. Dahili/kapalı test bu iki müzikle devam eder. Üretime geçmeden önce izin gelmediyse ikisi de CC0/CC BY parçalarla değiştirilecek (kullanıcı kararı).
+
+## Güncelleme (16 Aralık 2026)
+Tomentum+ (Downford Abbey, `mus.menu`) Freesound mesajında şöyle cevap verdi: "Hi, yes no problem. Thank you!" (konu: re: License, 16 Aralık 2026). Kullanıcı ekran görüntüsünü kendi kaydında saklıyor (kişisel bilgi içerdiği için herkese açık depoya konmadı). Yazılı izin kısa; ticari kullanımı açıkça kapsadığı, kullanıcının ilk mesajında ticari kullanımı yazıp yazmadığına bağlı. Tam emin olmak için ticari kullanımı açıkça soran kısa bir teyit mesajı önerildi.
+sonically_sound (`mus.game`) için cevap hâlâ yok; karar yukarıdaki gibi (üretimden önce izin gelmezse değiştirilecek).
