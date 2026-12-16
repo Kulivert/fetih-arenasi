@@ -56,6 +56,6 @@ Fetih Arenası'nı indir, sorulara hazırlan ve fethetmeye başla.
 ## Notlar
 - Ekran görüntüleri masaüstü Chrome'da 960×540 görünümle, bot oyunuyla çekildi. Gerçek telefondan alınmadı.
 - Görüntülerde oyun içi sürüm yazısı "v5.11 Beta" görünür (yalnızca menü görüntüsünde). Sürüm değişince menü görüntüsü yenilenebilir.
-- Tanıtım görselindeki kale oyunun kendi görselidir (yapay zekâ ile yeniden üretilecek kaleyle değişecekse bu görsel de yenilenmeli, bkz. `docs/telif-kontrol.md`).
+- Tanıtım görseli, ekran görüntüleri ve simge, 15 Aralık'ta (v4.91-4.92) değiştirilen yeni kale görselleriyle (Gemini ile üretilen özgün kale) hazırlandı. Kale yeniden üretilmediği sürece bu görseller yenilenmez.
 - Metin doğrulandı: reklam ve gerçek parayla satın alma yok (kodda reklam ya da faturalama kütüphanesi bulunmuyor), 18 bölge ve 6 savaş turu kodda böyle.
 - Veri güvenliği ve içerik derecelendirme formları ayrıca doldurulacak.
