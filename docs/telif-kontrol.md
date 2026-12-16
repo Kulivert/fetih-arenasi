@@ -10,7 +10,7 @@ Lisanslar Freesound hesabındaki "Attribution" (atıf) listesinden doğrulanacak
 |---|---|---|
 | tik_tak | "Ticking Smiths car clock", nightcustard, freesound.org/s/675681, CC BY 4.0 | **Uygun** (v4.93), Lisanslar notunda isim verilmeli |
 | yanlis | Beetlemuse, "Dat's Wrong!", "Did you remember to credit me?" | İsim verilmeli, lisans doğrulanacak |
-| ok_isabet | Bartosz Debski | Lisans doğrulanacak |
+| ok_isabet | "arrow_damage.wav", braqoon, CC0, freesound.org/s/161098. 17 Aralık 2026'da kullanıcının yüklediği orijinal dosyayla karşılaştırıldı: ilişki 0,97, süre aynı (0,29 sn). Dosyanın içindeki sanatçı etiketi "Bartosz Debski" (sesi gerçekte yapan kişi olabilir, Freesound'da CC0 olarak yükleyen braqoon) | **Uygun** (CC0, atıf gerekmez) |
 | sure_doldu | "Negative Beeps" | Lisans doğrulanacak |
 | bolge_alindi | "ZOOM0014_LR" | Lisans doğrulanacak |
 | tus | "UI Click Soft Wood V04", zenosounds, freesound.org/s/885316, CC BY 4.0 | **Uygun** (v4.95), Lisanslar notunda isim verilmeli |
