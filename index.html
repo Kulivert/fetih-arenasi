@@ -37,7 +37,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="vendor/supabase/supabase.js?v=8596965fe9"></script><title>Fetih Arenası – v5.02 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="vendor/supabase/supabase.js?v=8596965fe9"></script><title>Fetih Arenası – v5.03 Beta</title>
 <style>
 :root{--nb:#b8b2a4;--bg:#f4f1ea;--fg:#1d1d1f;--card:#fff;--n:#cfcac0;--p0:#2f6fed;--p1:#e5484d;--p2:#2da44e;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#5f636d;--bg:#17181c;--fg:#f2f2f2;--card:#24262c;--n:#3a3c44}}
@@ -1506,6 +1506,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  503:["Düzeltme|Engellediğin oyuncuya arkadaşlık isteği göndermeye çalışınca açıklayıcı mesaj gösterilir."],
   502:["Düzeltme|Buton tıklama sesi lisanslı yeni sesle değiştirildi."],
   501:["Yeni|Ayarlar'a Engellenenler bölümü eklendi: engellediğin oyuncuları listeler, buradan engeli kaldırabilirsin."],
   500:["Düzeltme|Ayarlar ve ana menüden açılan Geri Bildirim ekranından geri dönüldüğünde artık açıldığı ekrana dönülür."],
@@ -2140,7 +2141,7 @@ window.setTimeout(async()=>{try{if(localStorage.getItem("fa_rem")==="0"){const s
 const uid=async()=>{const s=await sess();if(!s)throw new Error("Giriş yapılmamış");return s.user.id};
 const tr=m=>{m=String(m||"");const t={"Invalid login credentials":"E-posta veya şifre yanlış.","Email not confirmed":"E-postanı doğrulaman gerekiyor. Gelen kutundaki bağlantıya tıkla.","User already registered":"Bu e-posta zaten kayıtlı. Giriş yapmayı dene.","Password should be at least 6 characters":"Şifre en az 6 karakter olmalı.","New password should be different":"Yeni şifre eskisinden farklı olmalı.","Unable to validate email address: invalid format":"E-posta adresi geçersiz.","Token has expired or is invalid":"Kod yanlış veya süresi dolmuş.","Failed to fetch":"Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.","Token has expired":"Kodun süresi dolmuş. Yeni kod iste.","Signups not allowed":"Yeni kayıtlar şu an kapalı.","Email address":"E-posta adresi geçersiz veya kullanılamıyor.","Error sending":"E-posta gönderilemedi. Biraz sonra tekrar dene."};for(const k in t)if(m.includes(k))return t[k];const w=m.match(/after (\d+) seconds?/i);if(w)return"Güvenlik nedeniyle yeni istek için "+w[1]+" saniye beklemelisin.";
  if(/email rate limit|rate limit|too many requests|over_.*rate/i.test(m))return"Kısa sürede çok fazla e-posta istedin. Birkaç dakika bekleyip tekrar dene.";return m};
-const FE={bulunamadi:"Bu kullanıcı adıyla oyuncu bulunamadı.",kendin:"Kendini ekleyemezsin.",zaten:"Zaten arkadaşsınız.",bekliyor:"İstek zaten gönderilmiş, yanıt bekleniyor.",cok_fazla:"Çok fazla istek gönderdin. Biraz sonra tekrar dene.",giris:"Giriş yapman gerekir.",nick_alinmis:"Bu kullanıcı adı alınmış. Başka bir ad dene.",nick_kisa:"Kullanıcı adı en az 3 karakter olmalı."};
+const FE={bulunamadi:"Bu kullanıcı adıyla oyuncu bulunamadı.",kendin:"Kendini ekleyemezsin.",zaten:"Zaten arkadaşsınız.",bekliyor:"İstek zaten gönderilmiş, yanıt bekleniyor.",cok_fazla:"Çok fazla istek gönderdin. Biraz sonra tekrar dene.",engelli:"Bu oyuncuyu engelledin. İstek göndermek için önce Ayarlar > Engellenenler bölümünden engeli kaldır.",giris:"Giriş yapman gerekir.",nick_alinmis:"Bu kullanıcı adı alınmış. Başka bir ad dene.",nick_kisa:"Kullanıcı adı en az 3 karakter olmalı."};
 const fe=e=>{const m=String(e&&e.message||e||"");for(const k in FE)if(m.indexOf(k)>=0)return new Error(FE[k]);if(/function|schema cache|not find|404/i.test(m))return new Error("Bu özellik için Supabase kurulumu eksik (son SQL dosyası çalıştırılmamış).");return new Error(m)};
 const nk=u=>{try{localStorage.setItem("fa_nick",(u.user_metadata&&u.user_metadata.nick)||String(u.email||"").split("@")[0])}catch(e){__ce(e)}};
 const GDOM="@misafir.fetiharenasi.app",gEm=n=>"m-"+[...new TextEncoder().encode(String(n).trim().toLocaleLowerCase("tr"))].map(b=>b.toString(16).padStart(2,"0")).join("")+GDOM;
