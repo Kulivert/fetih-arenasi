@@ -621,6 +621,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  521:["İyileştirme|Android'de e-posta doğrulama bağlantısına tıklayınca, uygulama kuruluysa oyun uygulamada açılır; açılmazsa ekrandaki Uygulamada Aç düğmesi kullanılır."],
   520:["Düzeltme|Engellenen hesap ekranı artık parmakla kaydırılamıyor; ekran sabit duruyor ve yazılar kutudan taşmıyor."],
   519:["Düzeltme|Engellenmiş hesap oyuna girince engel ekranı artık birkaç saniye beklemeden hemen gösteriliyor."],
   518:["Düzeltme|Oda kurucusu odayı, katılan oyuncunun doğrulaması sürerken kapatınca çıkan 'slots' hatası giderildi."],

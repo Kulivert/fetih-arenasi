@@ -153,3 +153,10 @@ if(document.readyState==="complete")boot();else addEventListener("load",boot);
 window.claude={__supa:SB,async use(n){if(n==="db")return db;if(n==="user")return user;if(n==="room")return room;return null}};
 try{if(typeof acctDraw==="function")acctDraw()}catch(e){__ce(e)}
 })();
+
+/* E-posta doğrulama bağlantısı Android tarayıcıda açılırsa kurulu uygulamaya yönlendir (uygulama yoksa site açık kalır). */
+(()=>{try{const ua=navigator.userAgent;if(!/Android/i.test(ua)||/FetihApp/.test(ua)||!/type=signup/.test(location.hash))return;
+ const u="intent://giris#Intent;scheme=fetiharenasi;package=com.kulivert.fetiharenasi;S.browser_fallback_url="+encodeURIComponent(location.href.split("#")[0])+";end";
+ const bar=()=>{const d=document.createElement("a");d.href=u;d.textContent="Uygulamada Aç";d.style.cssText="position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99999;padding:12px 26px;border-radius:14px;border:1.5px solid #fff8;background:linear-gradient(180deg,#3fbf62,#1f8f43);color:#fff;font:800 16px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 22px #0009";document.body.appendChild(d)};
+ if(document.body)bar();else addEventListener("DOMContentLoaded",bar);
+ if(!sessionStorage.getItem("fa_app_try")){sessionStorage.setItem("fa_app_try","1");setTimeout(()=>{location.href=u},400)}}catch(e){}})();
