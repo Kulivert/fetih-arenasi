@@ -49,10 +49,13 @@ window.nkBad=nkBad;
 const btn=(ic,t,d,cls)=>`<button class="mi ${cls||""}"><span class="ic">${ic}</span><span><b>${t}</b>${d?`<small>${d}</small>`:""}</span></button>`;
 function wire(root,map){[...root.querySelectorAll("button.mi")].forEach((b,i)=>{const f=map[i];if(f)b.onclick=()=>{sfx("tikla");f()}})}
 const back=()=>{showMenu()};
-function unavailable(msg){const b=shell("Online Oyna","Kullanılamıyor",`<div class="sr">${esc(msg||"Online mod şu an kullanılamıyor.")}</div>${btn("‹","Geri")}`);wire(b,[back])}
-function needLogin(fb){return new Promise(res=>{
+function unavailable(msg,bk){const b=shell("Online Oyna","Kullanılamıyor",`<div class="sr">${esc(msg||"Online mod şu an kullanılamıyor.")}</div>${btn("‹","Geri")}`);wire(b,[bk||back])}
+let LBK=null;
+const lback=()=>{const f=LBK;LBK=null;(f||back)()};
+function needLogin(fb,bk){LBK=bk||null;return needLogin0(fb).finally(()=>{LBK=null})}
+function needLogin0(fb){return new Promise(res=>{
  const b=shell("Giriş Gerekli",fb==3?"Oynamak için giriş yapmalısın":fb==2?"Arkadaşlar için hesap lazım":fb?"Geri bildirim için hesap lazım":"Online oynamak için hesap lazım",`<div class="sr" style="text-align:center;line-height:1.5"><div style="font-size:34px">🔒</div>${fb==3?"Oyuna başlayabilmen için önce":fb==2?"Arkadaş ekleyebilmen için önce":fb?"Geri bildirim yazabilmen için önce":"Arkadaşlarınla online oynayabilmen için önce"} <b style="display:inline;font-size:inherit">hesabınla giriş yapman</b> gerekir.<br><small style="opacity:.8">${fb==3?"Hesabın yoksa kayıt olabilir ya da misafir olarak devam edebilirsin.":"Hesabın yoksa birkaç saniyede oluşturabilirsin."}</small></div><div class="dual">${btn("✔","Giriş Yap","","main")}${btn("✚","Kayıt Ol")}</div>${fb==3?btn("👤","Misafir Olarak Devam Et"):""}${btn("‹","Geri")}`);b.classList.add("ath");
- wire(b,[async()=>res(await supaLogin(0)),async()=>res(await supaLogin(1)),...(fb==3?[async()=>res(await supaLogin(2))]:[]),()=>{res(false);back()}])})}
+ wire(b,[async()=>res(await supaLogin(0)),async()=>res(await supaLogin(1)),...(fb==3?[async()=>res(await supaLogin(2))]:[]),()=>{res(false);lback()}])})}
 function supaLogin(m0){return new Promise(async res=>{
  const SB=window.claude.__supa;let s=null;try{s=await SB.session()}catch(e){__ce(e)}
  if(s)return res(true);
@@ -68,14 +71,14 @@ function supaLogin(m0){return new Promise(async res=>{
      if(mode==2&&pw!==$("pw2").value)return er.textContent="Şifreler aynı değil.";
      window.faSetRem(($("rem")||{}).checked!==false);er.textContent=mode==2?"Hesap oluşturuluyor…":"Bağlanıyor…";
      try{if(mode==2)await SB.guestSignUp(nk,pw);else await SB.guestSignIn(nk,pw);res(true)}catch(e){er.textContent=String(e&&e.message||e)}},
-    ()=>{mode=mode==2?3:2;draw()},()=>{mode=0;draw()},()=>{res(false);back()}]);return}
+    ()=>{mode=mode==2?3:2;draw()},()=>{mode=0;draw()},()=>{res(false);lback()}]);return}
   wire(b,[async()=>{em=$("em").value.trim().toLowerCase();const pw=$("pw1").value;nk=mode?$("nk").value.trim():"";const er=$("er");
    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return er.textContent="Geçerli bir e-posta yaz.";
    if(pw.length<6)return er.textContent="Şifre en az 6 karakter olmalı.";
    if(mode&&!/^[\p{L}\p{N} _.\-]{3,14}$/u.test(nk))return er.textContent="Kullanıcı adı 3-14 harf/rakam olmalı.";if(mode&&window.nkBad(nk))return er.textContent="Bu kullanıcı adı kullanılamaz.";
    window.faSetRem(($("rem")||{}).checked!==false);er.textContent="Bağlanıyor…";
    try{if(mode){const has=await SB.signUp(em,pw,nk);if(!has){mode=0;return draw("Kayıt alındı. E-postana gelen doğrulama bağlantısına tıkla, sonra giriş yap.")}}else await SB.signIn(em,pw);res(true)}catch(e){er.textContent=String(e&&e.message||e)}},
-   ...(mode?[]:[()=>{const e0=$("em").value.trim().toLowerCase();res(false);forgot(e0)}]),()=>{mode=2;draw()},()=>{res(false);back()}])};
+   ...(mode?[]:[()=>{const e0=$("em").value.trim().toLowerCase();res(false);forgot(e0)}]),()=>{mode=2;draw()},()=>{res(false);lback()}])};
  draw()})}
 function forgot(e0,msg){const SB=window.claude.__supa;
  const b=shell("Şifremi Unuttum","E-postana bir kod gönderilecek",`<input class="in" id="em" data-paste="1" data-sym="1" data-na="1" maxlength="60" placeholder="E-posta" value="${esc(e0||"")}"><div class="err" id="er">${esc(msg||"")}</div>${btn("✉","Kod Gönder","","main")}${btn("‹","Geri")}`);
@@ -997,10 +1000,10 @@ const api={
  async feedback(bk,lb){
   shell("Geri Bildirim","Bağlanıyor…","");
   try{API.db=API.db||await claude.use("db");API.user=API.user||await claude.use("user")}catch(e){__ce(e)}
-  if(!API.db||!API.user)return unavailable("Geri bildirim bu görünümde kullanılamıyor.");
-  if(window.claude.__supa){const t=++LTK;const okl=await((await window.claude.__supa.session().catch(()=>null))?true:needLogin(1));if(!okl||t!==LTK)return}
+  if(!API.db||!API.user)return unavailable("Geri bildirim bu görünümde kullanılamıyor.",bk);
+  if(window.claude.__supa){const t=++LTK;const okl=await((await window.claude.__supa.session().catch(()=>null))?true:needLogin(1,bk));if(!okl||t!==LTK)return}
   try{ME.id=await API.user.id()}catch(e){__ce(e)}
-  if(!ME.id)return unavailable("Geri bildirim için giriş yapmış olman gerekir.");
+  if(!ME.id)return unavailable("Geri bildirim için giriş yapmış olman gerekir.",bk);
   if(!ME.nick){try{ME.nick=localStorage.getItem("fa_nick")||""}catch(e){__ce(e)}}
   fbScreen("",bk,lb)},
  async account(){const SB=window.claude.__supa;let s=null;try{s=await SB.session()}catch(e){__ce(e)}if(!s)return api.login(0);const em=s.user.email||"",gu=!!(SB.isGuestEmail&&SB.isGuestEmail(em));let nk="";try{nk=localStorage.getItem("fa_nick")||""}catch(e){__ce(e)}
