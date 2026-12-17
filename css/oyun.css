@@ -821,3 +821,6 @@ body.lite2 *,body.lite2 *::before,body.lite2 *::after{animation-iteration-count:
 .ovl.nws,.ovl.nws .nwb,.ovl.nws button{pointer-events:auto!important}
 .rem{display:flex;align-items:center;gap:8px;margin:6px 2px 2px;font-size:13px;font-weight:700;color:#fff;cursor:pointer;text-align:left}.rem input{width:18px;height:18px;accent-color:#3fbf62;flex:none}
 /* v2.75 */ @media(max-height:430px){.ovl.end .enb{padding:8px 26px;border-radius:22px;max-width:62%}.ovl.end .ent{font-size:34px}.ovl.end .enb b{font-size:26px;letter-spacing:2px}.ovl.end .enb small{font-size:10px}.ovl.end .enp{font-size:14px}.ovl.end .kc{margin-top:4px;padding:4px 8px}.ovl.end .gnp{margin-top:5px;padding:3px 12px}.ovl.end .eb{margin-top:8px;gap:6px;flex-wrap:wrap}.ovl.end .eb button{padding:6px 12px;font-size:13px}}
+
+.enb.enl{box-shadow:0 0 0 3px #ffffff59,0 10px 40px #0009}.enb.enl .ent{filter:none;opacity:.75;animation:none}.enb .enm{margin:8px auto 0;padding:5px 14px;border-radius:999px;background:#0000004d;border:1px solid #ffffff40;font-size:14px;font-weight:800;color:#fff;display:inline-block}
+.frb{margin-left:auto;width:26px;height:26px;border:1.5px solid #fffc;background:linear-gradient(180deg,#ffffff38,#00000059);box-shadow:0 1px 4px #0006,inset 0 1px 0 #ffffff55}.frb b{font-size:19px;font-weight:500;margin-top:-1px}
