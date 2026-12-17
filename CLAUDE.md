@@ -124,3 +124,6 @@ Kullanıcı "üretime geçiyorum / üretime başvuracağım" dediği an bu liste
 2. **sonically_sound müziği** (oyun içi): izin gelmediyse CC0/CC BY müzikle değiştir.
 3. **Beta yazısı:** oyun içi "vX.XX Beta", mağaza açıklamasındaki "BETA SÜRÜM" paragrafı ve menü ekran görüntüsü.
 4. Kapalı test: 12+ test kullanıcısı 14 gün kesintisiz kalmış mı (Console "Üretime erişim başvurusu" kartı).
+
+## Üretimden sonraki işler (kullanıcı onayıyla, şimdilik yapılmaz)
+- **Anlık bildirim sistemi (FCM):** oyun kapalıyken telefona bildirim ("Şef geri dön…", düello/oda daveti). Gerekenler: Firebase projesi, uygulamaya bildirim izni ve kodu (yeni AAB, Play incelemesi), telefon kimliğini Supabase'e kaydeden yeni tablo (SQL'i kullanıcı çalıştırır), gizlilik politikası ve Play veri güvenliği formunun güncellenmesi. İki seviye: (1) Firebase Console'dan elle toplu bildirim, (2) oyun olaylarıyla tetiklenen otomatik bildirim. Android 13+ oyuncudan izin ister, reddedenlere gitmez. Kapalı test sürerken yapma.
