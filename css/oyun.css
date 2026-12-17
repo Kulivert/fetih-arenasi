@@ -825,3 +825,18 @@ body.lite2 *,body.lite2 *::before,body.lite2 *::after{animation-iteration-count:
 .enb.enl{box-shadow:0 0 0 3px #ffffff59,0 10px 40px #0009}.enb.enl .ent{filter:none;opacity:.75;animation:none}.enb .enm{margin:8px auto 0;padding:5px 14px;border-radius:999px;background:#0000004d;border:1px solid #ffffff40;font-size:14px;font-weight:800;color:#fff;display:inline-block}
 .frb{margin-left:auto;width:26px;height:26px;border:1.5px solid #fffc;background:linear-gradient(180deg,#ffffff38,#00000059);box-shadow:0 1px 4px #0006,inset 0 1px 0 #ffffff55}.frb b{font-size:19px;font-weight:500;margin-top:-1px}
 .vs{flex-wrap:wrap}.vp .vn{flex:0 0 auto;min-width:3.4em}.vp{flex:none}
+/* kısa yatay ekranlar (örn. 340 px yükseklik): menü ögeleri birbirine binmesin */
+@media(max-height:380px){
+#menu.mm{padding-bottom:max(126px,calc(38*var(--vh)))!important}
+#menu.mm .mlogo{height:clamp(56px,calc(27*var(--vh)),230px)!important;margin-top:-6px}
+#menu.mm .mtt{font-size:clamp(20px,calc(6.2*var(--vh)),42px)!important}
+#menu.mm .mcc{gap:5px}
+#menu.mm .mfm{margin-top:2px}
+#menu.mm .mpl button{padding:3px 14px;font-size:12.5px}
+#menu.mm .mfm button{padding:2px 9px}
+#menu.mm .mcc .mi.main,#menu.mm .mcc .mi[data-k="res"]{height:42px}
+#menu.mm .mcl,#menu.mm .mcr{top:calc(max(10px,var(--sit)) + 50px);gap:3px}
+#menu.mm .mcl .mi .ic,#menu.mm .mcr .mi .ic{width:38px;height:38px}
+#menu.mm .mcl .mi .ic .ico,#menu.mm .mcr .mi .ic .ico{width:22px;height:22px}
+#menu.mm .mcl .mi b,#menu.mm .mcr .mi b{font-size:11px}
+}
