@@ -621,6 +621,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  516:["İyileştirme|Oyun sonundaki Maç Özeti düğmesi kaldırıldı.","Düzeltme|Üç kişilik şıklı sorularda soru başlığındaki oyuncu adı, yanına işaret veya joker simgesi eklenince kısalıp kayboluyordu; ad artık her zaman görünür."],
   515:["Düzeltme|Online oyunda bot adı artık kartın rengiyle uyumlu (kırmızı kartta 'Bot Yeşil' yazması giderildi).","Düzeltme|Oyunu kaybedince bitiş kartı kazanmışsın gibi görünmüyor; kazanan yine yazılır, altında kendi sıran gösterilir.","İyileştirme|Oyun içi arkadaş ekle (+) butonu daha düzgün ve sade görünüyor."],
   514:["Düzeltme|Botlu oyunda şıklı soru jokerlerinden birinin bazı turlarda görünmemesi düzeltildi; joker çubuğu artık o oyunun gerçek jokerlerini gösteriyor."],
   513:["Düzeltme|Misafir hesabında Şifre Değiştir ekranında artık 'Şifremi Unuttum' çıkmıyor ve dahili e-posta adresi gösterilmiyor."],

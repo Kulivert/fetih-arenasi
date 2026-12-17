@@ -480,9 +480,7 @@ function kupaHost(w){if(!OL.on||OL.g||!H||!H.started||!ME.id)return;
  const mid=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
  RS().forEach(s=>OL.rem[s]&&send(s,{t:"mres",a:[mid,ids,gone]}));kupaReport(mid,ids,gone)}
 const sumRot=G=>[0,1,2].map(i=>SUMD[(i+G)%3]);
-function sumBtn(n=0){if(!SUMD||!document.querySelector(".ovl.end .eb")){if(n<8&&OL.g)window.setTimeout(()=>sumBtn(n+1),700);return}
- const eb=document.querySelector(".ovl.end .eb");if(eb.querySelector(".b3"))return;
- const b=document.createElement("button");b.className="b3";b.textContent="Maç Özeti";b.onclick=()=>{sfx("tikla");sumShow()};eb.insertBefore(b,eb.querySelector(".b2"))}
+function sumBtn(){}
 function sumShow(){if(!SUMD||document.querySelector(".ovl.sm"))return;
  const S=SUMD,e=document.createElement("div");e.className="ovl sm";
  const sc=p=>S[p].sc!=null?S[p].sc:SC(p),ord=[0,1,2].sort((a,b)=>sc(b)-sc(a)||a-b),top=Math.max(1,sc(0),sc(1),sc(2)),pc=t=>t.q?Math.round(t.ok*100/t.q):0,med=["🥇","🥈","🥉"],nm=p=>p==0?"Sen":NM[p],fm=n=>n.toLocaleString("tr-TR"),
