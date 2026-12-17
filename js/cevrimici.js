@@ -238,18 +238,20 @@ async function admit(m,d){
   const nm=NM.slice();nm[0]=ME.nick;window.setTimeout(()=>{if(!H||!OL.rem[s0])return;{const pl=M4ON?OLH.m4init(s0,H.pm):{t:"init",a:[{pm:H.pm||[0,1,2],nm,bot:BOT.slice(),ord:ord.map(x=>pm(x,s0)),u:seatU(s0)}]};pl.a[0].jk=JK[s0]?JK[s0].slice():null;pl.a[0].trp=Object.keys(TRP).filter(k=>TRP[k]===s0||(M4ON&&TRP[k]===(s0&1))).map(Number);send(s0,pl)}RS().forEach(x=>OL.rem[x]&&x!=s0&&send(x,M4ON?OLH.m4nm(x):{t:"nm",a:[nmFor(x),botFor(x)]}));note("📡",nick.toUpperCase()+" GERİ DÖNDÜ","Oyuna devam ediyor","#3fb950",2400);dirty=true;flush()},400);return}
  if(!m.by)return deny("Kimlik doğrulanamadı.");
  if(H.pw&&d.pw!==H.pw)return deny("Oda şifresi yanlış.");
- let s=RS().slice(0,H.need).find(x=>!H.slots[x]);if(M4ON&&H.qord){const qi=H.qord.indexOf(m.by);if(qi<0)return deny("Oda dolu.");s=qi+1;if(H.slots[s])return deny("Oda dolu.")}if(!s)return deny("Oda dolu.");
+ const H0=H;let s=RS().slice(0,H.need).find(x=>!H.slots[x]);if(M4ON&&H.qord){const qi=H.qord.indexOf(m.by);if(qi<0)return deny("Oda dolu.");s=qi+1;if(H.slots[s])return deny("Oda dolu.")}if(!s)return deny("Oda dolu.");
  H.slots[s]={peer:m.peer,by:m.by,nick:null,sn:seenDec(d.sn),tm:M4ON?(H.qord?s&1:(tmCnt(0)<=tmCnt(1)&&tmCnt(0)<2?0:1)):0};
  try{
   let st={open:true,need:true};try{const sd=await API.db.doc("settings/main").get();if(sd.exists){st.open=sd.data().open!==false;st.need=sd.data().need!==false}}catch(e){__ce(e)}
   const pd=await API.db.doc("players/"+m.by).get(),ad=await API.db.doc("approved/"+m.by).get();
   if(!pd.exists){H.slots[s]=null;return deny("Önce takma ad kaydı yapmalısın (Online Oyna menüsü).")}
+  if(H!==H0)return;/* oda beklerken kapandı */
   const a=ad.exists?ad.data():null;
   if(a&&a.ok===false){H.slots[s]=null;return deny("Erişimin kapalı.")}
   if(st.need&&!(a&&a.ok===true)){H.slots[s]=null;return deny("Yönetici onayı gerekiyor.")}
   if(!st.open&&!(a&&a.ok===true)){H.slots[s]=null;return deny("Online oyun kapalı.")}
   H.slots[s].nick=String(pd.data().nick||"Oyuncu").slice(0,14);
- }catch(e){H.slots[s]=null;return deny("Doğrulama başarısız.")}
+ }catch(e){if(H&&H===H0)H.slots[s]=null;return deny("Doğrulama başarısız.")}
+ if(H!==H0||!H.slots[s])return;
  OL.rem[s]={peer:m.peer,by:m.by,nick:H.slots[s].nick,sn:H.slots[s].sn};
  rep({t:"welcome",slot:s,mode:H.mode,v:VER});hostLobby()}
 function peerLeft(peer){
