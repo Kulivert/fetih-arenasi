@@ -116,3 +116,11 @@ Telif ve lisans kontrolü: `docs/telif-kontrol.md`.
 **Müzik güncellemesi (16 Aralık 2026):** Tomentum+ (menü müziği) "yes no problem" diye yazılı cevap verdi (ekran görüntüsü kullanıcıda). sonically_sound'dan (oyun müziği) cevap yok. Aşağıdaki karar yalnızca cevap vermeyen parça için geçerli.
 
 **Müzik kararı (16 Aralık 2026):** Tomentum+ ve sonically_sound'dan cevap gelmedi. Dahili/kapalı test bu iki müzikle sürer. **Üretime (herkese açık yayın) geçmeden ÖNCE** izin gelmediyse ikisi CC0/CC BY parçalarla değiştirilecek. Üretime başvurusu istenirse önce bunu hatırlat, müzik çözülmeden "üretime çıkalım" deme.
+
+
+## Üretime geçmeden hemen önce hatırlat (kullanıcı istedi)
+Kullanıcı "üretime geçiyorum / üretime başvuracağım" dediği an bu listeyi ona oku:
+1. **Yeni AAB üret ve yükle:** e-posta doğrulama bağlantısının uygulamayı açması (`fetiharenasi://giris` kaydı, v5.21) mevcut Play sürümünde yok; yeni AAB gerekir (`apk.yml` elle başlatılır, kullanıcıdan onay al). versionCode kendiliğinden artar, versionName 1.0 kalır.
+2. **sonically_sound müziği** (oyun içi): izin gelmediyse CC0/CC BY müzikle değiştir.
+3. **Beta yazısı:** oyun içi "vX.XX Beta", mağaza açıklamasındaki "BETA SÜRÜM" paragrafı ve menü ekran görüntüsü.
+4. Kapalı test: 12+ test kullanıcısı 14 gün kesintisiz kalmış mı (Console "Üretime erişim başvurusu" kartı).
