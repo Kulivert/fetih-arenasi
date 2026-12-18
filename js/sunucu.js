@@ -1,5 +1,5 @@
 (function(){
-if(window.claude)return;
+if(window.FA_SRV)return;
 const URL_="https://qggjowbuskkzjghblkwh.supabase.co",KEY="sb_publishable_1b_MbIV0D2BtF6WMCRyMGw_mDVtu81R";
 const remOn=()=>{try{return localStorage.getItem("fa_rem")!=="0"}catch(e){return true}};
 const FAST={getItem:k=>{try{const a=localStorage.getItem(k),c=sessionStorage.getItem(k);return remOn()?(a!=null?a:c):(c!=null?c:a)}catch(e){return null}},setItem:(k,v)=>{try{if(remOn()){localStorage.setItem(k,v);sessionStorage.removeItem(k)}else{sessionStorage.setItem(k,v);localStorage.removeItem(k)}}catch(e){__ce(e)}},removeItem:k=>{try{localStorage.removeItem(k)}catch(e){__ce(e)}try{sessionStorage.removeItem(k)}catch(e){__ce(e)}}};
@@ -65,10 +65,6 @@ const csnap=a=>({docs:a.map(x=>({id:x.id,data:()=>x.d}))});
 const poll=(fn,cb,ms)=>{let last=null,stop=false,busy=false;const run=async()=>{if(stop||busy)return;busy=true;try{const v=await fn(),j=JSON.stringify(v);if(j!==last){last=j;if(!stop)cb(v)}}catch(e){__ce(e)}busy=false};run();const iv=setInterval(run,ms||3000);return()=>{stop=true;clearInterval(iv)}};
 async function info(u){const r=await cli().rpc("player_info",{u});const a=ok(r);return a&&a[0]||null}
 const docs={
- settings:{
-  async get(){const a=ok(await cli().from("settings").select("key,value"));const m={};(a||[]).forEach(x=>m[x.key]=x.value);return{open:true,need:false}},
-  async set(d){const c=cli();return}
- },
  players:{
   async get(id){const p=await info(id);return p?{nick:p.nick}:null},
   async set(id,d){const r=await cli().rpc("set_my_nick",{n:String(d.nick||"")});if(r.error)throw fe(r.error)},
@@ -150,7 +146,7 @@ let miss=0;setInterval(async()=>{try{const s=await sess();if(!s){miss=0;blkOff()
 const touch=async()=>{try{if(document.visibilityState!=="visible")return;const s=await sess();if(s)await cli().rpc("touch_seen")}catch(e){__ce(e)}};setInterval(()=>{if(!document.hidden)touch()},45000);document.addEventListener("visibilitychange",touch);document.addEventListener("pointerdown",()=>{if(Date.now()-(window.__tl2||0)>30000){window.__tl2=Date.now();touch()}},true);
 const boot=()=>{touch();sess().then(async s=>{try{if(s){if(!localStorage.getItem("fa_nick"))nk(s.user);const v=await user.me();localStorage.setItem("fa_adm",v&&v.isOwner?"1":"")}else{localStorage.removeItem("fa_nick");localStorage.setItem("fa_adm","")}}catch(e){__ce(e)}try{if(typeof acctDraw==="function")acctDraw()}catch(e){__ce(e)}}).catch(()=>{});try{if(/type=recovery/.test(location.hash))window.__faRecovery=true;cli().auth.onAuthStateChange(ev=>{if(ev==="SIGNED_IN"||ev==="INITIAL_SESSION")window.setTimeout(blkChk,0);if(ev==="PASSWORD_RECOVERY"){window.__faRecovery=true;window.dispatchEvent(new Event("fa-recovery"))}})}catch(e){__ce(e)}};
 if(document.readyState==="complete")boot();else addEventListener("load",boot);
-window.claude={__supa:SB,async use(n){if(n==="db")return db;if(n==="user")return user;if(n==="room")return room;return null}};
+window.FA_SRV={__supa:SB,async use(n){if(n==="db")return db;if(n==="user")return user;if(n==="room")return room;return null}};
 try{if(typeof acctDraw==="function")acctDraw()}catch(e){__ce(e)}
 })();
 

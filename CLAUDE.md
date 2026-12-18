@@ -6,7 +6,7 @@ Türkçe bilgi yarışması ve bölge fethi oyunu. Site GitHub Pages'te. Android
 - `index.html` (~14 KB): sayfa iskeleti, küçük açılış betikleri ve diğer dosyalara bağlantılar (`?v=` özetleriyle).
 - `css/oyun.css`: tüm arayüz stili.
 - `js/oyun.js`: oyun kodu (harita, sorular, botlar, jokerler, 3 kişilik ve 2v2 oyun, ayarlar). `RELN` (sürüm notları) burada.
-- `js/simgeler.js`: SVG simge tablosu. `js/sunucu.js`: Supabase istemcisi (`window.claude.__supa`). `js/cevrimici.js`: `OLH` bloğu (online oda, mağaza, profil, arkadaşlar, engelleme).
+- `js/simgeler.js`: SVG simge tablosu. `js/sunucu.js`: Supabase istemcisi (`window.FA_SRV.__supa`). `js/cevrimici.js`: `OLH` bloğu (online oda, mağaza, profil, arkadaşlar, engelleme).
 - Bu `js/` dosyaları klasik betiktir ve `index.html`'de bu sırayla yüklenir (`oyun`, `simgeler`, `sunucu`, `cevrimici`). Hepsi aynı genel kapsamı paylaşır. Modül (`import/export`) değildir. Sırayı değiştirme.
 - `data/*.js`: soru bankası (`bank`), görseller (`img`, `img2`, `img3`, `img4`), 2v2 haritası (`map22`), sesler (`snd`) ve müzik (`mus`). Her dosya `(self.FA_D=self.FA_D||{}).AD=<JSON>;` biçiminde. Kod bunları `FA_D.AD` olarak okur. `snd` ve `mus` açılıştan sonra `FA_get` ile yüklenir, diğerleri açılışta yüklenir.
 - `vendor/supabase/`: Supabase kitaplığı 2.45.4 (yerel kopya, CDN kullanılmıyor).

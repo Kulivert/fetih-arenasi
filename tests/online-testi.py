@@ -27,8 +27,8 @@ MOCK = r"""([UID,NICK,USERS])=>{
  const db={doc(p){return{async get(){return snap(p,D[p])},async set(d){D[p]=d},async update(d){D[p]=d},async delete(){delete D[p]},onSnapshot(cb){cb(snap(p,D[p]));return()=>{}}}},
   collection(){return{async get(){return{docs:[]}},onSnapshot(){return()=>{}}}}};
  const user={async id(){return UID},async me(){return{name:NICK,isOwner:false}},async profiles(){return{}}};
- window.claude.use=async n=>n=="db"?db:n=="user"?user:n=="room"?room:null;
- window.claude.__supa.session=async()=>({user:{id:UID,email:"x@x"}});
+ window.FA_SRV.use=async n=>n=="db"?db:n=="user"?user:n=="room"?room:null;
+ window.FA_SRV.__supa.session=async()=>({user:{id:UID,email:"x@x"}});
  try{localStorage.setItem("fa_nick",NICK)}catch(e){}}"""
 
 # Rastgele oynayan tıklayıcı + gözlemci: düello başlıkları ve görünür "undefined" yazıları
