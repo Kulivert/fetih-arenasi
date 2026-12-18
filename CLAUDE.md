@@ -62,6 +62,7 @@ Kaynak: affaan-m/everything-claude-code (MIT), yalnızca web kuralları.
    Sözdizimi hatası varsa hiçbir dosyayı yazmaz. Notlar resmî dilde olmalı.
 3. `python3 -I tests/oyun-testi.py --hızlı` (arayüz değiştiyse `tests/ekran-testi.py ... --hızlı`, online kod değiştiyse `tests/online-testi.py --hızlı` da).
 4. `git add -A`, commit, `git push origin main`.
+   Commit mesajına imza satırı (`Co-Authored-By`, `Claude-Session`) ekleme; kullanıcı istemedi (18 Aralık 2026).
 
 Sürüm artmazsa oyunculara "Güncelle" çıkmaz. Farklı sürümdeki oyuncular online eşleşmez. `version.json`'daki `apk` numarası, aynı imzalı APK siteye konmadan artırılmaz.
 
