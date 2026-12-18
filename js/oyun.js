@@ -621,6 +621,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  525:["Düzeltme|Soruyu cevaplamayan oyuncu şıkka dokununca çıkan uyarı başka ögelerin arkasında kalıyordu; uyarı artık ekranın ortasında, her şeyin üstünde gösteriliyor."],
   524:["İyileştirme|Kullanıcı adında izin verilmeyen bir karakter (ör. &) varsa hangi karakterin kullanılamayacağı ve neler kullanılabileceği açıkça yazılıyor; kısa veya uzun adlar için ayrı uyarı veriliyor."],
   523:["İyileştirme|Engellenen hesap ekranına itiraz haklı bulunursa erişimin açılacağını belirten metin eklendi.","İyileştirme|Sürüm değişince açılan Güncelleme Notları penceresi kaldırıldı."],
   522:["Düzeltme|Kısa yatay ekranlı telefonlarda ana menüde oyun adı Botlarla/Online düğmelerinin üstüne biniyordu ve sol alttaki Geri Bildirim kesiliyordu; menü kısa ekranlara göre küçültüldü."],
