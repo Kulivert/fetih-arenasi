@@ -57,7 +57,7 @@ public class MainActivity extends Activity {
   }
 
   void startUpdate(String url) {
-    if (url == null || !url.startsWith("https://" + HOST + "/")) return;
+    if (url == null || !url.startsWith(URL)) return;
     if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
       st("perm");
       try { startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))); } catch (Exception e) {}
@@ -101,6 +101,7 @@ public class MainActivity extends Activity {
     s.setDomStorageEnabled(true);
     s.setDatabaseEnabled(true);
     s.setMediaPlaybackRequiresUserGesture(false);
+    s.setAllowFileAccess(false);
     s.setCacheMode(WebSettings.LOAD_DEFAULT);
     s.setUserAgentString(s.getUserAgentString() + " FetihApp/1");
     web.addJavascriptInterface(new Bridge(), "FetihNative");

@@ -23,6 +23,19 @@ Deno.serve(async (req) => {
     const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const admin = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 
+    // Aynı bağlantıdan saatte en çok 10 misafir hesabı (supabase-v287.sql). IP açık tutulmaz, gizli anahtarla özeti saklanır.
+    // Tablo henüz yoksa ya da IP bilinmiyorsa sınır uygulanmaz.
+    const ip = (req.headers.get("x-forwarded-for") ?? req.headers.get("x-real-ip") ?? "").split(",")[0].trim();
+    let iph = "";
+    if (ip) {
+      const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(key), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+      const sig = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(ip)));
+      iph = [...sig.slice(0, 16)].map((b) => b.toString(16).padStart(2, "0")).join("");
+      const since = new Date(Date.now() - 3600_000).toISOString();
+      const { count, error: le } = await admin.from("guest_signup_log").select("ip", { count: "exact", head: true }).eq("ip", iph).gte("at", since);
+      if (!le && (count ?? 0) >= 10) return json({ error: "Kısa sürede çok fazla hesap oluşturuldu. Bir saat sonra tekrar dene." }, 429);
+    }
+
     const { data: free } = await admin.rpc("nick_free", { n: nick });
     if (free === false) return json({ error: "Bu kullanıcı adı alınmış. Başka bir ad dene." }, 409);
 
@@ -36,6 +49,10 @@ Deno.serve(async (req) => {
     if (error) {
       const m = String(error.message || "");
       return json({ error: /already|exists|registered/i.test(m) ? "Bu kullanıcı adı alınmış. Başka bir ad dene." : "Hesap oluşturulamadı." }, 400);
+    }
+    if (iph) {
+      await admin.from("guest_signup_log").insert({ ip: iph });
+      await admin.from("guest_signup_log").delete().lt("at", new Date(Date.now() - 86400_000).toISOString());
     }
     return json({ ok: true });
   } catch (_e) {

@@ -18,8 +18,8 @@ MOCK = r"""([UID,NICK,USERS])=>{
  const rid=()=>Math.random().toString(36).slice(2,10);
  const room={async join(name){const peer=rid(),H=[],P=[],bc=new BroadcastChannel("r-"+name);window.__seen=new Set();window.__me=peer;
   window.__left=()=>[...__seen].filter(x=>x!==peer).forEach(x=>P.forEach(f=>{try{f({left:[{peer:x}],joined:[]})}catch(e){console.error(e)}}));
-  bc.onmessage=e=>{if(window.__cut)return;const p=e.data;__seen.add(p.peer);H.forEach(f=>{try{f({data:p.data,peer:p.peer,by:p.by,isMe:false,sameTab:false})}catch(x){console.error(x)}})};
-  return{peer,async emit(t,data){if(!window.__cut)bc.postMessage({data,peer,by:UID});H.forEach(f=>{try{f({data,peer,by:UID,isMe:true,sameTab:true})}catch(x){console.error(x)}})},
+  bc.onmessage=e=>{if(window.__cut)return;const p=e.data;__seen.add(p.peer);const ns=x=>window.netSafe?netSafe(x):x;H.forEach(f=>{try{f({data:ns(p.data),peer:ns(p.peer),by:ns(p.by),isMe:false,sameTab:false})}catch(x){console.error(x)}})};
+  return{peer,async emit(t,data){if(!window.__cut)bc.postMessage({data,peer,by:UID});const d2=window.netSafe?netSafe(data):data;H.forEach(f=>{try{f({data:d2,peer,by:UID,isMe:true,sameTab:true})}catch(x){console.error(x)}})},
    on(t,fn){H.push(fn);return()=>{const i=H.indexOf(fn);if(i>=0)H.splice(i,1)}},onPeers(fn){P.push(fn);return()=>{const i=P.indexOf(fn);if(i>=0)P.splice(i,1)}},presence(){},leave(){bc.close()}}}};
  const D={"settings/main":{open:true,need:false}};
  Object.keys(USERS).forEach(u=>{D["players/"+u]={nick:USERS[u]};D["approved/"+u]={ok:true,nick:USERS[u]}});
