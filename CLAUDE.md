@@ -16,6 +16,7 @@ Türkçe bilgi yarışması ve bölge fethi oyunu. Site GitHub Pages'te. Android
 
 ## İletişim
 - Cevaplar kısa ve Türkçe. Öneriler "istersen" diye sunulur.
+- Uzun süren bir iş bitince (sürüm yayını, test, derleme) kullanıcıya `PushNotification` ile kısa bildirim gönder; kullanıcı istedi (18 Aralık 2026).
 - Neyin test edildiğini ve edilmediğini açıkça söyle. Testler masaüstü Chrome simülasyonunda yapılır. Gerçek telefon ve gerçek online backend ile test edilmedi, bunu doğrulanmış gibi anlatma.
 - Kullanıcı onay vermeden oyuna yeni özellik ya da yorum ekleme. "Arkadaşla asenkron düello" istenene kadar yapılmaz.
 
