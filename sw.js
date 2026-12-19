@@ -1,7 +1,7 @@
-const V="fa-5.30-1036007";
+const V="fa-5.31-1037448";
 /* Kurulum, dosyalardan biri bile indirilemezse başarısız olur: eski çalışan sürüm ve önbelleği yerinde kalır. Yalnızca bu oyunun (fa-) önbellekleri silinir. */
 /* Bu dosya tools/surum.py ile üretilir, elle düzenleme. */
-const PRE=["./", "index.html", "manifest.webmanifest", "icon-192.png", "apple-touch-icon.png", "data/bank.js?v=328d6f590f", "data/img.js?v=881c37c57e", "data/img2.js?v=9743866133", "data/img3.js?v=f840d09fd1", "data/img4.js?v=42291dbbe0", "data/map22.js?v=680c85e577", "data/mus.js?v=51d21128d1", "data/snd.js?v=ce93be2338", "vendor/supabase/supabase.js?v=8596965fe9", "css/oyun.css?v=294705633d", "js/cevrimici.js?v=dd4e1537fc", "js/oyun.js?v=a98dc73b72", "js/simgeler.js?v=af5bb0c6c0", "js/sunucu.js?v=1102b8af31", "vendor/supabase/591.supabase.js"];
+const PRE=["./", "index.html", "manifest.webmanifest", "icon-192.png", "apple-touch-icon.png", "data/bank.js?v=328d6f590f", "data/img.js?v=881c37c57e", "data/img2.js?v=9743866133", "data/img3.js?v=f840d09fd1", "data/img4.js?v=42291dbbe0", "data/map22.js?v=680c85e577", "data/mus.js?v=51d21128d1", "data/snd.js?v=ce93be2338", "vendor/supabase/supabase.js?v=8596965fe9", "css/oyun.css?v=294705633d", "js/cevrimici.js?v=6efdcb5301", "js/oyun.js?v=a190f12c04", "js/simgeler.js?v=af5bb0c6c0", "js/sunucu.js?v=c7b0ced9b2", "vendor/supabase/591.supabase.js"];
 const isAsset=u=>/[?&]v=/.test(u.search)&&/\/(data|vendor|js|css)\//.test(u.pathname);
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>Promise.all(PRE.map(p=>{
   const r=new Request(p,{cache:p==="./"||p==="index.html"?"no-cache":"default"});

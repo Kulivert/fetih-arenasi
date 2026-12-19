@@ -29,6 +29,8 @@ MOCK = r"""([UID,NICK,USERS])=>{
  const user={async id(){return UID},async me(){return{name:NICK,isOwner:false}},async profiles(){return{}}};
  window.FA_SRV.use=async n=>n=="db"?db:n=="user"?user:n=="room"?room:null;
  window.FA_SRV.__supa.session=async()=>({user:{id:UID,email:"x@x"}});
+ const S=window.FA_SRV.__supa;window.__mj=[];window.__rp=[];S.matchJoin=async(mid,ids)=>{__mj.push([mid,ids]);return true};
+ S.reportMatch=S.reportMatch4=async(mid,ids,gone)=>{__rp.push([mid,ids,gone]);return{applied:false}};S.matchResult=async()=>null;
  try{localStorage.setItem("fa_nick",NICK)}catch(e){}}"""
 
 # Rastgele oynayan tıklayıcı + gözlemci: düello başlıkları ve görünür "undefined" yazıları
@@ -122,6 +124,22 @@ def oyun(b, url, m4, sure, kopan=None):
             if len(v[1]) != len(set(v[1])):
                 bad("%s: soru başlığında aynı isim birden çok kez: %s" % (kim, v))
         print("  %s: %d farklı soru başlığı, tur %s, %s" % (kim, len(st["vs"]), st["round"], st["ph"]))
+    # Maç kimliği: iki ekran da maç başında aynı kimlikle tek katılım kaydı bırakmalı
+    mj = [p.evaluate("()=>__mj") for p in sayfalar]
+    mids = {x[0] for k in mj for x in k}
+    print("  maç kimliği:", mids, "katılım kaydı:", [len(k) for k in mj])
+    if len(mids) != 1 or any(len(k) != 1 for k in mj):
+        bad("maç kimliği iki ekranda tek ve aynı değil: %s" % mj)
+    for k, kim in zip(mj, ("ev sahibi", "misafir")):
+        if k and {x for x in k[0][1] if x} != set(U):
+            bad("%s: katılım listesi yanlış: %s" % (kim, k[0][1]))
+    if not m4 and not kopan and len(mids) == 1:
+        h.evaluate("()=>showEnd(0,SC(0),false)"); h.wait_for_timeout(4000)
+        rp = [p.evaluate("()=>__rp") for p in sayfalar]
+        print("  maç sonu raporu:", [k[0][0] if k else None for k in rp])
+        for k, kim in zip(rp, ("ev sahibi", "misafir")):
+            if not k or k[0][0] not in mids or {x for x in k[0][1] if x} != set(U):
+                bad("%s: maç sonu raporu katılım kimliğiyle eşleşmiyor: %s" % (kim, k))
     ctx.close()
 
 
