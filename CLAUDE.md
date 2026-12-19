@@ -122,7 +122,10 @@ Telif ve lisans kontrolü: `docs/telif-kontrol.md`.
 
 ## Üretime geçmeden hemen önce hatırlat (kullanıcı istedi)
 Kullanıcı "üretime geçiyorum / üretime başvuracağım" dediği an bu listeyi ona oku:
-1. **Yeni AAB üret ve yükle:** e-posta doğrulama bağlantısının uygulamayı açması (`fetiharenasi://giris` kaydı, v5.21) mevcut Play sürümünde yok; yeni AAB gerekir (`apk.yml` elle başlatılır, kullanıcıdan onay al). versionCode kendiliğinden artar, versionName 1.0 kalır. Bu AAB ile ayrıca `MainActivity` güvenlik düzeltmeleri de gider (v5.28: `setAllowFileAccess(false)`, güncelleme indirme yalnızca oyunun kendi adresinden). Kullanıcı onaylarsa `androidx.fragment` 1.8.9 eklemesi de aynı AAB'ye girer (Play Console'daki eski SDK uyarısı; onay bekliyor).
+1. **Yeni AAB üret ve yükle** (`apk.yml` elle başlatılır; kullanıcı 19 Aralık 2026'da bu AAB'yi üretimden hemen önce yapılmak üzere onayladı, başlatmadan önce yine haber ver). versionCode kendiliğinden artar, versionName 1.0 kalır. Bu AAB'ye girecekler:
+   - E-posta doğrulama bağlantısının uygulamayı açması (`fetiharenasi://giris` kaydı, v5.21). Mevcut Play sürümünde yok.
+   - `MainActivity` güvenlik düzeltmeleri (v5.28: `setAllowFileAccess(false)`, güncelleme indirme yalnızca oyunun kendi adresinden). Kodda hazır.
+   - **androidx.fragment 1.8.9 (henüz yapılmadı):** derlemeden önce `android/app/build.gradle`'daki `dependencies { … }` bloğuna `playImplementation 'androidx.fragment:fragment:1.8.9'` ekle. Play Console'daki "androidx.fragment:fragment 1.0.0" SDK uyarısını giderir (eski sürümü `app-update` 2.1.0 → `play-services-basement` 18.1.0 getiriyor). Yükledikten sonra uyarının Console'dan kalktığını kontrol et.
 2. **sonically_sound müziği** (oyun içi): izin gelmediyse CC0/CC BY müzikle değiştir.
 3. **Beta yazısı:** oyun içi "vX.XX Beta", mağaza açıklamasındaki "BETA SÜRÜM" paragrafı ve menü ekran görüntüsü.
 4. Kapalı test: 12+ test kullanıcısı 14 gün kesintisiz kalmış mı (Console "Üretime erişim başvurusu" kartı).
