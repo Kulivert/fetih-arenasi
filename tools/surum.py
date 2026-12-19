@@ -23,8 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IDX = os.path.join(ROOT, "index.html")
 SW = os.path.join(ROOT, "sw.js")
 VJ = os.path.join(ROOT, "version.json")
-STATIC = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png",
-          "icon-maskable.png", "apple-touch-icon.png"]
+STATIC = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "apple-touch-icon.png"]
 ASSET_RX = re.compile(r"((?:data|vendor/supabase)/[\w.\-]+\.js)\?v=[0-9a-f]+")
 LOCAL_RX = re.compile(r"((?:js|css)/[\w.\-]+\.(?:js|css))\?v=[0-9a-f]+")
 JSDIR = os.path.join(ROOT, "js")
