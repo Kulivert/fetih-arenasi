@@ -628,11 +628,12 @@ function show(j){if($("bkm")){const e=$("bkm").querySelector(".bkms");if(e&&j.me
  document.body.appendChild(e);try{document.activeElement&&document.activeElement.blur()}catch(x){__ce(x)}}
 function hide(){const e=$("bkm");if(!e)return;e.classList.add("out");setTimeout(()=>{e.remove()},520);try{UPD=0;chkUpd()}catch(x){__ce(x)}}
 async function chk(){if(Date.now()-last<8000||(!on&&document.body.classList.contains("ing")))return;last=Date.now();try{await verJ()}catch(e){__ce(e)}}
-window.bkSeen=j=>{if(j.bakim){if(!on&&document.body.classList.contains("ing"))return;on=1;show(j)}else if(on){on=0;hide()}};
+window.bkSeen=j=>{let a=false;try{a=localStorage.getItem("fa_adm")==="1"}catch(e){__ce(e)}if(j.bakim&&!a){if(!on&&document.body.classList.contains("ing"))return;on=1;show(j)}else if(on){on=0;hide()}};
 window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  533:["İyileştirme|Bakım modunda yönetici hesabı oyuna girebiliyor."],
   532:["İyileştirme|Menüdeki oyun biçimi düğmelerinin ve soru ekranındaki küçük düğmelerin dokunma alanı büyütüldü."],
   531:["İyileştirme|Online maçlarda kupa sonucu, maç başında oluşturulan maç kimliğiyle ve oyuncuların katılım kaydıyla doğrulanıyor.","İyileştirme|Engel kontrolü ile çevrimiçi durumu tek sunucu isteğinde birleştirildi.","Yeni|Günlük kupa sınırına ulaşıldığında maç sonunda bilgi gösteriliyor."],
   530:["İyileştirme|Oyun ve menü ekranı daha az yeniden çiziliyor; telefon daha az ısınır ve pil daha yavaş biter.","İyileştirme|Uygulama arka plandayken gereksiz sunucu istekleri yapılmıyor.","İyileştirme|İlk açılışta indirilen veri yaklaşık 400 KB azaldı."],
