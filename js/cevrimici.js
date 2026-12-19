@@ -4,6 +4,7 @@ function nkMsg(v){v=String(v||"");const bad=[...new Set([...v].filter(c=>!/[\p{L
  if(bad.length)return"Kullanıcı adında "+bad.slice(0,4).map(c=>"“"+c+"”").join(", ")+" kullanılamaz. Harf, rakam, boşluk, alt çizgi (_), nokta (.) ve tire (-) kullanabilirsin.";
  const n=[...v].length;if(n<3)return"Kullanıcı adı en az 3 karakter olmalı.";if(n>14)return"Kullanıcı adı en fazla 14 karakter olabilir.";return""}
 const OLH=(()=>{
+const LOOP=(f,ms)=>{const w=()=>{try{if(!document.hidden)f()}catch(e){__ce(e)}setTimeout(w,ms)};setTimeout(w,0)};
 const pm=(x,G)=>x<0?x:M4ON?(x^(G&1)):(x-G+3)%3,pq=(x,G)=>x<0?x:M4ON?(x-G+4)%4:(x-G+3)%3,esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),TK1=/\u0001(\d)\u0001/g,mapTok=(s,G)=>String(s).replace(TK1,(m,i)=>"\u0001"+pm(+i,G)+"\u0001");
 const vsMap=(v,G)=>v?{r:v.r,a:v.a==null?-1:pm(v.a,G),d:v.d==null?-1:pm(v.d,G),l:v.l?v.l.map(x=>pq(x,G)):null,s:v.s||""}:null;
 const API={room:null,db:null,user:null},ME={id:null,name:"",nick:"",admin:false};window.meReset=()=>{ME.id=null;ME.admin=false};
@@ -374,7 +375,7 @@ function frIncoming(f,force){if(!f||f.rel!=="in"||(FRSEEN[f.id]&&!force))return;
 async function frNotifyPeer(nick){try{await frLoad(true);const f=FR.list.find(x=>x.nick.toLowerCase()===String(nick).toLowerCase()&&x.rel=="out");if(!f)return;const R=API.room||(API.room=await FA_SRV.use("room"));const c=await R.join("fa-u-"+f.id);await c.emit("m",{t:"frq",ts:Date.now()});window.setTimeout(()=>{try{c.leave()}catch(e){__ce(e)}},1500)}catch(e){__ce(e)}}
 async function frAccNotify(id){try{const R=API.room||(API.room=await FA_SRV.use("room"));const c=await R.join("fa-u-"+id);await c.emit("m",{t:"fra",ts:Date.now()});window.setTimeout(()=>{try{c.leave()}catch(e){__ce(e)}},1500)}catch(e){__ce(e)}}
 async function frPollIn(){try{blkSync();if(!SBX()||!INV)return;if(OL.on||menu().style.display=="none")return;const l=await frLoad();Object.keys(FRSEEN).forEach(k=>{if(!l.some(f=>f.id===k&&f.rel=="in"))delete FRSEEN[k]});l.filter(f=>f.rel=="in").forEach(f=>frIncoming(f))}catch(e){__ce(e)}}
-{const LOOP=(f,ms)=>{const w=()=>{try{if(!document.hidden)f()}catch(e){__ce(e)}setTimeout(w,ms)};setTimeout(w,0)};LOOP(frPollIn,9000)}window.setTimeout(frPollIn,4000);
+LOOP(frPollIn,9000);window.setTimeout(frPollIn,4000);
 // davet dinleyici
 function invStop(){const i=INV;INV=null;if(i){try{i.rm.leave()}catch(e){__ce(e)}}}
 async function invStart(){if(INV||!SBX())return;try{const s=await SBX().session();if(!s)return;const R=await FA_SRV.use("room");if(!R)return;const rm=await R.join("fa-u-"+s.user.id);INV={rm,id:s.user.id};rm.on("m",invMsg)}catch(e){INV=null}}
@@ -397,7 +398,7 @@ function frMarks(){const bar=$("bar");if(!bar||!OL.on||!SBX())return;frLoad();
   x=document.createElement("button");x.className="frb";x.dataset.n=n;x.innerHTML="<b>+</b>";x.setAttribute("aria-label","Arkadaş ekle");x.title="Arkadaş ekle";
   x.onclick=async e=>{e.stopPropagation();sfx("tikla");x.disabled=true;try{const r=await SBX().friendAdd(n);FR.t=0;await frLoad(true);NTF({ic:"ok",t:r=="accepted"?n+" ile arkadaş oldunuz":"Arkadaşlık isteği gönderildi",s:r=="accepted"?"":n+" kabul edince listene eklenecek",snd:"ok"});if(r!="accepted")frNotifyPeer(n);x.className="frb ok";x.innerHTML="<b>✓</b>";window.setTimeout(()=>{try{x.remove()}catch(e){__ce(e)}},1300)}catch(er){toast(String(er&&er.message||er));x.disabled=false}};
   c.appendChild(x)})}
-{const LOOP=(f,ms)=>{const w=()=>{try{if(!document.hidden)f()}catch(e){__ce(e)}setTimeout(w,ms)};setTimeout(w,0)};LOOP(frMarks,1800)}
+LOOP(frMarks,1800);
 window.setInterval(async()=>{if(document.hidden)return;const sb=SBX();if(!sb)return;try{const s=await sb.session();if(INV&&(!s||s.user.id!==INV.id))invStop();if(!INV&&s)invStart()}catch(e){__ce(e)}},8000);window.setTimeout(invStart,2500);
 let DMS=0;
  async function devMsgs(){const sb=SBX();if(DMS||!sb||!sb.msgMine)return;let a=[];try{a=await sb.msgMine()}catch(e){__ce(e)}if(!a.length||DMS||$("menu").style.display=="none")return;DMS=1;const e=document.createElement("div");e.className="cfm";e.innerHTML=`<div class="cfb"><b>✉ Geliştiriciden bir mesaj var</b><div style="max-height:46vh;overflow:auto;margin:10px 0;text-align:left">${a.map(m=>`<p style="margin:8px 0;padding:10px 12px;border-radius:12px;background:#ffffff1a;font-size:14px;line-height:1.4">${esc(m.msg)}</p>`).join("")}</div><div class="tbn"><button class="sk">Tamam</button></div></div>`;document.body.appendChild(e);sfx("badge");e.querySelector(".sk").onclick=()=>{sfx("tikla");e.remove();sb.msgDone(a.map(m=>m.id)).catch(()=>{}).then(()=>{DMS=0})}}
@@ -1111,7 +1112,7 @@ function barAv(){try{const bar=$("bar");if(!bar)return;M4&&m4Ord();[...bar.child
   const lu=uid||(k==0&&WAL&&WAL.u)||null;const key=(uid||"")+"|"+(lk?[lk.a,lk.f,lk.p?lk.p.length:0].join(","):"")+"|"+NM[k]+"|"+(lu&&window.LVL[lu]||"");
   if(i.dataset.av===key&&i.querySelector(".pfa"))return;
   i.dataset.av=key;i.classList.add("avi");i.innerHTML=avH(lk,30,NM[k])+(window.lvT?lvT(lu):"");i.onclick=uid?e=>{e.stopPropagation();sfx("tikla");miniProf(uid,NM[k])}:(k==0?async e=>{e.stopPropagation();sfx("tikla");let u=seatUid(0);if(!u){try{const ss=await SBX().session();u=ss&&ss.user.id}catch(x){__ce(x)}}if(u)miniProf(u,NM[0])}:null)})}catch(x){__ce(x)}}
-{const LOOP=(f,ms)=>{const w=()=>{try{if(!document.hidden)f()}catch(e){__ce(e)}setTimeout(w,ms)};setTimeout(w,0)};LOOP(barAv,1000)}
+LOOP(barAv,1000);
 window.avPill=(n,sz)=>{const u=seatUid(n),lk=n==0?lkCur():(u?LOOK[u]:null);if(u&&!LOOK[u])looksLoad([u]).catch(()=>{});return avH(lk,sz,M4?(n==0?(ME.nick||M4P[0]):M4P[n]):NM[n])};
 (()=>{
 const PH=["Merhaba","İyi oyunlar","Güzel hamle","Hadi bakalım","Tebrikler","Şanslıydın","Bu sefer bende","Teşekkürler"];
@@ -1223,7 +1224,7 @@ const vis=()=>{if(!b.classList.contains("on")&&!p.classList.contains("on")&&$("m
  if(qv||document.querySelector(".jsel"))vok=false;if(vok){if(qv){}else{const r=sc0.getBoundingClientRect();if(r.width<40||r.height<20||r.bottom<0||r.top>innerHeight)vok=false;else{CHS=sc0;posB()}}}
 }catch(e){vok=false}
  b.classList.toggle("on",vok);if(!vok)close()};
-const LOOP=(f,ms)=>{const w=()=>{try{if(!document.hidden)f()}catch(e){__ce(e)}setTimeout(w,ms)};setTimeout(w,0)};vis();LOOP(vis,250);{let until=0,run=false;const f=()=>{if(b.classList.contains("on"))posB();if(performance.now()<until)window.requestAnimationFrame(f);else run=false};window.__chTrack=ms=>{until=Math.max(until,performance.now()+ms);if(!run){run=true;window.requestAnimationFrame(f)}}}
+vis();LOOP(vis,250);{let until=0,run=false;const f=()=>{if(b.classList.contains("on"))posB();if(performance.now()<until)window.requestAnimationFrame(f);else run=false};window.__chTrack=ms=>{until=Math.max(until,performance.now()+ms);if(!run){run=true;window.requestAnimationFrame(f)}}}
 })();
 (()=>{const q=document.getElementById("q");if(!q)return;let bz=0;const fix=()=>{if(bz)return;bz=1;try{q.querySelectorAll(".qa button").forEach(b=>{const ws=[...b.children].filter(c=>c.matches&&c.matches("small.who"));if(!ws.length)return;let g=b.querySelector(":scope>.wg");if(!g){g=document.createElement("span");g.className="wg";b.appendChild(g)}ws.forEach(w=>g.appendChild(w));b.style.paddingRight=(g.offsetWidth+18)+"px"})}catch(e){__ce(e)}bz=0};new MutationObserver(fix).observe(q,{childList:true,subtree:true})})();
 function migrate(){

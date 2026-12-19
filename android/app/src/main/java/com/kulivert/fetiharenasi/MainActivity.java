@@ -10,6 +10,8 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.Settings;
 import android.view.View;
 import android.view.Window;
@@ -42,6 +44,23 @@ public class MainActivity extends Activity {
   PermissionRequest camReq;
   long dlId = -1;
   volatile boolean offline = false;
+  volatile boolean loading = false;
+  ConnectivityManager.NetworkCallback netCb;
+  final Handler ui = new Handler(Looper.getMainLooper());
+  boolean keepOn = false;
+  static final String KEEP_JS = "(function(){try{var b=document.body;return (b&&b.classList.contains('ing'))||(typeof OL!='undefined'&&OL&&OL.on)?1:0}catch(e){return 0}})()";
+  final Runnable keepChk = new Runnable() { public void run() {
+    web.evaluateJavascript(KEEP_JS, r -> keep("1".equals(r)));
+    ui.postDelayed(this, 3000);
+  } };
+
+  void keep(boolean on) {
+    if (on == keepOn) return;
+    keepOn = on;
+    if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+  }
+
+  void retryOnline() { if (!loading) offline = false; }
 
   class Bridge {
     // Play sürümünde kabuk güncellemesi Play'den gelir: oyun güncelleme kartını hiç göstermez.
@@ -92,7 +111,6 @@ public class MainActivity extends Activity {
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
-    getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     web = new WebView(this);
     web.setBackgroundColor(Color.parseColor("#103b5c"));
     setContentView(web);
@@ -151,6 +169,8 @@ public class MainActivity extends Activity {
           return new WebResourceResponse(mime(f), "utf-8", in);
         } catch (Exception e) { return null; }
       }
+      @Override public void onPageStarted(WebView v, String url, android.graphics.Bitmap f) { loading = true; }
+      @Override public void onPageFinished(WebView v, String url) { loading = false; }
       @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
         // İnternet var görünüp site açılmazsa bir kez yerel kopyayla yeniden dene.
         if (BuildConfig.BUNDLED && r.isForMainFrame() && !offline) { offline = true; v.reload(); }
@@ -162,6 +182,12 @@ public class MainActivity extends Activity {
         return true;
       }
     });
+    if (BuildConfig.BUNDLED) {
+      try {
+        netCb = new ConnectivityManager.NetworkCallback() { @Override public void onAvailable(Network n) { retryOnline(); } };
+        ((ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE)).registerDefaultNetworkCallback(netCb);
+      } catch (Exception e) { netCb = null; }
+    }
     if (b != null) web.restoreState(b); else web.loadUrl(URL);
     immersive();
   }
@@ -228,9 +254,14 @@ public class MainActivity extends Activity {
 
   @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) immersive(); }
   @Override protected void onSaveInstanceState(Bundle o) { super.onSaveInstanceState(o); web.saveState(o); }
-  @Override protected void onDestroy() { try { unregisterReceiver(dlRcv); } catch (Exception e) {} super.onDestroy(); }
-  @Override protected void onPause() { super.onPause(); web.onPause(); }
-  @Override protected void onResume() { super.onResume(); web.onResume(); if (!BuildConfig.SELF_UPDATE) PlayUpdater.resume(this); }
+  @Override protected void onDestroy() {
+    ui.removeCallbacks(keepChk);
+    try { unregisterReceiver(dlRcv); } catch (Exception e) {}
+    if (netCb != null) { try { ((ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE)).unregisterNetworkCallback(netCb); } catch (Exception e) {} }
+    super.onDestroy();
+  }
+  @Override protected void onPause() { ui.removeCallbacks(keepChk); super.onPause(); web.onPause(); }
+  @Override protected void onResume() { super.onResume(); web.onResume(); retryOnline(); ui.removeCallbacks(keepChk); ui.post(keepChk); if (!BuildConfig.SELF_UPDATE) PlayUpdater.resume(this); }
   @Override public void onBackPressed() { back(); }
   void back() {
     web.evaluateJavascript("(function(){try{var b=document.querySelector('.bkb,.jbk,#bk');if(b&&b.offsetParent!==null){b.click();return 1}var c=document.querySelector('.cfm .sk');if(c){c.click();return 1}}catch(e){}return 0})()", r -> {
