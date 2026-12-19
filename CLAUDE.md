@@ -130,5 +130,14 @@ Kullanıcı "üretime geçiyorum / üretime başvuracağım" dediği an bu liste
 3. **Beta yazısı:** oyun içi "vX.XX Beta", mağaza açıklamasındaki "BETA SÜRÜM" paragrafı ve menü ekran görüntüsü.
 4. Kapalı test: 12+ test kullanıcısı 14 gün kesintisiz kalmış mı (Console "Üretime erişim başvurusu" kartı).
 
+## Google ile giriş (karar, 19 Aralık 2026; henüz başlanmadı)
+- Kapalı test sürerken yapılacak, kullanıcının göndereceği diğer işlerden sonra en son. Facebook ile giriş sonraya kaldı.
+- Android'de Google'ın telefondaki kendi giriş penceresi kullanılacak (Credential Manager, ardından Supabase `signInWithIdToken`). Tarayıcı yolu (Chrome'a çıkıp dönme) kullanıcı tarafından istenmiyor. iPhone ve bilgisayarda tarayıcı yolu (`signInWithOAuth`).
+- Düğmede Google'ın resmî "G" simgesi olacak (Google'ın marka kurallarına uygun; onay gerekmez).
+- Google'ın hesap ekranında oyunun adı ve logosu için Google marka doğrulaması gerekir (ücretsiz). Doğrulama olmadan web'de Supabase adresi görünür. Supabase özel alan adı ücretli, açılmaz.
+- Kullanıcının yapacağı kurulum: Google Cloud'da giriş ekranı ve istemci kimlikleri (Android için paket adı ve Play Console'daki imza parmak izi), Supabase'te Google seçeneği. Anahtarlar sohbete yazılmaz.
+- Misafir hesabını Google'a bağlama da yapılacak (Supabase'te el ile bağlama ayarı açılmalı).
+- Yeni AAB bu iş için kapalı test sırasında derlenir (üretim öncesi listesindeki AAB öne çekilir, fragment 1.8.9 dahil); derlemeden önce kullanıcıdan onay al. Testçiler aynı test linkinden ya da oyundaki "Yeni sürüm hazır" kartıyla (`zorunlu`, yalnızca sürüm Play'de yayına girdikten sonra) günceller.
+
 ## Üretimden sonraki işler (kullanıcı onayıyla, şimdilik yapılmaz)
 - **Anlık bildirim sistemi (FCM):** oyun kapalıyken telefona bildirim ("Şef geri dön…", düello/oda daveti). Gerekenler: Firebase projesi, uygulamaya bildirim izni ve kodu (yeni AAB, Play incelemesi), telefon kimliğini Supabase'e kaydeden yeni tablo (SQL'i kullanıcı çalıştırır), gizlilik politikası ve Play veri güvenliği formunun güncellenmesi. İki seviye: (1) Firebase Console'dan elle toplu bildirim, (2) oyun olaylarıyla tetiklenen otomatik bildirim. Android 13+ oyuncudan izin ister, reddedenlere gitmez. Kapalı test sürerken yapma.
