@@ -3,7 +3,7 @@ if(window.FA_SRV)return;
 const URL_="https://qggjowbuskkzjghblkwh.supabase.co",KEY="sb_publishable_1b_MbIV0D2BtF6WMCRyMGw_mDVtu81R";
 const remOn=()=>{try{return localStorage.getItem("fa_rem")!=="0"}catch(e){return true}};
 const FAST={getItem:k=>{try{const a=localStorage.getItem(k),c=sessionStorage.getItem(k);return remOn()?(a!=null?a:c):(c!=null?c:a)}catch(e){return null}},setItem:(k,v)=>{try{if(remOn()){localStorage.setItem(k,v);sessionStorage.removeItem(k)}else{sessionStorage.setItem(k,v);localStorage.removeItem(k)}}catch(e){__ce(e)}},removeItem:k=>{try{localStorage.removeItem(k)}catch(e){__ce(e)}try{sessionStorage.removeItem(k)}catch(e){__ce(e)}}};
-const GCID="";
+const GCID="627548957052-g89p14r7ols6kq17o1gmecfobnbme9cr.apps.googleusercontent.com";
 let OAE=(()=>{try{const h=new URLSearchParams(location.hash.slice(1)),q=new URLSearchParams(location.search),g=q.get("gg");if(g==="1")localStorage.setItem("fa_gg","1");else if(g==="0")localStorage.removeItem("fa_gg");const c=h.get("error_code")||q.get("error_code")||h.get("error")||q.get("error");if(!c&&g==null)return null;history.replaceState(null,"",location.pathname+(c?"":location.hash));return c?{c,d:h.get("error_description")||q.get("error_description")||""}:null}catch(e){return null}})();
 window.__faST=FAST;window.faSetRem=v=>{try{localStorage.setItem("fa_rem",v?"1":"0")}catch(e){__ce(e)}};
 let sb=null;
