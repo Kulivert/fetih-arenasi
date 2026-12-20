@@ -576,7 +576,7 @@ const AVS=[
 const avSvg=(i,sz)=>`<svg viewBox="0 0 64 64" width="${sz}" height="${sz}" aria-hidden="true">${AVS[i]}</svg>`;
 const okPh=p=>typeof p=="string"&&p.length<40000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p);
 const okFr=f=>typeof f=="string"&&/^fr_[a-z]+$/.test(f);
-const lkSelf=()=>{try{let o=JSON.parse(localStorage.getItem("fa_look")||"null");const cu=LKU||(typeof WAL!="undefined"&&WAL.u)||(typeof MEID!="undefined"&&MEID)||null;if(!o||!o.u||o.u!==cu)o=null;return{a:o&&o.a!=null&&AVS[o.a]?+o.a:null,p:o&&okPh(o.p)?o.p:null,f:o&&okFr(o.f)?o.f:null}}catch(e){return{a:null,p:null,f:null}}};
+const lkSelf=()=>{try{let o=JSON.parse(localStorage.getItem("fa_look")||"null");const cu=LKU||(typeof WAL!="undefined"&&WAL.u)||(typeof MEID!="undefined"&&MEID)||null;if(!o||!o.u||(cu?o.u!==cu:!localStorage.getItem("fa_nick")))o=null;return{a:o&&o.a!=null&&AVS[o.a]?+o.a:null,p:o&&okPh(o.p)?o.p:null,f:o&&okFr(o.f)?o.f:null}}catch(e){return{a:null,p:null,f:null}}};
 const avH=(lk,sz,nick)=>{sz=sz||46;const st=`width:${sz}px;height:${sz}px`,fc=lk&&okFr(lk.f)?" fr-"+lk.f.slice(3):"";
  if(lk&&lk.p&&okPh(lk.p))return`<span class="pfa${fc}" style="${st}"><img alt="" src="${lk.p}"></span>`;
  if(lk&&lk.a!=null&&AVS[lk.a])return`<span class="pfa${fc}" style="${st}">${avSvg(lk.a,sz)}</span>`;
