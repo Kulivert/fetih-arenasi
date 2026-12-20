@@ -636,6 +636,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  541:["İyileştirme|Kullanıcı adı çok uzunsa açıklayıcı uyarı gösteriliyor."],
   540:["İyileştirme|Bakım ekranındaki kalede kaleye sırtı dönük üç usta çalışıyor."],
   539:["İyileştirme|Bakım ekranında kalede çalışan animasyonlu usta eklendi."],
   538:["İyileştirme|Bakım ekranı yenilendi: sade görünüm ve kalan süre sayacı."],
