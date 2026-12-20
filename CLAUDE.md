@@ -131,6 +131,9 @@ Telif ve lisans kontrolü: `docs/telif-kontrol.md`.
 **Müzik kararı (16 Aralık 2026):** Tomentum+ ve sonically_sound'dan cevap gelmedi. Dahili/kapalı test bu iki müzikle sürer. **Üretime (herkese açık yayın) geçmeden ÖNCE** izin gelmediyse ikisi CC0/CC BY parçalarla değiştirilecek. Üretime başvurusu istenirse önce bunu hatırlat, müzik çözülmeden "üretime çıkalım" deme.
 
 
+## Sürüm adı kuralı (kullanıcı istedi, 20 Aralık 2026)
+Üretime çıkan ilk AAB `versionName` **1.0**'dır (`android/app/build.gradle`'da `versionName '1.0'`). Üretimden sonra Play'e yüklenen her yeni AAB'de `versionName` 0,1 artırılır: 1.1, 1.2, 1.3 ... 1.9'dan sonra 1.10 (ondalık değil, sürüm sayısı gibi). Artırmayı yeni AAB derlemeden önce `build.gradle`'daki o satırı elle değiştirerek yap, depoya gönder, sonra `apk.yml`'yi başlat. `versionCode` (derleme numarası) zaten otomatik artar, ona dokunma. Üretimden önceki kapalı test AAB'leri 1.0 kalır.
+
 ## Üretime geçmeden hemen önce hatırlat (kullanıcı istedi)
 Kullanıcı "üretime geçiyorum / üretime başvuracağım" dediği an bu listeyi ona oku:
 1. **Yeni AAB üret ve yükle** (`apk.yml` elle başlatılır; kullanıcı 19 Aralık 2026'da bu AAB'yi üretimden hemen önce yapılmak üzere onayladı, başlatmadan önce yine haber ver). versionCode kendiliğinden artar, versionName 1.0 kalır. Bu AAB'ye girecekler:
