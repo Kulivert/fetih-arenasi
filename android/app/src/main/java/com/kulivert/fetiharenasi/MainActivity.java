@@ -55,7 +55,7 @@ import org.json.JSONObject;
 public class MainActivity extends Activity {
   static final String URL = "https://kulivert.github.io/fetih-arenasi/";
   static final String HOST = "kulivert.github.io";
-  static final int NL = 5;
+  static final int NL = 6;
   WebView web;
   ValueCallback<Uri[]> fileCb;
   PermissionRequest camReq;
