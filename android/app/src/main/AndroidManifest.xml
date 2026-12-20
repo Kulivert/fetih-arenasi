@@ -4,6 +4,10 @@
   <uses-permission android:name="android.permission.VIBRATE" />
   <uses-permission android:name="android.permission.CAMERA" />
   <uses-feature android:name="android.hardware.camera" android:required="false" />
+  <!-- androidx.credentials/biometric kütüphaneleri USE_BIOMETRIC ve USE_FINGERPRINT izni ekler; Play bundan "parmak izi sensörü şart" çıkarıp cihazları eleyebilir. Hiçbiri zorunlu değil. -->
+  <uses-feature android:name="android.hardware.fingerprint" android:required="false" />
+  <uses-feature android:name="android.hardware.biometrics.face" android:required="false" />
+  <uses-feature android:name="android.hardware.biometrics.iris" android:required="false" />
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
   <application android:label="Fetih Arenası" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"
       android:theme="@style/AppTheme" android:hardwareAccelerated="true" android:usesCleartextTraffic="false" android:enableOnBackInvokedCallback="true">
