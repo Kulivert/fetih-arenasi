@@ -21,9 +21,13 @@ android {
   buildTypes { release { minifyEnabled false } }
   compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
+// Google ile giriş (iki sürümde de): telefondaki Google hesap penceresi (Credential Manager).
 // Google Play'in uygulama içi güncelleme ekranı yalnızca Play sürümünde var.
 // fragment: app-update'in getirdiği 1.0.0 yerine yeni sürüm (Play Console SDK uyarısı); doğrudan kullanılmıyor, silme.
 dependencies {
+  implementation 'androidx.credentials:credentials:1.6.0'
+  implementation 'androidx.credentials:credentials-play-services-auth:1.6.0'
+  implementation 'com.google.android.libraries.identity.googleid:googleid:1.2.1'
   playImplementation 'com.google.android.play:app-update:2.1.0'
   playImplementation 'androidx.fragment:fragment:1.8.9'
 }

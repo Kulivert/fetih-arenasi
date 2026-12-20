@@ -34,6 +34,23 @@ import android.webkit.PermissionRequest;
 import android.content.pm.PackageManager;
 import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
+import android.os.CancellationSignal;
+import androidx.credentials.ClearCredentialStateRequest;
+import androidx.credentials.Credential;
+import androidx.credentials.CredentialManager;
+import androidx.credentials.CredentialManagerCallback;
+import androidx.credentials.CustomCredential;
+import androidx.credentials.GetCredentialRequest;
+import androidx.credentials.GetCredentialResponse;
+import androidx.credentials.exceptions.ClearCredentialException;
+import androidx.credentials.exceptions.GetCredentialCancellationException;
+import androidx.credentials.exceptions.GetCredentialException;
+import androidx.credentials.exceptions.NoCredentialException;
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
+import java.security.MessageDigest;
+import java.util.concurrent.Executor;
+import org.json.JSONObject;
 
 public class MainActivity extends Activity {
   static final String URL = "https://kulivert.github.io/fetih-arenasi/";
@@ -69,6 +86,55 @@ public class MainActivity extends Activity {
     @JavascriptInterface public String pv() { return BuildConfig.SELF_UPDATE ? "" : BuildConfig.GAME_V; }
     @JavascriptInterface public void playUpdate() { if (BuildConfig.SELF_UPDATE) return; runOnUiThread(new Runnable() { public void run() { PlayUpdater.start(MainActivity.this); } }); }
     @JavascriptInterface public void install(final String url) { if (!BuildConfig.SELF_UPDATE) return; runOnUiThread(new Runnable() { public void run() { startUpdate(url); } }); }
+    // Google ile giriş: telefondaki Google hesap penceresi açılır, sonuç window.faGsi(durum, değer) ile oyuna döner.
+    // cid: web istemci kimliği (oyun kodundan gelir), nonce: ham nonce (burada SHA-256 ile özetlenip Google'a verilir).
+    @JavascriptInterface public void gsi(final String cid, final String nonce) { runOnUiThread(new Runnable() { public void run() { googleSignIn(cid, nonce); } }); }
+    // Çıkışta telefondaki "son kullanılan Google hesabı" bilgisini siler; sonraki girişte hesap seçme penceresi yine çıkar.
+    @JavascriptInterface public void gsOut() { runOnUiThread(new Runnable() { public void run() { googleSignOut(); } }); }
+  }
+
+  boolean gsiBusy = false;
+  final Executor uiExec = new Executor() { public void execute(Runnable r) { ui.post(r); } };
+
+  void gsiDone(String st, String v) {
+    gsiBusy = false;
+    web.evaluateJavascript("window.faGsi&&faGsi(" + JSONObject.quote(st) + "," + JSONObject.quote(v == null ? "" : v) + ")", null);
+  }
+
+  void googleSignIn(String cid, String nonce) {
+    if (gsiBusy) return;
+    if (cid == null || !cid.endsWith(".apps.googleusercontent.com") || nonce == null || nonce.length() < 16 || nonce.length() > 200) { gsiDone("hata", "gecersiz"); return; }
+    gsiBusy = true;
+    try {
+      byte[] d = MessageDigest.getInstance("SHA-256").digest(nonce.getBytes("UTF-8"));
+      StringBuilder h = new StringBuilder();
+      for (byte x : d) h.append(String.format("%02x", x));
+      GetSignInWithGoogleOption opt = new GetSignInWithGoogleOption.Builder(cid).setNonce(h.toString()).build();
+      GetCredentialRequest req = new GetCredentialRequest.Builder().addCredentialOption(opt).build();
+      CredentialManager.create(this).getCredentialAsync(this, req, new CancellationSignal(), uiExec, new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
+        @Override public void onResult(GetCredentialResponse r) {
+          try {
+            Credential c = r.getCredential();
+            if (c instanceof CustomCredential && GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL.equals(c.getType())) gsiDone("ok", GoogleIdTokenCredential.createFrom(c.getData()).getIdToken());
+            else gsiDone("hata", "tur");
+          } catch (Exception e) { gsiDone("hata", "cozum"); }
+        }
+        @Override public void onError(GetCredentialException e) {
+          if (e instanceof GetCredentialCancellationException) gsiDone("iptal", "");
+          else if (e instanceof NoCredentialException) gsiDone("yok", "");
+          else gsiDone("hata", String.valueOf(e.getType()));
+        }
+      });
+    } catch (Exception e) { gsiDone("hata", "baslat"); }
+  }
+
+  void googleSignOut() {
+    try {
+      CredentialManager.create(this).clearCredentialStateAsync(new ClearCredentialStateRequest(), new CancellationSignal(), uiExec, new CredentialManagerCallback<Void, ClearCredentialException>() {
+        @Override public void onResult(Void v) {}
+        @Override public void onError(ClearCredentialException e) {}
+      });
+    } catch (Exception e) {}
   }
 
   void st(final String c) {

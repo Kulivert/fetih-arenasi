@@ -135,19 +135,22 @@ Kullanıcı "üretime geçiyorum / üretime başvuracağım" dediği an bu liste
    - E-posta doğrulama bağlantısının uygulamayı açması (`fetiharenasi://giris` kaydı, v5.21). Mevcut Play sürümünde yok.
    - `MainActivity` güvenlik düzeltmeleri (v5.28: `setAllowFileAccess(false)`, güncelleme indirme yalnızca oyunun kendi adresinden). Kodda hazır.
    - `MainActivity` ekranı yalnızca maçta/online odada açık tutma ve `offline` bayrağının sıfırlanması (denetim 1.3 ve 3.4, 19 Aralık 2026). Kodda hazır.
+   - **Google ile giriş (kodda hazır):** Credential Manager köprüsü (`MainActivity` `gsi`/`gsOut`), `androidx.credentials` 1.6.0, `credentials-play-services-auth` 1.6.0, `googleid` 1.2.1 (`android/app/build.gradle`). Derlemeden önce kullanıcıdan onay al; sunucu kurulumu (`GCID`, Supabase, Google Cloud) bitmeden `google` bayrağı açılmaz.
    - **androidx.fragment 1.8.9 (kodda eklendi, 19 Aralık 2026):** `android/app/build.gradle`'da `playImplementation 'androidx.fragment:fragment:1.8.9'` satırı var; doğrudan kullanılmıyor, silme. Play Console'daki "androidx.fragment:fragment 1.0.0" SDK uyarısını giderir (eski sürümü `app-update` 2.1.0 → `play-services-basement` 18.1.0 getiriyor). Satırın yazımı Gradle ile doğrulandı; bağımlılık çözümlemesi bu ortamda denenmedi (`dl.google.com` kapalı, Google Maven'a erişilemiyor), ilk gerçek deneme yeni AAB derlemesidir. Yükledikten sonra uyarının Console'dan kalktığını kontrol et.
 2. **sonically_sound müziği** (oyun içi): izin gelmediyse CC0/CC BY müzikle değiştir.
 3. **Beta yazısı:** oyun içi "vX.XX Beta", mağaza açıklamasındaki "BETA SÜRÜM" paragrafı ve menü ekran görüntüsü.
 4. Kapalı test: 12+ test kullanıcısı 14 gün kesintisiz kalmış mı (Console "Üretime erişim başvurusu" kartı).
 
-## Google ile giriş (karar, 19 Aralık 2026; henüz başlanmadı)
-- Kapalı test sürerken yapılacak, kullanıcının göndereceği diğer işlerden sonra en son. Facebook ile giriş sonraya kaldı.
-- Android'de Google'ın telefondaki kendi giriş penceresi kullanılacak (Credential Manager, ardından Supabase `signInWithIdToken`). Tarayıcı yolu (Chrome'a çıkıp dönme) kullanıcı tarafından istenmiyor. iPhone ve bilgisayarda tarayıcı yolu (`signInWithOAuth`).
-- Düğmede Google'ın resmî "G" simgesi olacak (Google'ın marka kurallarına uygun; onay gerekmez).
-- Google'ın hesap ekranında oyunun adı ve logosu için Google marka doğrulaması gerekir (ücretsiz). Doğrulama olmadan web'de Supabase adresi görünür. Supabase özel alan adı ücretli, açılmaz.
-- Kullanıcının yapacağı kurulum: Google Cloud'da giriş ekranı ve istemci kimlikleri (Android için paket adı ve Play Console'daki imza parmak izi), Supabase'te Google seçeneği. Anahtarlar sohbete yazılmaz.
-- Misafir hesabını Google'a bağlama da yapılacak (Supabase'te el ile bağlama ayarı açılmalı).
-- Yeni AAB bu iş için kapalı test sırasında derlenir (üretim öncesi listesindeki AAB öne çekilir, fragment 1.8.9 dahil); derlemeden önce kullanıcıdan onay al. Testçiler aynı test linkinden ya da oyundaki "Yeni sürüm hazır" kartıyla (`zorunlu`, yalnızca sürüm Play'de yayına girdikten sonra) günceller.
+## Google ile giriş (uygulandı, 20 Aralık 2026; sunucu kurulumu bekliyor)
+- Giriş ekranında iki seçenek var: "Google ile Devam Et" ve "Misafir olarak oyna". E-postayla kayıt ve giriş kaldırıldı. Eski e-posta hesapları açılışta kapatılamayan "Hesabını Google'a Bağla" ekranına düşer (`acChk`, `#gacv[data-k="bag"]`); aynı hesap ve ilerleme korunur, e-posta eşleşmesi gerekmez. Bağlanmış Google hesabı çakışırsa (`identity_already_exists`) başka hesaba bağlanmaz, mesaj gösterilir.
+- Misafirler: menüde küçük, kapatılabilir öneri kartı (`gAsk`, `#gask`, 3 günde bir, `fa_gask_<uid>`). Başka bir pencere açıkken çıkmaz; öneri ve profil resmi penceresi aynı anda gösterilmez (`avAsk`/`gAsk` birbirini bekler). Çıkış uyarısında "Google'a Bağla" düğmesi var (`gOutWarn`). Bağlanınca kupa ve altın korunur.
+- Yeni Google kullanıcısında kapatılamayan "Kullanıcı Adını Seç" ekranı çıkar (`gNickOv`, `#gnk`); ad Google'daki addan alınmaz. Kural `nkBad()` ile aynıdır. Ad kaydedilene kadar liderlik tablosu ve maçlarda görünmez (`nkHas`).
+- Google hesabında şifre sorulmaz: şifre değiştirme ve "Şifremi unuttum" gizlenir. Hesap silme Google hesabıyla onaylanır (`delAcc(em,msg,G)`, `SB.googleCheck()`). Misafir hesabı şifre ve kullanıcı adıyla onaylanır.
+- Profil resmi: Google fotoğrafı ilk bağlanışta alınır ve varsayılan seçilir (`gPhoto`, `gp` metadata bayrağı, önbellek `fa_gph_<uid>`). Avatar seçicide sıra: Google resmi, baş harf kutusu, hayvanlar, kamera/galeri.
+- Çıkışta Google'ın telefondaki hesap seçimi temizlenir (`gOut` → `FetihNative.gsOut`). Eski Android sürümünde "Uygulamayı Güncelle" düğmesi çıkar.
+- Açma anahtarı: `version.json` içinde `"google":1`. `js/sunucu.js` içindeki `GCID` boşken (şu an boş) Google modu kapalıdır, ekranlar eski haliyle çalışır. Tarayıcı testinde `?gg=1` ile açılır (`fa_gg`). Kurulum için bkz. `docs/google-giris-kurulum.md`.
+- Android: `MainActivity` içinde `gsi`/`gsOut` köprüsü, Credential Manager (`androidx.credentials` 1.6.0, `googleid` 1.2.1). ID token, Supabase `signInWithIdToken` ile (nonce: ham değer Supabase'e, SHA-256 Google'a). Bağlama `link_identity:true` ile. Bu kod yeni AAB ile gelir (üretim öncesi listesine bakın). Telefonda denenmedi.
+- Testler: `gtest` (masaüstü Chrome, sahte Supabase) 58 kontrolle geçti; gerçek Google hesabı ve gerçek sunucu ile denenmedi.
 
 ## Üretimden sonraki işler (kullanıcı onayıyla, şimdilik yapılmaz)
 - **Anlık bildirim sistemi (FCM):** oyun kapalıyken telefona bildirim ("Şef geri dön…", düello/oda daveti). Gerekenler: Firebase projesi, uygulamaya bildirim izni ve kodu (yeni AAB, Play incelemesi), telefon kimliğini Supabase'e kaydeden yeni tablo (SQL'i kullanıcı çalıştırır), gizlilik politikası ve Play veri güvenliği formunun güncellenmesi. İki seviye: (1) Firebase Console'dan elle toplu bildirim, (2) oyun olaylarıyla tetiklenen otomatik bildirim. Android 13+ oyuncudan izin ister, reddedenlere gitmez. Kapalı test sürerken yapma.
