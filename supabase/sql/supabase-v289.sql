@@ -57,7 +57,7 @@ exception when unique_violation then
   raise exception 'nick_alinmis';
 end $$;
 
--- Ad seçmemiş (NULL) Google hesapları sıralamalarda ve arkadaş listesinde "null" görünmesin.
+-- Ad seçmemiş (NULL) Google hesapları sezon sıralamasında "null" görünmesin (arkadaş ekleme zaten ada göre aranır, adsız hesap bulunamaz).
 create or replace function public.season_board()
 returns jsonb language plpgsql security definer set search_path to 'public' as $$
 declare cur int := public.ensure_season(); se public.seasons;
