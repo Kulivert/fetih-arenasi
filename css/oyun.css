@@ -844,6 +844,11 @@ body.lite2 *,body.lite2 *::before,body.lite2 *::after{animation-iteration-count:
 .gbtn svg{flex:none;width:20px!important;height:20px!important}
 .gbtn:active{transform:scale(.97)}
 .cfm .gbtn{margin:0 0 10px}
+.ath>.gbtn{margin:0;min-height:50px}
+.gor{display:flex;align-items:center;gap:10px;font-size:12px;opacity:.7;margin:2px 0}
+.gor:before,.gor:after{content:"";flex:1;height:1px;background:#ffffff40}
+.gfoot{font-size:11.5px;text-align:center;opacity:.85;margin-top:4px}
+.gfoot a{color:#9fd8ff;text-decoration:underline}
 #gacv{position:fixed;inset:0;z-index:99000;display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;background:#000000d6;color:#fff;overflow:auto;animation:faFade .2s ease backwards}
 #gacv .cfb{max-height:100%;overflow:auto;box-sizing:border-box}
 #gacv .in{margin:2px 0 6px}

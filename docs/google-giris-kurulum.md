@@ -68,6 +68,12 @@ Supabase → **SQL Editor** → `supabase/sql/google-oncesi-kontrol.sql` dosyas�
 Sonucu **Export → CSV** ile ya da tablonun tamamını kopyalayıp bana yapıştır. Bu sorgu hiçbir şeyi değiştirmez.
 Yeni Google hesabı açılırken sunucuda çalışan kuralı görmem gerekiyor; gerekirse ona göre yeni SQL dosyası (v289) yazacağım.
 
+## 5b. E-posta çakışması testi (kurulumdan sonra, sen yap)
+Supabase bir e-posta adresinin iki hesapta bulunmasını kendiliğinden birleştirebilir ya da hata verebilir. Bunu projendeki gerçek davranışla görmek gerekir (belgelerde kesin yazmıyor):
+1. Test için kullanmadığın bir Gmail adresiyle, Supabase **Authentication → Users → Add user** ile **şifreli** bir e-posta hesabı oluştur (ya da mevcut bir e-posta hesabının adresini kullan).
+2. Aynı Gmail adresiyle oyunda **Google ile Devam Et**'e bas.
+3. Sonucu not et: (a) eski hesaba bağlanıp içeri girdin, (b) "başka bir oyun hesabında kayıtlı" mesajı çıktı, (c) yeni bir hesap açıldı. (c) olursa bana haber ver, önce düzeltmemiz gerekir.
+
 ## 6. Bana göndereceklerin
 - Web istemci kimliği (`….apps.googleusercontent.com`)
 - 5. adımdaki sorgunun sonucu

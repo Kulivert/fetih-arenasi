@@ -31,6 +31,7 @@ const gErr=e=>{const m=String((e&&(e.msg||e.message||e.error_description||e.erro
  if(/identity_already_exists|already linked/i.test(c))return"Bu Google hesabı başka bir oyun hesabına bağlı. O hesapla girmek için çıkış yapıp Google ile devam et.";
  if(/manual_linking_disabled|manual linking/i.test(c))return"Google'a bağlama sunucuda henüz açılmadı.";
  if(/provider_disabled|not enabled|unsupported provider/i.test(c))return"Google ile giriş sunucuda henüz açılmadı.";
+ if(/email_exists|email address already|already registered/i.test(c))return"Bu Google e-postası başka bir oyun hesabında kayıtlı. Destek için Geri Bildirim ekranını kullan.";
  if(/access_denied/i.test(c))return"";
  if(/audience|client_id|nonce/i.test(c))return"Google doğrulaması tutmadı. Tekrar dene.";
  return tr(m)||"Google ile işlem tamamlanamadı."};

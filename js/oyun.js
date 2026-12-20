@@ -637,6 +637,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  536:["İyileştirme|Kullanıcı adı ipucu sadeleştirildi."],
   535:["Yeni|Profil resmi seçicisine baş harf seçeneği eklendi.","İyileştirme|Profil resmi seçicisinde Google ve baş harf seçenekleri öne alındı."],
   534:["Yeni|Bakım ekranına müziği açıp kapatan düğme eklendi."],
   533:["İyileştirme|Bakım modunda yönetici hesabı oyuna girebiliyor."],
