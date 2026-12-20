@@ -153,7 +153,7 @@ async function open(){
  try{API.room=await FA_SRV.use("room");API.db=await FA_SRV.use("db");API.user=await FA_SRV.use("user")}catch(e){__ce(e)}
  if(!API.room||!API.db||!API.user){const eksik=[["oda",API.room],["veritabanı",API.db],["kimlik",API.user]].filter(x=>!x[1]).map(x=>x[0]).join(", ");return unavailable("Online mod şu an kullanılamıyor. Eksik: "+eksik+".")}
  if(window.FA_SRV.__supa){const t=++LTK;const okl=await((await window.FA_SRV.__supa.session().catch(()=>null))?true:needLogin());if(!okl||t!==LTK)return}
- try{ME.id=await API.user.id();const v=await API.user.me();ME.name=(v&&v.name)||"";ME.admin=!!(v&&v.isOwner);try{localStorage.setItem("fa_adm",ME.admin?"1":"")}catch(e){__ce(e)}}catch(e){__ce(e)}try{localStorage.setItem("fa_adm",ME.admin?"1":"")}catch(e){__ce(e)}repFlush();
+ try{ME.id=await API.user.id();const v=await API.user.me();ME.name=(v&&v.name)||"";ME.admin=!!(v&&v.isOwner);try{localStorage.setItem("fa_adm",ME.admin?"1":"");localStorage.setItem("fa_bkok",ME.admin?"1":"")}catch(e){__ce(e)}}catch(e){__ce(e)}try{localStorage.setItem("fa_adm",ME.admin?"1":"")}catch(e){__ce(e)}repFlush();
  if(!ME.id)return unavailable("Online oyun için giriş yapman gerekir.");
  gate()}
 async function gate(){
@@ -1031,7 +1031,7 @@ const api={
  open,join:joinRoom,snap,bn,ev,closeKb,sqx:[],profile:profileScreen,kFx,season:kupaSeason,vitrin(){vitrinScreen(null,null)},rankOpen(){rankScreen("f",null)},
  friends(){friendsScreen(null)},async addFriend(){if(!(await frAuth()))return;addFriendScreen("",false,0)},frBadge,
  needGame(){return needLogin(3)},
- login(m){supaLogin(m).then(async ok=>{if(!ok)return;try{const us=await window.FA_SRV.use("user"),v=await us.me();localStorage.setItem("fa_adm",v&&v.isOwner?"1":"")}catch(e){__ce(e)}showMenu()})},
+ login(m){supaLogin(m).then(async ok=>{if(!ok)return;try{const us=await window.FA_SRV.use("user"),v=await us.me();localStorage.setItem("fa_adm",v&&v.isOwner?"1":"");localStorage.setItem("fa_bkok",v&&v.isOwner?"1":"")}catch(e){__ce(e)}showMenu()})},
  async feedback(bk,lb){
   shell("Geri Bildirim","Bağlanıyor…","");
   try{API.db=API.db||await FA_SRV.use("db");API.user=API.user||await FA_SRV.use("user")}catch(e){__ce(e)}
