@@ -43,7 +43,6 @@ const gWebTok=async()=>{if(GP&&GP.cb)GP.cb(null);if(!GP)await gPrep();const P=GP
   const x=e.querySelector("#gwbox");x.style.pointerEvents="none";setTimeout(()=>{if(!dn)x.style.pointerEvents=""},700);
   const yd=e.querySelector(".gyd");if(gStand()){yd.style.display="block";yd.onclick=()=>end("yedek");const sh=setTimeout(()=>{if(!dn){yd.style.opacity=".85";yd.style.pointerEvents="auto"}},5000),hd=()=>{clearTimeout(sh);yd.style.opacity="0";yd.style.pointerEvents="none"};window.addEventListener("blur",hd,{once:true});document.addEventListener("visibilitychange",()=>{if(document.hidden)hd()},{once:true})}
   e.className="cfm";e.style.cssText=""})};
-setTimeout(gPrep,2500);setTimeout(gPrep,7000);
 const gTok0=n=>new Promise((res,rej)=>{if(GW)GW("iptal","");GW=(st,v)=>st==="ok"?res(v):st==="iptal"?res(null):rej(new Error(st==="yok"?"Bu telefonda Google hesabı yok. Telefonun ayarlarından bir Google hesabı ekleyip tekrar dene.":"Google ile giriş yapılamadı ("+v+")."));try{window.FetihNative.gsi(GCID,n)}catch(e){GW=null;rej(e)}});
 const gRedir=async l=>{const o={provider:"google",options:{redirectTo:gRet(),queryParams:{prompt:"select_account"}}};const r=l?await cli().auth.linkIdentity(o):await cli().auth.signInWithOAuth(o);if(r.error)throw new Error(gErr(r.error));return"git"};
 const gTok=n=>gNat()?gTok0(n):gWebTok(n);
@@ -62,7 +61,7 @@ const SB={
  async syncGet(){const r=await cli().auth.getUser();const u=r&&r.data&&r.data.user;return(u&&u.user_metadata&&u.user_metadata.fa)||null},
  async syncSet(o){const r=await cli().auth.updateUser({data:{fa:o}});if(r.error)throw new Error(r.error.message)},
  isGuestEmail(e){return String(e||"").endsWith(GDOM)},
- gMode,gHas,gNat,
+ gMode,gHas,gNat,gPrep,
  gPic(u){const i=gId(u),d=(i&&i.identity_data)||{},m=(u&&u.user_metadata)||{};const p=String(d.picture||d.avatar_url||m.picture||m.avatar_url||"");return/^https:\/\/[a-z0-9-]+\.googleusercontent\.com\//i.test(p)?p:""},
  gEmail(u){const i=gId(u);return String((i&&i.identity_data&&i.identity_data.email)||"")},
  oauthErr(){const o=OAE;OAE=null;return o?{c:o.c,m:o.c==="otp_expired"?"Bağlantının süresi dolmuş.":gErr({error_code:o.c,message:o.d})}:null},
