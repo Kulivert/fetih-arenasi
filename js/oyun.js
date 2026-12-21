@@ -629,14 +629,15 @@ function show(j){if($("bkm")){const e=$("bkm").querySelector(".bkms");if(e&&j.me
  e.innerHTML='<div class="bc">'+lg+'<h1>Sunucularımızda bakım yapıyoruz</h1>'+(j.mesaj?'<p class="bkms">'+String(j.mesaj).replace(/[<>&]/g,"")+"</p>":"")+eta+'<div class="pb"><i></i></div></div>';
  e.addEventListener("touchmove",x=>x.preventDefault(),{passive:false});e.addEventListener("contextmenu",x=>x.preventDefault());mutBtn(e);
  document.body.appendChild(e);try{document.activeElement&&document.activeElement.blur()}catch(x){__ce(x)}
- if(!isNaN(bt)){clearInterval(tm);tm=setInterval(()=>{const q=$("bketa");if(!q){clearInterval(tm);return}q.textContent=rem(bt)},15000)}}
+ if(!isNaN(bt)){clearInterval(tm);tm=setInterval(()=>{const q=$("bketa");if(!q){clearInterval(tm);return}q.textContent=rem(bt);if(Date.now()>=bt){try{window.bkSeen(j)}catch(x){__ce(x)}}},15000)}}
 function hide(){clearInterval(tm);const e=$("bkm");if(!e)return;e.classList.add("out");setTimeout(()=>{e.remove()},520);try{UPD=0;chkUpd()}catch(x){__ce(x)}}
 async function chk(){if(Date.now()-last<8000||(!on&&document.body.classList.contains("ing")))return;last=Date.now();try{await verJ()}catch(e){__ce(e)}}
-window.bkSeen=j=>{let a=false;try{a=localStorage.getItem("fa_adm")==="1"||localStorage.getItem("fa_bkok")==="1"}catch(e){__ce(e)}if(j.bakim&&!a){if(!on&&document.body.classList.contains("ing"))return;on=1;show(j)}else if(on){on=0;hide()}};
+window.bkSeen=j=>{let a=false;try{a=localStorage.getItem("fa_adm")==="1"||localStorage.getItem("fa_bkok")==="1"}catch(e){__ce(e)}const bt=j.bitis?new Date(j.bitis).getTime():NaN;if(!isNaN(bt)&&Date.now()>=bt)j={...j,bakim:0};if(j.bakim&&!a){if(!on&&document.body.classList.contains("ing"))return;on=1;show(j)}else if(on){on=0;hide()}};
 window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  555:["İyileştirme|Bakım ekranı, bitiş saati gelince kendiliğinden kapanıyor."],
   554:["İyileştirme|Gizlilik bağlantısı yeni adrese taşındı."],
   553:["Düzeltme|Google giriş betiği yalnızca giriş ekranı açılınca yükleniyor."],
   552:["İyileştirme|Google giriş kartı daha hızlı açılıyor, düğme bekletmeden geliyor."],
