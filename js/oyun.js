@@ -564,7 +564,7 @@ function dfPick(go,bk){const e=document.createElement("div");e.className="cfm";l
  e.querySelectorAll(".dfo").forEach(b=>b.onclick=()=>{sfx("tikla");v=+b.dataset.i;paint()});
  e.querySelector(".sk").onclick=()=>{sfx("tikla");e.remove();bk&&bk()};e.querySelector(".nx").onclick=()=>{sfx("tikla");DF=v;BJ=bj;saveSet();e.remove();go()}}
 const mmGet=()=>{try{return localStorage.getItem("fa_mm")=="o"?"o":"b"}catch(e){return"b"}};
-const NETMSG="Lütfen bağlantını kontrol et.",offNow=()=>navigator.onLine===false,netErr=e=>{if(offNow())return true;const m=String(e&&(e.message||e.msg)||e||"");return/failed to fetch|load failed|networkerror|network request failed|fetch failed|AuthRetryableFetchError|network error|timed out|timeout|ERR_INTERNET|ERR_NETWORK/i.test(m)};
+const NETMSG="Bağlantı kurulamadı. İnternet bağlantını kontrol edip tekrar dene.",offNow=()=>navigator.onLine===false,netErr=e=>{if(offNow())return true;const m=String(e&&(e.message||e.msg)||e||"");return/failed to fetch|load failed|networkerror|network request failed|fetch failed|AuthRetryableFetchError|network error|timed out|timeout|ERR_INTERNET|ERR_NETWORK/i.test(m)};
 function newGame(md){const SB=window.FA_SRV&&window.FA_SRV.__supa;
  if(!SB){if(window.__mw){tstShow("Bağlanıyor, birkaç saniye bekle…",2200);return}return newGame2(md)}
  if(window.__lgN)return;window.__lgN=1;
@@ -637,6 +637,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  545:["İyileştirme|Bağlantı sorunlarında gösterilen uyarılar sadeleştirildi."],
   544:["Düzeltme|İnternet yokken kayıtlı hesapla botlara karşı oynanabiliyor.","Düzeltme|Bağlantı gerektiren işlemlerde internet yoksa aynı uyarı gösteriliyor.","Düzeltme|Giriş yaptıktan sonra profil resmi sonraki açılışlarda anında görünüyor."],
   543:["Düzeltme|Oyun açılırken profil resmi, baş harf görünmeden doğrudan gösteriliyor."],
   542:["İyileştirme|Genel kararlılık iyileştirmeleri."],

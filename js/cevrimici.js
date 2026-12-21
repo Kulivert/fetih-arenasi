@@ -151,14 +151,14 @@ window.gAsk=gAsk;
 async function open(){
  shell(GOADM?"Yönetici Paneli":"Online Oyna","Bağlanıyor…","");
  try{API.room=await FA_SRV.use("room");API.db=await FA_SRV.use("db");API.user=await FA_SRV.use("user")}catch(e){__ce(e)}
- if(!API.room||!API.db||!API.user){const eksik=[["oda",API.room],["veritabanı",API.db],["kimlik",API.user]].filter(x=>!x[1]).map(x=>x[0]).join(", ");return unavailable("Online mod şu an kullanılamıyor. Eksik: "+eksik+".")}
+ if(!API.room||!API.db||!API.user){const eksik=[["oda",API.room],["veritabanı",API.db],["kimlik",API.user]].filter(x=>!x[1]).map(x=>x[0]).join(", ");__ce(new Error("online eksik: "+eksik));return unavailable(netErr(null)?NETMSG:"Online mod şu an kullanılamıyor. Lütfen biraz sonra tekrar dene.")}
  if(window.FA_SRV.__supa){const t=++LTK;const okl=await((await window.FA_SRV.__supa.session().catch(()=>null))?true:needLogin());if(!okl||t!==LTK)return}
  try{ME.id=await API.user.id();const v=await API.user.me();ME.name=(v&&v.name)||"";ME.admin=!!(v&&v.isOwner);try{localStorage.setItem("fa_adm",ME.admin?"1":"");localStorage.setItem("fa_bkok",ME.admin?"1":"")}catch(e){__ce(e)}}catch(e){__ce(e)}try{localStorage.setItem("fa_adm",ME.admin?"1":"")}catch(e){__ce(e)}repFlush();
  if(!ME.id)return unavailable("Online oyun için giriş yapman gerekir.");
  gate()}
 async function gate(){
  let pd=null,ad=null;
- try{pd=await API.db.doc("players/"+ME.id).get();ad=await API.db.doc("approved/"+ME.id).get()}catch(e){return unavailable("Veri okunamadı: "+(e&&e.message||e))}
+ try{pd=await API.db.doc("players/"+ME.id).get();ad=await API.db.doc("approved/"+ME.id).get()}catch(e){__ce(e);return unavailable(netErr(e)?NETMSG:"Veriler şu an alınamıyor. Lütfen biraz sonra tekrar dene.")}
  if(!pd.exists)return register();
  ME.nick=pd.data().nick;try{localStorage.setItem("fa_nick",ME.nick)}catch(e){__ce(e)}
  const a=ad.exists?ad.data():null;
