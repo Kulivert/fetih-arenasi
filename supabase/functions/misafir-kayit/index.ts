@@ -23,10 +23,12 @@ Deno.serve(async (req) => {
     const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const admin = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 
+    // Sınır kontrolü ile kullanıcı adı kontrolü aynı anda çalışır (hız için).
     // Aynı bağlantıdan günde en çok 10 yeni misafir hesabı (supabase-v287.sql). IP açık tutulmaz, gizli anahtarla özeti saklanır.
     // Tablo henüz yoksa ya da IP bilinmiyorsa sınır uygulanmaz.
     const ip = (req.headers.get("x-forwarded-for") ?? req.headers.get("x-real-ip") ?? "").split(",")[0].trim();
     let iph = "";
+    const freeP = admin.rpc("nick_free", { n: nick });
     if (ip) {
       const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(key), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
       const sig = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(ip)));
@@ -36,7 +38,7 @@ Deno.serve(async (req) => {
       if (!le && (count ?? 0) >= 10) return json({ error: "Bu bağlantıdan bugün çok fazla misafir hesabı açıldı. Yarın tekrar dene ya da Google ile giriş yap." }, 429);
     }
 
-    const { data: free } = await admin.rpc("nick_free", { n: nick });
+    const { data: free } = await freeP;
     if (free === false) return json({ error: "Bu kullanıcı adı alınmış. Başka bir ad dene." }, 409);
 
     const hex = [...new TextEncoder().encode(nick.toLocaleLowerCase("tr"))]
@@ -51,8 +53,14 @@ Deno.serve(async (req) => {
       return json({ error: /already|exists|registered/i.test(m) ? "Bu kullanıcı adı alınmış. Başka bir ad dene." : "Hesap oluşturulamadı." }, 400);
     }
     if (iph) {
-      await admin.from("guest_signup_log").insert({ ip: iph });
-      await admin.from("guest_signup_log").delete().lt("at", new Date(Date.now() - 86400_000).toISOString());
+      // Kayıt ve eski kayıtların temizliği yanıtı bekletmesin.
+      const bg = (async () => {
+        await admin.from("guest_signup_log").insert({ ip: iph });
+        await admin.from("guest_signup_log").delete().lt("at", new Date(Date.now() - 86400_000).toISOString());
+      })().catch(() => {});
+      // deno-lint-ignore no-explicit-any
+      const er = (globalThis as any).EdgeRuntime;
+      if (er && er.waitUntil) er.waitUntil(bg); else await bg;
     }
     return json({ ok: true });
   } catch (_e) {

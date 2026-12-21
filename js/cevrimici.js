@@ -377,8 +377,9 @@ async function frAuth(){if(await gstChk("Arkadaş eklemek için Google hesabı g
  try{API.room=API.room||await FA_SRV.use("room")}catch(e){__ce(e)}try{if(!ME.nick)ME.nick=localStorage.getItem("fa_nick")||""}catch(e){__ce(e)}ME.id=ME.id||s.user.id;return true}
 function frStop(){clearInterval(FRT);FRT=0}
 async function friendsScreen(ctx){
+ if(await gstChk("Arkadaş eklemek için Google hesabı gerekir."))return;
  shell("Arkadaşlarım","Yükleniyor…","");frStop();
- if(!(await frAuth()))return;
+ if(!(await frAuth())){ctx=="lobby"?hostLobby():ctx=="play"?home():back();return}
  const goBack=()=>{frStop();ctx=="lobby"?hostLobby():ctx=="play"?home():back()};
  const b=shell("Arkadaşlarım","",`<div class="wt"><b>Arkadaşlarım</b><small id="frs"></small></div><div class="fbar">${btn("➕","Arkadaş Ekle")}${btn("🏆","Sıralama")}</div><div class="pl" id="frl" style="overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y"><div class="pr2"><b>Yükleniyor…</b></div></div>${btn("‹","Geri")}`);b.parentNode.classList.add("wd","frw");
  wire(b,[()=>{frStop();addFriendScreen("",ctx,0)},()=>{frStop();rankScreen("f","fr")},goBack]);

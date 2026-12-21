@@ -637,6 +637,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  557:["Düzeltme|Misafir hesabıyla Arkadaşlarım'a dokununca ekran takılı kalıyordu; artık Google uyarısı çıkıp menüde kalınıyor.|İyileştirme|Misafir kaydı daha hızlı açılıyor."],
   556:["Yeni|Misafir hesabı artık şifresiz: yalnızca kullanıcı adı seçilir, hesap cihaza bağlanır ve çıkış yapınca aynı hesaba geri dönülür.|İyileştirme|Misafirler özel oda kuramaz, arkadaş ekleyemez; Google'a bağlayınca bu kısıtlar kalkar ve ilerleme korunur.|İyileştirme|Eski şifreli misafir hesapları Google'a bağlanmaya yönlendirilir."],
   555:["İyileştirme|Bakım ekranı, bitiş saati gelince kendiliğinden kapanıyor."],
   554:["İyileştirme|Gizlilik bağlantısı yeni adrese taşındı."],
