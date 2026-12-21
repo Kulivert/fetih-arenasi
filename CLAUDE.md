@@ -141,7 +141,8 @@ Nasıl çalışır:
 - Misafir kısıtları: özel oda kurma/katılma (`createScreen`/`joinScreen`) ve arkadaş ekranı (`frAuth`) `gstChk` ile engellenir, "Google Hesabı Gerekli" penceresi Google'a Bağla düğmesi sunar. `SB.friendAdd` istemcide de engeller. Kullanıcı kararı "odaya katılamaz" idi; Oda Kur da engellendi (tutarlılık için). İstenirse `createScreen` sarmalayıcısı kaldırılır.
 - Kullanıcı adı misafirde değişmez (Google'a bağlayınca değişir). Şifre Değiştir misafirde yok. Misafir hesabı silme: şifre yerine kullanıcı adı yazılır (`delAcc` dördüncü parametre).
 - Sıralamada misafirler zaten görünür. Hareketsiz misafir silinmez. Ad yalnızca hesap silinince boşalır.
-- Sunucu (kullanıcı yapar): `misafir-kayit` fonksiyonunu yeni `supabase/functions/misafir-kayit/index.ts` ile yeniden yayınla (günde 10 hesap sınırı; Verify JWT kapalı kalmalı) ve `supabase/sql/supabase-v290.sql` dosyasını çalıştır (sunucuda da misafirin arkadaş isteği göndermesini engeller). İkisi de yapılmasa istemci çalışır; yalnızca sınır saatte 10 kalır ve sunucu tarafı engel olmaz.
+- Durum (21 Aralık 2026): v5.56/v5.57 canlı; kullanıcı `misafir-kayit` fonksiyonunu (hızlı sürüm dahil) yeniden yayınladı ve `supabase-v290.sql`'i çalıştırdı; telefonda denedi, sonuç iyi.
+- Sunucu (yapıldı): `misafir-kayit` fonksiyonunu yeni `supabase/functions/misafir-kayit/index.ts` ile yeniden yayınla (günde 10 hesap sınırı; Verify JWT kapalı kalmalı) ve `supabase/sql/supabase-v290.sql` dosyasını çalıştır (sunucuda da misafirin arkadaş isteği göndermesini engeller). İkisi de yapılmasa istemci çalışır; yalnızca sınır saatte 10 kalır ve sunucu tarafı engel olmaz.
 - Not: mobil operatörlerde birçok kişi aynı IP'yi paylaşır; günde 10 sınırı meşru oyuncuları engellerse `index.ts` içindeki `>= 10` artırılır.
 
 ## Kullanıcıya hatırlatılacaklar (kullanıcı istedi)
