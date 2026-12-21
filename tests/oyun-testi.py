@@ -105,6 +105,11 @@ def game_test(b, url, m4):
     p.evaluate(CLICKER)
     heap0 = p.evaluate("()=>performance.memory?performance.memory.usedJSHeapSize:0")
     p.wait_for_timeout(SURE * 1000)
+    # İlk soru berabere biterse tahmin düellosu ~25 sn sürer: ilerleme yoksa 30 sn daha bekle (takılan oyun yine hata verir)
+    try:
+        p.wait_for_function("n=>__own>=n||[...__phs].some(x=>/^(war|over)/.test(x))", arg=max(3, SURE // 20), timeout=30000)
+    except Exception:
+        pass
     st = p.evaluate("()=>({own:__own,nrg:RG.length,ph:[...__phs],fr:__fr.slice().sort((a,b)=>a-b),heap:performance.memory?performance.memory.usedJSHeapSize:0,ce:(window.__ce&&__ce.a||[]).map(x=>x.m)})")
     ctx.close()
     for e in sorted(set(errs)):
