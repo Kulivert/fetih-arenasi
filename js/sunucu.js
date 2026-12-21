@@ -121,6 +121,8 @@ const SB={
  async adminMode(n){const r=await cli().rpc("set_admin_mode",{nm:!!n});if(r.error)throw fe(r.error);return r.data},
  async goldPenalty(amt){const r=await cli().rpc("gold_penalty",{amt});if(r.error)throw fe(r.error);return r.data},  async dailyLogin(){const r=await cli().rpc("daily_login");if(r.error)throw fe(r.error);return r.data},  async streakClaim(n){const r=await cli().rpc("streak_claim",{n});if(r.error)throw fe(r.error);return r.data},  async levelsGet(ids){const r=await cli().rpc("get_levels",{ids});if(r.error)throw fe(r.error);return r.data||[]},
  async xpMe(){const r=await cli().rpc("my_xp");if(r.error)throw fe(r.error);return r.data},
+ async badgeRewards(){try{const r=await cli().rpc("badge_rewards");return r.error?null:r.data}catch(e){return null}},
+ async claimBadges(c,s){const r=await cli().rpc("claim_badges",c?{c,s:s||0}:{});if(r.error)throw fe(r.error);return r.data},
  async xpEarn(kind,amt,k){const r=await cli().rpc("xp_earn",{kind,amt,k:k||null});if(r.error)throw fe(r.error);return r.data},
  async goldEarn(kind,amt,k){const r=await cli().rpc("gold_earn",{kind,amt,k:k||null});if(r.error)throw fe(r.error);return r.data},
  async setEquipped(slot,item){const r=await cli().rpc("set_equipped",{slot,item:item||""});if(r.error)throw fe(r.error)},
