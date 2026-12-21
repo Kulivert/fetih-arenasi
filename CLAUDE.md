@@ -131,6 +131,8 @@ Telif ve lisans kontrolü: `docs/telif-kontrol.md`.
 **Müzik kararı (16 Aralık 2026):** Tomentum+ ve sonically_sound'dan cevap gelmedi. Dahili/kapalı test bu iki müzikle sürer. **Üretime (herkese açık yayın) geçmeden ÖNCE** izin gelmediyse ikisi CC0/CC BY parçalarla değiştirilecek. Üretime başvurusu istenirse önce bunu hatırlat, müzik çözülmeden "üretime çıkalım" deme.
 
 
+Web/iPhone Google girişi (v5.47): `sunucu.js` Google Identity Services penceresini (`accounts.google.com/gsi/client`) bir kart içinde açar; nonce Google'a SHA-256 hex, Supabase'e ham gider. Betik yüklenemezse ya da ana ekran uygulamasındaysa eski `signInWithOAuth`/`linkIdentity` yönlendirmesine döner. Gerçek GIS penceresi gerçek tarayıcıda denenmedi, testte sahte GIS kullanıldı.
+
 ## Sürüm adı kuralı (kullanıcı istedi, 20 Aralık 2026)
 Üretime çıkan ilk AAB `versionName` **1.0**'dır (`android/app/build.gradle`'da `versionName '1.0'`). Üretimden sonra Play'e yüklenen her yeni AAB'de `versionName` 0,1 artırılır: 1.1, 1.2, 1.3 ... 1.9'dan sonra 1.10 (ondalık değil, sürüm sayısı gibi). Artırmayı yeni AAB derlemeden önce `build.gradle`'daki o satırı elle değiştirerek yap, depoya gönder, sonra `apk.yml`'yi başlat. `versionCode` (derleme numarası) zaten otomatik artar, ona dokunma. Üretimden önceki kapalı test AAB'leri 1.0 kalır.
 
