@@ -69,16 +69,17 @@ function supaLogin(m0){return new Promise(async res=>{
  const GW='<div class="gwarn"><b>⚠ Dikkat</b>Misafir hesabında e-posta adresi yoktur. Şifreni unutursan hesabını bir daha geri alamazsın; kullanıcı adını ve şifreni bir yere not etmeyi unutma.</div>';
  const draw=msg=>{const G=mode>=2;
   if(!G&&gOn()){const b=shell("Giriş Yap","Google hesabınla gir ya da misafir olarak oyna",`${gBtn("gsb","Google ile Devam Et")}<div class="err" id="er">${esc(msg||"")}</div><div class="gor">veya</div>${btn("👤","Misafir olarak oyna")}<div class="gfoot"><a href="${PRIVU}" target="_blank" rel="noopener">Gizlilik Politikası</a></div>${btn("‹","Geri")}`);b.classList.add("ath");
-   $("gsb").onclick=()=>{sfx("tikla");gGo($("er"),res)};wire(b,[()=>{mode=2;draw()},()=>{res(false);lback()}]);return}
-  const b=G?shell(mode==2?"Misafir Hesabı Oluştur":"Misafir Girişi","E-posta gerekmez · kullanıcı adı ve şifre yeterli",`<input class="in" id="nk" maxlength="14" placeholder="Kullanıcı adı (3-14 karakter)" value="${esc(nk)}"><input class="in" id="pw1" data-paste="1" type="password" data-sym="1" data-na="1" maxlength="40" placeholder="Şifre (en az 6 karakter)">${mode==2?`<input class="in" id="pw2" data-paste="1" type="password" data-sym="1" data-na="1" maxlength="40" placeholder="Şifre (tekrar)">`:""}${GW}${mode==2?'<div class="pvn">Devam ederek <a href="'+PRIVU+'" target="_blank" rel="noopener">Gizlilik Politikası</a>’nı okuduğunu kabul edersin.</div>':""}<label class="rem"><input type="checkbox" id="rem" checked><span>Bu cihazda hatırla</span></label><div class="err" id="er">${esc(msg||"")}</div>${btn("✔",mode==2?"Hesabı Oluştur":"Giriş Yap","","main")}<div class="alt">${btn(mode==2?"↩":"✚",mode==2?"Misafir hesabım var":"Yeni misafir hesabı")}${gOn()?btn(GLOGO,"Google ile giriş"):btn("✉","E-postayla giriş")}</div>${btn("‹","Geri")}`)
+   $("gsb").onclick=()=>{sfx("tikla");gGo($("er"),res)};wire(b,[async()=>{const er=$("er");if(SB.guestSaved()){er.textContent="Bağlanıyor…";try{window.faSetRem(true);if(await SB.guestResume())return res(true)}catch(e){if(SB.guestSaved()){er.textContent=String(e&&e.message||e);return}}}mode=2;draw()},()=>{res(false);lback()}]);return}
+  const b=G?(mode==2?shell("Kullanıcı Adını Seç","Şifre gerekmez · hesap bu cihaza bağlanır",`<input class="in" id="nk" maxlength="14" placeholder="Kullanıcı adı (3-14 karakter)" value="${esc(nk)}"><div class="gwarn"><b>Bilgi</b>Misafir hesabı bu cihaza bağlıdır. Verileri silersen ya da başka cihaza geçersen hesabına ulaşamazsın. Google'a bağlarsan her cihazdan girebilirsin. Misafirler özel oda kuramaz ve arkadaş ekleyemez.</div><div class="pvn">Devam ederek <a href="${PRIVU}" target="_blank" rel="noopener">Gizlilik Politikası</a>’nı okuduğunu kabul edersin.</div><label class="rem"><input type="checkbox" id="rem" checked><span>Bu cihazda hatırla</span></label><div class="err" id="er">${esc(msg||"")}</div>${btn("✔","Başla","","main")}<div class="alt">${btn("↩","Eski şifreli hesabım var")}${gOn()?btn(GLOGO,"Google ile giriş"):btn("✉","E-postayla giriş")}</div>${btn("‹","Geri")}`)
+   :shell("Eski Misafir Girişi","Kullanıcı adın ve şifrenle gir",`<input class="in" id="nk" maxlength="14" placeholder="Kullanıcı adı" value="${esc(nk)}"><input class="in" id="pw1" data-paste="1" type="password" data-sym="1" data-na="1" maxlength="40" placeholder="Şifre"><label class="rem"><input type="checkbox" id="rem" checked><span>Bu cihazda hatırla</span></label><div class="err" id="er">${esc(msg||"")}</div>${btn("✔","Giriş Yap","","main")}<div class="alt">${btn("✚","Yeni misafir hesabı")}${gOn()?btn(GLOGO,"Google ile giriş"):btn("✉","E-postayla giriş")}</div>${btn("‹","Geri")}`))
    :shell(mode?"Kayıt Ol":"Giriş Yap","Hesabınla online oyna",`<div class="seg"><button data-m="0" class="${mode?"":"on"}">Giriş Yap</button><button data-m="1" class="${mode?"on":""}">Kayıt Ol</button></div><input class="in" id="em" data-paste="1" data-sym="1" data-na="1" maxlength="60" placeholder="E-posta" value="${esc(em)}"><input class="in" id="pw1" data-paste="1" type="password" data-sym="1" data-na="1" maxlength="40" placeholder="Şifre (en az 6 karakter)">${mode?`<input class="in" id="nk" maxlength="14" placeholder="Kullanıcı adı (3-14 karakter)" value="${esc(nk)}"><div class="pvn">Devam ederek <a href="${PRIVU}" target="_blank" rel="noopener">Gizlilik Politikası</a>’nı okuduğunu kabul edersin.</div>`:""}<label class="rem"><input type="checkbox" id="rem" checked><span>Bu cihazda hatırla</span></label><div class="err" id="er">${esc(msg||"")}</div>${btn("✔",mode?"Hesap Oluştur":"Giriş Yap","","main")}<div class="alt">${mode?"":btn("✉","Şifremi unuttum")}${btn("👤","Misafir olarak oyna")}</div>${btn("‹","Geri")}`);
   b.classList.add("ath");b.querySelectorAll(".seg button").forEach(x=>x.onclick=()=>{if(+x.dataset.m===mode)return;sfx("tikla");em=($("em")||{}).value||em;nk=($("nk")||{}).value||nk;mode=+x.dataset.m;draw()});
-  if(G){wire(b,[async()=>{nk=$("nk").value.trim();const pw=$("pw1").value,er=$("er");
-     if(nkMsg(nk))return er.textContent=nkMsg(nk);if(window.nkBad(nk))return er.textContent="Bu kullanıcı adı kullanılamaz.";
-     if(pw.length<6)return er.textContent="Şifre en az 6 karakter olmalı.";
-     if(mode==2&&pw!==$("pw2").value)return er.textContent="Şifreler aynı değil.";
+  if(G){wire(b,[async()=>{nk=$("nk").value.trim();const er=$("er");
+     if(mode==2){if(nkMsg(nk))return er.textContent=nkMsg(nk);if(window.nkBad(nk))return er.textContent="Bu kullanıcı adı kullanılamaz."}
+     else if(nk.length<3)return er.textContent="Kullanıcı adını yaz.";
+     const pw=mode==2?"":$("pw1").value;if(mode!=2&&pw.length<6)return er.textContent="Şifreni yaz.";
      window.faSetRem(($("rem")||{}).checked!==false);er.textContent=mode==2?"Hesap oluşturuluyor…":"Bağlanıyor…";
-     try{if(mode==2)await SB.guestSignUp(nk,pw);else await SB.guestSignIn(nk,pw);res(true)}catch(e){er.textContent=String(e&&e.message||e)}},
+     try{if(mode==2)await SB.guestNew(nk);else await SB.guestSignIn(nk,pw);res(true)}catch(e){er.textContent=String(e&&e.message||e)}},
     ()=>{mode=mode==2?3:2;draw()},()=>{mode=0;draw()},()=>{res(false);lback()}]);return}
   wire(b,[async()=>{em=$("em").value.trim().toLowerCase();const pw=$("pw1").value;nk=mode?$("nk").value.trim():"";const er=$("er");
    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return er.textContent="Geçerli bir e-posta yaz.";
@@ -87,6 +88,7 @@ function supaLogin(m0){return new Promise(async res=>{
    window.faSetRem(($("rem")||{}).checked!==false);er.textContent="Bağlanıyor…";
    try{if(mode){const has=await SB.signUp(em,pw,nk);if(!has){mode=0;return draw("Kayıt alındı. E-postana gelen doğrulama bağlantısına tıkla, sonra giriş yap.")}}else await SB.signIn(em,pw);res(true)}catch(e){er.textContent=String(e&&e.message||e)}},
    ...(mode?[]:[()=>{const e0=$("em").value.trim().toLowerCase();res(false);forgot(e0)}]),()=>{mode=2;draw()},()=>{res(false);lback()}])};
+ if(m0==2&&SB.guestSaved()){try{window.faSetRem(true);if(await SB.guestResume())return res(true)}catch(e){if(SB.guestSaved()){mode=0;return draw(String(e&&e.message||e))}}}
  draw()})}
 function forgot(e0,msg){const SB=window.FA_SRV.__supa;
  if(SB.isGuestEmail&&SB.isGuestEmail(e0)){e0="";msg="Misafir hesaplarında e-posta olmadığı için şifre sıfırlanamaz."}
@@ -135,11 +137,15 @@ function gLinkOv(msg){const old=gOld();gOv("bag",`<b>Hesabını Google'a Bağla<
 async function acChk(wait){const SB=gSB();if(!SB)return true;let s=null;try{s=await SB.session()}catch(e){__ce(e)}
  const oe=SB.oauthErr(),om=oe?oe.m:"";
  if(!s||!s.user){gOff();acDone(false);if(om)toast(om);return true}
- const u=s.user,G=SB.gHas(u),need=!G&&!SB.isGuestEmail(u.email)&&SB.gMode()?"bag":G&&!(await nkHas(u))?"ad":"",cur=$("gacv");
+ const u=s.user,G=SB.gHas(u),need=!G&&SB.gMode()&&(!SB.isGuestEmail(u.email)||!SB.guestOwn(u))?"bag":G&&!(await nkHas(u))?"ad":"",cur=$("gacv");
+ if(G&&SB.guestOwn(u))SB.guestForget();
  if(!need){if(cur)gOff();acDone(true);if(om)toast(om);if(G)gPhoto(u);return true}
  if(!cur||cur.dataset.k!==need||om){if(need=="bag")gLinkOv(om);else gNickOv(u)}
  return wait?new Promise(r=>ACW.push(r)):false}
 window.acChk=acChk;
+async function gstChk(why){const SB=gSB();if(!SB)return false;let s=null;try{s=await SB.session()}catch(e){__ce(e)}const u=s&&s.user;if(!u||!SB.isGuestEmail(u.email)||SB.gHas(u))return false;gstOv(why);return true}
+function gstOv(why){document.querySelectorAll(".cfm.gst").forEach(x=>x.remove());const e=document.createElement("div");e.className="cfm gst";e.innerHTML=`<div class="cfb"><b>Google Hesabı Gerekli</b><p>${esc(why)} Hesabını Google'a bağlarsan ilerlemen kaybolmaz.</p>${gBtn("gwb","Google'a Bağla")}<div class="tbn"><button class="sk" type="button">Kapat</button></div></div>`;
+ document.body.appendChild(e);e.querySelector(".sk").onclick=()=>{sfx("tikla");e.remove()};e.querySelector("#gwb").onclick=async()=>{sfx("tikla");e.remove();await gLinkVol();api.account()}}
 function gOutWarn(){const e=document.createElement("div");e.className="cfm";e.innerHTML=`<div class="cfb"><b>Misafir Hesabından Çık</b><p>Kullanıcı adını ve şifreni bilmeden bu hesaba geri giremezsin. Hesabını Google'a bağlarsan her cihazdan girebilirsin.</p>${gBtn("gwb","Google'a Bağla")}<div class="tbn"><button class="sk" type="button">Vazgeç</button><button class="go" type="button">Çıkış Yap</button></div></div>`;
  document.body.appendChild(e);e.querySelector(".sk").onclick=()=>{sfx("tikla");e.remove()};e.querySelector(".go").onclick=()=>{sfx("tikla");e.remove();api.logout()};e.querySelector("#gwb").onclick=async()=>{sfx("tikla");e.remove();await gLinkVol();api.account()}}
 async function gAsk(n){n=n||0;const m=$("menu");if(!m||!m.classList.contains("mm")||document.body.classList.contains("ing")||$("gask")||!gOn()||gOld())return;
@@ -195,7 +201,8 @@ function home(){if(GOADM){GOADM=false;if(ME.admin)return adminHub()}if(GOCREATE)
  if(fr){frLoad().then(l=>{const sm=m.querySelector('[data-a="fr"] small');const n=l.filter(f=>f.rel=="friend"&&frOn(f)).length;const iq=l.filter(f=>f.rel=="in").length;if(sm)sm.textContent=(n?n+" arkadaşın çevrimiçi":"Çevrimiçi arkadaşını davet et")+(iq?" · "+iq+" yeni istek":"")})}}
 // ---------- host ----------
 const rArt=(m,pc)=>{const S="M0-25 20-17V3C20 16 10 24 0 29-10 24-20 16-20 3v-20z",st='<path d="M0-10l3 6.3 6.9.9-5 4.8 1.3 6.9L0 5.6l-6.2 3.3 1.3-6.9-5-4.8 6.9-.9z" fill="#fff"/>',pr='<circle cy="-5.5" r="4.6" fill="#fff"/><path d="M-8.6 11c0-5.8 3.6-8.6 8.6-8.6s8.6 2.8 8.6 8.6z" fill="#fff"/>',g=(x,y,z,c,e)=>`<g transform="translate(${x} ${y}) scale(${z})"><path d="${S}" fill="${c}" stroke="#fff" stroke-opacity=".85" stroke-width="2"/>${e}</g>`;return`<svg class="rart" viewBox="0 0 100 64" aria-hidden="true">${m==3?g(22,32,.74,pc[0],st)+g(78,32,.74,pc[2],st)+g(50,29,.95,pc[1],st):g(16,32,.72,pc[0],pr)+g(84,32,.72,pc[1],pr)+'<defs><linearGradient id="rswb" x1="0" x2="1"><stop offset="0" stop-color="#9aa6b8"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#8793a6"/></linearGradient></defs>'+[-38,38].map(r=>`<g transform="translate(50 36) scale(.92) rotate(${r})"><path d="M0-34 3.4-27V10H-3.4V-27z" fill="url(#rswb)"/><rect x="-9.5" y="10" width="19" height="4" rx="1.6" fill="#f2c24a"/><rect x="-2.2" y="14" width="4.4" height="10" rx="1.4" fill="#8a5a1f"/><circle cy="26" r="3" fill="#f2c24a"/></g>`).join("")}</svg>`};
-function createScreen(){
+function createScreen(){gstChk("Özel oda kurmak için Google hesabı gerekir.").then(b=>{if(!b)createScreen0()})}
+function createScreen0(){
  let mode=3;const pc=(window.PMN||[0,1,2]).map(k=>cv(CL[k]).trim()),ck=RIC('<path d="m5 12 5 5 9-10"/>');
  const b=rshell("Oda Kur","Arkadaşlarınla özel oda aç",`<div class="rl2">Oyun Modu</div><div class="rmd" id="md"><button data-m="3" class="on">${rArt(3,pc)}<span><b>3 Kişilik</b><small>Herkes tek başına</small></span><i class="rck">${ck}</i></button><button data-m="4">${rArt(4,pc)}<span><b>Takım Savaşı</b><small>2 takım · 4 oyuncu</small></span><i class="rck">${ck}</i></button></div><div class="rl2">Oda Şifresi<em>İsteğe bağlı</em></div><div class="rrow"><label class="rin">${RLK}<input class="in" id="pw" maxlength="12" placeholder="Şifresiz oda"></label>${btn("▶","Odayı Aç","","main")}</div><div class="err" id="er"></div>${btn("‹","Geri")}`);
  b.querySelectorAll("#md button").forEach(x=>x.onclick=()=>{sfx("tikla");mode=+x.dataset.m;b.querySelectorAll("#md button").forEach(y=>y.classList.toggle("on",y===x))});
@@ -366,7 +373,7 @@ const toast=t=>tstShow(t,3500);
 async function frLoad(force){const sb=SBX();if(!sb)return FR.list;if(!force&&Date.now()-FR.t<8000)return FR.list;try{FR.list=await sb.friends();FR.t=Date.now();FR.list.filter(f=>f.rel=="in"&&blkHas(f.id)).forEach(f=>{sb.friendRespond(f.id,false).catch(()=>{})});FR.list=FR.list.filter(f=>!(f.rel=="in"&&blkHas(f.id)))}catch(e){FR.t=Date.now()-6000}return FR.list}
 const frOn=f=>!!f.last&&f.srv-f.last<150000;
 const frAgo=f=>{if(!f.last)return"Henüz görülmedi";const m=Math.max(0,Math.floor((f.srv-f.last)/60000));if(m<1)return"Son görülme: az önce";if(m<60)return"Son görülme: "+m+" dk önce";const h=Math.floor(m/60);if(h<24)return"Son görülme: "+h+" saat önce";const d=Math.floor(h/24);return d<7?"Son görülme: "+d+" gün önce":"Son görülme: "+new Date(f.last).toLocaleDateString("tr-TR")};
-async function frAuth(){const sb=SBX();if(!sb){unavailable("Arkadaş özelliği bu görünümde kullanılamıyor.");return false}let s=null;try{s=await sb.session()}catch(e){__ce(e)}if(!s){if(!(await needLogin(2)))return false;try{s=await sb.session()}catch(e){__ce(e)}if(!s)return false}
+async function frAuth(){if(await gstChk("Arkadaş eklemek için Google hesabı gerekir."))return false;const sb=SBX();if(!sb){unavailable("Arkadaş özelliği bu görünümde kullanılamıyor.");return false}let s=null;try{s=await sb.session()}catch(e){__ce(e)}if(!s){if(!(await needLogin(2)))return false;try{s=await sb.session()}catch(e){__ce(e)}if(!s)return false}
  try{API.room=API.room||await FA_SRV.use("room")}catch(e){__ce(e)}try{if(!ME.nick)ME.nick=localStorage.getItem("fa_nick")||""}catch(e){__ce(e)}ME.id=ME.id||s.user.id;return true}
 function frStop(){clearInterval(FRT);FRT=0}
 async function friendsScreen(ctx){
@@ -1046,13 +1053,13 @@ const api={
   fbScreen("",bk,lb)},
  async account(){const SB=window.FA_SRV.__supa;let s=null;try{s=await SB.session()}catch(e){__ce(e)}if(!s)return api.login(0);const em=s.user.email||"",G=!!(SB.gHas&&SB.gHas(s.user)),gu=!!(SB.isGuestEmail&&SB.isGuestEmail(em))&&!G;let nk="";try{nk=localStorage.getItem("fa_nick")||""}catch(e){__ce(e)}
   const B=[],F=[],add=(h,f)=>{B.push(h);F.push(f)};
-  add(btn("✎","Kullanıcı Adını Değiştir",esc(nk)),()=>{if(gu){$("er").textContent="Misafir hesaplarında kullanıcı adı giriş bilgisi olduğu için değiştirilemez.";return}api.changeNick(s.user.id,nk)});
-  if(!G)add(btn("🔑","Şifre Değiştir","Mevcut şifrenle yenisini belirle"),()=>api.changePw(em));
+  add(btn("✎","Kullanıcı Adını Değiştir",esc(nk)),()=>{if(gu){$("er").textContent="Misafir hesabında kullanıcı adı değiştirilemez. Google'a bağlarsan değiştirebilirsin.";return}api.changeNick(s.user.id,nk)});
+  if(!G&&!gu)add(btn("🔑","Şifre Değiştir","Mevcut şifrenle yenisini belirle"),()=>api.changePw(em));
   if(!G&&gOn())add(btn(GLOGO,"Google Hesabına Bağla","Her cihazdan Google ile gir"),async()=>{await gLinkVol();api.account()});
-  add(btn("🚪","Çıkış Yap"),()=>gu&&gOn()?gOutWarn():api.logout());
+  add(btn("🚪","Çıkış Yap"),()=>gu&&gOn()&&!SB.guestOwn(s.user)?gOutWarn():api.logout());
   add(btn("🗑","Hesabı Sil","Kalıcı olarak silinir"),()=>api.delAcc(em,"",G));
   add(btn("‹","Geri"),()=>profileScreen());
-  const b=shell("Hesabım",esc(nk),`<div class="sr" style="text-align:center">${G?"Google hesabı · "+esc(SB.gEmail(s.user)||em):gu?"Misafir hesabı · şifreni unutursan hesabın geri alınamaz":esc(em)}</div><div class="err" id="er"></div>${B.join("")}`);
+  const b=shell("Hesabım",esc(nk),`<div class="sr" style="text-align:center">${G?"Google hesabı · "+esc(SB.gEmail(s.user)||em):gu?"Misafir hesabı · bu cihaza bağlı":esc(em)}</div><div class="err" id="er"></div>${B.join("")}`);
   wire(b,F)},
  delAcc(em,msg,G){const SB=window.FA_SRV.__supa;
   if(G){const nat=!!(SB.gNat&&SB.gNat());let nk="";try{nk=localStorage.getItem("fa_nick")||""}catch(e){__ce(e)}
@@ -1118,7 +1125,8 @@ const api={
 };
 api.num=(p,t,cb,a)=>{rseen(p,t);const gid=GID;const id=++AID,r=OL.rem[p];if(!r)return window.setTimeout(()=>gid===GID&&cb(null,20000),0);flush();const pe=PEND[id]={slot:p,gid,cb:(v,ms)=>cb(v==null||!isFinite(+v)?null:+v,ms==null?20000:ms)};pe.t0=performance.now();pe.T=24000;pe.to=()=>{if(PEND[id]){delete PEND[id];if(gid===GID)cb(null,20000)}};pe.tm=window.setTimeout(pe.to,24000);send(p,{t:"ask",id,k:"num",tt:t,a,jk:JK[p].slice()})};
 // ---------- guest ----------
-function joinScreen(msg){
+function joinScreen(...a){gstChk("Odaya katılmak için Google hesabı gerekir.").then(b=>{if(!b)joinScreen0(...a)})}
+function joinScreen0(msg){
  const b=rshell("Odaya Katıl","Arkadaşının paylaştığı kodu gir",`<div class="rl2">Oda Kodu</div><label class="rcd"><input class="in" id="cd" data-nc="1" maxlength="5" autocapitalize="characters" autocomplete="off" aria-label="Oda kodu">${"<i></i>".repeat(5)}</label><div class="rl2">Oda Şifresi<em>Varsa</em></div><div class="rrow"><label class="rin">${RLK}<input class="in" id="pw" maxlength="12" placeholder="Şifre (varsa)"></label>${btn("➜","Katıl","","main")}</div><div class="err" id="er">${esc(msg||"")}</div>${btn("‹","Geri")}`);
  {const cd=$("cd"),cs=[...b.querySelectorAll(".rcd i")],up=()=>{const v=cd.value.replace(/[^a-z0-9]/gi,"").slice(0,5);if(v!==cd.value)cd.value=v;const f=document.activeElement===cd;cs.forEach((c,i)=>{c.textContent=(v[i]||"").toUpperCase();c.classList.toggle("f",!!v[i]);c.classList.toggle("rc",f&&i==Math.min(v.length,4))})};["input","focus","blur"].forEach(e=>cd.addEventListener(e,up));up()}
  wire(b,[()=>{const c=$("cd").value.trim().toLowerCase();if(!/^[a-z0-9]{5}$/.test(c))return $("er").textContent="5 karakterlik kodu yaz.";joinRoom(c,$("pw").value.trim())},home])}

@@ -14,11 +14,12 @@ window.setTimeout(async()=>{try{if(localStorage.getItem("fa_rem")==="0"){const s
 const uid=async()=>{const s=await sess();if(!s)throw new Error("Giriş yapılmamış");return s.user.id};
 const tr=m=>{m=String(m||"");if(netErr(m))return NETMSG;const t={"Invalid login credentials":"E-posta veya şifre yanlış.","Email not confirmed":"E-postanı doğrulaman gerekiyor. Gelen kutundaki bağlantıya tıkla.","User already registered":"Bu e-posta zaten kayıtlı. Giriş yapmayı dene.","Password should be at least 6 characters":"Şifre en az 6 karakter olmalı.","New password should be different":"Yeni şifre eskisinden farklı olmalı.","Unable to validate email address: invalid format":"E-posta adresi geçersiz.","Token has expired or is invalid":"Kod yanlış veya süresi dolmuş.","Failed to fetch":NETMSG,"Token has expired":"Kodun süresi dolmuş. Yeni kod iste.","Signups not allowed":"Yeni kayıtlar şu an kapalı.","Email address":"E-posta adresi geçersiz veya kullanılamıyor.","Error sending":"E-posta gönderilemedi. Biraz sonra tekrar dene."};for(const k in t)if(m.includes(k))return t[k];const w=m.match(/after (\d+) seconds?/i);if(w)return"Güvenlik nedeniyle yeni istek için "+w[1]+" saniye beklemelisin.";
  if(/email rate limit|rate limit|too many requests|over_.*rate/i.test(m))return"Kısa sürede çok fazla e-posta istedin. Birkaç dakika bekleyip tekrar dene.";return m};
-const FE={bulunamadi:"Bu kullanıcı adıyla oyuncu bulunamadı.",kendin:"Kendini ekleyemezsin.",zaten:"Zaten arkadaşsınız.",bekliyor:"İstek zaten gönderilmiş, yanıt bekleniyor.",cok_fazla:"Çok fazla istek gönderdin. Biraz sonra tekrar dene.",engelli:"Bu oyuncuyu engelledin. İstek göndermek için önce Ayarlar > Engellenenler bölümünden engeli kaldır.",giris:"Giriş yapman gerekir.",nick_alinmis:"Bu kullanıcı adı alınmış. Başka bir ad dene.",nick_kisa:"Kullanıcı adı en az 3 karakter olmalı.",nick_uzun:"Kullanıcı adı en fazla 14 karakter olmalı."};
+const FE={misafir_yasak:"Misafir hesabıyla arkadaş eklenemez. Önce hesabını Google'a bağla.",bulunamadi:"Bu kullanıcı adıyla oyuncu bulunamadı.",kendin:"Kendini ekleyemezsin.",zaten:"Zaten arkadaşsınız.",bekliyor:"İstek zaten gönderilmiş, yanıt bekleniyor.",cok_fazla:"Çok fazla istek gönderdin. Biraz sonra tekrar dene.",engelli:"Bu oyuncuyu engelledin. İstek göndermek için önce Ayarlar > Engellenenler bölümünden engeli kaldır.",giris:"Giriş yapman gerekir.",nick_alinmis:"Bu kullanıcı adı alınmış. Başka bir ad dene.",nick_kisa:"Kullanıcı adı en az 3 karakter olmalı.",nick_uzun:"Kullanıcı adı en fazla 14 karakter olmalı."};
 const fe=e=>{if(netErr(e))return new Error(NETMSG);const m=String(e&&e.message||e||"");for(const k in FE)if(m.indexOf(k)>=0)return new Error(FE[k]);if(/function|schema cache|not find|404/i.test(m))return new Error("Bu özellik için Supabase kurulumu eksik (son SQL dosyası çalıştırılmamış).");return new Error(m)};
 const nk=u=>{try{const v=(u.user_metadata&&u.user_metadata.nick)||(gHas(u)?"":String(u.email||"").split("@")[0]);if(v)localStorage.setItem("fa_nick",v);else localStorage.removeItem("fa_nick")}catch(e){__ce(e)}};
 const wipe=()=>{try{["fa_nick","fa_sess","fa_look","fa_wal"].forEach(k=>localStorage.removeItem(k));localStorage.setItem("fa_adm","")}catch(e){__ce(e)}try{window.walReset&&window.walReset()}catch(e){__ce(e)}try{window.meReset&&window.meReset()}catch(e){__ce(e)}};
 const GDOM="@misafir.fetiharenasi.app",gEm=n=>"m-"+[...new TextEncoder().encode(String(n).trim().toLocaleLowerCase("tr"))].map(b=>b.toString(16).padStart(2,"0")).join("")+GDOM;
+const GK="fa_guest",gSv=()=>{try{const o=JSON.parse(localStorage.getItem(GK)||"null");return o&&typeof o.n==="string"&&typeof o.p==="string"?o:null}catch(e){return null}},gSvSet=o=>{try{o?localStorage.setItem(GK,JSON.stringify(o)):localStorage.removeItem(GK)}catch(e){__ce(e)}},gRnd=()=>{const a=new Uint8Array(24);crypto.getRandomValues(a);return[...a].map(b=>b.toString(16).padStart(2,"0")).join("")};
 const gId=u=>(u&&Array.isArray(u.identities)&&u.identities.find(i=>i.provider==="google"))||null;
 const gHas=u=>!!u&&(!!gId(u)||!!(u.app_metadata&&Array.isArray(u.app_metadata.providers)&&u.app_metadata.providers.includes("google")));
 const gNat=()=>!!(window.FetihNative&&typeof window.FetihNative.gsi==="function");
@@ -61,6 +62,11 @@ const SB={
  async syncGet(){const r=await cli().auth.getUser();const u=r&&r.data&&r.data.user;return(u&&u.user_metadata&&u.user_metadata.fa)||null},
  async syncSet(o){const r=await cli().auth.updateUser({data:{fa:o}});if(r.error)throw new Error(r.error.message)},
  isGuestEmail(e){return String(e||"").endsWith(GDOM)},
+ guestSaved(){const o=gSv();return o?o.n:""},
+ guestOwn(u){const o=gSv();return!!(u&&o&&String(u.email||"")===gEm(o.n))},
+ guestForget(){gSvSet(null)},
+ async guestNew(n){const p=gRnd(),old=gSv();gSvSet({n:String(n).trim(),p});try{await SB.guestSignUp(n,p)}catch(e){gSvSet(old);throw e}return true},
+ async guestResume(){const o=gSv();if(!o)return false;try{await SB.guestSignIn(o.n,o.p);return true}catch(e){if(/yanlış/i.test(String(e&&e.message||e)))gSvSet(null);throw e}},
  gMode,gHas,gNat,gPrep,
  gPic(u){const i=gId(u),d=(i&&i.identity_data)||{},m=(u&&u.user_metadata)||{};const p=String(d.picture||d.avatar_url||m.picture||m.avatar_url||"");return/^https:\/\/[a-z0-9-]+\.googleusercontent\.com\//i.test(p)?p:""},
  gEmail(u){const i=gId(u);return String((i&&i.identity_data&&i.identity_data.email)||"")},
@@ -94,10 +100,10 @@ const SB={
  async reset(e){const r=await cli().auth.resetPasswordForEmail(e);if(r.error)throw new Error(tr(r.error.message));return true},
  async verifyCode(e,t){const r=await cli().auth.verifyOtp({email:e,token:String(t).trim(),type:"recovery"});if(r.error)throw new Error(tr(r.error.message));return true},
  async setPassword(pw){const r=await cli().auth.updateUser({password:pw});if(r.error)throw new Error(tr(r.error.message));return true},
- async deleteAccount(){const r=await cli().rpc("delete_my_account");if(r.error){const m=String(r.error.message||"");throw new Error(/function|schema cache|not find|404/i.test(m)?"Hesap silme için Supabase kurulumu eksik.":"Hesap silinemedi: "+m)}try{await cli().auth.signOut()}catch(e){__ce(e)}gOut();wipe();return true},
+ async deleteAccount(){const r=await cli().rpc("delete_my_account");if(r.error){const m=String(r.error.message||"");throw new Error(/function|schema cache|not find|404/i.test(m)?"Hesap silme için Supabase kurulumu eksik.":"Hesap silinemedi: "+m)}try{await cli().auth.signOut()}catch(e){__ce(e)}gSvSet(null);gOut();wipe();return true},
  async signOut(){try{await cli().auth.signOut()}catch(e){__ce(e)}gOut();wipe()},
  async friends(){const r=await cli().rpc("my_friends");if(r.error)throw fe(r.error);return(r.data||[]).map(x=>({id:x.id,nick:x.nick,rel:x.rel,last:x.last_seen?Date.parse(x.last_seen):0,srv:Date.parse(x.srv)||Date.now()}))},
- async friendAdd(n){const r=await cli().rpc("friend_request",{n:String(n||"")});if(r.error)throw fe(r.error);return r.data},
+ async friendAdd(n){{const s=await sess();if(s&&s.user&&SB.isGuestEmail(s.user.email)&&!gHas(s.user))throw new Error(FE.misafir_yasak)}const r=await cli().rpc("friend_request",{n:String(n||"")});if(r.error)throw fe(r.error);return r.data},
  async friendRespond(u,okk){const r=await cli().rpc("friend_respond",{u,ok:!!okk});if(r.error)throw fe(r.error)},
  async reportMatch4(mid,ids,gone){const r=await cli().rpc("report_match4",{mid,ids,gone:gone||[]});if(r.error)throw fe(r.error);return r.data},
  async reportMatch(mid,ids,gone){const r=await cli().rpc("report_match",{mid,ids,gone:gone||[]});if(r.error)throw fe(r.error);return r.data},

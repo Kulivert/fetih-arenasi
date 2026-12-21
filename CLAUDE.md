@@ -147,6 +147,10 @@ Kesin kararlar:
 Gerekenler: Supabase'de "Allow anonymous sign-ins" (kullanıcı açar), yeni SQL (kullanıcı çalıştırır), `misafir-kayit` Edge Function ve misafir/silme kodunun yenilenmesi, yalnızca site güncellemesi (yeni AAB gerekmez).
 Not: terk edilen misafirlerin adları sonsuza dek dolu kalır. Gerekirse yönetici silme ile boşaltılır.
 
+## Sıradaki iş: geri bildirim yöneticiye e-posta olarak gitsin (kullanıcı istedi, 21 Aralık 2026)
+Şifresiz misafir işi bitince yapılacak (kullanıcı "tüm işlemler bitince" dedi). Geri bildirim artık oyun içi mesaj (`dev_msgs`) olarak değil, `support@fetiharenasi.com` adresine e-posta olarak gitsin. Gelen kutusu Cloudflare ile kullanıcının Gmail'ine yönleniyor. Giden e-posta için bir gönderici gerekir (Edge Function + Brevo API ya da başka servis); Cloudflare Email Routing yalnızca gelen postayı yönlendirir. Brevo hesabı bu yüzden şimdilik silinmesin, ücretsiz katman yeterli.
+Brevo kararı: e-posta doğrulama/şifre sıfırlama kodları (Supabase SMTP) yalnızca eski e-posta hesapları Google'a bağlanana kadar gerekir. Hepsi bağlanınca ve geri bildirim e-postası kurulunca Supabase SMTP ayarı kapatılabilir.
+
 ## Kullanıcıya hatırlatılacaklar (kullanıcı istedi)
 - Web/iPhone Google kartında hâlâ hafif titreme var (v5.53'te de sürdü, 21 Aralık 2026). Kullanıcı "ilerde hatırlat" dedi. Telefon kamerasıyla çekilmiş ekran kaydı işe yarıyor.
 - Kendi alan adı (yılda ~10 dolar) alınırsa: siteyi oraya taşı, kodda eski adresi güncelle, Google Cloud ve Supabase izinli adreslerini ekle, marka onayını başlat. Yerel kayıtlar adres değişince taşınmaz.
