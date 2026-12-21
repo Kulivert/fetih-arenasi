@@ -110,7 +110,8 @@ function gUpd(){try{const F=window.FetihNative;if(F&&F.pv&&F.pv()&&F.playUpdate)
 const gJpeg=url=>new Promise((res,rej)=>{const im=new Image();im.crossOrigin="anonymous";im.referrerPolicy="no-referrer";im.onload=()=>{try{res(photoJpeg(im,im.naturalWidth,im.naturalHeight))}catch(e){rej(e)}};im.onerror=()=>rej(new Error("Google resmi alınamadı."));im.src=/=s\d+(-c)?$/.test(url)?url.replace(/=s\d+(-c)?$/,"=s256-c"):url});
 async function gPhoto(u){const SB=gSB();if(gPhoto.p||!SB)return;const url=SB.gPic(u);if(!url||(u.user_metadata&&u.user_metadata.gp))return;gPhoto.p=1;
  try{const d=await gJpeg(url);try{localStorage.setItem("fa_gph_"+u.id,d)}catch(e){__ce(e)}if(await lookSave(null,d))await SB.metaSet({gp:1})}catch(e){__ce(e)}finally{gPhoto.p=0}}
-async function gGo(er,res){const SB=gSB();if(gOld()){er.textContent="Google ile giriş için uygulamayı güncellemen gerekiyor.";gUpd();return}
+async function gGo(er,res){if(gGo.b)return;gGo.b=1;try{await gGo0(er,res)}finally{gGo.b=0}}
+async function gGo0(er,res){const SB=gSB();if(gOld()){er.textContent="Google ile giriş için uygulamayı güncellemen gerekiyor.";gUpd();return}
  er.textContent="Google açılıyor…";window.faSetRem(true);
  try{const r=await SB.googleIn();if(r==="git")return;er.textContent="";if(!r)return;res(await acChk(1))}catch(e){er.textContent=String(e&&e.message||e)}}
 async function gLinkVol(){const SB=gSB();if(!SB)return;if(gOld()){toast("Google'a bağlamak için uygulamayı güncellemen gerekiyor.");gUpd();return}
