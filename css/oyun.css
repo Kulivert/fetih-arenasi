@@ -935,3 +935,5 @@ body.lite2 *,body.lite2 *::before,body.lite2 *::after{animation-iteration-count:
 /* profil: yüklenirken kayma olmasın (v5.65) */
 .pcard .pin .ppid.bos{visibility:hidden}
 #menu .pcard>#pem{display:flex;flex:none;align-items:center;justify-content:center;width:40px;height:40px}
+/* alt menüler: kale ile başlık arasında nefes payı (v5.67) */
+#menu:not(.mm)>.mh .mtt{margin-top:clamp(8px,calc(3*var(--vh)),18px)!important}
