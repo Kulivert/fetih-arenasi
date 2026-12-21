@@ -152,9 +152,8 @@ Nasıl çalışır:
 - Sunucu: `supabase/sql/supabase-v291.sql` (kullanıcı çalıştırır). Çalıştırılmadan ID ve bonus görünmez, istemci hata vermeden çalışır.
 
 ## Kullanıcıya hatırlatılacaklar (kullanıcı istedi)
-- Web/iPhone Google kartında hâlâ hafif titreme var (v5.53'te de sürdü, 21 Aralık 2026). Kullanıcı "ilerde hatırlat" dedi. Telefon kamerasıyla çekilmiş ekran kaydı işe yarıyor.
+- Web/iPhone Google kartı titremesi: v5.62'de kartın açılış animasyonu (`faPop` ölçek) kapatıldı, kök neden büyütülürken Google düğme çerçevesinin yeniden çizilmesiydi. Telefonda denenmedi; sürerse kullanıcıdan telefon kamerasıyla ekran kaydı iste. (Eski not: v5.53'te de sürdü, 21 Aralık 2026.) Kullanıcı "ilerde hatırlat" dedi. Telefon kamerasıyla çekilmiş ekran kaydı işe yarıyor.
 - Kendi alan adı (yılda ~10 dolar) alınırsa: siteyi oraya taşı, kodda eski adresi güncelle, Google Cloud ve Supabase izinli adreslerini ekle, marka onayını başlat. Yerel kayıtlar adres değişince taşınmaz.
-- Android emülatörde (Windows) Google hesabı seçince uygulama kapanıyor (21 Aralık 2026), araştırılıyor.
 
 ## Sürüm adı kuralı (kullanıcı istedi, 20 Aralık 2026)
 Üretime çıkan ilk AAB `versionName` **1.0**'dır (`android/app/build.gradle`'da `versionName '1.0'`). Üretimden sonra Play'e yüklenen her yeni AAB'de `versionName` 0,1 artırılır: 1.1, 1.2, 1.3 ... 1.9'dan sonra 1.10 (ondalık değil, sürüm sayısı gibi). Artırmayı yeni AAB derlemeden önce `build.gradle`'daki o satırı elle değiştirerek yap, depoya gönder, sonra `apk.yml`'yi başlat. `versionCode` (derleme numarası) zaten otomatik artar, ona dokunma. Üretimden önceki kapalı test AAB'leri 1.0 kalır.
@@ -167,7 +166,7 @@ Kullanıcı "üretime geçiyorum / üretime başvuracağım" dediği an bu liste
    - E-posta doğrulama bağlantısının uygulamayı açması (`fetiharenasi://giris` kaydı, v5.21). Mevcut Play sürümünde yok.
    - `MainActivity` güvenlik düzeltmeleri (v5.28: `setAllowFileAccess(false)`, güncelleme indirme yalnızca oyunun kendi adresinden). Kodda hazır.
    - `MainActivity` ekranı yalnızca maçta/online odada açık tutma ve `offline` bayrağının sıfırlanması (denetim 1.3 ve 3.4, 19 Aralık 2026). Kodda hazır.
-   - **Google ile giriş (kodda hazır):** Credential Manager köprüsü (`MainActivity` `gsi`/`gsOut`), `androidx.credentials` 1.6.0, `credentials-play-services-auth` 1.6.0, `googleid` 1.2.1 (`android/app/build.gradle`). Derlemeden önce kullanıcıdan onay al; sunucu kurulumu (`GCID`, Supabase, Google Cloud) bitmeden `google` bayrağı açılmaz.
+   - **Google ile giriş (kullanıcı 21 Aralık 2026'da bu köprünün yeni AAB'yle yüklendiğini söyledi; sonraki AAB'lere zaten dahil, tekrar eklemeye gerek yok):** Credential Manager köprüsü (`MainActivity` `gsi`/`gsOut`), `androidx.credentials` 1.6.0, `credentials-play-services-auth` 1.6.0, `googleid` 1.2.1 (`android/app/build.gradle`). Derlemeden önce kullanıcıdan onay al; sunucu kurulumu (`GCID`, Supabase, Google Cloud) bitmeden `google` bayrağı açılmaz.
    - **androidx.fragment 1.8.9 (kodda eklendi, 19 Aralık 2026):** `android/app/build.gradle`'da `playImplementation 'androidx.fragment:fragment:1.8.9'` satırı var; doğrudan kullanılmıyor, silme. Play Console'daki "androidx.fragment:fragment 1.0.0" SDK uyarısını giderir (eski sürümü `app-update` 2.1.0 → `play-services-basement` 18.1.0 getiriyor). Satırın yazımı Gradle ile doğrulandı; bağımlılık çözümlemesi bu ortamda denenmedi (`dl.google.com` kapalı, Google Maven'a erişilemiyor), ilk gerçek deneme yeni AAB derlemesidir. Yükledikten sonra uyarının Console'dan kalktığını kontrol et.
 2. **sonically_sound müziği** (oyun içi): izin gelmediyse CC0/CC BY müzikle değiştir.
 3. **Beta yazısı:** oyun içi "vX.XX Beta", mağaza açıklamasındaki "BETA SÜRÜM" paragrafı ve menü ekran görüntüsü.

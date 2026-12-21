@@ -43,7 +43,7 @@ const gWebTok=async()=>{if(GP&&GP.cb)GP.cb(null);if(!GP)await gPrep();const P=GP
   e.querySelector(".sk").onclick=()=>end(null);
   const x=e.querySelector("#gwbox");x.style.pointerEvents="none";setTimeout(()=>{if(!dn)x.style.pointerEvents=""},700);
   const yd=e.querySelector(".gyd");if(gStand()){yd.style.display="block";yd.onclick=()=>end("yedek");const sh=setTimeout(()=>{if(!dn){yd.style.opacity=".85";yd.style.pointerEvents="auto"}},5000),hd=()=>{clearTimeout(sh);yd.style.opacity="0";yd.style.pointerEvents="none"};window.addEventListener("blur",hd,{once:true});document.addEventListener("visibilitychange",()=>{if(document.hidden)hd()},{once:true})}
-  e.className="cfm";e.style.cssText=""})};
+  e.className="cfm gwc";e.style.cssText=""})};
 const gTok0=n=>new Promise((res,rej)=>{if(GW)GW("iptal","");GW=(st,v)=>st==="ok"?res(v):st==="iptal"?res(null):rej(new Error(st==="yok"?"Bu telefonda Google hesabı yok. Telefonun ayarlarından bir Google hesabı ekleyip tekrar dene.":"Google ile giriş yapılamadı ("+v+")."));try{window.FetihNative.gsi(GCID,n)}catch(e){GW=null;rej(e)}});
 const gRedir=async l=>{const o={provider:"google",options:{redirectTo:gRet(),queryParams:{prompt:"select_account"}}};const r=l?await cli().auth.linkIdentity(o):await cli().auth.signInWithOAuth(o);if(r.error)throw new Error(gErr(r.error));return"git"};
 const gTok=n=>gNat()?gTok0(n):gWebTok(n);

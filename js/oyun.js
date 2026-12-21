@@ -638,6 +638,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  562:["Düzeltme|Google ile devam et penceresinde düğmenin açılırken titremesi giderildi.","Düzeltme|Geniş ekranda profildeki oyuncu ID'si kullanıcı adından küçük gösteriliyor."],
   561:["Yeni|Hesap silmeden önce ek bir son onay sorusu eklendi.|Düzeltme|Profildeki oyuncu ID'si daha da küçültüldü; hesap ekranındaki gereksiz alt yazı kaldırıldı."],
   560:["Düzeltme|Profildeki oyuncu ID'si küçültüldü, kullanıcı adının altına alındı.","Yeni|Google 100 altın duyurusu yenilendi."],
   559:["Yeni|Her hesaba 7 karakterli oyuncu ID'si verildi; profilde görünüyor ve arkadaş eklerken kullanıcı adı yerine ID de yazılabiliyor.|Yeni|Google hesabıyla giriş yapan ya da hesabını Google'a bağlayan oyuncuya 100 altın hediye."],
