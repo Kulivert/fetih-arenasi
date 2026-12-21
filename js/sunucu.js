@@ -103,6 +103,8 @@ const SB={
  async deleteAccount(){const r=await cli().rpc("delete_my_account");if(r.error){const m=String(r.error.message||"");throw new Error(/function|schema cache|not find|404/i.test(m)?"Hesap silme için Supabase kurulumu eksik.":"Hesap silinemedi: "+m)}try{await cli().auth.signOut()}catch(e){__ce(e)}gSvSet(null);gOut();wipe();return true},
  async signOut(){try{await cli().auth.signOut()}catch(e){__ce(e)}gOut();wipe()},
  async friends(){const r=await cli().rpc("my_friends");if(r.error)throw fe(r.error);return(r.data||[]).map(x=>({id:x.id,nick:x.nick,rel:x.rel,last:x.last_seen?Date.parse(x.last_seen):0,srv:Date.parse(x.srv)||Date.now()}))},
+ async googleBonus(){try{const r=await cli().rpc("claim_google_bonus");return r.error?null:r.data}catch(e){return null}},
+ async myPid(){try{const r=await cli().rpc("my_pid");if(r.error)return"";return/^[A-Z0-9]{7}$/.test(String(r.data||""))?String(r.data):""}catch(e){return""}},
  async friendAdd(n){{const s=await sess();if(s&&s.user&&SB.isGuestEmail(s.user.email)&&!gHas(s.user))throw new Error(FE.misafir_yasak)}const r=await cli().rpc("friend_request",{n:String(n||"")});if(r.error)throw fe(r.error);return r.data},
  async friendRespond(u,okk){const r=await cli().rpc("friend_respond",{u,ok:!!okk});if(r.error)throw fe(r.error)},
  async reportMatch4(mid,ids,gone){const r=await cli().rpc("report_match4",{mid,ids,gone:gone||[]});if(r.error)throw fe(r.error);return r.data},

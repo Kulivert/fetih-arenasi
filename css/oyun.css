@@ -867,3 +867,11 @@ body.lite2 *,body.lite2 *::before,body.lite2 *::after{animation-iteration-count:
 #gask .gax{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:#ffffff1a;color:#fff;display:flex;align-items:center;justify-content:center;padding:0}
 .avg2 .avb.avim img{width:52px;height:52px;border-radius:50%;object-fit:cover;display:block}
 .avg2 .avb.avim .pfa{display:flex;align-items:center;justify-content:center}
+
+.ppid{display:block;margin-top:2px;opacity:.9;letter-spacing:.06em;cursor:pointer;-webkit-tap-highlight-color:transparent}.ppid[hidden]{display:none}.ppid b{color:#ffd54a;font-weight:800}
+
+.gbn{display:inline-flex;align-items:center;gap:4px;padding:2px 8px 2px 5px;border-radius:12px;background:linear-gradient(180deg,#ffe27a,#f2b01e);color:#3a2400;font-weight:800;font-size:12px;line-height:1.3;vertical-align:middle;animation:gbp 1.8s ease-in-out infinite;transform-origin:center}
+.gbn b{font-weight:800;color:#3a2400}
+.gbr{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 8px;font-weight:700;font-size:13px}
+@keyframes gbp{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+@media (prefers-reduced-motion:reduce){.gbn{animation:none}}
