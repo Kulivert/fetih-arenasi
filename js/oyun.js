@@ -638,6 +638,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  566:["İyileştirme|Oyuncu ID'leri başında # işaretiyle gösteriliyor.","İyileştirme|Acemi Lig simgesi yeşil kale oldu; Gümüş Lig ile artık karışmıyor."],
   565:["Düzeltme|Profil ekranı açılırken profil resminin kayması giderildi.","Düzeltme|Kariyer ve Sıralama ekranlarında Geri tuşu artık bir önceki ekrana dönüyor.","İyileştirme|Seri Modu sorularındaki Kolay, Orta, Zor etiketi kaldırıldı."],
   564:["Yeni|Sezon Öncesi dönemi başladı. Sezon 1, 1 Ocak'ta başlıyor."],
   563:["Yeni|Kupa Vitrini yerini Kariyer ekranına bıraktı: her lige özel kupa, rozet koleksiyonu ve sezon bölümü.","Yeni|Kazanılan her rozet, değerine göre altın ve TP ödülü veriyor.","Düzeltme|Misafir oyuncuların kendi kupa ekranını açamaması düzeltildi."],
