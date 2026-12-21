@@ -153,6 +153,7 @@ Nasıl çalışır:
 
 ## Kariyer ekranı (eski adı Kupa Vitrini) ve rozet ödülleri (v5.63, 21 Aralık 2026; telefonda denenmedi)
 - `vitrinScreen(u,ctx)` (`cevrimici.js`): üç sekme (`tabs.lig/roz/sez`), tüm sınıflar `v` ile başlar, stiller `oyun.css` sonunda. `#menu:has(.vx)` düzeni belirler. Boyutlar `--vh` ile verilir (dikey telefonda oyun 90° döner), dar ekran kuralı `@container` ile.
+- Sezon adı (v5.64): 1 Ocak 2027'ye kadar "Sezon Öncesi", sonra "Sezon 1" (Google Play çıkışı). Yalnızca görünüm: `szN(n)`, `SZP` (sezon öncesi sayılan sunucu sezonu adedi, 1 varsayıldı), `SZT` (başlangıç anı). Sunucudaki `seasons` numarası ve bitişi ayrıca doğrulanmalı; çıkış tarihi kayarsa ikisi birlikte değişir.
 - Çizimler: `cupSvg(lig)` her lig için ayrı kupa, `medSvg(kod)` türüne göre rozet (`VKN`: zafer kalkan, savaş madalya, seri yıldız, sezon çelenk; lig rozetleri kupadır). Küçük simge gereken eski yerlerde `badgeSvg` sürer.
 - Yeni kazanılan rozet cihazda `fa_vsn_<uid>` ile izlenir; varsa vitrin Rozetler sekmesinde açılır.
 - Misafir kendi vitrinini açabilir (v5.56'dan beri yanlışlıkla engelliydi). Başkasının vitrini ve Sıralama misafirde hâlâ `frAuth` ile Google ister.
