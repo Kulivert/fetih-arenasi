@@ -135,7 +135,7 @@ Web/iPhone Google girişi (v5.47): `sunucu.js` Google Identity Services penceres
 
 ## Yakında yapılacak: şifresiz misafir hesabı (kullanıcı 21 Aralık 2026'da onayladı, "kısa sürede" istiyor)
 - Misafir şifre yazmaz, yalnızca kullanıcı adı seçer. Hesap o cihaza bağlıdır (Supabase anonim giriş).
-- Uygulama silinir ya da cihaz verisi temizlenirse hesap geri alınamaz. Hareketsiz misafir silinir ve kullanıcı adı boşa çıkar, başkası alabilir. Hareketsiz kalma süresi önerisi: 30 gün (kullanıcıya sorulacak, henüz karar verilmedi).
+- Uygulama silinir ya da cihaz verisi temizlenirse hesap geri alınamaz. Hareketsiz misafir silinir ve kullanıcı adı boşa çıkar, başkası alabilir. Kullanıcı kararı (21 Aralık): oyuncu hesabı oyundan sildiği an ad hemen boşa çıkar. Uygulamayı silen ya da cihaz verisini temizleyen oyuncuyu sunucu anlayamaz, o yüzden bu durum için hareketsizlik süresi sorusu açık (öneri: 30 gün, kullanıcıya sorulacak).
 - Misafir hesabı başka cihazda açılmaz. Başka cihazda oynamak isteyen Google'a bağlar.
 - Gerekenler: Supabase'de "Allow anonymous sign-ins" (kullanıcı açar), yeni SQL (hareketsiz misafiri silip adı boşaltır), `misafir-kayit` Edge Function ve misafir ekranı/silme kodunun yenilenmesi, gizlilik politikası güncellemesi.
 - Karar bekleyen: mevcut şifreli misafir hesaplarının nasıl sonlandırılacağı (öneri: Google'a bağlayana kadar eskisi gibi girebilsinler).
