@@ -187,5 +187,9 @@ Kullanıcı "üretime geçiyorum / üretime başvuracağım" dediği an bu liste
 - Kullanıcı adı ipucu yalnızca "3-14 karakter" der. Hata mesajları kuralı açıklamaya devam eder.
 - E-posta çakışması: Google girişinde adres başka bir hesapta kayıtlıysa `gErr` "başka bir oyun hesabında kayıtlı" mesajını gösterir. Supabase'in bu durumda otomatik bağlayıp bağlamadığı belgelerde kesin değil; `docs/google-giris-kurulum.md` 5b adımında proje üzerinde sınanır. Sahte sunucu (gtest) otomatik bağlar; bu, gerçek davranış değildir.
 
+## Geri bildirim e-postası (hazırlandı, kurulum kullanıcıda; 21 Aralık 2026)
+- `supabase/functions/geri-bildirim-mail/index.ts`: `feedback` tablosuna satır eklenince Database Webhook bu fonksiyonu çağırır, fonksiyon Brevo API'siyle yöneticiye e-posta atar. Oyun koduna dokunmaz (sürüm gerekmez). Alıcı adres (`MAIL_TO`) yalnızca fonksiyon gizli ayarındadır, oyuncu hiçbir adres görmez. Gizli ayarlar: `BREVO_API_KEY`, `HOOK_SECRET`, `MAIL_TO`, `MAIL_FROM`. Verify JWT kapalı. Denenmedi (gerçek Brevo ve webhook yok).
+- Brevo anahtarını kullanıcı yalnızca Supabase gizli ayarına yazar, sohbete yapıştırmaz.
+
 ## Üretimden sonraki işler (kullanıcı onayıyla, şimdilik yapılmaz)
 - **Anlık bildirim sistemi (FCM):** oyun kapalıyken telefona bildirim ("Şef geri dön…", düello/oda daveti). Gerekenler: Firebase projesi, uygulamaya bildirim izni ve kodu (yeni AAB, Play incelemesi), telefon kimliğini Supabase'e kaydeden yeni tablo (SQL'i kullanıcı çalıştırır), gizlilik politikası ve Play veri güvenliği formunun güncellenmesi. İki seviye: (1) Firebase Console'dan elle toplu bildirim, (2) oyun olaylarıyla tetiklenen otomatik bildirim. Android 13+ oyuncudan izin ister, reddedenlere gitmez. Kapalı test sürerken yapma.
