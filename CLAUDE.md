@@ -133,23 +133,16 @@ Telif ve lisans kontrolü: `docs/telif-kontrol.md`.
 
 Web/iPhone Google girişi (v5.47): `sunucu.js` Google Identity Services penceresini (`accounts.google.com/gsi/client`) bir kart içinde açar; nonce Google'a SHA-256 hex, Supabase'e ham gider. Betik yüklenemezse eski `signInWithOAuth`/`linkIdentity` yönlendirmesine döner. v5.48: ana ekran (standalone) modunda da kart açılır, iPhone pencereyi engellerse karttaki "buraya dokun" bağlantısı eski yönlendirmeye geçirir (denemek kullanıcıya bırakıldı, çalışmazsa standalone'ı yeniden dışarıda bırak). v5.53: Google düğmesi (`gPrep`) giriş ekranı çizilince (`gBtn`) arka planda hazırlanır, tıklanınca kart anında açılır; betik başka ekranlarda yüklenmez (oyun testinde `gis is not defined` hatası başlangıçta yüklemekten çıktı). Google Cloud marka onayı: uygulama adı yalnızca onaydan sonra görünür, ana sayfa ve gizlilik sayfası sahibi olunan doğrulanmış bir alan adında olmalı (github.io olmaz); alan adı alınırsa yeniden bakılır. Gerçek GIS penceresi gerçek tarayıcıda denenmedi, testte sahte GIS kullanıldı.
 
-## Yakında yapılacak: şifresiz misafir hesabı (kullanıcı onayladı, "başla" demesi bekleniyor; 21 Aralık 2026)
-Kesin kararlar:
-- Ana menüden "Kayıt Ol" kalkar, yalnızca "Giriş Yap" kalır (Google + "Misafir olarak oyna").
-- "Misafir olarak oyna" doğrudan kullanıcı adı ekranını açar. Şifre yok. Supabase anonim giriş kullanılır, hesap cihaza bağlıdır. Başka cihazdan girilemez.
-- Çıkış yapınca misafir oturumu silinmez, ayrı bir anahtarda saklanır. Tekrar "Misafir olarak oyna" aynı hesaba döner. Google'a bağlanınca saklanan oturum silinir. Kayıtlar silinirse yeni hesap açılabilir. Kötüye kullanım önlemi: aynı bağlantıdan günde en fazla 10 yeni misafir.
-- Misafir: botlarla ve hızlı eşleşmede oynar. Odaya katılamaz, arkadaş ekleyemez, istek gönderemez. Her engelde nedeni yazılır ve "Google'a Bağla" düğmesi çıkar.
-- Bağlama: mevcut hesap Google'a bağlanır (linkIdentity / id token), ilerleme aynen kalır. İstisna: Google hesabı başka oyun hesabına bağlıysa oyuncuya sorulur ("Bu Google hesabı kullanılıyor, misafir ilerlemen kaybolur, devam edilsin mi?"): eski Google hesabıyla devam ya da vazgeç.
-- Hareketsiz misafir SİLİNMEZ. Kullanıcı adı yalnızca hesap silinince (oyuncu kendi silince ya da yönetici silince) hemen boşa çıkar.
-- Misafirler sıralamada görünür. Misafir kullanıcı adını sonradan değiştiremez (Google'a bağlayınca değiştirebilir).
-- Şu anki şifreli misafir hesapları zorunlu "Hesabını Google'a Bağla" ekranına yönlendirilir (e-posta hesapları gibi, kapatılamaz).
-- Gizlilik politikası güncellenir. iPhone Safari uyarısı yazılmayacak.
-Gerekenler: Supabase'de "Allow anonymous sign-ins" (kullanıcı açar), yeni SQL (kullanıcı çalıştırır), `misafir-kayit` Edge Function ve misafir/silme kodunun yenilenmesi, yalnızca site güncellemesi (yeni AAB gerekmez).
-Not: terk edilen misafirlerin adları sonsuza dek dolu kalır. Gerekirse yönetici silme ile boşaltılır.
-
-## Sıradaki iş: geri bildirim yöneticiye e-posta olarak gitsin (kullanıcı istedi, 21 Aralık 2026)
-Şifresiz misafir işi bitince yapılacak (kullanıcı "tüm işlemler bitince" dedi). Geri bildirim artık oyun içi mesaj (`dev_msgs`) olarak değil, `support@fetiharenasi.com` adresine e-posta olarak gitsin. Gelen kutusu Cloudflare ile kullanıcının Gmail'ine yönleniyor. Giden e-posta için bir gönderici gerekir (Edge Function + Brevo API ya da başka servis); Cloudflare Email Routing yalnızca gelen postayı yönlendirir. Brevo hesabı bu yüzden şimdilik silinmesin, ücretsiz katman yeterli.
-Brevo kararı: e-posta doğrulama/şifre sıfırlama kodları (Supabase SMTP) yalnızca eski e-posta hesapları Google'a bağlanana kadar gerekir. Hepsi bağlanınca ve geri bildirim e-postası kurulunca Supabase SMTP ayarı kapatılabilir.
+## Şifresiz misafir hesabı (v5.56, 21 Aralık 2026; telefonda denenmedi)
+Nasıl çalışır:
+- Giriş ekranı: "Google ile Devam Et" ve "Misafir olarak oyna". Kayıt Ol yok. "Misafir olarak oyna" cihazda kayıtlı misafir varsa ad sormadan aynı hesaba döner (`SB.guestResume`), yoksa yalnızca kullanıcı adı ister (`SB.guestNew`).
+- Şifre kullanıcıya sorulmaz. Arka planda cihazda üretilen 48 karakterlik rastgele şifre `localStorage` `fa_guest` anahtarında `{n:ad,p:şifre}` olarak saklanır (kullanıcı adından türeyen e-posta `m-<hex>@misafir.fetiharenasi.app` ve `misafir-kayit` Edge Function eskisi gibi kullanılır; Supabase "anonymous sign-ins" AÇILMADI, gerekmiyor). Çıkışta `fa_guest` silinmez (`wipe` dokunmaz); hesap silinince ve Google'a bağlanınca silinir (`guestForget`, yalnızca o misafirin kendisiyse).
+- Yeni misafir = `fa_guest` e-postası ile oturum e-postası aynı (`SB.guestOwn`). Böyle olmayan (eski şifreli) misafirler `acChk` içinde zorunlu "Hesabını Google'a Bağla" ekranına düşer. Eski şifreli hesap sahipleri giriş ekranında "Eski şifreli hesabım var" ile girebilir.
+- Misafir kısıtları: özel oda kurma/katılma (`createScreen`/`joinScreen`) ve arkadaş ekranı (`frAuth`) `gstChk` ile engellenir, "Google Hesabı Gerekli" penceresi Google'a Bağla düğmesi sunar. `SB.friendAdd` istemcide de engeller. Kullanıcı kararı "odaya katılamaz" idi; Oda Kur da engellendi (tutarlılık için). İstenirse `createScreen` sarmalayıcısı kaldırılır.
+- Kullanıcı adı misafirde değişmez (Google'a bağlayınca değişir). Şifre Değiştir misafirde yok. Misafir hesabı silme: şifre yerine kullanıcı adı yazılır (`delAcc` dördüncü parametre).
+- Sıralamada misafirler zaten görünür. Hareketsiz misafir silinmez. Ad yalnızca hesap silinince boşalır.
+- Sunucu (kullanıcı yapar): `misafir-kayit` fonksiyonunu yeni `supabase/functions/misafir-kayit/index.ts` ile yeniden yayınla (günde 10 hesap sınırı; Verify JWT kapalı kalmalı) ve `supabase/sql/supabase-v290.sql` dosyasını çalıştır (sunucuda da misafirin arkadaş isteği göndermesini engeller). İkisi de yapılmasa istemci çalışır; yalnızca sınır saatte 10 kalır ve sunucu tarafı engel olmaz.
+- Not: mobil operatörlerde birçok kişi aynı IP'yi paylaşır; günde 10 sınırı meşru oyuncuları engellerse `index.ts` içindeki `>= 10` artırılır.
 
 ## Kullanıcıya hatırlatılacaklar (kullanıcı istedi)
 - Web/iPhone Google kartında hâlâ hafif titreme var (v5.53'te de sürdü, 21 Aralık 2026). Kullanıcı "ilerde hatırlat" dedi. Telefon kamerasıyla çekilmiş ekran kaydı işe yarıyor.
