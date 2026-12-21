@@ -637,6 +637,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  548:["İyileştirme|Ana ekrana eklenmiş uygulamada da Google girişi küçük pencereyle denenir."],
   547:["İyileştirme|Web ve iPhone'da Google girişi Google'ın kendi küçük penceresiyle açılıyor."],
   546:["Yeni|Google hesabıyla giriş eklendi."],
   545:["İyileştirme|Bağlantı sorunlarında gösterilen uyarılar sadeleştirildi."],

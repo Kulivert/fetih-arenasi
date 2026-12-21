@@ -28,12 +28,13 @@ const gNonce=()=>btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Arr
 let GW=null;window.faGsi=(st,v)=>{const w=GW;GW=null;if(w)w(st,v)};
 let GL=null;const gStand=()=>{try{return navigator.standalone===true||matchMedia("(display-mode: standalone)").matches}catch(e){return false}};
 const gLoad=()=>GL||(GL=new Promise(res=>{if(window.google&&window.google.accounts&&window.google.accounts.id)return res(true);const sc=document.createElement("script"),tm=setTimeout(()=>{GL=null;res(false)},8000);sc.src="https://accounts.google.com/gsi/client";sc.async=true;sc.onload=()=>{clearTimeout(tm);res(!!(window.google&&window.google.accounts&&window.google.accounts.id))};sc.onerror=()=>{clearTimeout(tm);GL=null;sc.remove();res(false)};document.head.appendChild(sc)}));
-const gWebOk=async()=>!window.FetihNative&&!gStand()&&await gLoad();
+const gWebOk=async()=>!window.FetihNative&&await gLoad();
 const gHex=async n=>{const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(n));return Array.from(new Uint8Array(d)).map(b=>b.toString(16).padStart(2,"0")).join("")};
-const gWebTok=async n=>{const h=await gHex(n);return new Promise((res,rej)=>{const e=document.createElement("div");e.className="cfm";e.innerHTML='<div class="cfb"><b>Google ile Devam Et</b><p>Hesabını seçmek için aşağıdaki düğmeye bas.</p><div id="gwbox" style="display:flex;justify-content:center;min-height:44px;margin:6px 0 10px"></div><div class="tbn"><button class="sk" type="button">Vazgeç</button></div></div>';document.body.appendChild(e);let dn=0;const end=(f,v)=>{if(dn)return;dn=1;e.remove();f(v)};
- e.querySelector(".sk").onclick=()=>end(res,null);
+const gWebTok=async n=>{const h=await gHex(n);return new Promise((res,rej)=>{const e=document.createElement("div");e.className="cfm";e.innerHTML='<div class="cfb"><b>Google ile Devam Et</b><p>Hesabını seçmek için aşağıdaki düğmeye bas.</p><div id="gwbox" style="display:flex;justify-content:center;min-height:44px;margin:6px 0 10px"></div><div class="tbn"><button class="sk" type="button">Vazgeç</button></div>'+(gStand()?'<p style="margin:10px 0 0;font-size:12px;opacity:.75">Pencere açılmazsa <u class="gyd" style="cursor:pointer;padding:6px">buraya dokun</u>.</p>':"")+'</div>';document.body.appendChild(e);let dn=0;const end=(f,v)=>{if(dn)return;dn=1;e.remove();f(v)};
+ e.querySelector(".sk").onclick=()=>end(res,null);const yd=e.querySelector(".gyd");if(yd)yd.onclick=()=>end(res,"yedek");
  try{window.google.accounts.id.initialize({client_id:GCID,nonce:h,ux_mode:"popup",auto_select:false,cancel_on_tap_outside:false,callback:r=>end(res,r&&r.credential||null)});window.google.accounts.id.renderButton(e.querySelector("#gwbox"),{type:"standard",theme:"filled_black",size:"large",text:"continue_with",shape:"pill",width:260,locale:"tr"})}catch(x){end(rej,x)}})};
 const gTok0=n=>new Promise((res,rej)=>{if(GW)GW("iptal","");GW=(st,v)=>st==="ok"?res(v):st==="iptal"?res(null):rej(new Error(st==="yok"?"Bu telefonda Google hesabı yok. Telefonun ayarlarından bir Google hesabı ekleyip tekrar dene.":"Google ile giriş yapılamadı ("+v+")."));try{window.FetihNative.gsi(GCID,n)}catch(e){GW=null;rej(e)}});
+const gRedir=async l=>{const o={provider:"google",options:{redirectTo:gRet(),queryParams:{prompt:"select_account"}}};const r=l?await cli().auth.linkIdentity(o):await cli().auth.signInWithOAuth(o);if(r.error)throw new Error(gErr(r.error));return"git"};
 const gTok=n=>gNat()?gTok0(n):gWebTok(n);
 const gErr=e=>{const m=String((e&&(e.msg||e.message||e.error_description||e.error))||e||""),c=String(e&&(e.error_code||e.code)||"")+" "+m;
  if(/identity_already_exists|already linked/i.test(c))return"Bu Google hesabı başka bir oyun hesabına bağlı. O hesapla girmek için çıkış yapıp Google ile devam et.";
@@ -57,13 +58,13 @@ const SB={
  async metaSet(o){const r=await cli().auth.updateUser({data:o});if(r.error)throw new Error(r.error.message)},
  async googleIn(){if(!GCID)throw new Error("Google ile giriş henüz açılmadı.");
   if(!gNat()&&window.FetihNative)throw new Error(GUPD);
-  if(!gNat()&&!(await gWebOk())){const r=await cli().auth.signInWithOAuth({provider:"google",options:{redirectTo:gRet(),queryParams:{prompt:"select_account"}}});if(r.error)throw new Error(gErr(r.error));return"git"}
-  const n=gNonce(),t=await gTok(n);if(!t)return false;
+  if(!gNat()&&!(await gWebOk())){return await gRedir()}
+  const n=gNonce(),t=await gTok(n);if(!t)return false;if(t==="yedek")return await gRedir();
   const r=await cli().auth.signInWithIdToken({provider:"google",token:t,nonce:n});if(r.error)throw new Error(gErr(r.error));nk(r.data.user);return true},
  async googleLink(){const s=await sess();if(!s)throw new Error("Giriş yapılmamış");if(!GCID)throw new Error("Google ile giriş henüz açılmadı.");
   if(!gNat()&&window.FetihNative)throw new Error(GUPD);
-  if(!gNat()&&!(await gWebOk())){const r=await cli().auth.linkIdentity({provider:"google",options:{redirectTo:gRet(),queryParams:{prompt:"select_account"}}});if(r.error)throw new Error(gErr(r.error));return"git"}
-  const n=gNonce(),t=await gTok(n);if(!t)return false;let f=null,j={};
+  if(!gNat()&&!(await gWebOk())){return await gRedir(1)}
+  const n=gNonce(),t=await gTok(n);if(!t)return false;if(t==="yedek")return await gRedir(1);let f=null,j={};
   try{f=await fetch(URL_+"/auth/v1/token?grant_type=id_token",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+s.access_token,"Content-Type":"application/json"},body:JSON.stringify({provider:"google",id_token:t,nonce:n,link_identity:true})});j=await f.json().catch(()=>({}))}catch(e){throw new Error(tr("Failed to fetch"))}
   if(!f.ok||!j.access_token)throw new Error(gErr(j)||"Google'a bağlanamadı.");
   const r=await cli().auth.setSession({access_token:j.access_token,refresh_token:j.refresh_token});if(r.error)throw new Error(gErr(r.error));return true},
