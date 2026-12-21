@@ -133,6 +133,13 @@ Telif ve lisans kontrolü: `docs/telif-kontrol.md`.
 
 Web/iPhone Google girişi (v5.47): `sunucu.js` Google Identity Services penceresini (`accounts.google.com/gsi/client`) bir kart içinde açar; nonce Google'a SHA-256 hex, Supabase'e ham gider. Betik yüklenemezse eski `signInWithOAuth`/`linkIdentity` yönlendirmesine döner. v5.48: ana ekran (standalone) modunda da kart açılır, iPhone pencereyi engellerse karttaki "buraya dokun" bağlantısı eski yönlendirmeye geçirir (denemek kullanıcıya bırakıldı, çalışmazsa standalone'ı yeniden dışarıda bırak). Gerçek GIS penceresi gerçek tarayıcıda denenmedi, testte sahte GIS kullanıldı.
 
+## Yakında yapılacak: şifresiz misafir hesabı (kullanıcı 21 Aralık 2026'da onayladı, "kısa sürede" istiyor)
+- Misafir şifre yazmaz, yalnızca kullanıcı adı seçer. Hesap o cihaza bağlıdır (Supabase anonim giriş).
+- Uygulama silinir ya da cihaz verisi temizlenirse hesap geri alınamaz. Hareketsiz misafir silinir ve kullanıcı adı boşa çıkar, başkası alabilir. Hareketsiz kalma süresi önerisi: 30 gün (kullanıcıya sorulacak, henüz karar verilmedi).
+- Misafir hesabı başka cihazda açılmaz. Başka cihazda oynamak isteyen Google'a bağlar.
+- Gerekenler: Supabase'de "Allow anonymous sign-ins" (kullanıcı açar), yeni SQL (hareketsiz misafiri silip adı boşaltır), `misafir-kayit` Edge Function ve misafir ekranı/silme kodunun yenilenmesi, gizlilik politikası güncellemesi.
+- Karar bekleyen: mevcut şifreli misafir hesaplarının nasıl sonlandırılacağı (öneri: Google'a bağlayana kadar eskisi gibi girebilsinler).
+
 ## Sürüm adı kuralı (kullanıcı istedi, 20 Aralık 2026)
 Üretime çıkan ilk AAB `versionName` **1.0**'dır (`android/app/build.gradle`'da `versionName '1.0'`). Üretimden sonra Play'e yüklenen her yeni AAB'de `versionName` 0,1 artırılır: 1.1, 1.2, 1.3 ... 1.9'dan sonra 1.10 (ondalık değil, sürüm sayısı gibi). Artırmayı yeni AAB derlemeden önce `build.gradle`'daki o satırı elle değiştirerek yap, depoya gönder, sonra `apk.yml`'yi başlat. `versionCode` (derleme numarası) zaten otomatik artar, ona dokunma. Üretimden önceki kapalı test AAB'leri 1.0 kalır.
 
