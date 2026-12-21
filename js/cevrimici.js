@@ -533,12 +533,12 @@ const vPrg=(k,c)=>{const n=(BD[k]||["","","",""])[3];if(k=="ilk_oyun")return[c.g
 const vRat=(k,c)=>{const p=vPrg(k,c);if(!p)return 0;const b=p[3]||0;return Math.max(0,Math.min(1,((+p[0]||0)-b)/(p[1]-b)))};
 const vBar=r=>`<i class="vbr"><i style="transform:scaleX(${r.toFixed(3)})"></i></i>`;
 const vBurst=r=>{const e=document.createElement("div");e.className="vbu";e.style.left=r.left+r.width/2+"px";e.style.top=r.top+r.height/2+"px";for(let i=0;i<12;i++){const a=i*Math.PI/6+Math.random()*.4,d=46+Math.random()*54;e.innerHTML+=`<i style="--x:${Math.round(Math.cos(a)*d)}px;--y:${Math.round(Math.sin(a)*d-26)}px;animation-delay:${i*14}ms">${GC(18)}</i>`}document.body.appendChild(e);setTimeout(()=>e.remove(),1100)};
-async function vitrinScreen(u,ctx){
+async function vitrinScreen(u,ctx,t0){
  shell("Kariyer","Yükleniyor…","");
  if(u){if(!(await frAuth()))return}
  else{let s0=null;const sb=SBX();try{s0=sb&&await sb.session()}catch(e){__ce(e)}if(!s0){if(!(await frAuth()))return;try{s0=await SBX().session()}catch(e){__ce(e)}}if(s0)MEID=s0.user.id}
  try{await looksLoad([u||ME_ID()].filter(Boolean))}catch(e){__ce(e)}
- const bk=()=>ctx=="rf"?rankScreen("f","fr"):ctx=="rg"?rankScreen("g",null):ctx=="fr"?friendsScreen(null):ctx=="pf"?profileScreen():back();
+ const bk=()=>typeof ctx=="function"?ctx():ctx=="fr"?friendsScreen(null):ctx=="pf"?profileScreen():back();
  let c,rw=null;try{[c,rw]=u?[await SBX().playerCard(u),null]:await Promise.all([SBX().myStats(),SBX().badgeRewards?SBX().badgeRewards():null])}catch(e){return kFail(e,bk)}
  if(!c)return kFail("Oyuncu bulunamadı.",bk);if(!u)kCache(c);
  // ödüller sunucudan gelir (badge_rewards); fonksiyon yoksa ödül bölümü hiç görünmez
@@ -557,7 +557,7 @@ async function vitrinScreen(u,ctx){
  const num=n=>n==null?"–":Number(n).toLocaleString("tr-TR");
  const b=shell("Kariyer","",`<div class="vx"><div class="vxh"><span></span><div class="vxt" role="tablist"><button type="button" role="tab" data-t="lig">Lig</button><button type="button" role="tab" data-t="roz">Rozetler<em></em></button><button type="button" role="tab" data-t="sez">Sezon<em></em></button></div><div class="vxe"></div></div><div class="vxb"></div></div>${btn("‹","Geri")}`);
  b.parentNode.classList.add("wd");wire(b,[bk]);
- const X=b.querySelector(".vxb"),R=()=>rankScreen(u?"g":"f",ctx=="pf"?"pf":null);
+ const X=b.querySelector(".vxb"),R=()=>rankScreen(u?"g":"f",()=>vitrinScreen(u,ctx,tab));
  const head=()=>{const e=b.querySelector(".vxe"),l=pend(),n0=l.filter(x=>!x[1]).length,em=(t,v,al)=>{const m=b.querySelector(`.vxt [data-t="${t}"] em`);m.textContent=v;m.className=al?"al":"";m.hidden=!v};
   em("roz",n0||own+"/"+all.length,n0>0);em("sez",l.length-n0||"",true);
   if(oth){e.innerHTML='<button type="button" class="vxm">Bildir / Engelle</button>';e.firstChild.onclick=()=>{sfx("tikla");window.pMod(u,c.nick)}}
@@ -603,10 +603,10 @@ async function vitrinScreen(u,ctx){
  }};
  const open=(t,a)=>{tab=t;b.querySelectorAll(".vxt button").forEach(x=>{const on=x.dataset.t==t;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});tabs[t](a)};
  b.querySelectorAll(".vxt button").forEach(x=>x.onclick=()=>{sfx("tikla");open(x.dataset.t)});
- head();if([...fresh].some(k=>all.includes(k))){sfx("badge");open("roz")}else open("lig")}
+ head();if(t0)open(t0);else if([...fresh].some(k=>all.includes(k))){sfx("badge");open("roz")}else open("lig")}
 async function rankScreen(tab,ctx){
  shell("Sıralama","Yükleniyor…","");if(!(await frAuth()))return;tab=tab||"f";
- const bk=()=>ctx=="fr"?friendsScreen(null):ctx=="pf"?profileScreen():back();
+ const bk=()=>typeof ctx=="function"?ctx():ctx=="fr"?friendsScreen(null):ctx=="pf"?profileScreen():back(),me2=()=>rankScreen(tab,ctx);
  let D;try{D=tab=="f"?await SBX().friendBoard():await SBX().seasonBoard()}catch(e){return kFail(e,bk)}
  try{await looksLoad([].concat((D.rows||[]).map(r=>r.id),(D.top||[]).map(r=>r.id),D.me?[D.me.id]:[]))}catch(e){__ce(e)}
  const me=ME.id,med=["🥇","🥈","🥉"];let rows=[],mine=null;
@@ -617,8 +617,8 @@ async function rankScreen(tab,ctx){
  if(mine)list+=(rows.length?'<div class="rk0">· · ·</div>':"")+row({rank:mine.rank||"–",id:me,nick:mine.nick,tier:mine.tier,cups:mine.cups});
  const b=shell("Sıralama","",`<div class="wt"><b>Sıralama</b><small>${szN(D.season)} · ${kLeft(D.season_end||(D.me&&D.me.season_end),D.now||(D.me&&D.me.now))} kaldı</small></div><div class="tabs"><button data-t="f" class="${tab=="f"?"on":""}">Arkadaşlar</button><button data-t="g" class="${tab=="g"?"on":""}">Genel Top 10</button></div><div class="pl" id="rkl" style="max-height:${h}px;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y">${list}</div><div class="wr">${btn("🏆","Kariyerim")}${btn("‹","Geri")}</div>`);b.parentNode.classList.add("wd");
  b.querySelectorAll(".tabs button").forEach(x=>x.onclick=()=>{sfx("tikla");rankScreen(x.dataset.t,ctx)});
- b.querySelectorAll(".rk1[data-u]").forEach(x=>x.onclick=()=>{sfx("tikla");vitrinScreen(x.dataset.u,tab=="f"?"rf":"rg")});
- wire(b,[()=>vitrinScreen(null,ctx=="fr"?"fr":ctx=="pf"?"pf":null),bk])}
+ b.querySelectorAll(".rk1[data-u]").forEach(x=>x.onclick=()=>{sfx("tikla");vitrinScreen(x.dataset.u,me2)});
+ wire(b,[()=>vitrinScreen(null,me2),bk])}
 // maç sonucu
 const kHtml=r=>{const up=r.tier!=r.tier0&&r.cups>r.before,sg=r.delta>0?"+":"";
  return`<div class="kc1">${badgeSvg(r.tier,36)}<span class="kd ${r.delta>0?"up":r.delta<0?"dn":""}">${sg}${r.delta}</span><span class="kt2"><b>${r.cups} Kupa</b><small>${up?"LİG ATLADIN · ":""}${tierName(r.tier).toLocaleUpperCase("tr")} LİG</small></span></div>`+
@@ -1130,16 +1130,24 @@ function fxTake(k,po,pw){if(pw!="war"||po==null||po<0||typeof RG=="undefined"||!
 async function walEquip(slot,id){const sb=SBX();const v=/_(klasik|yok)$/.test(id)?"":id;if(sb&&sb.setEquipped)await sb.setEquipped(slot,v);WAL.eq=Object.assign({},WAL.eq);if(v)WAL.eq[slot]=v;else delete WAL.eq[slot];walSave()}
 
 window.shopAsk=shopAsk;window.shopScreen=shopScreen;window.shopSess=async()=>{try{const B=SBX();return !!(B&&await B.session())}catch(e){return false}};window.toast=toast;window.SHOP=SHOP;
+// profil ekranında sunucudan gelen bilgiler cihazda tutulur; ekran yüklenirken kaymasın
+const pfGet=u=>{try{return JSON.parse(localStorage.getItem("fa_pf_"+u)||"null")||{}}catch(e){return{}}},pfSet=(u,o)=>{try{localStorage.setItem("fa_pf_"+u,JSON.stringify(Object.assign(pfGet(u),o)))}catch(e){__ce(e)}};
+const pfLine=c=>tierName(c.tier)+" Lig · "+c.cups+" kupa"+(c.rank?" · Sıra #"+c.rank:"");
 async function profileScreen(){
  const SB=SBX();if(!SB)return;let s=null;try{s=await SB.session()}catch(e){__ce(e)}if(!s)return api.login(0);
  let nk="";try{nk=localStorage.getItem("fa_nick")||""}catch(e){__ce(e)}
- const b=shell("Profil","",`<div class="wt"><b>Profil</b><small>${esc(SB.gHas&&SB.gHas(s.user)?(SB.gEmail(s.user)||s.user.email||""):SB.isGuestEmail&&SB.isGuestEmail(s.user.email)?"Misafir hesabı":(s.user.email||""))}</small></div><div class="pcard"><button class="pfe" id="pfe" title="Profil resmini değiştir">${avH(LOOK[s.user.id]||lkSelf(),84,nk)}<i>✎</i></button><div class="pin"><b>${esc(nk)}</b><small class="ppid" id="ppid" hidden></small>${window.xpHTML?xpHTML():""}${(()=>{const o=stLoad();let b=null;for(const c in CTI){const l=mLv((o.c[c]||[0,0])[1]).l;if(l>=5&&(!b||l>b[1]))b=[c,l]}return b?`<small class="pun">${mUn(b[0],b[1])}</small>`:""})()}<small id="pcs">Kupa bilgisi yükleniyor…</small></div><span id="pem"></span><button class="pfg" id="pfg" title="Hesap Ayarları"><svg width="22" height="22" style="width:20px!important;height:20px!important" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></div><div class="pgd">${btn("🏆","Kariyerim","Lig, rozet ve sezon")}${btn("📊","Sıralama","Arkadaşların ve genel")}${btn("📈","İstatistiklerim","Maç ve soru sayıların")}${btn('<svg width="22" height="22" viewBox="0 0 24 24"><path fill="#f5c542" d="m12 2 3 6.5 7 .9-5.2 4.8 1.4 7-6.2-3.5L5.8 21.2l1.4-7L2 9.4l7-.9z"/></svg>',"Ustalık","Kategori seviyelerin")}</div>${btn("‹","Geri")}`);
+ const uid=s.user.id,pc=pfGet(uid);
+ const b=shell("Profil","",`<div class="wt"><b>Profil</b><small>${esc(SB.gHas&&SB.gHas(s.user)?(SB.gEmail(s.user)||s.user.email||""):SB.isGuestEmail&&SB.isGuestEmail(s.user.email)?"Misafir hesabı":(s.user.email||""))}</small></div><div class="pcard"><button class="pfe" id="pfe" title="Profil resmini değiştir">${avH(LOOK[s.user.id]||lkSelf(),84,nk)}<i>✎</i></button><div class="pin"><b>${esc(nk)}</b><small class="ppid${pc.p?"":" bos"}" id="ppid">ID: <b>${esc(pc.p||"0000000")}</b></small>${window.xpHTML?xpHTML():""}${(()=>{const o=stLoad();let b=null;for(const c in CTI){const l=mLv((o.c[c]||[0,0])[1]).l;if(l>=5&&(!b||l>b[1]))b=[c,l]}return b?`<small class="pun">${mUn(b[0],b[1])}</small>`:""})()}<small id="pcs">${esc(pc.l||"Kupa bilgisi yükleniyor…")}</small></div><span id="pem">${pc.t?badgeSvg(pc.t,40):""}</span><button class="pfg" id="pfg" title="Hesap Ayarları"><svg width="22" height="22" style="width:20px!important;height:20px!important" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></div><div class="pgd">${btn("🏆","Kariyerim","Lig, rozet ve sezon")}${btn("📊","Sıralama","Arkadaşların ve genel")}${btn("📈","İstatistiklerim","Maç ve soru sayıların")}${btn('<svg width="22" height="22" viewBox="0 0 24 24"><path fill="#f5c542" d="m12 2 3 6.5 7 .9-5.2 4.8 1.4 7-6.2-3.5L5.8 21.2l1.4-7L2 9.4l7-.9z"/></svg>',"Ustalık","Kategori seviyelerin")}</div>${btn("‹","Geri")}`);
  b.parentNode.classList.add("wd");
- SB.myPid().then(p=>{const e=$("ppid");if(!e||!p)return;e.hidden=false;e.innerHTML="ID: <b>"+p+"</b>";e.onclick=()=>{sfx("tikla");try{navigator.clipboard.writeText(p).then(()=>toast("ID kopyalandı"),()=>toast("ID: "+p))}catch(x){toast("ID: "+p)}}});
+ const pidSet=p=>{const e=$("ppid");if(!e||!p)return;e.classList.remove("bos");e.innerHTML="ID: <b>"+esc(p)+"</b>";e.onclick=()=>{sfx("tikla");try{navigator.clipboard.writeText(p).then(()=>toast("ID kopyalandı"),()=>toast("ID: "+p))}catch(x){toast("ID: "+p)}}};
+ const bdg=k=>{const v=document.querySelector("#menu .pgd .mi");if(!v)return;let i=v.querySelector(".bdg");if(!k){if(i)i.remove();return}if(!i){i=document.createElement("i");i.className="bdg";v.appendChild(i)}i.textContent=k};
+ pidSet(pc.p);
+ SB.myPid().then(p=>{if(!p)return;pfSet(uid,{p});pidSet(p)});
  wire(b,[()=>vitrinScreen(null,"pf"),()=>rankScreen("f","pf"),()=>statsScreen(),()=>mastScreen(),()=>back()]);
+ bdg(pc.k);
  {const e=$("pfg");if(e)e.onclick=()=>{sfx("tikla");api.account()}}
  {const pe=$("pfe");if(pe)pe.onclick=()=>{sfx("tikla");avatarScreen()};looksLoad([s.user.id]).then(()=>{const e=$("pfe");if(!e)return;const l=LOOK[s.user.id];const c=l&&(l.a!=null||l.p)?l:lkSelf();const n=e.querySelector(".pfa");if(n)n.outerHTML=avH(c,64,nk)})}
- try{const c=await SB.myStats();kCache(c);const e=$("pcs"),m=$("pem");if(e)e.textContent=tierName(c.tier)+" Lig · "+c.cups+" kupa"+(c.rank?" · Sıra #"+c.rank:"");if(m)m.innerHTML=badgeSvg(c.tier,40);const rw=SB.badgeRewards?await SB.badgeRewards():null,k=rw&&rw.prizes?(c.badges||[]).filter(x=>rw.prizes[x.code]&&!(rw.claimed||[]).includes(x.code+":"+(x.season||0))).length:0,v=document.querySelector("#menu .pgd .mi");if(k&&v&&e&&e.isConnected&&!v.querySelector(".bdg")){const i=document.createElement("i");i.className="bdg";i.textContent=k;v.appendChild(i)}}catch(e2){const e=$("pcs");if(e)e.textContent="Kupa bilgisi alınamadı"}}
+ try{const c=await SB.myStats();kCache(c);const l=pfLine(c);pfSet(uid,{l,t:c.tier});const e=$("pcs"),m=$("pem");if(!e||!e.isConnected)return;setTxt(e,l);if(m)m.innerHTML=badgeSvg(c.tier,40);const rw=SB.badgeRewards?await SB.badgeRewards():null;if(!rw||!rw.prizes)return;const k=(c.badges||[]).filter(x=>rw.prizes[x.code]&&!(rw.claimed||[]).includes(x.code+":"+(x.season||0))).length;pfSet(uid,{k});if(e.isConnected)bdg(k)}catch(e2){const e=$("pcs");if(e&&!pc.l)e.textContent="Kupa bilgisi alınamadı"}}
 async function kupaOvertake(){const sb=SBX();if(!sb||!sb.friendBoard)return;let s=null;try{s=await sb.session()}catch(e){__ce(e)}if(!s)return;let D;try{D=await sb.friendBoard()}catch(e){return}
  const rows=D.rows||[],i=rows.findIndex(x=>x.id===s.user.id);if(i<0)return;const above=rows.slice(0,i).map(x=>x.id),key="fa_kb_"+s.user.id;let old=null;try{old=JSON.parse(localStorage.getItem(key)||"null")}catch(e){__ce(e)}
  try{localStorage.setItem(key,JSON.stringify({a:above,s:D.season}))}catch(e){__ce(e)}if(!old||old.s!==D.season)return;
