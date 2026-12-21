@@ -1057,12 +1057,12 @@ const api={
   if(!G&&!gu)add(btn("🔑","Şifre Değiştir","Mevcut şifrenle yenisini belirle"),()=>api.changePw(em));
   if(!G&&gOn())add(btn(GLOGO,"Google Hesabına Bağla","Her cihazdan Google ile gir"),async()=>{await gLinkVol();api.account()});
   add(btn("🚪","Çıkış Yap"),()=>gu&&gOn()&&!SB.guestOwn(s.user)?gOutWarn():api.logout());
-  add(btn("🗑","Hesabı Sil","Kalıcı olarak silinir"),()=>api.delAcc(em,"",G));
+  add(btn("🗑","Hesabı Sil","Kalıcı olarak silinir"),()=>api.delAcc(em,"",G,gu&&SB.guestOwn(s.user)));
   add(btn("‹","Geri"),()=>profileScreen());
   const b=shell("Hesabım",esc(nk),`<div class="sr" style="text-align:center">${G?"Google hesabı · "+esc(SB.gEmail(s.user)||em):gu?"Misafir hesabı · bu cihaza bağlı":esc(em)}</div><div class="err" id="er"></div>${B.join("")}`);
   wire(b,F)},
- delAcc(em,msg,G){const SB=window.FA_SRV.__supa;
-  if(G){const nat=!!(SB.gNat&&SB.gNat());let nk="";try{nk=localStorage.getItem("fa_nick")||""}catch(e){__ce(e)}
+ delAcc(em,msg,G,gst){const SB=window.FA_SRV.__supa;
+  if(G||gst){const nat=!gst&&!!(SB.gNat&&SB.gNat());let nk="";try{nk=localStorage.getItem("fa_nick")||""}catch(e){__ce(e)}
    const b=shell("Hesabı Sil",esc(nk),`<div class="sr" style="text-align:center">Hesabın ve takma adın kalıcı olarak silinir. Bu işlem geri alınamaz. ${nat?"Onaylamak için hesabına bağlı Google hesabını seç.":"Onaylamak için kullanıcı adını yaz."}</div>${nat?"":'<input class="in" id="dp" data-na="1" maxlength="14" placeholder="Kullanıcı adı">'}<div class="err" id="er">${esc(msg||"")}</div>${btn("🗑",nat?"Google ile Onayla ve Sil":"Hesabımı Kalıcı Olarak Sil","","main")}${btn("‹","Vazgeç")}`);
    wire(b,[async()=>{const er=$("er");
     if(nat){er.textContent="Google açılıyor…";try{if(!(await SB.googleCheck())){er.textContent="";return}}catch(e){return er.textContent=String(e&&e.message||e)}}
