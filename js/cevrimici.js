@@ -144,6 +144,7 @@ async function acChk(wait){const SB=gSB();if(!SB)return true;let s=null;try{s=aw
  if(!cur||cur.dataset.k!==need||om){if(need=="bag")gLinkOv(om);else gNickOv(u)}
  return wait?new Promise(r=>ACW.push(r)):false}
 window.acChk=acChk;
+function sonOnay(){return new Promise(r=>{const e=document.createElement("div");e.className="cfm";e.innerHTML=`<div class="cfb"><b>Son Onay</b><p>Hesabın, kupaların, altının ve tüm ilerlemen kalıcı olarak silinecek. Bu işlem geri alınamaz. Emin misin?</p><div class="tbn"><button class="sk" type="button">Vazgeç</button><button class="go" type="button">Evet, Sil</button></div></div>`;document.body.appendChild(e);const k=v=>{e.remove();r(v)};e.querySelector(".sk").onclick=()=>k(false);e.querySelector(".go").onclick=()=>k(true)})}
 const GBB=()=>`<div class="gbr"><i class="gbc">${GC(24)}</i><span><b>100 altın hediye</b><small>Google'a bağlayınca hesabına eklenir</small></span></div>`;
 const GBN=()=>`<span class="gbn">${GC(15)}<b>+100</b></span>`;
 function gBonusShow(n){try{NTF({ic:"ok",t:"+"+n+" altın kazandın",s:"Google hesabın için hediye hesabına eklendi",snd:"ok"});walLoad(true)}catch(e){__ce(e)}}
@@ -1061,7 +1062,7 @@ const api={
   const B=[],F=[],add=(h,f)=>{B.push(h);F.push(f)};
   add(btn("✎","Kullanıcı Adını Değiştir",esc(nk)),()=>{if(gu){$("er").textContent="Misafir hesabında kullanıcı adı değiştirilemez. Google'a bağlarsan değiştirebilirsin.";return}api.changeNick(s.user.id,nk)});
   if(!G&&!gu)add(btn("🔑","Şifre Değiştir","Mevcut şifrenle yenisini belirle"),()=>api.changePw(em));
-  if(!G&&gOn())add(btn(GLOGO,"Google Hesabına Bağla","100 altın kazan · her cihazdan gir"),async()=>{await gLinkVol();api.account()});
+  if(!G&&gOn())add(btn(GLOGO,"Google Hesabına Bağla","100 altın kazan"),async()=>{await gLinkVol();api.account()});
   add(btn("🚪","Çıkış Yap"),()=>gu&&gOn()&&!SB.guestOwn(s.user)?gOutWarn():api.logout());
   add(btn("🗑","Hesabı Sil","Kalıcı olarak silinir"),()=>api.delAcc(em,"",G,gu&&SB.guestOwn(s.user)));
   add(btn("‹","Geri"),()=>profileScreen());
@@ -1073,10 +1074,11 @@ const api={
    wire(b,[async()=>{const er=$("er");
     if(nat){er.textContent="Google açılıyor…";try{if(!(await SB.googleCheck())){er.textContent="";return}}catch(e){return er.textContent=String(e&&e.message||e)}}
     else if($("dp").value.trim().toLocaleLowerCase("tr")!==nk.toLocaleLowerCase("tr")||!nk)return er.textContent="Kullanıcı adı aynı değil.";
-    er.textContent="Siliniyor…";try{await SB.deleteAccount();ME.id=null;ME.admin=false;showMenu()}catch(e){er.textContent=String(e&&e.message||e)}},()=>api.account()]);return}
+    if(!(await sonOnay())){er.textContent="";return}er.textContent="Siliniyor…";try{await SB.deleteAccount();ME.id=null;ME.admin=false;showMenu()}catch(e){er.textContent=String(e&&e.message||e)}},()=>api.account()]);return}
   const b=shell("Hesabı Sil",esc(SB.isGuestEmail&&SB.isGuestEmail(em)?"Misafir hesabı":em),`<div class="sr" style="text-align:center">Hesabın ve takma adın kalıcı olarak silinir. Bu işlem geri alınamaz. Onaylamak için şifreni yaz.</div><input class="in" id="dp" data-paste="1" type="password" data-sym="1" data-na="1" maxlength="40" placeholder="Şifre"><div class="err" id="er">${esc(msg||"")}</div>${btn("🗑","Hesabımı Kalıcı Olarak Sil","","main")}${btn("‹","Vazgeç")}`);
   wire(b,[async()=>{const o=$("dp").value,er=$("er");if(!o)return er.textContent="Şifreni yaz.";er.textContent="Kontrol ediliyor…";
    try{await SB.signIn(em,o)}catch(e){return er.textContent="Şifre yanlış."}
+   if(!(await sonOnay())){er.textContent="";return}
    try{await SB.deleteAccount();ME.id=null;ME.admin=false;showMenu()}catch(e){er.textContent=String(e&&e.message||e)}},()=>api.account()])},
  changeNick(uid,nk,msg){
   const b=shell("Kullanıcı Adını Değiştir","Diğer oyuncular seni bu adla görür",`<input class="in" id="nk" data-na="1" maxlength="14" placeholder="Kullanıcı adı (3-14 karakter)" value="${esc(nk||"")}"><div class="err" id="er">${esc(msg||"")}</div>${btn("✔","Kaydet","","main")}${btn("‹","Geri")}`);
