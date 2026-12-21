@@ -133,12 +133,19 @@ Telif ve lisans kontrolü: `docs/telif-kontrol.md`.
 
 Web/iPhone Google girişi (v5.47): `sunucu.js` Google Identity Services penceresini (`accounts.google.com/gsi/client`) bir kart içinde açar; nonce Google'a SHA-256 hex, Supabase'e ham gider. Betik yüklenemezse eski `signInWithOAuth`/`linkIdentity` yönlendirmesine döner. v5.48: ana ekran (standalone) modunda da kart açılır, iPhone pencereyi engellerse karttaki "buraya dokun" bağlantısı eski yönlendirmeye geçirir (denemek kullanıcıya bırakıldı, çalışmazsa standalone'ı yeniden dışarıda bırak). v5.53: Google düğmesi (`gPrep`) giriş ekranı çizilince (`gBtn`) arka planda hazırlanır, tıklanınca kart anında açılır; betik başka ekranlarda yüklenmez (oyun testinde `gis is not defined` hatası başlangıçta yüklemekten çıktı). Google Cloud marka onayı: uygulama adı yalnızca onaydan sonra görünür, ana sayfa ve gizlilik sayfası sahibi olunan doğrulanmış bir alan adında olmalı (github.io olmaz); alan adı alınırsa yeniden bakılır. Gerçek GIS penceresi gerçek tarayıcıda denenmedi, testte sahte GIS kullanıldı.
 
-## Yakında yapılacak: şifresiz misafir hesabı (kullanıcı 21 Aralık 2026'da onayladı, "kısa sürede" istiyor)
-- Misafir şifre yazmaz, yalnızca kullanıcı adı seçer. Hesap o cihaza bağlıdır (Supabase anonim giriş).
-- Uygulama silinir ya da cihaz verisi temizlenirse hesap geri alınamaz. Hareketsiz misafir silinir ve kullanıcı adı boşa çıkar, başkası alabilir. Kullanıcı kararı (21 Aralık): oyuncu hesabı oyundan sildiği an ad hemen boşa çıkar. Uygulamayı silen ya da cihaz verisini temizleyen oyuncuyu sunucu anlayamaz, o yüzden bu durum için hareketsizlik süresi sorusu açık (öneri: 30 gün, kullanıcıya sorulacak).
-- Misafir hesabı başka cihazda açılmaz. Başka cihazda oynamak isteyen Google'a bağlar.
-- Gerekenler: Supabase'de "Allow anonymous sign-ins" (kullanıcı açar), yeni SQL (hareketsiz misafiri silip adı boşaltır), `misafir-kayit` Edge Function ve misafir ekranı/silme kodunun yenilenmesi, gizlilik politikası güncellemesi.
-- Karar bekleyen: mevcut şifreli misafir hesaplarının nasıl sonlandırılacağı (öneri: Google'a bağlayana kadar eskisi gibi girebilsinler).
+## Yakında yapılacak: şifresiz misafir hesabı (kullanıcı onayladı, "başla" demesi bekleniyor; 21 Aralık 2026)
+Kesin kararlar:
+- Ana menüden "Kayıt Ol" kalkar, yalnızca "Giriş Yap" kalır (Google + "Misafir olarak oyna").
+- "Misafir olarak oyna" doğrudan kullanıcı adı ekranını açar. Şifre yok. Supabase anonim giriş kullanılır, hesap cihaza bağlıdır. Başka cihazdan girilemez.
+- Çıkış yapınca misafir oturumu silinmez, ayrı bir anahtarda saklanır. Tekrar "Misafir olarak oyna" aynı hesaba döner. Google'a bağlanınca saklanan oturum silinir. Kayıtlar silinirse yeni hesap açılabilir. Kötüye kullanım önlemi: aynı bağlantıdan günde en fazla 10 yeni misafir.
+- Misafir: botlarla ve hızlı eşleşmede oynar. Odaya katılamaz, arkadaş ekleyemez, istek gönderemez. Her engelde nedeni yazılır ve "Google'a Bağla" düğmesi çıkar.
+- Bağlama: mevcut hesap Google'a bağlanır (linkIdentity / id token), ilerleme aynen kalır. İstisna: Google hesabı başka oyun hesabına bağlıysa oyuncuya sorulur ("Bu Google hesabı kullanılıyor, misafir ilerlemen kaybolur, devam edilsin mi?"): eski Google hesabıyla devam ya da vazgeç.
+- Hareketsiz misafir SİLİNMEZ. Kullanıcı adı yalnızca hesap silinince (oyuncu kendi silince ya da yönetici silince) hemen boşa çıkar.
+- Misafirler sıralamada görünür. Misafir kullanıcı adını sonradan değiştiremez (Google'a bağlayınca değiştirebilir).
+- Şu anki şifreli misafir hesapları zorunlu "Hesabını Google'a Bağla" ekranına yönlendirilir (e-posta hesapları gibi, kapatılamaz).
+- Gizlilik politikası güncellenir. iPhone Safari uyarısı yazılmayacak.
+Gerekenler: Supabase'de "Allow anonymous sign-ins" (kullanıcı açar), yeni SQL (kullanıcı çalıştırır), `misafir-kayit` Edge Function ve misafir/silme kodunun yenilenmesi, yalnızca site güncellemesi (yeni AAB gerekmez).
+Not: terk edilen misafirlerin adları sonsuza dek dolu kalır. Gerekirse yönetici silme ile boşaltılır.
 
 ## Kullanıcıya hatırlatılacaklar (kullanıcı istedi)
 - Web/iPhone Google kartında hâlâ hafif titreme var (v5.53'te de sürdü, 21 Aralık 2026). Kullanıcı "ilerde hatırlat" dedi. Telefon kamerasıyla çekilmiş ekran kaydı işe yarıyor.
