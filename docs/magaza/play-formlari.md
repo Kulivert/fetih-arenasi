@@ -48,5 +48,5 @@ Hiçbiri.
 
 ## Kategori ve iletişim
 - Kategori: Oyun > Bilgi yarışması (Trivia).
-- İletişim e-postası (mağazada herkese görünür): cansemih2689@gmail.com (kullanıcının onayıyla).
+- İletişim e-postası (mağazada herkese görünür): support@fetiharenasi.com (21 Aralık 2026: Cloudflare e-posta yönlendirme, kullanıcının Gmail adresine düşer).
 - Web sitesi (isteğe bağlı): https://kulivert.github.io/fetih-arenasi/
