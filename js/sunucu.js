@@ -30,10 +30,20 @@ let GL=null;const gStand=()=>{try{return navigator.standalone===true||matchMedia
 const gLoad=()=>GL||(GL=new Promise(res=>{if(window.google&&window.google.accounts&&window.google.accounts.id)return res(true);const sc=document.createElement("script"),tm=setTimeout(()=>{GL=null;res(false)},8000);sc.src="https://accounts.google.com/gsi/client";sc.async=true;sc.onload=()=>{clearTimeout(tm);res(!!(window.google&&window.google.accounts&&window.google.accounts.id))};sc.onerror=()=>{clearTimeout(tm);GL=null;sc.remove();res(false)};document.head.appendChild(sc)}));
 const gWebOk=async()=>!window.FetihNative&&await gLoad();
 const gHex=async n=>{const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(n));return Array.from(new Uint8Array(d)).map(b=>b.toString(16).padStart(2,"0")).join("")};
-let GWE=null;
-const gWebTok=async n=>{const h=await gHex(n);if(GWE)GWE();return new Promise((res,rej)=>{const e=document.createElement("div");e.className="cfm";e.innerHTML='<div class="cfb"><b>Google ile Devam Et</b><p>Hesabını seçmek için aşağıdaki düğmeye bas.</p><div id="gwbox" style="display:flex;justify-content:center;min-height:44px;margin:6px 0 10px;pointer-events:none;opacity:0;transition:opacity .25s"></div><div class="tbn"><button class="sk" type="button">Vazgeç</button></div>'+(gStand()?'<button class="gyd" type="button" style="display:block;margin:12px auto 0;padding:8px 12px;background:none;border:0;color:#9db6d3;font:inherit;font-size:12px;text-decoration:underline;opacity:0;pointer-events:none;transition:opacity .4s">Açılmadı mı? Başka yolla devam et</button>':"")+'</div>';document.body.appendChild(e);let dn=0;const end=(f,v)=>{if(dn)return;dn=1;if(GWE===cl)GWE=null;e.remove();f(v)},cl=()=>end(res,null);GWE=cl;
- e.querySelector(".sk").onclick=()=>end(res,null);{const x=e.querySelector("#gwbox");let sh=0;const rv=()=>{if(sh||!x||dn)return;sh=1;x.style.opacity="1"},t0=Date.now(),pl=setInterval(()=>{if(dn||sh)return clearInterval(pl);const f=x&&x.querySelector("iframe");if(f){clearInterval(pl);f.addEventListener("load",()=>setTimeout(rv,350),{once:true});setTimeout(rv,1200)}else if(Date.now()-t0>1500){clearInterval(pl);rv()}},50);setTimeout(rv,1800);setTimeout(()=>{if(x)x.style.pointerEvents=""},900)}const yd=e.querySelector(".gyd");if(yd){yd.onclick=()=>end(res,"yedek");const sh=setTimeout(()=>{if(!dn){yd.style.opacity=".85";yd.style.pointerEvents="auto"}},5000),hd=()=>{clearTimeout(sh);yd.style.opacity="0";yd.style.pointerEvents="none"};window.addEventListener("blur",hd,{once:true});document.addEventListener("visibilitychange",()=>{if(document.hidden)hd()},{once:true})}
- try{window.google.accounts.id.initialize({client_id:GCID,nonce:h,ux_mode:"popup",auto_select:false,cancel_on_tap_outside:false,callback:r=>end(res,r&&r.credential||null)});window.google.accounts.id.renderButton(e.querySelector("#gwbox"),{type:"standard",theme:"outline",size:"large",text:"continue_with",shape:"pill",width:260,locale:"tr"})}catch(x){end(rej,x)}})};
+let GP=null,GWN="";
+const gCard='<div class="cfb"><b>Google ile Devam Et</b><p>Hesabını seçmek için aşağıdaki düğmeye bas.</p><div id="gwbox" style="display:flex;justify-content:center;min-height:44px;margin:6px 0 10px"></div><div class="tbn"><button class="sk" type="button">Vazgeç</button></div>'+'<button class="gyd" type="button" style="display:none;margin:12px auto 0;padding:8px 12px;background:none;border:0;color:#9db6d3;font:inherit;font-size:12px;text-decoration:underline;opacity:0;pointer-events:none;transition:opacity .4s">Açılmadı mı? Başka yolla devam et</button></div>';
+const gPrep=async()=>{if(GP||!gMode()||window.FetihNative||!(await gLoad())||GP)return;
+ const n=gNonce(),h=await gHex(n);if(GP)return;
+ const e=document.createElement("div");e.className="gwc";e.style.cssText="position:fixed;left:-9999px;top:0;width:320px;visibility:hidden;pointer-events:none";e.innerHTML=gCard;document.body.appendChild(e);
+ const P={e,n,cb:null};GP=P;
+ try{window.google.accounts.id.initialize({client_id:GCID,nonce:h,ux_mode:"popup",auto_select:false,cancel_on_tap_outside:false,callback:r=>{const f=P.cb;if(f)f(r&&r.credential||null)}});window.google.accounts.id.renderButton(e.querySelector("#gwbox"),{type:"standard",theme:"outline",size:"large",text:"continue_with",shape:"pill",width:260,locale:"tr"})}catch(x){e.remove();if(GP===P)GP=null}};
+const gWebTok=async()=>{if(GP&&GP.cb)GP.cb(null);if(!GP)await gPrep();const P=GP;if(!P)throw new Error("Google penceresi hazırlanamadı.");GP=null;
+ return new Promise(res=>{const e=P.e;let dn=0;const end=v=>{if(dn)return;dn=1;P.cb=null;e.remove();GWN=P.n;setTimeout(gPrep,400);res(v)};P.cb=end;
+  e.querySelector(".sk").onclick=()=>end(null);
+  const x=e.querySelector("#gwbox");x.style.pointerEvents="none";setTimeout(()=>{if(!dn)x.style.pointerEvents=""},700);
+  const yd=e.querySelector(".gyd");if(gStand()){yd.style.display="block";yd.onclick=()=>end("yedek");const sh=setTimeout(()=>{if(!dn){yd.style.opacity=".85";yd.style.pointerEvents="auto"}},5000),hd=()=>{clearTimeout(sh);yd.style.opacity="0";yd.style.pointerEvents="none"};window.addEventListener("blur",hd,{once:true});document.addEventListener("visibilitychange",()=>{if(document.hidden)hd()},{once:true})}
+  e.className="cfm";e.style.cssText=""})};
+setTimeout(gPrep,2500);setTimeout(gPrep,7000);
 const gTok0=n=>new Promise((res,rej)=>{if(GW)GW("iptal","");GW=(st,v)=>st==="ok"?res(v):st==="iptal"?res(null):rej(new Error(st==="yok"?"Bu telefonda Google hesabı yok. Telefonun ayarlarından bir Google hesabı ekleyip tekrar dene.":"Google ile giriş yapılamadı ("+v+")."));try{window.FetihNative.gsi(GCID,n)}catch(e){GW=null;rej(e)}});
 const gRedir=async l=>{const o={provider:"google",options:{redirectTo:gRet(),queryParams:{prompt:"select_account"}}};const r=l?await cli().auth.linkIdentity(o):await cli().auth.signInWithOAuth(o);if(r.error)throw new Error(gErr(r.error));return"git"};
 const gTok=n=>gNat()?gTok0(n):gWebTok(n);
@@ -60,12 +70,12 @@ const SB={
  async googleIn(){if(!GCID)throw new Error("Google ile giriş henüz açılmadı.");
   if(!gNat()&&window.FetihNative)throw new Error(GUPD);
   if(!gNat()&&!(await gWebOk())){return await gRedir()}
-  const n=gNonce(),t=await gTok(n);if(!t)return false;if(t==="yedek")return await gRedir();
+  let n=gNonce();const t=await gTok(n);if(!t)return false;if(t==="yedek")return await gRedir();if(!gNat())n=GWN;
   const r=await cli().auth.signInWithIdToken({provider:"google",token:t,nonce:n});if(r.error)throw new Error(gErr(r.error));nk(r.data.user);return true},
  async googleLink(){const s=await sess();if(!s)throw new Error("Giriş yapılmamış");if(!GCID)throw new Error("Google ile giriş henüz açılmadı.");
   if(!gNat()&&window.FetihNative)throw new Error(GUPD);
   if(!gNat()&&!(await gWebOk())){return await gRedir(1)}
-  const n=gNonce(),t=await gTok(n);if(!t)return false;if(t==="yedek")return await gRedir(1);let f=null,j={};
+  let n=gNonce();const t=await gTok(n);if(!t)return false;if(t==="yedek")return await gRedir(1);if(!gNat())n=GWN;let f=null,j={};
   try{f=await fetch(URL_+"/auth/v1/token?grant_type=id_token",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+s.access_token,"Content-Type":"application/json"},body:JSON.stringify({provider:"google",id_token:t,nonce:n,link_identity:true})});j=await f.json().catch(()=>({}))}catch(e){throw new Error(tr("Failed to fetch"))}
   if(!f.ok||!j.access_token)throw new Error(gErr(j)||"Google'a bağlanamadı.");
   const r=await cli().auth.setSession({access_token:j.access_token,refresh_token:j.refresh_token});if(r.error)throw new Error(gErr(r.error));return true},

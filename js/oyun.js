@@ -637,6 +637,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  552:["İyileştirme|Google giriş kartı daha hızlı açılıyor, düğme bekletmeden geliyor."],
   551:["Düzeltme|Google giriş kartında düğme titremesi giderildi."],
   550:["Düzeltme|Google giriş kartında düğmeye yanlışlıkla çift dokunma engellendi."],
   549:["İyileştirme|Google giriş kartı sadeleştirildi."],
