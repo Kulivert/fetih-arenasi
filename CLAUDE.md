@@ -140,6 +140,11 @@ Web/iPhone Google girişi (v5.47): `sunucu.js` Google Identity Services penceres
 - Gerekenler: Supabase'de "Allow anonymous sign-ins" (kullanıcı açar), yeni SQL (hareketsiz misafiri silip adı boşaltır), `misafir-kayit` Edge Function ve misafir ekranı/silme kodunun yenilenmesi, gizlilik politikası güncellemesi.
 - Karar bekleyen: mevcut şifreli misafir hesaplarının nasıl sonlandırılacağı (öneri: Google'a bağlayana kadar eskisi gibi girebilsinler).
 
+## Kullanıcıya hatırlatılacaklar (kullanıcı istedi)
+- Web/iPhone Google kartında hâlâ hafif titreme var (v5.53'te de sürdü, 21 Aralık 2026). Kullanıcı "ilerde hatırlat" dedi. Telefon kamerasıyla çekilmiş ekran kaydı işe yarıyor.
+- Kendi alan adı (yılda ~10 dolar) alınırsa: siteyi oraya taşı, kodda eski adresi güncelle, Google Cloud ve Supabase izinli adreslerini ekle, marka onayını başlat. Yerel kayıtlar adres değişince taşınmaz.
+- Android emülatörde (Windows) Google hesabı seçince uygulama kapanıyor (21 Aralık 2026), araştırılıyor.
+
 ## Sürüm adı kuralı (kullanıcı istedi, 20 Aralık 2026)
 Üretime çıkan ilk AAB `versionName` **1.0**'dır (`android/app/build.gradle`'da `versionName '1.0'`). Üretimden sonra Play'e yüklenen her yeni AAB'de `versionName` 0,1 artırılır: 1.1, 1.2, 1.3 ... 1.9'dan sonra 1.10 (ondalık değil, sürüm sayısı gibi). Artırmayı yeni AAB derlemeden önce `build.gradle`'daki o satırı elle değiştirerek yap, depoya gönder, sonra `apk.yml`'yi başlat. `versionCode` (derleme numarası) zaten otomatik artar, ona dokunma. Üretimden önceki kapalı test AAB'leri 1.0 kalır.
 
