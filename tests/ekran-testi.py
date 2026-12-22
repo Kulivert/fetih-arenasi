@@ -19,6 +19,7 @@ SCENES=[
  ("menu","()=>{}"),
  ("ayarlar","()=>showSettings()"),
  ("joker-katalog","()=>jkCat()"),
+ ("istatistik","()=>{localStorage.setItem('fa_gst',JSON.stringify({b:{g:1204,w:903,ok:15570,q:20530,rg:4140,dw:3150,best:16900},o:{g:18,w:13,ok:239,q:351,rg:44,dw:86,best:7500},c:{}}));OLH.stats()}"),
  ("joker-sec","()=>jsOpen({})"),
  ("harita",BASLA),
  ("soru-sikli",BASLA[:-1]+";setTimeout(()=>askMC('Soru: <span class=\"qq\">Türkiye’nin başkenti neresidir?</span>',['Türkiye’nin başkenti neresidir?','Ankara','İstanbul','İzmir','Bursa'],()=>{},null,()=>{},false,{av:[1,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0],def:false,send:()=>{}}),5400)}"),

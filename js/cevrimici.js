@@ -670,8 +670,9 @@ async function kupaSeason(){const sb=SBX();if(!sb||!sb.myStats)return;let s=null
  document.body.appendChild(e);sfx(nb.length?"badge":"win");e.querySelector(".b2").onclick=()=>{sfx("tikla");e.remove()}}
 let KOT=0;
 const kCache=c=>{try{{const k="fa_ss_"+ME.id,o=JSON.parse(localStorage.getItem(k)||"null");if(o&&o.s==c.season)localStorage.setItem(k,JSON.stringify({s:o.s,c:c.cups,t:c.tier}))}localStorage.setItem("fa_kc",JSON.stringify({t:tierName(c.tier),c:c.cups}))}catch(e){__ce(e)}};
-function statsScreen(){const o=stLoad(),pc=(a,b)=>b?Math.round(a*100/b)+"%":"–",card=(t,i,m)=>`<div class="stc"><div class="sth"><i>${i}</i><b>${t}</b><small>${m.g} oyun</small></div>${m.g?`<div class="stg"><span><b>${m.w}</b><small>Galibiyet · ${pc(m.w,m.g)}</small></span><span><b>${m.ok}</b><small>Doğru cevap · ${pc(m.ok,m.q)}</small></span><span><b>${m.rg}</b><small>Fethedilen bölge</small></span><span><b>${m.dw}</b><small>Kazanılan düello</small></span><span><b>${m.best}</b><small>En yüksek puan</small></span></div>`:'<div class="stz">Henüz oyun oynanmadı</div>'}</div>`;
- const b=shell("İstatistiklerim","Botlu ve online oyunların",`<div class="stw" style="overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;max-height:${Math.max(140,($("menu").clientHeight||360)-170)}px">${card("Botlu Oyunlar","🤖",o.b)}${card("Online Oyunlar","🌐",o.o)}</div>${btn("‹","Geri")}`);b.parentNode.classList.add("wd");wire(b,[()=>profileScreen()])}
+function statsScreen(){const o=stLoad(),pc=(a,b)=>b?`<em>%${Math.round(a*100/b)}</em>`:"",T=(v,n,p)=>`<span><b>${tn(v||0)}${p||""}</b><small>${n}</small></span>`,
+  card=(t,i,m)=>`<div class="isc"><div class="ish"><i>${i}</i><b>${t}</b><small>${m.g?tn(m.g)+" oyun":"Henüz oyun oynanmadı"}</small></div>${m.g?`<div class="isg">${T(m.w,"Galibiyet",pc(m.w,m.g))}${T(m.ok,"Doğru cevap",pc(m.ok,m.q))}${T(m.rg,"Fethedilen bölge")}${T(m.dw,"Kazanılan düello")}${T(m.best,"En yüksek puan")}</div>`:""}</div>`;
+ const b=shell("İstatistiklerim","",`<div class="wt"><b>İstatistiklerim</b><small>Botlu ve online oyunların</small></div>${card("Botlu Oyunlar","🤖",o.b)}${card("Online Oyunlar","🌐",o.o)}${btn("‹","Geri")}`);b.parentNode.classList.add("wd");wire(b,[()=>profileScreen()])}
 function mastScreen(){const o=stLoad(),L=Object.keys(CTI).map(c=>{const a=o.c[c]||[0,0],v=mLv(a[1]);return{c,a,v}}),top=Math.max(...L.map(x=>x.a[1]));
  const t=x=>{const f=x.v.mx?1:x.v.a/x.v.b,k=x.v.mx?"#f5c542":CTI[x.c][1];return`<div class="mst${x.a[1]&&x.a[1]==top?" top":""}" style="--k:${k}"><div class="msi">${mIco(x.c,f,84)}<em>${x.v.l}</em></div><b>${x.c}</b><small>${x.v.mx?"MAKS":x.v.a+"/"+x.v.b}</small></div>`};
  const b=shell("Ustalık","",`<div class="msg">${L.map(t).join("")}</div>${btn("‹","Geri")}`);b.parentNode.classList.add("wd");wire(b,[()=>profileScreen()]);b.querySelectorAll(".mst").forEach((e,i)=>e.onclick=()=>{sfx("tikla");mastDet(L[i].c)})}
@@ -1062,6 +1063,8 @@ const ktTh=x=>`<button type="button" class="ktp hk" data-gp="${x.id}" title="Gö
 const kiB=(x,c)=>`<button type="button" class="kti${c?" c":""}" data-ki="${x.id}" title="Set ödülleri"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M12 11v6M12 7.200h.01"/></svg>${c?"":"<span>Set ödülleri</span>"}</button>`;
 const girMe=x=>{let nk="";try{nk=localStorage.getItem("fa_nick")||""}catch(e){__ce(e)}return{k:"kt_"+x.id,lk:{a:x.a,p:null,f:x.rf},n:nk||"Oyuncu",un:x.it.find(i=>/^un_/.test(i)),c:"#ffd54a"}};
 const girDemo=x=>girPlay([girMe(x)]);
+// arka plan seçerken: gösteri setin parçalarıyla değil oyuncunun şu anki avatarı, çerçevesi ve unvanıyla oynar (maçta görüneceği gibi)
+const girOwn=x=>{const l=lkCur()||{},u=WAL.eq&&WAL.eq.un;girPlay([Object.assign(girMe(x),{lk:{a:l.a,p:l.p,f:l.f},un:u&&u!="un_yok"?u:null})])};
 const ITT={av:"Avatar",fr:"Çerçeve",fx:"Fetih efekti",mu:"Zafer müziği",un:"Unvan"};
 // set parçası: çerçevenin içi boş çizilir, avatar sanılmasın
 const stPc=it=>it[1]=="fr"?`<span class="spv">${frE(it[0],tacF(it[0])?42:50)}</span>`:shopPrev(it);
@@ -1097,7 +1100,7 @@ const shWire=(b,re,reA)=>{const on=(q,f)=>b.querySelectorAll(q).forEach(x=>x.onc
  on("[data-e]",async x=>{sfx("tikla");x.disabled=true;await lookSave(undefined,undefined,x.dataset.e||null);if(b.isConnected)re()});
  on("[data-q]",async x=>{sfx("tikla");x.disabled=true;try{await walEquip(x.dataset.s,x.dataset.q)}catch(er){x.disabled=false;toast(String(er&&er.message||er));return}if(b.isConnected)re()});
  on("[data-a]",async x=>{sfx("tikla");x.disabled=true;await lookSave(+x.dataset.a,null);if(b.isConnected)reA()});
- on("[data-p]",x=>shPlay(x.dataset.p));on("[data-gp]",x=>{sfx("tikla");girDemo(SETS.find(y=>y.id==x.dataset.gp))});
+ on("[data-gm]",x=>{sfx("tikla");girOwn(SETS.find(y=>y.id==x.dataset.gm))});on("[data-p]",x=>shPlay(x.dataset.p));on("[data-gp]",x=>{sfx("tikla");girDemo(SETS.find(y=>y.id==x.dataset.gp))});
  on("[data-ck]",x=>{const n=Date.now(),em=x.dataset.ck=="f";if(n-(window.__pkt||0)<(em?2300:300))return;window.__pkt=n;let nk="";try{nk=localStorage.getItem("fa_nick")||""}catch(e){__ce(e)}CHATSHOW(0,x.dataset.ck,+x.dataset.ci,{el:x,n:nk,c:"#4aa8ff"})})};
 async function shopScreen(tab,fid){let au=!tab;tab=tab||(CAT?"on":"jk");const SB=SBX();if(!SB)return;let s=null;try{s=await SB.session()}catch(e){__ce(e)}if(!s)return api.login(0);
  const JG={jks1:0,jks2:0,jks3:0,jk4:1,jk8:1,jk9:1,jk5:2,jk13:2,jk18:2,jk7:3,jk11:3,jk16:3,jk17:3},JGN=["Joker Slotları","Şıklı Soru Jokerleri","Tahmin Sorusu Jokerleri","Harita Jokerleri"];
@@ -1571,7 +1574,7 @@ const KIC='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="c
 // profil arka planları (set ödülü, kt_*): önce kazanılanlar, sonra seti tamamlanınca gelecekler. Envanter ve profil resmi ekranı ortak kullanır
 const ktGrid=(lk,nk)=>{const eq=okKt(WAL.eq&&WAL.eq.kt),has=x=>WAL.own.includes(x.rw),L=SETS.filter(x=>isKt(x)&&(has(x)||x!==SZS||szSt()!="bitti")),A=L.filter(has),B=L.filter(x=>!has(x)),
   pv=k=>`${ktH(k)}${avH(lk,40,nk)}<b>${esc(nk||"Oyuncu")}</b>`,ub=(k,on)=>on?'<button class="sbn use" disabled>Kullanılıyor</button>':`<button class="sbn ok" data-q="${k}" data-s="kt">Kullan</button>`,
-  kc=(x,o)=>`<div class="ksk${o?eq==x.rw?" on":"":" lk"}"><button type="button" class="ktv hk" data-gp="${x.id}" title="Gösteriyi izle">${pv(x.rw)}<svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg></button><div><b>${x.n}</b>${o?ub(x.rw,eq==x.rw):`<button class="sbn" data-ks="${x.id}">${stN(x)} / ${x.it.length} parça</button>`}</div></div>`;
+  kc=(x,o)=>`<div class="ksk${o?eq==x.rw?" on":"":" lk"}"><button type="button" class="ktv hk" data-gm="${x.id}" title="Gösteriyi izle">${pv(x.rw)}<svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg></button><div><b>${x.n}</b>${o?ub(x.rw,eq==x.rw):`<button class="sbn" data-ks="${x.id}">${stN(x)} / ${x.it.length} parça</button>`}</div></div>`;
  return`<p class="enn">Profilinde ve maçta adının arkasında görünür, maça giriş gösterisi onunla gelir.</p><div class="ksg">${A.length?`<div class="ksk${eq?"":" on"}"><span class="ktv ksb">${pv("")}</span><div><b>Standart</b>${ub("kt_yok",!eq)}</div></div>`:""}${A.map(x=>kc(x,1)).join("")}${B.length?`<div class="shcat">Seti tamamlayınca kazanılır</div>`+B.map(x=>kc(x,0)).join(""):""}</div>`};
 // kilitli arka plan, tamamlanacağı sete götürür; mağazadan Geri ile çağrılan ekrana dönülür
 const ktGo=async(i,ret)=>{window.jsRet=ret;await shopScreen(i==SZS.id?"sz":"st");const c=menu().querySelector(`.stw[data-sid="${i}"]`);if(c){c.scrollIntoView({block:"center"});c.classList.add("sel")}};
@@ -1615,7 +1618,7 @@ async function kupaOvertake(){const sb=SBX();if(!sb||!sb.friendBoard)return;let 
  try{localStorage.setItem(key,JSON.stringify({a:above,s:D.season}))}catch(e){__ce(e)}if(!old||old.s!==D.season)return;
  const ps=rows.slice(0,i).filter(x=>!old.a.includes(x.id)&&x.games>0);if(ps.length)toast(ps[0].nick+(ps.length>1?" ve "+(ps.length-1)+" kişi daha":"")+" seni sıralamada geçti")}
 const api={
- open,join:joinRoom,snap,bn,ev,closeKb,sqx:[],profile:profileScreen,kFx,season:kupaSeason,vitrin(){vitrinScreen(null,null)},rankOpen(){rankScreen("f",null)},
+ open,join:joinRoom,snap,bn,ev,closeKb,sqx:[],profile:profileScreen,stats:statsScreen,kFx,season:kupaSeason,vitrin(){vitrinScreen(null,null)},rankOpen(){rankScreen("f",null)},
  friends(){friendsScreen(null)},async addFriend(){if(!(await frAuth()))return;addFriendScreen("",false,0)},frBadge,
  needGame(){return needLogin(3)},
  login(m){supaLogin(m).then(async ok=>{if(!ok)return;const lp=Promise.race([window.lkPre(window.__au),new Promise(r=>setTimeout(r,1500))]);try{const us=await window.FA_SRV.use("user"),v=await us.me();localStorage.setItem("fa_adm",v&&v.isOwner?"1":"");localStorage.setItem("fa_bkok",v&&v.isOwner?"1":"")}catch(e){__ce(e)}await lp;showMenu()})},
