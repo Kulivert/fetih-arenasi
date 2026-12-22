@@ -53,7 +53,7 @@ G=[("fr_gumus","Gümüş Çerçeve",10,cer(5628,0,57.8),2),("fr_altin","Altın �
  ("un_akinci","Akıncı",9,3,2),("un_muhafiz","Muhafız",9,3,3),("un_sancak","Sancaktar",9,5,4),("un_bilge","Bilge",9,5,5),("un_hazine","Hazinedar",9,5,5.5),("un_kuzey","Kuzey Bekçisi",9,5,6),("un_strateji","Strateji Ustası",9,7,6.5),("un_ejder","Ejder Süvarisi",9,7,7.5),("un_serdar","Serdar",9,7,8),("un_efendi","Arenanın Efendisi",9,9,9),("un_fatih","Fatih",9,9,9.5),("un_cihan","Cihan Hakimi",9,9,10),("un_anka","Küllerinden Doğan",9,9,10),
  ("rc_mor","Mor",10,4,4),("rc_turuncu","Turuncu",10,4,4),("rc_turkuaz","Turkuaz",10,4,4),("rc_pembe","Pembe",10,4,4),("rc_altin","Altın",10,6,7),("rc_gece","Gece",10,6,7),
  ("sp1","Nazik Oyuncu",4,3,3),("sp6","Dostluk",4,3,3),("sp2","Rekabet",4,3,5),("sp3","Esprili",4,3,5),("sp4","Stratejist",4,3,5),("sp5","Zafer Nidaları",4,3,7),("em1","Havalı Yüzler",5,6,6),("em2","Muzip Yüzler",5,6,6)]
-SEZON={"av_anka","fr_anka","fx_anka","mu_anka","un_anka"}
+SEZON={"av_anka","fr_anka","fx_anka","mu_anka","un_anka"}  # kullanıcı kuralı: sezon koleksiyonunun bütün ürünleri Efsanevi (fiyat ve seviye ölçümden gelir)
 TUR=lambda i:"jk" if i.startswith("jk") else i.split("_")[0] if "_" in i else i[:2]
 def tablo():
     T=[]
@@ -63,7 +63,7 @@ def tablo():
         T.append(dict(id=i,ad=JAD[i],puan=g,fiyat=yuv(300+190*g),sev=0 if i.startswith("jks") else max(2,round(2+(g-.99)/(5.43-.99)*16)),nad=n,kaz=w,mp=p))
     for i,ad,g,e,t in G:
         s=.3*g+.4*e+.3*t;f=yuv(150*math.exp(.418*(s-3)),10 if s<4.9 else 50);n=1 if f<330 else 2 if f<800 else 3 if f<1700 else 4
-        k=(1,2,2.5,3.5)[n-1];T.append(dict(id=i,ad=ad,puan=s,fiyat=f,sev=seviye(GUN_TP*gunbul(k*f)),nad=n,g=g,e=e,t=t))
+        k=(1,2,2.5,3.5)[n-1];T.append(dict(id=i,ad=ad,puan=s,fiyat=f,sev=seviye(GUN_TP*gunbul(k*f)),nad=4 if i in SEZON else n,g=g,e=e,t=t))
     return T
 if __name__=="__main__":
     T=tablo()
@@ -77,6 +77,7 @@ if __name__=="__main__":
      "- **Joker puanı** = kazanma oranına katkının yarısı + maç puanına katkının yarısı (27 puan = 1). Fiyat = 300 + 190 x puan.",
      "- **Görsel puanı** = 0,3 x görünürlük + 0,4 x ölçülen etki + 0,3 x tema. Fiyat puanla katlanarak artar.",
      "- **Seviye:** ürünün fiyatının 1 katı (Sıradan), 2 katı (Nadir), 2,5 katı (Destansı) ya da 3,5 katı (Efsanevi) altını kazanana kadar ulaşılan seviye.",
+     "- Sezon koleksiyonunun bütün ürünleri Efsanevi sayılır (kullanıcı kuralı). Fiyat ve seviyeleri yine puandan gelir.",
      "- Görünürlük ve tema puanları yargıdır, ölçüm değildir. Etki, kazanma oranı, gelir ölçülmüştür.","",
      "## Jokerler","","| Ürün | Kazanmaya katkı | Maç puanı | Puan | Nadirlik | Fiyat | Seviye |","|---|---|---|---|---|---|---|"]
     J=[x for x in T if "kaz" in x]

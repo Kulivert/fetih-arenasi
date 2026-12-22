@@ -6,6 +6,7 @@
 - **Joker puanı** = kazanma oranına katkının yarısı + maç puanına katkının yarısı (27 puan = 1). Fiyat = 300 + 190 x puan.
 - **Görsel puanı** = 0,3 x görünürlük + 0,4 x ölçülen etki + 0,3 x tema. Fiyat puanla katlanarak artar.
 - **Seviye:** ürünün fiyatının 1 katı (Sıradan), 2 katı (Nadir), 2,5 katı (Destansı) ya da 3,5 katı (Efsanevi) altını kazanana kadar ulaşılan seviye.
+- Sezon koleksiyonunun bütün ürünleri Efsanevi sayılır (kullanıcı kuralı). Fiyat ve seviyeleri yine puandan gelir.
 - Görünürlük ve tema puanları yargıdır, ölçüm değildir. Etki, kazanma oranı, gelir ölçülmüştür.
 
 ## Jokerler
@@ -38,7 +39,7 @@
 | Arenanın Efendisi | Unvan | 9,0 | 9,0 | 9,0 | 9,0 | Efsanevi | 1850 | 17 |
 | Kor Halkası | Çerçeve | 10,0 | 8,1 | 9,0 | 9,0 | Efsanevi | 1800 | 17 |
 | Büyük Fetih Çerçevesi | Çerçeve | 10,0 | 8,2 | 8,5 | 8,8 | Efsanevi | 1700 | 16 |
-| Anka Yükselişi (Sezon 1) | Efekt | 6,0 | 9,7 | 10,0 | 8,7 | Destansı | 1600 | 13 |
+| Anka Yükselişi (Sezon 1) | Efekt | 6,0 | 9,7 | 10,0 | 8,7 | Efsanevi | 1600 | 13 |
 | Elmas Çerçeve | Çerçeve | 10,0 | 7,0 | 9,5 | 8,7 | Destansı | 1600 | 13 |
 | Altın Taç | Çerçeve | 10,0 | 8,0 | 8,0 | 8,6 | Destansı | 1550 | 13 |
 | Firavun Tacı | Çerçeve | 10,0 | 7,7 | 8,0 | 8,5 | Destansı | 1450 | 12 |
@@ -68,7 +69,7 @@
 | Buz Patlaması | Efekt | 6,0 | 8,3 | 7,5 | 7,4 | Destansı | 950 | 10 |
 | Demir Çerçeve | Çerçeve | 10,0 | 6,3 | 6,0 | 7,3 | Destansı | 900 | 9 |
 | Kum Fırtınası | Efekt | 6,0 | 8,2 | 6,5 | 7,0 | Destansı | 800 | 9 |
-| Küllerden Doğuş (Sezon 1) | Müzik | 3,0 | 7,8 | 10,0 | 7,0 | Destansı | 800 | 9 |
+| Küllerden Doğuş (Sezon 1) | Müzik | 3,0 | 7,8 | 10,0 | 7,0 | Efsanevi | 800 | 9 |
 | Gölge Pençesi | Efekt | 6,0 | 6,6 | 8,5 | 7,0 | Destansı | 800 | 9 |
 | Gökkuşağı Çerçeve | Çerçeve | 10,0 | 5,7 | 5,5 | 6,9 | Nadir | 750 | 7 |
 | Dev Dalga | Efekt | 6,0 | 7,5 | 7,0 | 6,9 | Nadir | 750 | 7 |

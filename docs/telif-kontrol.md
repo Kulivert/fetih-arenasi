@@ -25,6 +25,22 @@ Lisanslar Freesound hesabındaki "Attribution" (atıf) listesinden doğrulanacak
 
 Kodla üretilen sesler (zafer müzikleri, fetih efektleri): sorun yok.
 
+### Set giriş sesleri (`data/gir.js`, v5.88)
+Lisanslar 22 Aralık 2026'da Freesound sayfalarından okundu. Sesler kesildi, süreleri (2,8 sn) ve seviyeleri eşitlendi.
+
+| Dosya | Kaynak | Durum |
+|---|---|---|
+| gir_demir | "Hammer hitting an anvil", draftcraft, freesound.org/s/434339, CC0 | **Uygun** |
+| gir_col | "Desert Simple.wav", Proxima4, freesound.org/s/104320, CC0 | **Uygun** |
+| gir_kutup | "Freeze sound effect FX", antonsoederberg, freesound.org/s/685253, CC0 | **Uygun** |
+| gir_ejder | "dragon roar short 1.aiff", bevibeldesign, freesound.org/s/315786, CC0 | **Uygun** |
+| gir_firtina | "Thunderclap", Fission9, freesound.org/s/534023, CC0 | **Uygun** |
+| gir_gece | "Roar.wav", waxsocks, freesound.org/s/410343, CC0 | **Uygun** |
+| gir_deniz | "Waves Crashing Against Wall/Breakwater.wav", Ali_6868, freesound.org/s/384359, CC0 | **Uygun** |
+| gir_fetih | "war horn.wav", adharca, freesound.org/s/539956, CC0 | **Uygun** |
+| gir_altin | "COINS FALLING", joejadney, freesound.org/s/719336, CC0 | **Uygun** |
+| gir_anka | Kullanıcının yüklediği `ankakusu.mp3` (8 sn). Kaynağı ve lisansı bilinmiyor | **Kaynak bağlantısı kullanıcıdan beklenecek**, mağaza yayınından önce doğrulanmalı |
+
 ### Freesound atıf listesi (kullanıcının hesabından, 14 Aralık 2026)
 **Ticari olmayan (NC), değiştirilmeli:**
 - Downford Abbey: Episode 5 (Beneath the Depths), Tomentum+, CC BY-NC 4.0 → büyük ihtimalle `mus.menu` (30,7 sn)

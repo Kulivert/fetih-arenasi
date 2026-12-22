@@ -485,13 +485,15 @@ function act(p,k){
   else{if(!(neut().length>capless().length&&exp(p).includes(k)))return;busy=true;stopSel();sfx("bayrak");atkMark(p,k,()=>{pickQ(p,q=>askQ(p,QT(k,q),q,ok=>{if(ok)take(k);else note("✖","BÖLGE ALINAMADI","Yanlış cevap","#e5484d");gt(adv,900)}))},"🚩")}
   return}
  if(!targets(p).includes(k))return;if(BRG[p]){const adj=targets0(p).includes(k);BRG[p]=0;if(!adj&&JK[p]&&JK[p][17]){JK[p][17]=0;jkNote(p,17)}if(p==0)JMODE=null}{const k2=DBL2[p],ku=KUMA[p];DBL2[p]=null;KUMA[p]=0;DBX=null;KUM=null;if(k2!=null&&JK[p][11]&&k2!==k&&targets(p).includes(k2)&&!RG[k].cap&&!RG[k2].cap&&RG[k2].o===RG[k].o){JK[p][11]=0;jkNote(p,11);DBX={p,k2}}if(ku&&JK[p][12]&&!RG[k].cap&&!(RG[k].v>=1000)&&RG.some(r=>r.o===p&&!r.cap)){JK[p][12]=0;jkNote(p,12);KUM={p,k}}}busy=true;stopSel();battle(k,p,RG[k].o,fin(k))}
-const AL={ok:"dogru",no:"yanlis",take:"bolge_alindi",elim:"elenme",win:"zafer",lose:"yenilgi"},GN={tik_tak:.5,soru_ac:.7,sira:.6,tus:.6,isaret:.6,tikla:.7,zafer:.9,yenilgi:.9},SB={};let TS=null;
+const AL={ok:"dogru",no:"yanlis",take:"bolge_alindi",elim:"elenme",win:"zafer",lose:"yenilgi"},GN={gir_altin:.85,gir_kutup:.85,gir_firtina:.85,gir_deniz:.85,gir_gece:.85,gir_col:.85,gir_demir:.85,gir_ejder:.85,gir_fetih:.85,gir_anka:.85,tik_tak:.5,soru_ac:.7,sira:.6,tus:.6,isaret:.6,tikla:.7,zafer:.9,yenilgi:.9},SB={};let TS=null;
 function ac(){return AC=AC||new(window.AudioContext||window.webkitAudioContext)()}
-function loadSnd(){FA_get("snd",j=>{Object.keys(j).forEach(k=>{const u=atob(j[k]),a=new Uint8Array(u.length);for(let i=0;i<u.length;i++)a[i]=u.charCodeAt(i);const dec=n=>ac().decodeAudioData(a.slice(0).buffer,b=>{SB[k]=b},()=>{if(n<2)window.setTimeout(()=>dec(n+1),500)});dec(0)})})}
+function loadSnd(){const L=j=>{Object.keys(j).forEach(k=>{const u=atob(j[k]),a=new Uint8Array(u.length);for(let i=0;i<u.length;i++)a[i]=u.charCodeAt(i);const dec=n=>ac().decodeAudioData(a.slice(0).buffer,b=>{SB[k]=b},()=>{if(n<2)window.setTimeout(()=>dec(n+1),500)});dec(0)})};FA_get("snd",L);window.setTimeout(()=>FA_get("gir",L),2500)}
 function play(n){const b=SB[n];if(!b||mute)return null;try{const c=ac();c.state=="suspended"&&c.resume();const o=c.createBufferSource(),g=c.createGain();o.buffer=b;g.gain.value=(GN[n]||1)*SV;o.connect(g);g.connect(c.destination);o.start();return o}catch(e){return null}}
 const HAPM={tikla:8,ok_isabet:16,no:[40,40,40],kilic:28,elim:[60,40,60],savunma:[30,30,30],sure_doldu:60,take:20,baskent:30,win:[40,50,40,50,90],lose:80,isaret:12};let HV=1;try{HV=localStorage.getItem("fa_hv")==="0"?0:1}catch(e){__ce(e)}
 const hap=t=>{if(!HV||!navigator.vibrate)return;const v=HAPM[t];if(v)try{navigator.vibrate(v)}catch(e){__ce(e)}};
 function sfx(t){hap(t);if(t=="win"&&window.vicPlay&&window.vicPlay())return;const n=AL[t]||t;if(!play(n))sfx0(t)}
+// set giriş sesi (data/gir.js, gir_<set>); dosya henüz inmediyse ortak giriş sesi çalar
+function girSnd(k){if(mute)return;if(!play("gir_"+k)&&window.vicPlay)window.vicPlay("mu_gir")}
 function startTick(){if(!TS)TS=play("tik_tak")}
 function stopTick(){if(TS){try{TS.stop()}catch(e){__ce(e)}TS=null}}
 const IM=FA_D.img,cu=k=>"data:image/webp;base64,"+IM[k].u,castleUrl=p=>cu(CK[p]);let CK=["b","r","g"];const IM2=FA_D.img2,IM3=FA_D.img3;
@@ -638,6 +640,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  588:["Yeni|Her setin giriş gösterisine kendi sesi eklendi.","İyileştirme|Sezon 1: Anka koleksiyonunun bütün parçaları Efsanevi oldu."],
   587:["Yeni|Setlere bilgi düğmesi eklendi: Set Kartı, maça giriş gösterisi ve rozet kendi görüntüsüyle anlatılıyor."],
   586:["İyileştirme|Sezon 1: Anka giriş gösterisinde Anka alevlerin içinden kanat çırparak yükseliyor.","İyileştirme|Seti Kullan düğmesindeki tema sesi kaldırıldı."],
   585:["Yeni|Anka ve Şahin avatarları ile Anka set kartı baştan çizildi.","Yeni|Seti Kullan düğmesi setin temasına özel ses çalıyor.","İyileştirme|Maçta unvan adın yanında yazılıyor, set kartının manzarasını kapatmıyor.","İyileştirme|Kor Halkası sezon koleksiyonundan ayrıldı, Anka ürünleri Sezon 1 adıyla anılıyor."],
