@@ -71,12 +71,12 @@
 | Muhafız | Unvan | 9,0 | 3,0 | 3,0 | 4,8 | Sıradan | 320 | 2 |
 | Zafer Çanları | Müzik | 3,0 | 5,9 | 5,0 | 4,7 | Sıradan | 310 | 2 |
 | Akıncı | Unvan | 9,0 | 3,0 | 2,0 | 4,5 | Sıradan | 280 | 2 |
-| Efsane Sözler | Konuşma | 4,0 | 3,0 | 7,0 | 4,5 | Sıradan | 280 | 2 |
+| Zafer Nidaları | Konuşma | 4,0 | 3,0 | 7,0 | 4,5 | Sıradan | 280 | 2 |
 | Konfeti | Efekt | 6,0 | 4,3 | 3,0 | 4,4 | Sıradan | 270 | 2 |
 | Gümüş Çerçeve | Çerçeve | 10,0 | 1,8 | 2,0 | 4,3 | Sıradan | 260 | 2 |
 | Neşeli Kutlama | Müzik | 3,0 | 4,8 | 4,0 | 4,0 | Sıradan | 230 | 2 |
 | Rekabet | Konuşma | 4,0 | 3,0 | 5,0 | 3,9 | Sıradan | 220 | 2 |
-| Komik Cümleler | Konuşma | 4,0 | 3,0 | 5,0 | 3,9 | Sıradan | 220 | 2 |
+| Esprili | Konuşma | 4,0 | 3,0 | 5,0 | 3,9 | Sıradan | 220 | 2 |
 | Stratejist | Konuşma | 4,0 | 3,0 | 5,0 | 3,9 | Sıradan | 220 | 2 |
 | Nazik Oyuncu | Konuşma | 4,0 | 3,0 | 3,0 | 3,3 | Sıradan | 170 | 1 |
 | Dostluk | Konuşma | 4,0 | 3,0 | 3,0 | 3,3 | Sıradan | 170 | 1 |

@@ -129,6 +129,7 @@ const SB={
  async goldEarn(kind,amt,k){const r=await cli().rpc("gold_earn",{kind,amt,k:k||null});if(r.error)throw fe(r.error);return r.data},
  async setEquipped(slot,item){const r=await cli().rpc("set_equipped",{slot,item:item||""});if(r.error)throw fe(r.error)},
  async shopState(){try{const r=await cli().rpc("shop_state");return r.error?null:r.data}catch(e){return null}},
+ async shopBuySet(sid,expect){const r=await cli().rpc("shop_buy_set",{sid,expect});if(r.error)throw fe(r.error);return r.data},
  async shopBuy(item,expect){const r=await cli().rpc("shop_buy",expect==null?{item}:{item,expect});if(r.error)throw fe(r.error);return r.data},
  async friendRemove(u){const r=await cli().rpc("friend_remove",{u});if(r.error)throw fe(r.error)},  async blkList(){const r=await cli().rpc("my_blocks");if(r.error)throw fe(r.error);return r.data||[]},  async blkAdd(t,n){const r=await cli().rpc("block_player",{t,n:String(n||"").slice(0,16)});if(r.error)throw fe(r.error)},  async blkDel(t){const r=await cli().rpc("unblock_player",{t});if(r.error)throw fe(r.error)},
  tr

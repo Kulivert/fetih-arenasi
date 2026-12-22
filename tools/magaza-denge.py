@@ -42,7 +42,7 @@ G=[("fr_gumus","Gümüş Çerçeve",10,cer(5628,0,57.8),2),("fr_altin","Altın �
  # unvan: yazı biçiminin etkisi nadirlikle artar (düz, renkli, parlayan mor, parlayan altın)
  ("un_akinci","Akıncı",9,3,2),("un_muhafiz","Muhafız",9,3,3),("un_sancak","Sancaktar",9,5,4),("un_bilge","Bilge",9,5,5),("un_hazine","Hazinedar",9,5,5.5),("un_kuzey","Kuzey Bekçisi",9,5,6),("un_strateji","Strateji Ustası",9,7,6.5),("un_ejder","Ejder Süvarisi",9,7,7.5),("un_serdar","Serdar",9,7,8),("un_efendi","Arenanın Efendisi",9,9,9),("un_fatih","Fatih",9,9,9.5),("un_cihan","Cihan Hakimi",9,9,10),("un_anka","Küllerinden Doğan",9,9,10),
  ("rc_mor","Mor",10,4,4),("rc_turuncu","Turuncu",10,4,4),("rc_turkuaz","Turkuaz",10,4,4),("rc_pembe","Pembe",10,4,4),("rc_altin","Altın",10,6,7),("rc_gece","Gece",10,6,7),
- ("sp1","Nazik Oyuncu",4,3,3),("sp6","Dostluk",4,3,3),("sp2","Rekabet",4,3,5),("sp3","Komik Cümleler",4,3,5),("sp4","Stratejist",4,3,5),("sp5","Efsane Sözler",4,3,7),("em1","Havalı Yüzler",5,6,6),("em2","Muzip Yüzler",5,6,6)]
+ ("sp1","Nazik Oyuncu",4,3,3),("sp6","Dostluk",4,3,3),("sp2","Rekabet",4,3,5),("sp3","Esprili",4,3,5),("sp4","Stratejist",4,3,5),("sp5","Zafer Nidaları",4,3,7),("em1","Havalı Yüzler",5,6,6),("em2","Muzip Yüzler",5,6,6)]
 SEZON={"av_anka","fr_kor","fx_anka","un_anka"}
 TUR=lambda i:"jk" if i.startswith("jk") else i.split("_")[0] if "_" in i else i[:2]
 def tablo():
