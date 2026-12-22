@@ -216,6 +216,7 @@ Nasıl çalışır:
 - Google çerçevede açılmadığı için yedek yönlendirme üst pencerede yapılır (`gTop`, `gRedir`). Google Cloud'da yetkili JavaScript kaynağı `https://fetiharenasi.com`, Supabase'de yönlendirme adresi `https://fetiharenasi.com/oyna/` ve `https://fetiharenasi.com/oyun/` gerekir (kullanıcı ekler; yapıldığı doğrulanmadı).
 
 ## Kullanıcıya hatırlatılacaklar (kullanıcı istedi)
+- **SONRAKİ SOHBETİN BAŞINDA HATIRLAT (kullanıcı 23 Aralık 2026'da istedi):** `supabase/sql/supabase-v303.sql` henüz çalıştırılmadı. Supabase > SQL Editor'de çalıştırılacak, sonuç `fiyat 200`, `ad_degistirme true`, `kilit 1` olmalı. Çalışana kadar oyuncular ad değiştiremez ("kısa süreliğine kapalı" uyarısı). Kullanıcı çalıştırdığını söyleyince bu maddeyi sil.
 - Web/iPhone Google kartı titremesi: v5.62'de kartın açılış animasyonu (`faPop` ölçek) kapatıldı, kök neden büyütülürken Google düğme çerçevesinin yeniden çizilmesiydi. Telefonda denenmedi; sürerse kullanıcıdan telefon kamerasıyla ekran kaydı iste. (Eski not: v5.53'te de sürdü, 21 Aralık 2026.) Kullanıcı "ilerde hatırlat" dedi. Telefon kamerasıyla çekilmiş ekran kaydı işe yarıyor.
 - Kendi alan adı (yılda ~10 dolar) alınırsa: siteyi oraya taşı, kodda eski adresi güncelle, Google Cloud ve Supabase izinli adreslerini ekle, marka onayını başlat. Yerel kayıtlar adres değişince taşınmaz.
 
