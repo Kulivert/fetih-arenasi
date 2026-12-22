@@ -77,5 +77,5 @@ if __name__=="__main__":
     M+=["",f'Jokerlerin toplamı {sum(x["fiyat"] for x in J)}, satıştaki görsellerin toplamı {sum(x["fiyat"] for x in T if "g" in x and TUR(x["id"])!="rc")} altın.',""]
     open(KOK+"/docs/magaza-denge.md","w",encoding="utf-8").write("\n".join(M))
     for x in T:
-        z=", timestamptz '2027-01-01 00:00:00+03', timestamptz '2027-02-01 00:00:00+03'" if x["id"] in SEZON else ", null, null"
+        z=", timestamptz '2027-01-01 00:00:00+03', timestamptz '2027-03-01 00:00:00+03'" if x["id"] in SEZON else ", null, null"
         print(f"  ('{x['id']}', {x['fiyat']}, '{TUR(x['id'])}', {x['sev']}, {x['nad']}{z}),")
