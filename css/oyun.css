@@ -125,6 +125,11 @@ html{position:fixed;inset:0;width:100%}html,body,body *{-webkit-user-select:none
 .pgd>.mi b{font-size:15px;font-weight:800;line-height:1.15}
 .pgd>.mi small{display:block;margin-top:2px;font-size:11.5px;opacity:.72}
 .pgd>.mi:active{transform:scale(.97);background:#ffffff2e}
+/* profilde beş satır: küçük ekranda da sığsın */
+.pgd:has(>.mi:nth-child(5)){gap:7px!important}.pgd>.mi:nth-child(5),.pgd:has(>.mi:nth-child(5))>.mi{padding-top:5px;padding-bottom:5px;min-height:44px}.pgd:has(>.mi:nth-child(5))>.mi .ic{width:36px;height:36px}
+/* Set Kartlarım */
+.ksg{display:grid;grid-template-columns:repeat(auto-fill,minmax(206px,1fr));gap:12px;align-content:start}.ksk{display:flex;flex-direction:column;gap:7px;min-width:0;padding:7px;border-radius:16px;background:#ffffff14;border:1.5px solid #ffffff26}.ksk.on{border-color:#4ade80;background:#1f9d4d33}.ksk>div{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding-left:4px}.ksk>div>b{font-size:14px;font-weight:800;line-height:17px;text-align:left}.ksk .sbn{min-height:40px;padding:6px 12px}
+#menu .ksk .ktv{position:relative;height:66px;margin:0;padding:0 12px;gap:12px;border:0;border-radius:11px;overflow:hidden;color:#fff;font:inherit;background:#0b2035}.ksk .ktv>b{position:relative;z-index:2;flex:1;min-width:0;font-size:15px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 4px #000}.ksk .ktv .kt{--px:82%}.ksk .ktv>svg{position:absolute;z-index:3;right:5px;bottom:5px;width:22px;height:22px;border-radius:50%;background:#0009;fill:#fff}#menu .ksk .ksb{background:linear-gradient(180deg,#ffffff26,#ffffff12)}.ksk.lk .ktv>.kt{filter:grayscale(.75) brightness(.6)}.ksk.lk>div>b{opacity:.8}
 #menu.frw:not(.mm)>.mb{display:flex;flex-direction:column;gap:8px;width:min(94%,700px)}
 .fbar{display:flex;gap:8px}.fbar .mi{flex:1;min-width:0;padding:9px 12px;gap:10px;font-size:15px;justify-content:center;border-radius:14px}.fbar .mi .ic{font-size:19px;width:auto}.fbar .mi b{font-size:15px;font-weight:800}
 #menu.frw #frl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:8px;align-content:start}
