@@ -38,28 +38,54 @@
 | Kor Halkası (Sezon 1) | Çerçeve | 10,0 | 8,1 | 9,0 | 9,0 | Efsanevi | 1800 | 17 |
 | Elmas Çerçeve | Çerçeve | 10,0 | 7,1 | 9,5 | 8,7 | Destansı | 1600 | 13 |
 | Anka Yükselişi (Sezon 1) | Efekt | 6,0 | 9,7 | 10,0 | 8,7 | Destansı | 1600 | 13 |
+| Aslan Kral | Avatar | 9,0 | 7,9 | 8,5 | 8,4 | Destansı | 1450 | 12 |
 | Ateş Çerçevesi | Çerçeve | 10,0 | 8,4 | 6,0 | 8,2 | Destansı | 1300 | 11 |
+| Gölge Çerçevesi | Çerçeve | 10,0 | 6,9 | 7,5 | 8,0 | Destansı | 1200 | 11 |
 | Ejderha | Avatar | 9,0 | 6,4 | 9,0 | 8,0 | Destansı | 1200 | 11 |
+| Yıldırım Çerçevesi | Çerçeve | 10,0 | 7,1 | 7,0 | 7,9 | Destansı | 1200 | 11 |
 | Serdar | Unvan | 9,0 | 7,0 | 8,0 | 7,9 | Destansı | 1150 | 11 |
+| Kum Çerçevesi | Çerçeve | 10,0 | 7,1 | 6,5 | 7,8 | Destansı | 1100 | 10 |
+| Çöl Hükümdarı | Unvan | 9,0 | 7,0 | 7,5 | 7,8 | Destansı | 1100 | 10 |
 | Ejder Süvarisi | Unvan | 9,0 | 7,0 | 7,5 | 7,8 | Destansı | 1100 | 10 |
+| Dalga Çerçevesi | Çerçeve | 10,0 | 7,0 | 6,0 | 7,6 | Destansı | 1050 | 10 |
+| Gölge Avcısı | Unvan | 9,0 | 7,0 | 7,0 | 7,6 | Destansı | 1050 | 10 |
 | Mehter Marşı | Müzik | 3,0 | 9,8 | 9,0 | 7,5 | Destansı | 1000 | 10 |
 | Kaplan | Avatar | 9,0 | 7,5 | 6,0 | 7,5 | Destansı | 1000 | 10 |
 | Altın | Takım rengi | 10,0 | 6,0 | 7,0 | 7,5 | Destansı | 1000 | 10 |
 | Gece | Takım rengi | 10,0 | 6,0 | 7,0 | 7,5 | Destansı | 1000 | 10 |
+| Sarsılmaz | Unvan | 9,0 | 7,0 | 6,5 | 7,5 | Destansı | 950 | 10 |
 | Strateji Ustası | Unvan | 9,0 | 7,0 | 6,5 | 7,5 | Destansı | 950 | 10 |
 | Buz Patlaması | Efekt | 6,0 | 8,3 | 7,5 | 7,4 | Destansı | 950 | 10 |
+| Kobra | Avatar | 9,0 | 6,4 | 7,0 | 7,4 | Destansı | 950 | 10 |
+| Demir Çerçeve | Çerçeve | 10,0 | 6,3 | 6,0 | 7,3 | Destansı | 900 | 9 |
+| Kum Fırtınası | Efekt | 6,0 | 8,2 | 6,5 | 7,0 | Destansı | 800 | 9 |
+| Küllerden Doğuş (Sezon 1) | Müzik | 3,0 | 7,8 | 10,0 | 7,0 | Destansı | 800 | 9 |
+| Gölge Pençesi | Efekt | 6,0 | 6,6 | 8,5 | 7,0 | Destansı | 800 | 9 |
 | Gökkuşağı Çerçeve | Çerçeve | 10,0 | 5,7 | 5,5 | 6,9 | Nadir | 750 | 7 |
+| Dev Dalga | Efekt | 6,0 | 7,5 | 7,0 | 6,9 | Nadir | 750 | 7 |
+| Çelik Çerçeve | Çerçeve | 10,0 | 5,7 | 5,0 | 6,8 | Nadir | 750 | 7 |
+| Şahin | Avatar | 9,0 | 5,0 | 7,0 | 6,8 | Nadir | 750 | 7 |
+| Deprem | Efekt | 6,0 | 6,3 | 8,0 | 6,7 | Nadir | 700 | 7 |
+| Savaş Davulları | Müzik | 3,0 | 8,5 | 8,0 | 6,7 | Nadir | 700 | 7 |
+| Deniz Kurdu | Unvan | 9,0 | 5,0 | 6,5 | 6,6 | Nadir | 700 | 7 |
+| Köpek Balığı | Avatar | 9,0 | 4,3 | 7,0 | 6,5 | Nadir | 650 | 6 |
+| Fırtına Habercisi | Unvan | 9,0 | 5,0 | 6,0 | 6,5 | Nadir | 650 | 6 |
 | Kuzey Bekçisi | Unvan | 9,0 | 5,0 | 6,0 | 6,5 | Nadir | 650 | 6 |
 | Altın Yağmuru | Efekt | 6,0 | 7,0 | 6,0 | 6,4 | Nadir | 600 | 6 |
 | Kılıç Darbesi | Efekt | 6,0 | 5,5 | 8,0 | 6,4 | Nadir | 600 | 6 |
+| Çöl Rüzgârı | Müzik | 3,0 | 8,5 | 7,0 | 6,4 | Nadir | 600 | 6 |
 | Hazinedar | Unvan | 9,0 | 5,0 | 5,5 | 6,3 | Nadir | 600 | 6 |
+| Panter | Avatar | 9,0 | 3,2 | 7,5 | 6,2 | Nadir | 600 | 6 |
 | Bilge | Unvan | 9,0 | 5,0 | 5,0 | 6,2 | Nadir | 550 | 6 |
+| Ejder Kükreyişi | Müzik | 3,0 | 7,1 | 8,0 | 6,2 | Nadir | 550 | 6 |
+| Kaptanın Zaferi | Müzik | 3,0 | 7,7 | 7,0 | 6,1 | Nadir | 550 | 6 |
 | Sancaktar | Unvan | 9,0 | 5,0 | 4,0 | 5,9 | Nadir | 500 | 5 |
 | Altın Çerçeve | Çerçeve | 10,0 | 4,2 | 4,0 | 5,9 | Nadir | 500 | 5 |
 | Mor | Takım rengi | 10,0 | 4,0 | 4,0 | 5,8 | Nadir | 500 | 5 |
 | Turuncu | Takım rengi | 10,0 | 4,0 | 4,0 | 5,8 | Nadir | 500 | 5 |
 | Turkuaz | Takım rengi | 10,0 | 4,0 | 4,0 | 5,8 | Nadir | 500 | 5 |
 | Pembe | Takım rengi | 10,0 | 4,0 | 4,0 | 5,8 | Nadir | 500 | 5 |
+| Fırtına Marşı | Müzik | 3,0 | 6,9 | 7,0 | 5,8 | Nadir | 500 | 5 |
 | Kurt | Avatar | 9,0 | 2,3 | 7,0 | 5,7 | Nadir | 450 | 5 |
 | Havalı Yüzler | Emoji | 5,0 | 6,0 | 6,0 | 5,7 | Nadir | 450 | 5 |
 | Muzip Yüzler | Emoji | 5,0 | 6,0 | 6,0 | 5,7 | Nadir | 450 | 5 |
@@ -69,6 +95,7 @@
 | Alev Fethi | Efekt | 6,0 | 4,1 | 6,0 | 5,2 | Nadir | 400 | 5 |
 | Yıldız Yağmuru | Efekt | 6,0 | 4,7 | 5,0 | 5,2 | Nadir | 350 | 5 |
 | Muhafız | Unvan | 9,0 | 3,0 | 3,0 | 4,8 | Sıradan | 320 | 2 |
+| Gölge Adımları | Müzik | 3,0 | 4,8 | 6,5 | 4,8 | Sıradan | 320 | 2 |
 | Zafer Çanları | Müzik | 3,0 | 5,9 | 5,0 | 4,7 | Sıradan | 310 | 2 |
 | Akıncı | Unvan | 9,0 | 3,0 | 2,0 | 4,5 | Sıradan | 280 | 2 |
 | Zafer Nidaları | Konuşma | 4,0 | 3,0 | 7,0 | 4,5 | Sıradan | 280 | 2 |
@@ -81,4 +108,4 @@
 | Nazik Oyuncu | Konuşma | 4,0 | 3,0 | 3,0 | 3,3 | Sıradan | 170 | 1 |
 | Dostluk | Konuşma | 4,0 | 3,0 | 3,0 | 3,3 | Sıradan | 170 | 1 |
 
-Jokerlerin toplamı 11350, satıştaki görsellerin toplamı 35100 altın.
+Jokerlerin toplamı 11350, satıştaki görsellerin toplamı 57220 altın.
