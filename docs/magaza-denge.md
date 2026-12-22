@@ -55,8 +55,8 @@
 | Gece | Takım rengi | 10,0 | 6,0 | 7,0 | 7,5 | Destansı | 1000 | 10 |
 | Sarsılmaz | Unvan | 9,0 | 7,0 | 6,5 | 7,5 | Destansı | 950 | 10 |
 | Strateji Ustası | Unvan | 9,0 | 7,0 | 6,5 | 7,5 | Destansı | 950 | 10 |
+| Kobra | Avatar | 9,0 | 6,5 | 7,0 | 7,4 | Destansı | 950 | 10 |
 | Buz Patlaması | Efekt | 6,0 | 8,3 | 7,5 | 7,4 | Destansı | 950 | 10 |
-| Kobra | Avatar | 9,0 | 6,4 | 7,0 | 7,4 | Destansı | 950 | 10 |
 | Demir Çerçeve | Çerçeve | 10,0 | 6,3 | 6,0 | 7,3 | Destansı | 900 | 9 |
 | Kum Fırtınası | Efekt | 6,0 | 8,2 | 6,5 | 7,0 | Destansı | 800 | 9 |
 | Küllerden Doğuş (Sezon 1) | Müzik | 3,0 | 7,8 | 10,0 | 7,0 | Destansı | 800 | 9 |
