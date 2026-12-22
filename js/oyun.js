@@ -638,6 +638,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  587:["Yeni|Setlere bilgi düğmesi eklendi: Set Kartı, maça giriş gösterisi ve rozet kendi görüntüsüyle anlatılıyor."],
   586:["İyileştirme|Sezon 1: Anka giriş gösterisinde Anka alevlerin içinden kanat çırparak yükseliyor.","İyileştirme|Seti Kullan düğmesindeki tema sesi kaldırıldı."],
   585:["Yeni|Anka ve Şahin avatarları ile Anka set kartı baştan çizildi.","Yeni|Seti Kullan düğmesi setin temasına özel ses çalıyor.","İyileştirme|Maçta unvan adın yanında yazılıyor, set kartının manzarasını kapatmıyor.","İyileştirme|Kor Halkası sezon koleksiyonundan ayrıldı, Anka ürünleri Sezon 1 adıyla anılıyor."],
   584:["Yeni|Tamamlanan setler tek dokunuşla bütün parçalarıyla kullanılabiliyor.","Yeni|Set kartı takılıysa maça giriş gösterisi botlu maçlarda da oynuyor.","İyileştirme|Öne Çıkanlar'da seçilen set, Setler bölümünde ortalanarak açılıyor.","İyileştirme|Unvanlar maç panelinde ve profilde yeni yerinde gösteriliyor.","Düzeltme|Girişten sonra profil resminin geç görünmesi giderildi.","Düzeltme|Çerçevenin dışına taşan avatarlar düzeltildi."],

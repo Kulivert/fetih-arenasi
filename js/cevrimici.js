@@ -1057,7 +1057,9 @@ const frE=(f,z)=>`<span class="pfa fr-${f.slice(3)}" style="width:${z}px;height:
 const stPv=(x,z)=>x.a==null?frE(x.rf,z):avH({a:x.a,p:null,f:x.rf},z,"");
 const isKt=x=>/^kt_/.test(x.rw),rwN=x=>isKt(x)?"Set Kartı":SHOP.find(y=>y[0]==x.rw)[2],RW3=["Set Kartı","Maça giriş gösterisi","Rozet"];
 const ktTh=x=>`<button type="button" class="ktp hk" data-gp="${x.id}" title="Gösteriyi izle">${ktH(x.rw)}<svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg></button>`;
-const girDemo=x=>{let nk="";try{nk=localStorage.getItem("fa_nick")||""}catch(e){__ce(e)}girPlay([{k:"kt_"+x.id,lk:{a:x.a,p:null,f:x.rf},n:nk||"Oyuncu",un:x.it.find(i=>/^un_/.test(i)),c:"#ffd54a"}])};
+const kiB=(x,c)=>`<button type="button" class="kti${c?" c":""}" data-ki="${x.id}" title="Set ödülleri"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M12 11v6M12 7.200h.01"/></svg>${c?"":"<span>Set ödülleri</span>"}</button>`;
+const girMe=x=>{let nk="";try{nk=localStorage.getItem("fa_nick")||""}catch(e){__ce(e)}return{k:"kt_"+x.id,lk:{a:x.a,p:null,f:x.rf},n:nk||"Oyuncu",un:x.it.find(i=>/^un_/.test(i)),c:"#ffd54a"}};
+const girDemo=x=>girPlay([girMe(x)]);
 const ITT={av:"Avatar",fr:"Çerçeve",fx:"Fetih efekti",mu:"Zafer müziği",un:"Unvan"};
 // set parçası: çerçevenin içi boş çizilir, avatar sanılmasın
 const stPc=it=>it[1]=="fr"?`<span class="spv">${frE(it[0],tacF(it[0])?42:50)}</span>`:shopPrev(it);
@@ -1079,7 +1081,7 @@ async function stUse(x){const p=stPt(x),l=lkCur()||{},J=p.q.filter(([k,v])=>WAL.
  const bad=(await Promise.allSettled(J)).find(r=>r.status=="rejected");if(bad)toast(String(bad.reason&&bad.reason.message||bad.reason));else if(stOn(x,lkCur()||{}))toast(x.n+" seti takıldı");walMenu()}
 const stUb=(x,eq)=>stOn(x,eq)?'<button class="sbn use" disabled>Kullanılıyor</button>':`<button class="sbn ok" data-su="${x.id}">Seti Kullan</button>`;
 // set satırı: parçalar ve ödül. v300'de ödül sütununda set kartı durur, dokununca giriş gösterisi oynar
-const ktCol=(x,ow,eq)=>`<div class="str krw">${ktTh(x)}${ow?stUb(x,eq)+(WAL.eq.kt==x.rw?`<button class="ktx" data-q="kt_yok" data-s="kt">Kartı çıkar</button>`:""):RW3.map(t=>`<small>${t}</small>`).join("")}</div>`;
+const ktCol=(x,ow,eq)=>`<div class="str krw"><span class="ktw">${ktTh(x)}${ow?kiB(x,1):""}</span>${ow?stUb(x,eq)+(WAL.eq.kt==x.rw?`<button class="ktx" data-q="kt_yok" data-s="kt">Kartı çıkar</button>`:""):kiB(x)}</div>`;
 function stCard(x,eq){const n=stN(x),ow=WAL.own.includes(x.rw);
  return`<div class="stw${ow?" own":""}" data-sid="${x.id}"><div class="stt"><b>${x.n}</b><small>${ow?"Tamamlandı":n+" / "+x.it.length+" parça"}</small></div><div class="stp" style="--n:${x.it.length}">${x.it.map(i=>{const it=SHOP.find(y=>y[0]==i),o=WAL.own.includes(i);return`<button type="button" class="stk${rrC(i)}${o?" ok":""}" data-pc="${i}">${stPc(it)}<b>${it[2]}</b><em>${ITT[it[1]]}</em>${o||SZI.includes(i)&&szSt()!="acik"?"":`<u>${GC(10)}${tn(prOf(it))}</u>`}</button>`}).join("")}</div>${isKt(x)?ktCol(x,ow,eq):`<div class="str"><span class="stf">${stPv(x,52)}</span>${ow?"":`<b>${SHOP.find(y=>y[0]==x.rw)[2]}</b><small>Ödül çerçevesi</small>`}${ow?stUb(x,eq):""}</div>`}${stBtn(x)}</div>`}
 const szTx=()=>szSt()=="once"?`Sezonun başlamasına ${cdH(CAT.sf)}`:`Sezonun bitmesine ${cdH(CAT.st)}`;
@@ -1111,6 +1113,7 @@ async function shopScreen(tab,fid){let au=!tab;tab=tab||(CAT?"on":"jk");const SB
   b.querySelectorAll("[data-su]").forEach(x=>x.onclick=async()=>{sfx("tikla");x.disabled=true;x.textContent="Takılıyor…";await stUse(SETS.find(y=>y.id==x.dataset.su));draw(true)});
   b.querySelectorAll("[data-q]").forEach(x=>x.onclick=async()=>{sfx("tikla");try{await walEquip(x.dataset.s,x.dataset.q);draw(true)}catch(er){toast(String(er&&er.message||er))}});
   b.querySelectorAll("[data-p]").forEach(x=>x.onclick=()=>shPlay(x.dataset.p));ktSee(b);
+  b.querySelectorAll("[data-ki]").forEach(x=>x.onclick=()=>{sfx("tikla");kiOpen(SETS.find(y=>y.id==x.dataset.ki))});
   b.querySelectorAll("[data-gp]").forEach(x=>x.onclick=()=>{sfx("tikla");girDemo(SETS.find(y=>y.id==x.dataset.gp))});
   b.querySelectorAll("[data-ck]").forEach(x=>x.onclick=()=>{const n=Date.now(),em=x.dataset.ck=="f";if(n-(window.__pkt||0)<(em?2300:300))return;window.__pkt=n;let nk="";try{nk=localStorage.getItem("fa_nick")||""}catch(e){__ce(e)}CHATSHOW(0,x.dataset.ck,+x.dataset.ci,{el:x,n:nk,c:"#4aa8ff"})});
   b.querySelectorAll("[data-a]").forEach(x=>x.onclick=async()=>{sfx("tikla");await lookSave(+x.dataset.a,null);draw()})};
@@ -1155,14 +1158,27 @@ const ktSee=r=>r&&r.querySelectorAll(".kt:not([data-o])").forEach(e=>{e.dataset.
 let GRT=0;
 // Anka kartında kuş katmanlarına ayrılır: alevin içinden kanat çırparak yükselir (css .rise)
 const girKt=(k,calm)=>{const h=ktH(k).replace('"kt ','"kt on ');return k=="kt_anka"&&!calm?h.replace('"kt ','"kt rise ').replace("></span>",'><i class="akb"><i></i><i></i><i></i></i><i class="akf"></i></span>'):h};
+const girBox=(x,i,calm)=>{const t=SETS.find(y=>"kt_"+y.id==x.k);return`<div class="grb" style="--c:${x.c};--i:${i};--d:${i%2?1:-1}"><div class="grc hk">${girKt(x.k,calm)}<i class="grs"></i></div><span class="gra">${avH(x.lk,64,x.n)}</span><span class="grn"><small>${t.n} Seti</small><b>${esc(x.n)}</b>${x.un&&UNV[x.un]?`<em class="unl">${unT(x.un)}</em>`:""}</span></div>`};
+// setin efektini kartın (a) manzara tarafında oynatır; kartla birlikte silinir
+const girFx=(a,k,r,dx)=>{fxPlay(KTX[k.slice(3)],0,0);const c=[...document.body.children].filter(y=>y.className=="cfxc").pop();if(!c)return;c.className="cfxc gfx";c.style.left=a.offsetWidth-a.offsetHeight*(dx||(k=="kt_anka"?1.66:1.85))-200+"px";c.style.top=a.offsetHeight*.94-350+"px";c.style.setProperty("--k",(a.offsetHeight/r).toFixed(3));a.appendChild(c)};
 // L: [{k,lk,n,un,c}]. Bütün set sahipleri aynı anda tanıtılır, süre 2 saniyeyi geçmez
 function girPlay(L){document.querySelectorAll(".gir,.rdx").forEach(e=>e.remove());clearTimeout(GRT);L=L.filter(x=>okKt(x.k)).slice(0,4);if(!L.length)return 0;
  const calm=document.body.classList.contains("lite2")||matchMedia("(prefers-reduced-motion:reduce)").matches,e=document.createElement("div");e.className="ovl gir g"+L.length+(calm?" calm":"");
- e.innerHTML=`<i class="grd"></i><div class="grl">${L.map((x,i)=>{const t=SETS.find(y=>"kt_"+y.id==x.k);return`<div class="grb" style="--c:${x.c};--i:${i};--d:${i%2?1:-1}"><div class="grc hk">${girKt(x.k,calm)}<i class="grs"></i></div><span class="gra">${avH(x.lk,64,x.n)}</span><span class="grn"><small>${t.n} Seti</small><b>${esc(x.n)}</b>${x.un&&UNV[x.un]?`<em class="unl">${unT(x.un)}</em>`:""}</span></div>`}).join("")}</div>`;
+ e.innerHTML=`<i class="grd"></i><div class="grl">${L.map((x,i)=>girBox(x,i,calm)).join("")}</div>`;
  document.body.appendChild(e);try{vicPlay("mu_gir")}catch(x){__ce(x)}
  // fetih efekti kartın manzara tarafında oynar ve kartla birlikte çıkar; birden çok kart varken kendi kartının dışına taşmaz
- if(!calm)L.forEach((x,i)=>setTimeout(()=>{const a=e.isConnected&&e.querySelectorAll(L.length>1?".grc":".grb")[i];if(!a)return;fxPlay(KTX[x.k.slice(3)],0,0);const c=[...document.body.children].filter(y=>y.className=="cfxc").pop();if(!c)return;c.className="cfxc gfx";c.style.left=a.offsetWidth-a.offsetHeight*(x.k=="kt_anka"?1.66:1.85)-200+"px";c.style.top=a.offsetHeight*.94-350+"px";c.style.setProperty("--k",(a.offsetHeight/(L.length>1?172:150)).toFixed(3));a.appendChild(c)},430+i*70));
+ if(!calm)L.forEach((x,i)=>setTimeout(()=>{const a=e.isConnected&&e.querySelectorAll(L.length>1?".grc":".grb")[i];if(a)girFx(a,x.k,L.length>1?172:150)},430+i*70));
  GRT=setTimeout(()=>e.remove(),2050);return 2000}
+// Set ödülleri sayfası (mağazadaki i düğmesi): üç ödül, seçilen setin kendi görüntüsüyle anlatılır
+let KIP=null;
+function kiOpen(x){const m=girMe(x),calm=document.body.classList.contains("lite2")||matchMedia("(prefers-reduced-motion:reduce)").matches,bd=SBD.find(y=>y[0]==x.id),e=document.createElement("div");e.className="shq";
+ e.innerHTML=`<div class="shc kis${calm?" calm":""}" style="--c1:${bd[3]};--c2:${bd[4]}"><div class="kih"><b>${x.n}</b><small>${x.it.length} parçayı tamamlayan üç ödülü birden alır</small></div><div class="kig"><section><div class="kst"><div class="ktv hk">${ktH(x.rw)}${avH(m.lk,46,m.n)}<span><b>${esc(m.n)}</b></span></div></div><h4>Set Kartı</h4><p>Adının arkasında hareketli manzara olur. Profilinde, sıralamada ve üç kişilik maçta herkes görür.</p></section><section><button type="button" class="kst kgs" title="Tam ekran izle"><span class="kgb"></span><svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg></button><h4>Maça giriş gösterisi</h4><p>Kartın takılıyken her maçın başında adın ve setin efekti ekrana gelir. Online maçta rakiplerin de görür.</p></section><section><div class="kst krz"><i></i><span>${medSvg("set_"+x.id)}</span></div><h4>Rozet</h4><p>Kariyer ekranında, Setler bölümünde durur. Profiline bakan herkes görür.<em class="kpz"></em></p></section></div><div class="shbt"><button class="shx">Kapat</button></div></div>`;
+ document.body.appendChild(e);ktSee(e);
+ const g=e.querySelector(".kgb"),pl=()=>{if(!e.isConnected)return clearInterval(tm);if(document.hidden||document.querySelector(".gir"))return;g.innerHTML=girBox(m,0,calm);const a0=g.firstChild;a0.style.setProperty("--kr",-.21*(a0.offsetHeight*7.5-a0.offsetWidth)+"px");if(!calm)setTimeout(()=>{const a=g.querySelector(".grb");if(a&&a.isConnected)girFx(a,m.k,150,.78)},430)};let tm=0;pl();if(!calm)tm=setInterval(pl,3450);
+ const pz=()=>{const p=KIP&&KIP["set_"+x.id];if(p&&e.isConnected)e.querySelector(".kpz").innerHTML=`${GC(14)}${tn(p[0])} altın ve ${tn(p[1])} TP`};
+ if(KIP)pz();else{const s=SBX();if(s&&s.badgeRewards)s.badgeRewards().then(r=>{KIP=r&&r.prizes||null;pz()}).catch(z=>__ce(z))}
+ const cl=()=>{clearInterval(tm);e.classList.add("out");setTimeout(()=>e.remove(),200)};
+ e.onclick=v=>{if(v.target===e){sfx("tikla");cl()}};e.querySelector(".shx").onclick=()=>{sfx("tikla");cl()};e.querySelector(".kgs").onclick=()=>{sfx("tikla");girDemo(x)}}
 // online maçta koltuklardaki set sahipleri (görünümler gelmediyse en çok 0,9 sn beklenir), botlu maçta yalnızca oyuncunun kendi kartı
 async function girShow(){try{const n=M4?4:3,S=OL.on?[...Array(n).keys()].map(k=>({k,u:seatUid(k)})).filter(x=>x.u):[{k:0,u:WAL.u}];let nk="";try{nk=localStorage.getItem("fa_nick")||""}catch(e){__ce(e)}
  if(OL.on)await Promise.race([looksLoad(S.map(x=>x.u)),new Promise(r=>setTimeout(r,900))]);
