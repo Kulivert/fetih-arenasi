@@ -638,6 +638,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  571:["İyileştirme|Ana menüdeki mağaza ikonu ortalandı."],
   570:["Yeni|Ana menüde mağaza ikonunun önünde günün indirimi gösteriliyor."],
   569:["İyileştirme|Anka Yükselişi efekti baştan çizildi.","Yeni|Sezon 1'in adı Anka oldu."],
   568:["Yeni|Mağaza yenilendi: unvanlar, setler, günün fırsatı ve Sezon 1 koleksiyonu.","Yeni|Her ürünün nadirliği var: Sıradan, Nadir, Destansı ve Efsanevi.","İyileştirme|Ürünlerin fiyatları ve seviyeleri yeniden dengelendi, aldığın ürünler sende kalır.","Düzeltme|Gökkuşağı ve Elmas çerçeve artık hareketli."],
