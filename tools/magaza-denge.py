@@ -47,11 +47,13 @@ G=[("fr_gumus","Gümüş Çerçeve",10,cer(5628,0,57.8),2),("fr_altin","Altın �
  ("fx_dalga","Dev Dalga",6,efe(1.9,28.1,4.22),7),("fx_pence","Gölge Pençesi",6,efe(1.85,30.3,3.19),8.5),("fx_kum","Kum Fırtınası",6,efe(2.44,26.4,4.45),6.5),("fx_sarsinti","Deprem",6,efe(2.02,26.3,2.63),8),
  ("mu_ejder","Ejder Kükreyişi",3,muz(8.4,.115,17),8),("mu_firtina","Fırtına Marşı",3,muz(7,.116,20),7),("mu_deniz","Kaptanın Zaferi",3,muz(9.1,.092,24),7),("mu_golge","Gölge Adımları",3,muz(6.4,.082,8),6.5),("mu_col","Çöl Rüzgârı",3,muz(9.7,.119,24),7),("mu_savas","Savaş Davulları",3,muz(9.6,.107,27),8),("mu_anka","Küllerden Doğuş",3,muz(11.6,.127,15),10),
  ("un_firtina","Fırtına Habercisi",9,5,6),("un_deniz","Deniz Kurdu",9,5,6.5),("un_golge","Gölge Avcısı",9,7,7),("un_col","Çöl Hükümdarı",9,7,7.5),("un_demir","Sarsılmaz",9,7,6.5),
+ # v300: setlerin gösterişli çerçeveleri (tema yargıdır)
+ ("fr_sultan","Altın Taç",10,cer(8905,.38,94.7),8),("fr_kutup","Kutup Tacı",10,cer(8617,.59,80.2),8),("fr_firtina","Fırtına Kanatları",10,cer(8526,.47,79.1),8),("fr_okyanus","Okyanus Tacı",10,cer(8798,.39,91.2),7.5),("fr_ay","Ay Tacı",10,cer(8723,.49,67.8),8),("fr_firavun","Firavun Tacı",10,cer(8786,.2,98.7),8),("fr_boynuz","Arena Boynuzları",10,cer(9504,.22,88.3),7),("fr_ejder","Ejder Çerçevesi",10,cer(8594,.21,88.5),8.5),("fr_fatih","Büyük Fetih Çerçevesi",10,cer(9022,.32,100.7),8.5),("fr_anka","Anka Kanatları",10,cer(9030,.5,93.4),10),
  # unvan: yazı biçiminin etkisi nadirlikle artar (düz, renkli, parlayan mor, parlayan altın)
  ("un_akinci","Akıncı",9,3,2),("un_muhafiz","Muhafız",9,3,3),("un_sancak","Sancaktar",9,5,4),("un_bilge","Bilge",9,5,5),("un_hazine","Hazinedar",9,5,5.5),("un_kuzey","Kuzey Bekçisi",9,5,6),("un_strateji","Strateji Ustası",9,7,6.5),("un_ejder","Ejder Süvarisi",9,7,7.5),("un_serdar","Serdar",9,7,8),("un_efendi","Arenanın Efendisi",9,9,9),("un_fatih","Fatih",9,9,9.5),("un_cihan","Cihan Hakimi",9,9,10),("un_anka","Küllerinden Doğan",9,9,10),
  ("rc_mor","Mor",10,4,4),("rc_turuncu","Turuncu",10,4,4),("rc_turkuaz","Turkuaz",10,4,4),("rc_pembe","Pembe",10,4,4),("rc_altin","Altın",10,6,7),("rc_gece","Gece",10,6,7),
  ("sp1","Nazik Oyuncu",4,3,3),("sp6","Dostluk",4,3,3),("sp2","Rekabet",4,3,5),("sp3","Esprili",4,3,5),("sp4","Stratejist",4,3,5),("sp5","Zafer Nidaları",4,3,7),("em1","Havalı Yüzler",5,6,6),("em2","Muzip Yüzler",5,6,6)]
-SEZON={"av_anka","fr_kor","fx_anka","mu_anka","un_anka"}
+SEZON={"av_anka","fr_kor","fr_anka","fx_anka","mu_anka","un_anka"}
 TUR=lambda i:"jk" if i.startswith("jk") else i.split("_")[0] if "_" in i else i[:2]
 def tablo():
     T=[]
@@ -67,7 +69,7 @@ if __name__=="__main__":
     T=tablo()
     if "--json" in sys.argv:print(json.dumps({x["id"]:[x["fiyat"],x["sev"],x["nad"]] for x in T}));sys.exit()
     if "--js" in sys.argv:
-        p=KOK+"/js/cevrimici.js";s=open(p,encoding="utf-8").read();v="/*RAR*/{"+",".join(f'{x["id"]}:{x["nad"]}' for x in T)+",fr_ejder:4,fr_kutup:4,fr_sultan:4,fr_fatih:4,fr_firtina:4,fr_okyanus:4,fr_ay:4,fr_firavun:4,fr_boynuz:4,fr_anka:4}/*RAR*/"
+        p=KOK+"/js/cevrimici.js";s=open(p,encoding="utf-8").read();v="/*RAR*/{"+",".join(f'{x["id"]}:{x["nad"]}' for x in T)+"}/*RAR*/"
         s,n=re.subn(r"/\*RAR\*/.*?/\*RAR\*/",lambda m:v,s,flags=re.S);assert n==1;open(p,"w",encoding="utf-8").write(s);print("nadirlik yazıldı");sys.exit()
     say=lambda x:f"{x:.1f}".replace(".",",")
     M=["# Mağaza dengesi","","`tools/magaza-denge.py` üretir, elle düzenleme. Ölçümler `tools/denge-olcum.js` (yüz binlerce benzetim maçı) ve ekran görüntülerinden.","",

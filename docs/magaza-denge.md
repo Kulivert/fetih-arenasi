@@ -31,14 +31,24 @@
 | Ürün | Tür | Görünürlük | Etki | Tema | Puan | Nadirlik | Fiyat | Seviye |
 |---|---|---|---|---|---|---|---|---|
 | Anka (Sezon 1) | Avatar | 9,0 | 10,0 | 10,0 | 9,7 | Efsanevi | 2450 | 20 |
+| Anka Kanatları (Sezon 1) | Çerçeve | 10,0 | 8,3 | 10,0 | 9,3 | Efsanevi | 2100 | 18 |
 | Cihan Hakimi | Unvan | 9,0 | 9,0 | 10,0 | 9,3 | Efsanevi | 2100 | 18 |
 | Küllerinden Doğan (Sezon 1) | Unvan | 9,0 | 9,0 | 10,0 | 9,3 | Efsanevi | 2100 | 18 |
 | Fatih | Unvan | 9,0 | 9,0 | 9,5 | 9,2 | Efsanevi | 1950 | 18 |
 | Arenanın Efendisi | Unvan | 9,0 | 9,0 | 9,0 | 9,0 | Efsanevi | 1850 | 17 |
 | Kor Halkası (Sezon 1) | Çerçeve | 10,0 | 8,1 | 9,0 | 9,0 | Efsanevi | 1800 | 17 |
+| Büyük Fetih Çerçevesi | Çerçeve | 10,0 | 8,2 | 8,5 | 8,8 | Efsanevi | 1700 | 16 |
 | Elmas Çerçeve | Çerçeve | 10,0 | 7,1 | 9,5 | 8,7 | Destansı | 1600 | 13 |
 | Anka Yükselişi (Sezon 1) | Efekt | 6,0 | 9,7 | 10,0 | 8,7 | Destansı | 1600 | 13 |
+| Altın Taç | Çerçeve | 10,0 | 8,0 | 8,0 | 8,6 | Destansı | 1550 | 13 |
+| Firavun Tacı | Çerçeve | 10,0 | 7,7 | 8,0 | 8,5 | Destansı | 1450 | 12 |
+| Kutup Tacı | Çerçeve | 10,0 | 7,6 | 8,0 | 8,4 | Destansı | 1450 | 12 |
+| Ejder Çerçevesi | Çerçeve | 10,0 | 7,1 | 8,5 | 8,4 | Destansı | 1450 | 12 |
 | Aslan Kral | Avatar | 9,0 | 7,9 | 8,5 | 8,4 | Destansı | 1450 | 12 |
+| Okyanus Tacı | Çerçeve | 10,0 | 7,8 | 7,5 | 8,4 | Destansı | 1400 | 12 |
+| Fırtına Kanatları | Çerçeve | 10,0 | 7,3 | 8,0 | 8,3 | Destansı | 1400 | 12 |
+| Ay Tacı | Çerçeve | 10,0 | 7,2 | 8,0 | 8,3 | Destansı | 1350 | 12 |
+| Arena Boynuzları | Çerçeve | 10,0 | 7,6 | 7,0 | 8,2 | Destansı | 1300 | 11 |
 | Gölge Çerçevesi | Çerçeve | 10,0 | 6,9 | 7,5 | 8,0 | Destansı | 1200 | 11 |
 | Ejderha | Avatar | 9,0 | 6,4 | 9,0 | 8,0 | Destansı | 1200 | 11 |
 | Yıldırım Çerçevesi | Çerçeve | 10,0 | 7,1 | 7,0 | 7,9 | Destansı | 1200 | 11 |
@@ -108,4 +118,4 @@
 | Nazik Oyuncu | Konuşma | 4,0 | 3,0 | 3,0 | 3,3 | Sıradan | 170 | 1 |
 | Dostluk | Konuşma | 4,0 | 3,0 | 3,0 | 3,3 | Sıradan | 170 | 1 |
 
-Jokerlerin toplamı 11350, satıştaki görsellerin toplamı 56670 altın.
+Jokerlerin toplamı 11350, satıştaki görsellerin toplamı 71820 altın.
