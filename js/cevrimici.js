@@ -931,6 +931,15 @@ function walTier(r){try{if(r.tier!=r.tier0&&r.cups>r.before){const i=TIERS.findI
 window.walDaily=walDaily; let WMP=null;async function walDaily(keys){for(const k of keys){if(/^dls:/.test(k)){const n=+k.slice(4),sb=SBX();try{await WMP}catch(e){__ce(e)}try{const x=sb&&sb.streakClaim?await sb.streakClaim(n):null;if(x){if(x.gold!=null){WAL.g=+x.gold;WAL.t=Date.now();walSave();walMenu()}if(x.added>0)toast(n+" günlük seri ödülü: +"+x.added+" altın")}}catch(e){__ce(e)}continue}const big=/^dla:/.test(k);const y=await xpEarn("task",big?50:25,k);const x=await walEarn("task",big?20:10,k);if(x&&x.added>0)toast((big?"Tüm görevler tamam: +":"Görev ödülü: +")+x.added+" altın"+(y&&y.added>0?" · +"+y.added+" TP":""))}}
 {const o=window.showEnd;window.showEnd=function(...a){const r=o.apply(this,a);try{WMP=walMatch(a)}catch(e){__ce(e)}return r}}
 window.setTimeout(()=>walLoad(true).then(()=>WAL.u&&catLoad()).catch(e=>__ce(e)),2500);window.setInterval(()=>{if(!document.hidden)walLoad()},60000);
+// Ana menüde mağaza ikonunun önündeki şerit: günün en yüksek indirimi. Mağaza o gün açılınca hareket durur, şerit kalır.
+let SHT0=0;
+function shTag(){if(WAL.u&&(!CAT||CAT.u!==WAL.u||CAT.de<=catNow())&&Date.now()-SHT0>6e4&&performance.now()>6e3){SHT0=Date.now();catLoad().catch(e=>__ce(e))}
+ const b=document.querySelector('#menu.mm .mi[data-k="shop"]');if(!b)return;
+ const m=CAT&&WAL.u&&CAT.u===WAL.u&&CAT.de>catNow()?Math.max(0,...CAT.dl.filter(d=>!WAL.own.includes(d[0])).map(d=>+d[1]||0)):0;let sn="";try{sn=localStorage.getItem("fa_shs")}catch(e){__ce(e)}
+ b.classList.toggle("shgf",m>0);b.classList.toggle("shyn",m>0&&sn!=String(CAT.de));let e=b.querySelector(".shsr");if(!m){if(e)e.remove();return}
+ if(!e){e=document.createElement("i");e.className="shsr";b.querySelector(".ic").appendChild(e)}const t="%"+m+" İNDİRİM";if(e.textContent!=t)e.textContent=t}
+LOOP(shTag,1000);
+{const _m=showMenu;showMenu=function(){const r=_m.apply(this,arguments);try{shTag()}catch(e){__ce(e)}return r}}
 // --- Mağaza ekranı
 const INFO=()=>`<div class="inf"><h4>Altın nasıl kazanılır?</h4><ul><li><b>Maçlar:</b> Maç sonunda 1. olana 30, 2. olana 15, 3. olana 8 altın verilir. Maç bitiminde sahip olunan her bölge için ayrıca 2 altın eklenir (en fazla 20).</li><li><b>Seviye atlama:</b> Her yeni seviyede 25 altın, her 5. seviyede 100 altın verilir. TP maçlardan ve günlük görevlerden kazanılır.</li><li><b>Online maçlar:</b> Kazanılan altın 1,5 katına çıkar.</li><li><b>Günlük görevler:</b> Tamamlanan her görev için 10 altın verilir. Üç görevin tamamı bitirildiğinde ek olarak 20 altın kazanılır.</li><li><b>Seri ödülleri:</b> Art arda oynanan gün sayısı 3, 7, 14 ve 30 olduğunda sırasıyla 50, 120, 300 ve 700 altın verilir.</li><li><b>Günlük giriş:</b> Türkiye saatiyle her gün 00.00-24.00 arasında girildiğinde 7 günlük seride ödül verilir; 7. gün ödülü en yüksektir. Bir gün atlanırsa seri 1. güne döner.</li><li><b>Lig atlama:</b> Üst lige çıkıldığında Bronz için 50, Gümüş için 100, Altın için 150, Elmas için 200, Efsane için 250 altın verilir.</li><li><b>Başlangıç hediyesi:</b> Yeni hesaplara 100 altın tanımlanır.</li></ul><p>Bir maçtan en fazla 70 altın kazanılabilir. Maçlardan elde edilen günlük kazanç sınırı 400 altındır. Elenen oyuncular maçtan en fazla 8 altın alır. Eğitim modunda altın kazanılmaz.</p></div>`;
 const shopPrev=it=>{const[id,ty,,,,ix]=it;if(ty=="jk"&&id.startsWith("jks")){const c={jks1:"#3b82f6",jks2:"#ef4444",jks3:"#a855f7"}[id]||"#3b82f6";return`<span class="spv jk" style="--jc:${c}"><svg class="jsv" viewBox="0 0 24 24"><path d="M10.5 4h3v6.5H20v3h-6.5V20h-3v-6.5H4v-3h6.5z"/></svg></span>`}
@@ -998,7 +1007,7 @@ async function shopScreen(tab,fid){let au=!tab;tab=tab||(CAT?"on":"jk");const SB
   b.querySelectorAll("[data-q]").forEach(x=>x.onclick=async()=>{sfx("tikla");try{await walEquip(x.dataset.s,x.dataset.q);draw(true)}catch(er){toast(String(er&&er.message||er))}});
   b.querySelectorAll("[data-p]").forEach(x=>x.onclick=()=>shPlay(x.dataset.p));
   b.querySelectorAll("[data-a]").forEach(x=>x.onclick=async()=>{sfx("tikla");await lookSave(+x.dataset.a,null);draw()})};
- draw();await Promise.all([walLoad(true),catLoad().catch(e=>__ce(e))]);if(!menu().querySelector(".sgr"))return;if(au&&CAT&&tab=="jk")tab="on";draw(true);
+ draw();await Promise.all([walLoad(true),catLoad().catch(e=>__ce(e))]);try{if(CAT)localStorage.setItem("fa_shs",String(CAT.de))}catch(e){__ce(e)}if(!menu().querySelector(".sgr"))return;if(au&&CAT&&tab=="jk")tab="on";draw(true);
  if(fid&&!WAL.own.includes(fid)){const r=menu().querySelector(`.sit[data-id="${fid}"]`);if(r)r.scrollIntoView({block:"center"});shopAsk(fid,()=>draw(true),()=>{tab="info";draw(true)})}}
 const shPlay=id=>{if(/^mu_/.test(id)){if(!vicPlay(id))toast("Ses kapalı")}else{const c=PT()?[innerHeight/2,innerWidth/2]:[innerWidth/2,innerHeight/2];fxPlay(id,c[0],c[1])}};
 // geri sayımlar yalnızca mağaza açıkken işler; süre dolunca katalog yeniden okunur

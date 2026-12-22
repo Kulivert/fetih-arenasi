@@ -167,6 +167,7 @@ Nasıl çalışır:
 - Sezon 1 (Anka) ürünleri 1 Ocak - 1 Mart 2027 arası satılır (v296; v295 tek başına 1 Şubat der), bir daha satılmaz. Çıkış tarihi kayarsa v295/v296'daki tarihler ve oyundaki "1 Ocak" yazıları da değişir.
 - Sezon adları `SZA` listesinde (`cevrimici.js`; Sezon 1 = Anka). Her sezon iki ay sürer ve kendi adıyla 4 ürünlük bir koleksiyon + set çerçevesi getirir. Sonraki temalar öneri aşamasında: Şahmeran, Tulpar, Derya, Yıldırım, Ayaz (kullanıcı onayı beklenir). Koleksiyon sezondan önce hazır olmalı, ürünler `from_at/to_at` ile önceden yüklenebilir.
 - `fx_anka` (v5.69): kuş `window.__ank` içinde bir kez çizilen üç parçadan (uçuş tüyleri, örtü tüyleri, gövde) oluşur, karede yalnızca döndürülür.
+- Ana menü şeridi (v5.70): `shTag()` mağaza ikonunun önünde günün en yüksek indirimini gösterir (sahip olunanlar sayılmaz). Mağaza o gün açılınca (`fa_shs`) hareket durur, şerit kalır. Sınıflar `shgf`, `shyn`, `shsr`.
 - Set ödülü çerçeveleri (`fr_sultan`, `fr_kutup`, `fr_ejder`, `fr_fatih`, `fr_anka`) satılmaz, `shop_set_check` verir.
 - Kullanıcı kararı: kale görünümlerini kendisi çizip gönderecek, zafer kutlaması yapılmayacak.
 
