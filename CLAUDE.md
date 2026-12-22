@@ -176,6 +176,7 @@ Nasıl çalışır:
 - Her sürümden sonra, oyun main'e gönderilip yayınlandığı doğrulanınca: `python3 -I tools/web-yayin.py`, sonra `fetiharenasi-site` deposunda commit ve push. Bakım modu açılıp kapanırken de aynısı yapılır (site kendi `version.json` kopyasını okur).
 - `fetiharenasi-site/oyna/index.html`: telefonda doğrudan `/oyun/` açılır. Bilgisayar ve tablette oyun, içeride en az 960x540 gören ve ekrana göre büyütülen bir çerçevededir (`window.__faZ` = büyütme). Dar pencerede yatay kalır.
 - Çerçevede `html` öğesi `web` sınıfını alır, bilgisayara özel stil `.web …` ile yazılır. `devicePixelRatio` büyütmeyle çarpılır.
+- Test tarayıcısı kaydırma çubuklarını gizler, Windows gizlemez. Bilgisayar görünümü denenirken Playwright `launch(ignore_default_args=['--hide-scrollbars'])` ile açılır. `.web` içinde çubuklar gizlidir (v5.73).
 - Google çerçevede açılmadığı için yedek yönlendirme üst pencerede yapılır (`gTop`, `gRedir`). Google Cloud'da yetkili JavaScript kaynağı `https://fetiharenasi.com`, Supabase'de yönlendirme adresi `https://fetiharenasi.com/oyna/` ve `https://fetiharenasi.com/oyun/` gerekir (kullanıcı ekler; yapıldığı doğrulanmadı).
 
 ## Kullanıcıya hatırlatılacaklar (kullanıcı istedi)

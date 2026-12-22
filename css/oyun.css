@@ -1002,3 +1002,8 @@ body.low .mi.shyn .ic::before,body.lite2 .mi.shyn .ic::before{animation:none;opa
 .web #menu.mm .mcl .mi,.web #menu.mm .mcr .mi{width:88px}
 .web #menu.mm .mcl .mi .ic,.web #menu.mm .mcr .mi .ic{width:62px;height:62px}
 .web #menu.mm .mcl .mi b,.web #menu.mm .mcr .mi b{font-size:13px}
+/* Windows'ta kaydırma çubukları görünür yer kaplar: hepsi gizli, tekerlek çalışır. Yana kayan sekmeler fareyle çekilemediği için alt satıra geçer. */
+.web #menu{overflow-x:hidden}
+.web *{scrollbar-width:none}.web ::-webkit-scrollbar{display:none;width:0;height:0}
+.web .sht2,.web .vps{flex-wrap:wrap;overflow-x:visible}
+.web #menu.wd:not(.mm)>.mb:has(.sht2){width:min(94%,900px)}

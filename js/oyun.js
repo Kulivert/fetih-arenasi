@@ -638,6 +638,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  573:["Düzeltme|Bilgisayarda alttaki kaydırma çubuğu kaldırıldı."],
   572:["Yeni|Oyun artık fetiharenasi.com adresinden bilgisayarda da oynanabiliyor."],
   571:["İyileştirme|Ana menüdeki mağaza ikonu ortalandı."],
   570:["Yeni|Ana menüde mağaza ikonunun önünde günün indirimi gösteriliyor."],
