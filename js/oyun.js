@@ -638,6 +638,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  583:["Düzeltme|Bilgisayarda tarayıcıda oynarken haritanın bulanık görünmesi giderildi."],
   582:["İyileştirme|Elmas Çerçeve kesme elmaslarla yeniden çizildi."],
   581:["Yeni|Seti tamamlayan oyuncu Set Kartı, maça giriş gösterisi ve özel rozet kazanır.","Yeni|Her setin çerçevesi yenilendi, gösterişli çerçeveler tek tek de alınabilir."],
   580:["İyileştirme|Setlerde parçaların tek tek toplam fiyatı ve indirimli set fiyatı yan yana gösteriliyor."],
