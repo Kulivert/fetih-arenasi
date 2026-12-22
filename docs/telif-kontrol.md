@@ -9,19 +9,28 @@ Lisanslar Freesound hesabındaki "Attribution" (atıf) listesinden doğrulanacak
 | Dosya | Dosyanın içindeki bilgi | Durum |
 |---|---|---|
 | tik_tak | "Ticking Smiths car clock", nightcustard, freesound.org/s/675681, CC BY 4.0 | **Uygun** (v4.93), Lisanslar notunda isim verilmeli |
-| yanlis | Beetlemuse, "Dat's Wrong!", "Did you remember to credit me?" | İsim verilmeli, lisans doğrulanacak |
+| yanlis | "Dat's Wrong!", Beetlemuse, freesound.org/s/587253, benzerlik 1,00 | **Uygun** (CC BY 4.0), Lisanslar sayfasında adı var |
 | ok_isabet | "arrow_damage.wav", braqoon, CC0, freesound.org/s/161098. 17 Aralık 2026'da kullanıcının yüklediği orijinal dosyayla karşılaştırıldı: ilişki 0,97, süre aynı (0,29 sn). Dosyanın içindeki sanatçı etiketi "Bartosz Debski" (sesi gerçekte yapan kişi olabilir, Freesound'da CC0 olarak yükleyen braqoon) | **Uygun** (CC0, atıf gerekmez) |
-| sure_doldu | "Negative Beeps" | Lisans doğrulanacak |
-| bolge_alindi | "ZOOM0014_LR" | Lisans doğrulanacak |
+| sure_doldu | "negative_beeps.wav", themusicalnomad, freesound.org/s/253886, benzerlik 1,00 | **Uygun** (CC0) |
+| bolge_alindi | "Drawing Sword Sound 03", Robhog, freesound.org/s/684749, benzerlik 0,97 | **Uygun** (CC0) |
 | tus | "UI Click Soft Wood V04", zenosounds, freesound.org/s/885316, CC BY 4.0 | **Uygun** (v4.95), Lisanslar notunda isim verilmeli |
-| kilic | Pro Tools, 2021-01-09 | Lisans doğrulanacak |
-| yenilgi | Pro Tools, 2015-03-10 | Lisans doğrulanacak |
-| isaret | Cubase, 2025-01-25 | Lisans doğrulanacak |
-| puan_say | "1" | Lisans doğrulanacak |
+| kilic | "Drawing Garden Trowel Down Workbench 2.wav", F.M.Audio, freesound.org/s/554083, benzerlik 0,86 (diğer kayıtlarda en çok 0,08) | **Uygun** (CC BY 4.0), Lisanslar sayfasında adı var |
+| yenilgi | "Jingle_Lose_00.wav", LittleRobotSoundFactory, freesound.org/s/270403, benzerlik 1,00 | **Uygun** (CC BY 4.0), Lisanslar sayfasında adı var |
+| isaret | "Bubble wrap single pop 5", jheyns, freesound.org/s/786510, benzerlik 1,00 | **Uygun** (CC BY 4.0), Lisanslar sayfasında adı var |
+| puan_say | "Bonus Points – Success Reward SFX - 02", boynet, freesound.org/s/881294, benzerlik 1,00 | **Uygun** (CC0) |
 | soru_ac | "VS_Short Whoosh 5", Vilkas_Sound, freesound.org/s/460476, CC BY 4.0 | **Uygun** (v4.94), Lisanslar notunda isim verilmeli |
 | tikla | "Button Click 1.wav", Mellau, CC BY-NC 4.0 (freesound.org/s/506054). 17 Aralık 2026'da kullanıcının yüklediği orijinal dosyayla dalga biçimi karşılaştırıldı: ilişki 0,94, diğer tüm sesler 0,36 ve altında | **Değiştirildi (v5.02):** `tikla` artık `tus` ile aynı ses (zenosounds, CC BY 4.0) |
-| dogru, baskent, elenme, savunma, sira, bayrak, zafer, kazandi_duello | Bilgi yok | Lisans doğrulanacak |
+| dogru | "correct", ertfelda, freesound.org/s/243701, benzerlik 1,00 | **Uygun** (CC0) |
+| elenme | "Sound Design Elements Impact SFX PS 092", AudioPapkin, freesound.org/s/814934, benzerlik 1,00 | **Uygun** (CC0) |
+| savunma | "Shield Bash Impact", Hybrid_V, freesound.org/s/319590, benzerlik 1,00 | **Uygun** (CC BY 4.0), Lisanslar sayfasında adı var |
+| sira | "Water_Drip_UI-03", SignatureSoundsOrg, freesound.org/s/873025, benzerlik 0,99 | **Uygun** (CC0) |
+| bayrak | "hits_bathroomStomp5.wav", jasinski, freesound.org/s/113155, benzerlik 1,00 | **Uygun** (CC0) |
+| zafer | "Music: Orchestral Victory Fanfare", Sheyvan, freesound.org/s/470083, benzerlik 1,00 | **Uygun** (CC BY 4.0), Lisanslar sayfasında adı var |
+| kazandi_duello | "Item Get", Qvantor, freesound.org/s/878616, benzerlik 0,99 | **Uygun** (CC0) |
+| baskent | Doğrudan eşleştirilemedi. Listedeki diğer sesler elendi, geriye "result-7.mp3" (DZeDeNZ) ve "Woosh" (1bob) kalıyor; ikisi de listede CC0 | **Uygun görünüyor** (eleme yoluyla), aranınca iki kayıt da bulunamadı |
 | mus: menu, game | Bilgi yok | Lisans doğrulanacak |
+
+Benzerlik: 22 Aralık 2026'da oyundaki dosyalar Freesound'daki kayıtlarla dalga biçimi üzerinden karşılaştırıldı (1,00 aynı ses). Lisanslar kayıtların kendi sayfalarından okundu.
 
 Kodla üretilen sesler (zafer müzikleri, fetih efektleri): sorun yok.
 
@@ -39,7 +48,7 @@ Lisanslar 22 Aralık 2026'da Freesound sayfalarından okundu. Sesler kesildi, s�
 | gir_deniz | "Waves Crashing Against Wall/Breakwater.wav", Ali_6868, freesound.org/s/384359, CC0 | **Uygun** |
 | gir_fetih | "war horn.wav", adharca, freesound.org/s/539956, CC0 | **Uygun** |
 | gir_altin | "COINS FALLING", joejadney, freesound.org/s/719336, CC0 | **Uygun** |
-| gir_kilic | Oyundaki `kilic` sesinden üretildi (çınlama eklendi) | `kilic` ile aynı, onun lisansına bağlı |
+| gir_kilic | Oyundaki `kilic` sesinden üretildi (F.M.Audio, freesound.org/s/554083; çınlama eklendi) | **Uygun** (CC BY 4.0), Lisanslar sayfasında adı var |
 | gir_anka | "Monster Phoenix Voice, Angry Scream Cry Roar", Pixabay ses no 519421 (kullanıcı 22 Aralık 2026'da bağlantıyı verdi), Pixabay İçerik Lisansı. Dosya kesildi, seviyesi ayarlandı, sonu söndürüldü | **Uygun**: ticari kullanım ve oyuna ekleme serbest, isim vermek gerekmez; ses tek başına dağıtılamaz veya satılamaz. Ses sayfası buradan açılamadı, lisans özeti pixabay.com/service/license-summary aramayla okundu |
 
 ### Freesound atıf listesi (kullanıcının hesabından, 14 Aralık 2026)
