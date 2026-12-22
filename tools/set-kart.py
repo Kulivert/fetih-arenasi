@@ -28,6 +28,7 @@ def wave(y,a,w,W=600,base=80):
     return d+f'V{base}H0Z'
 star=lambda x,y,s,c='#fff',o=1:f'<path d="M{f(x)} {f(y-s)}q{f(s*.12)} {f(s*.88)} {f(s)} {f(s)}q{f(-s*.88)} {f(s*.12)} {f(-s)} {f(s)}q{f(-s*.12)} {f(-s*.88)} {f(-s)} {f(-s)}q{f(s*.88)} {f(-s*.12)} {f(s)} {f(-s)}Z" fill="{c}" opacity="{f(o)}"/>'
 K={}
+KOK=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def kart(k,c1,c2,b,x,y):
     b=b.replace('</defs>',lg('sc',[(.02,c1+'1'),(.34,c1+'.74'),(.62,c1+'0')],0)+'</defs>').replace('</svg>','<rect width="600" height="80" fill="url(#sc)"/></svg>')
     K[k]=dict(c=[c1,c2],b=b,x=x,y=y)
@@ -153,21 +154,58 @@ kart('fetih','#2a0a14','#c73a34',svg(lg('a',[(0,'#3a0f26'),(.5,'#a82a2e'),(1,'#f
  [svg('',''.join(f'<g transform="translate(0 {k*80})">'+flag(376,30,20,26,'#e8232f',k)+flag(490,30,20,26,'#e8232f',k+3)+flag(329,38,15,17,'#ffc93a',k+5)+flag(541,38,15,17,'#ffc93a',k+1)+'</g>' for k in range(8))).replace('0 0 600 80"','0 0 600 640"'),8,'bay 1.1s'],
  [svg('',''.join(f'<circle cx="{f(x)}" cy="{f(y)}" r="{r}" fill="{c}" opacity="{f(o)}"/>' for q in [random.Random(37)] for x,y,r,c,o in [(q.uniform(250,598),q.uniform(0,80),q.choice([.7,1,1.5]),q.choice(['#ffe9a8','#ffb84a','#ffffff']),q.uniform(.4,.95)) for _ in range(40)])),-80,'kor 4.6s'])
 
-# --- Anka: küllerinden doğan kuş
-def wing(sd):
+# --- Sezon 1: güneşin önünden süzülen Anka (yandan, uzun kuyruklu)
+def tuy(x,y,a,l,w,k,c,e=''):
+    # kıvrık tüy: kökten uca incelir, k kıvrım
+    a=math.radians(a);ux,uy=math.cos(a),math.sin(a);nx,ny=-uy,ux
+    p=lambda t,n:(x+ux*l*t+nx*n,y+uy*l*t+ny*n);b=lambda t:k*l*t*t
+    q=[p(0,-w*.25),p(.35,b(.35)-w*.62),p(.75,b(.75)-w*.55),p(1,b(1)),p(.72,b(.72)+w*.5),p(.3,b(.3)+w*.5),p(0,w*.25)]
+    F=lambda t:f'{f(t[0])} {f(t[1])}'
+    return f'<path d="M{F(q[0])}C{F(q[1])} {F(q[2])} {F(q[3])}C{F(q[4])} {F(q[5])} {F(q[6])}Z" fill="{c}"{e}/>'
+def bez(p,t):
+    a,b,c,d=p;u=1-t;return tuple(u**3*a[i]+3*u*u*t*b[i]+3*u*t*t*c[i]+t**3*d[i] for i in(0,1))
+def kanat(p,a0,a1,l0,l1,k,kat,n=15):
+    # p: kanat kolu eğrisi; tüyler omuzdan uca açılan yelpaze. kat: [(boy çarpanı, en, renkler)]
     s=''
-    for i in range(11):
-        t=i/10;a=-168+t*92;l=66-26*abs(t-.38)*1.3;c=['#fff0a0','#ffd04a','#ffae2a','#ff8a1f','#f5641a','#e2401c'][min(5,int(t*6))]
-        s+=f'<path d="M0 0C{f(l*.3)} {f(-l*.13)} {f(l*.78)} {f(-l*.1)} {f(l)} 0C{f(l*.76)} {f(l*.07)} {f(l*.3)} {f(l*.09)} 0 0Z" fill="{c}" stroke="#7a1a10" stroke-width=".5" transform="rotate({f(a)})"/>'
-    for i in range(7):
-        t=i/6;a=-160+t*78;l=34;s+=f'<path d="M0 0C{f(l*.3)} {f(-l*.16)} {f(l*.78)} {f(-l*.12)} {l} 0C{f(l*.76)} {f(l*.1)} {f(l*.3)} {f(l*.12)} 0 0Z" fill="{["#fffbe0","#ffe88a","#ffcf4a"][i%3]}" stroke="#a8380f" stroke-width=".4" transform="rotate({f(a)})"/>'
+    for m,w,cs,st in kat:
+        for i in range(n):
+            t=i/(n-1);x,y=bez(p,.08+t*.92);a=a0+(a1-a0)*t**1.15;l=(l0+(l1-l0)*math.sin(t*math.pi*.62))*m
+            s+=tuy(x,y,a,l,w,k,cs[min(len(cs)-1,int(t*len(cs)))],st)
     return s
-W=wing(1)
-bird=f'<g transform="translate(-5 0)">{W}</g><g transform="translate(5 0) scale(-1 1)">{W}</g>'+''.join(f'<path d="M0 8C{f(4*k)} 18 {f(13*k)} 24 {f(9*k)} 38C{f(6*k)} 30 {f(-2*k)} 24 0 8Z" fill="{c}" stroke="#7a1a10" stroke-width=".5"/>' for k,c in((-2.2,'#e2401c'),(2.2,'#e2401c'),(-1.2,'#ff8a1f'),(1.2,'#ff8a1f'),(.35,'#ffd04a')))+P('M0-24C5-24 7-20 6-16C10-8 9 6 0 14C-9 6-10-8-6-16C-7-20-5-24 0-24Z','#ff9a2a',None,' stroke="#7a1a10" stroke-width=".7"')+P('M0-12C5-6 5 4 0 11C-5 4-5-6 0-12Z','#ffe88a')+P('M0-25L-3-34L-.500-29L0-37L.5-29L3-34Z','#ffd04a',None,' stroke="#7a1a10" stroke-width=".5"')+P('M-1.800-18H1.800L0-13Z','#fff3c0')+'<circle cx="-3" cy="-20" r="1.100" fill="#3a0a08"/><circle cx="3" cy="-20" r="1.100" fill="#3a0a08"/>'
-kart('anka','#1f0a1c','#e0561f',svg(lg('a',[(0,'#2a0d33'),(.45,'#8f1f38'),(1,'#ff8a2a')])+rg('g',[(0,'#fff3b0.95'),(.5,'#ffb03a.5'),(1,'#ff7a1a0')]),'<rect width="600" height="80" fill="url(#a)"/><circle cx="452" cy="42" r="118" fill="url(#g)"/>'+''.join(f'<circle cx="452" cy="42" r="{r}" fill="none" stroke="#ffe08a" stroke-width="{w}" opacity="{o}"/>' for r,w,o in((56,.9,.5),(72,.7,.35),(92,.6,.22)))
- +P(hills(66,6,10,600,71),'#5a1428','.85')+f'<g transform="translate(452 53) scale(.84)">{bird}</g>'+P(hills(75,3,12,600,73),'#22070f')+''.join(flame(x,80,s) for x,s in((300,5),(322,7),(346,4.5),(392,6),(418,8),(440,6),(466,8),(490,6),(530,5),(556,7),(582,5)))),
- [svg(rg('g',[(0,'#fffbe0.7'),(.45,'#ffd060.35'),(1,'#ff9a2a0')]),'<circle cx="452" cy="40" r="84" fill="url(#g)"/>'),0,'nef 2.2s'],
- [svg('',''.join(f'<path d="M{f(x)} {f(y)}q{f(r*2)} {f(r)} 0 {f(r*4)}q{f(-r*2)} {f(-r*1.5)} 0 {f(-r*4)}Z" fill="{c}" opacity="{f(o)}"/>' for q in [random.Random(47)] for x,y,r,c,o in [(q.uniform(250,596),q.uniform(0,74),q.choice([.9,1.3,1.8]),q.choice(['#ffe9a8','#ff9a3a','#fff6d0']),q.uniform(.5,1)) for _ in range(44)])),-80,'kor 3.4s'])
+def kol(p,w,c,c2):
+    # kanat kolu: omuzda kalın, uca doğru incelen düzgün şerit + ışık alan üst kenar
+    n=16;U=[bez(p,i/n) for i in range(n+1)];A=[];B=[];M=[]
+    for i,(x,y) in enumerate(U):
+        x2,y2=U[min(n,i+1)];x1,y1=U[max(0,i-1)];h=math.hypot(x2-x1,y2-y1);nx,ny=(y2-y1)/h,-(x2-x1)/h
+        if ny>0: nx,ny=-nx,-ny
+        r=w*(1-i/n)**.7;A.append((x+nx*r*.55,y+ny*r*.55));B.append((x-nx*r*.75,y-ny*r*.75));M.append((x+nx*r*.05,y+ny*r*.05))
+    Q=lambda L:'M'+'L'.join(f'{f(a)} {f(b)}' for a,b in L)+'Z'
+    return f'<path d="{Q(A+B[::-1])}" fill="{c}"/><path d="{Q(A+M[::-1])}" fill="{c2}"/>'
+kn=' stroke="#2e0612" stroke-width=".3"'
+uz=[(5,-4),(14,-14),(25,-22),(40,-28)];yk=[(0,-4),(-10,-17),(-25,-25),(-47,-29)]
+arka=kanat(uz,104,-24,13,30,-.13,[(1,4.4,['#4f0c20','#5e1022','#701625'],kn),(.6,3.8,['#7d1a28','#93222a'],kn),(.32,3,['#c25a2a'],kn)],13)+kol(uz,4,'#a8381f','#e08a3a')
+on=kanat(yk,78,205,16,38,.15,[(1,4.8,['#7a1022','#8f1626','#a61d28','#bd2a28'],kn),(.66,4.2,['#b8302a','#d1482a','#e2622a'],kn),(.38,3.4,['#e98a32','#f6b04a'],kn)],17)+kol(yk,6.5,'#ffc04a','#ffeab0')
+def kuyruk(d,w,c,u=0,v=1):
+    # kuyruk teli: kökte ince, uca doğru açılıp sivrilen alev tüyü
+    n=26;U=[bez(d,u+(v-u)*i/n) for i in range(n+1)];A=[];B=[]
+    for i,(x,y) in enumerate(U):
+        x2,y2=U[min(n,i+1)];x1,y1=U[max(0,i-1)];h=math.hypot(x2-x1,y2-y1) or 1;t=i/n;r=w*(.3+.9*t**1.6)*min(1,(1-t)*3.2)**.8
+        A.append((x-(y2-y1)/h*r,y+(x2-x1)/h*r));B.append((x+(y2-y1)/h*r,y-(x2-x1)/h*r))
+    return '<path d="M'+'L'.join(f'{f(a)} {f(b)}' for a,b in A+B[::-1])+f'Z" fill="{c}"/>'
+kyr=[([(-4,5),(-36,2),(-62,-13),(-116,1)],2.6,'#7a1022'),([(-4,6),(-34,13),(-66,0),(-110,14)],3,'#a61d28'),([(-4,7),(-30,22),(-60,12),(-97,25)],2.9,'#c9372a'),([(-3,8),(-22,28),(-46,24),(-76,33)],2.5,'#e2622a')]
+telek=lambda d,w,c:kuyruk(d,w,c)+kuyruk(d,w*.42,'#ffb545',.06,.95)+kuyruk(d,w*.17,'#fff0b0',.5,.92)
+# baş: Anka avatarındaki armanın aynısı (cevrimici.js AVS[15]), zeminsiz
+AV=open(os.path.join(KOK,'js','cevrimici.js'),encoding='utf-8').read().split("const AVS=[")[1].split('\n')[16].strip().rstrip(',').strip("'")
+bas='<g transform="translate(4.500 -33) scale(.37)">'+AV[AV.index('<path'):]+'</g>'
+govde='<path d="M-9 9C-10 2-4-3 3-5C8-7 10-9 11.500-12L23.500-11C22-4 19 2 12.500 6C5 10.500-3 12-9 9Z" fill="url(#t)" stroke="#2e0612" stroke-width=".3"/><path d="M22.500-9C21-3 18 2 12 5.200C6 8.200 0 9.300-5 9C3 7 9 4 12.500-1C15-4.500 16-8 17-10Z" fill="#ffb545" opacity=".75"/>'
+kus=arka+''.join(telek(*t) for t in kyr)+govde+bas+''.join(tuy(x,y,a,l,2.7,.08,c,kn) for x,y,a,l,c in((21.5,-11.500,112,8.500,'#d8401c'),(18.600,-12,118,9.500,'#e98a32'),(15.500,-12.500,124,9.500,'#d1482a')))+''.join(tuy(x,y,a,l,2.6,.1,c,kn) for x,y,a,l,c in((13,-9,132,8,'#d8401c'),(15,-5,140,8,'#e2622a'),(9,-6,146,9,'#c9372a'),(11,-1,152,9,'#e2622a'),(4,-2,160,10,'#d1482a'),(5,3,168,9,'#c9372a')))+on
+isik=''.join(P(f'M452 40L{f(452+420*math.cos(a-.018))} {f(40+420*math.sin(a-.018))}L{f(452+420*math.cos(a+.018))} {f(40+420*math.sin(a+.018))}Z','#ffdf9a','.10') for a in [i*math.pi/13+.1 for i in range(26)])
+bulut=lambda y,a,n,sd,c,o:P(hills(y,a,n,600,sd),c,o)
+kart('anka','#1f0a1c','#e0561f',svg(lg('a',[(0,'#260b2e'),(.5,'#7d1a34'),(1,'#d9562a')])+rg('g',[(0,'#ffe9a8.9'),(.42,'#ffab48.45'),(1,'#ff7a1a0')])+lg('s',[(0,'#fff6d2'),(1,'#ffc15a')])+lg('t',[(0,'#f09038'),(.4,'#c9372a'),(1,'#6b0f22')]),
+ '<rect width="600" height="80" fill="url(#a)"/>'+isik+'<circle cx="462" cy="36" r="104" fill="url(#g)"/><circle cx="462" cy="36" r="31" fill="url(#s)"/>'
+ +bulut(66,5,8,71,'#8f2436','.7')+f'<g transform="translate(468 46) scale(.92)">{kus}</g>'+bulut(73,3,7,75,'#4a1024','.92')+bulut(77,1.600,9,73,'#1f0812','1')),
+ [svg(rg('g',[(0,'#ffe9a80'),(.36,'#ffe9a8.1'),(.5,'#ffd060.3'),(1,'#ff9a2a0')]),'<circle cx="462" cy="36" r="84" fill="url(#g)"/>'),0,'nef 2.2s'],
+ [svg('',''.join(f'<path d="M{f(x)} {f(y)}q{f(r*2)} {f(r)} 0 {f(r*4)}q{f(-r*2)} {f(-r*1.5)} 0 {f(-r*4)}Z" fill="{c}" opacity="{f(o)}"/>' for q in [random.Random(47)] for x,y,r,c,o in [(q.uniform(250,596),q.uniform(0,74),q.choice([.6,.8,1.2]),q.choice(['#ffe9a8','#ff9a3a','#fff6d0']),q.uniform(.5,1)) for _ in range(36)])),-80,'kor 3.4s'])
 
 
 def uri(s):
@@ -189,7 +227,7 @@ for k,v in K.items():
     cl={'dal':'d2','bay':'fl'}.get(a,'a-'+a)+' '+{'kar':'dn','yag':'dn','dal':'dr','kor':'up','par':'pr'}[b];CLS[k]=cl
     C+=f'.kt-{k}{{--t1:{t1};--t2:{t2};background-color:{v["c"][0]};background-image:{uri(v["b"])}}}.kt-{k}::before{{background-image:{uri(x[0])}}}.kt-{k}::after{{background-image:{uri(y[0])}}}\n'
 
-P=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'css','oyun.css')
+P=os.path.join(KOK,'css','oyun.css')
 s=open(P,encoding='utf-8').read();i=s.index('/* set kartları (v5.81)');j=s.index('.kt-anka::after{',i);j=s.index('\n',j)+1
 if s[i:j]==C: print('aynı')
 elif '--yaz' in sys.argv: open(P,'w',encoding='utf-8').write(s[:i]+C+s[j:]);print('yenilendi')

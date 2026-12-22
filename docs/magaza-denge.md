@@ -36,7 +36,7 @@
 | Küllerinden Doğan (Sezon 1) | Unvan | 9,0 | 9,0 | 10,0 | 9,3 | Efsanevi | 2100 | 18 |
 | Fatih | Unvan | 9,0 | 9,0 | 9,5 | 9,2 | Efsanevi | 1950 | 18 |
 | Arenanın Efendisi | Unvan | 9,0 | 9,0 | 9,0 | 9,0 | Efsanevi | 1850 | 17 |
-| Kor Halkası (Sezon 1) | Çerçeve | 10,0 | 8,1 | 9,0 | 9,0 | Efsanevi | 1800 | 17 |
+| Kor Halkası | Çerçeve | 10,0 | 8,1 | 9,0 | 9,0 | Efsanevi | 1800 | 17 |
 | Büyük Fetih Çerçevesi | Çerçeve | 10,0 | 8,2 | 8,5 | 8,8 | Efsanevi | 1700 | 16 |
 | Anka Yükselişi (Sezon 1) | Efekt | 6,0 | 9,7 | 10,0 | 8,7 | Destansı | 1600 | 13 |
 | Elmas Çerçeve | Çerçeve | 10,0 | 7,0 | 9,5 | 8,7 | Destansı | 1600 | 13 |
