@@ -184,7 +184,7 @@ def kol(p,w,c,c2):
 kn=' stroke="#2e0612" stroke-width=".3"'
 uz=[(5,-4),(14,-14),(25,-22),(40,-28)];yk=[(0,-4),(-10,-17),(-25,-25),(-47,-29)]
 arka=kanat(uz,104,-24,13,30,-.13,[(1,4.4,['#4f0c20','#5e1022','#701625'],kn),(.6,3.8,['#7d1a28','#93222a'],kn),(.32,3,['#c25a2a'],kn)],13)+kol(uz,4,'#a8381f','#e08a3a')
-on=kanat(yk,78,205,16,38,.15,[(1,4.8,['#7a1022','#8f1626','#a61d28','#bd2a28'],kn),(.66,4.2,['#b8302a','#d1482a','#e2622a'],kn),(.38,3.4,['#e98a32','#f6b04a'],kn)],17)+kol(yk,6.5,'#ffc04a','#ffeab0')
+on_=kanat(yk,78,205,16,38,.15,[(1,4.8,['#7a1022','#8f1626','#a61d28','#bd2a28'],kn),(.66,4.2,['#b8302a','#d1482a','#e2622a'],kn),(.38,3.4,['#e98a32','#f6b04a'],kn)],17)+kol(yk,6.5,'#ffc04a','#ffeab0')
 def kuyruk(d,w,c,u=0,v=1):
     # kuyruk teli: kökte ince, uca doğru açılıp sivrilen alev tüyü
     n=26;U=[bez(d,u+(v-u)*i/n) for i in range(n+1)];A=[];B=[]
@@ -198,14 +198,18 @@ telek=lambda d,w,c:kuyruk(d,w,c)+kuyruk(d,w*.42,'#ffb545',.06,.95)+kuyruk(d,w*.1
 AV=open(os.path.join(KOK,'js','cevrimici.js'),encoding='utf-8').read().split("const AVS=[")[1].split('\n')[16].strip().rstrip(',').strip("'")
 bas='<g transform="translate(4.500 -33) scale(.37)">'+AV[AV.index('<path'):]+'</g>'
 govde='<path d="M-9 9C-10 2-4-3 3-5C8-7 10-9 11.500-12L23.500-11C22-4 19 2 12.500 6C5 10.500-3 12-9 9Z" fill="url(#t)" stroke="#2e0612" stroke-width=".3"/><path d="M22.500-9C21-3 18 2 12 5.200C6 8.200 0 9.300-5 9C3 7 9 4 12.500-1C15-4.500 16-8 17-10Z" fill="#ffb545" opacity=".75"/>'
-kus=arka+''.join(telek(*t) for t in kyr)+govde+bas+''.join(tuy(x,y,a,l,2.7,.08,c,kn) for x,y,a,l,c in((21.5,-11.500,112,8.500,'#d8401c'),(18.600,-12,118,9.500,'#e98a32'),(15.500,-12.500,124,9.500,'#d1482a')))+''.join(tuy(x,y,a,l,2.6,.1,c,kn) for x,y,a,l,c in((13,-9,132,8,'#d8401c'),(15,-5,140,8,'#e2622a'),(9,-6,146,9,'#c9372a'),(11,-1,152,9,'#e2622a'),(4,-2,160,10,'#d1482a'),(5,3,168,9,'#c9372a')))+on
+govde_=''.join(telek(*t) for t in kyr)+govde+bas+''.join(tuy(x,y,a,l,2.7,.08,c,kn) for x,y,a,l,c in((21.5,-11.500,112,8.500,'#d8401c'),(18.600,-12,118,9.500,'#e98a32'),(15.500,-12.500,124,9.500,'#d1482a')))+''.join(tuy(x,y,a,l,2.6,.1,c,kn) for x,y,a,l,c in((13,-9,132,8,'#d8401c'),(15,-5,140,8,'#e2622a'),(9,-6,146,9,'#c9372a'),(11,-1,152,9,'#e2622a'),(4,-2,160,10,'#d1482a'),(5,3,168,9,'#c9372a')))
 isik=''.join(P(f'M452 40L{f(452+420*math.cos(a-.018))} {f(40+420*math.sin(a-.018))}L{f(452+420*math.cos(a+.018))} {f(40+420*math.sin(a+.018))}Z','#ffdf9a','.10') for a in [i*math.pi/13+.1 for i in range(26)])
 bulut=lambda y,a,n,sd,c,o:P(hills(y,a,n,600,sd),c,o)
-kart('anka','#1f0a1c','#e0561f',svg(lg('a',[(0,'#260b2e'),(.5,'#7d1a34'),(1,'#d9562a')])+rg('g',[(0,'#ffe9a8.9'),(.42,'#ffab48.45'),(1,'#ff7a1a0')])+lg('s',[(0,'#fff6d2'),(1,'#ffc15a')])+lg('t',[(0,'#f09038'),(.4,'#c9372a'),(1,'#6b0f22')]),
+# katmanlar ayrı durur (arkadan öne): giriş gösterisinde gövde yükselir, kanatlar omuzdan (468,42) çırpar
+yer=lambda x,d='':svg(d,f'<g transform="translate(468 46) scale(.92)">{x}</g>')
+kart('anka','#1f0a1c','#e0561f',svg(lg('a',[(0,'#260b2e'),(.5,'#7d1a34'),(1,'#d9562a')])+rg('g',[(0,'#ffe9a8.9'),(.42,'#ffab48.45'),(1,'#ff7a1a0')])+lg('s',[(0,'#fff6d2'),(1,'#ffc15a')]),
  '<rect width="600" height="80" fill="url(#a)"/>'+isik+'<circle cx="462" cy="36" r="104" fill="url(#g)"/><circle cx="462" cy="36" r="31" fill="url(#s)"/>'
- +bulut(66,5,8,71,'#8f2436','.7')+f'<g transform="translate(468 46) scale(.92)">{kus}</g>'+bulut(73,3,7,75,'#4a1024','.92')+bulut(77,1.600,9,73,'#1f0812','1')),
+ +bulut(66,5,8,71,'#8f2436','.7')),
  [svg(rg('g',[(0,'#ffe9a80'),(.36,'#ffe9a8.1'),(.5,'#ffd060.3'),(1,'#ff9a2a0')]),'<circle cx="462" cy="36" r="84" fill="url(#g)"/>'),0,'nef 2.2s'],
  [svg('',''.join(f'<path d="M{f(x)} {f(y)}q{f(r*2)} {f(r)} 0 {f(r*4)}q{f(-r*2)} {f(-r*1.5)} 0 {f(-r*4)}Z" fill="{c}" opacity="{f(o)}"/>' for q in [random.Random(47)] for x,y,r,c,o in [(q.uniform(250,596),q.uniform(0,74),q.choice([.6,.8,1.2]),q.choice(['#ffe9a8','#ff9a3a','#fff6d0']),q.uniform(.5,1)) for _ in range(36)])),-80,'kor 3.4s'])
+K['anka']['kat']=[K['anka']['b'].replace('<rect width="600" height="80" fill="url(#sc)"/></svg>','</svg>'),yer(arka),yer(govde_,lg('t',[(0,'#f09038'),(.4,'#c9372a'),(1,'#6b0f22')])),yer(on_),
+ svg(lg('sc',[(.02,'#1f0a1c1'),(.34,'#1f0a1c.74'),(.62,'#1f0a1c0')],0),bulut(73,3,7,75,'#4a1024','.92')+bulut(77,1.600,9,73,'#1f0812','1')+'<rect width="600" height="80" fill="url(#sc)"/>')]
 
 
 def uri(s):
@@ -222,10 +226,13 @@ C='''/* set kartları (v5.81): sabit manzara + iki hareketli katman, üretici: t
 body.low .kt::before,body.low .kt::after,body.lite2 .kt::before,body.lite2 .kt::after{animation:none!important}body.low .kt.a-sim::before,body.lite2 .kt.a-sim::before{opacity:.75}@media (prefers-reduced-motion:reduce){.kt::before,.kt::after{animation:none!important}}
 '''
 CLS={}
+def zemin(v):
+    if 'kat' not in v: return f'background-image:{uri(v["b"])}'
+    L=v['kat'];return ''.join(f'--a{i+1}:{uri(x)};' for i,x in enumerate(L))+'background-image:'+','.join(f'var(--a{i})' for i in range(len(L),0,-1))
 for k,v in K.items():
     x,y=v['x'],v['y'];a,t1=x[2].split();b,t2=y[2].split()
     cl={'dal':'d2','bay':'fl'}.get(a,'a-'+a)+' '+{'kar':'dn','yag':'dn','dal':'dr','kor':'up','par':'pr'}[b];CLS[k]=cl
-    C+=f'.kt-{k}{{--t1:{t1};--t2:{t2};background-color:{v["c"][0]};background-image:{uri(v["b"])}}}.kt-{k}::before{{background-image:{uri(x[0])}}}.kt-{k}::after{{background-image:{uri(y[0])}}}\n'
+    C+=f'.kt-{k}{{--t1:{t1};--t2:{t2};background-color:{v["c"][0]};{zemin(v)}}}.kt-{k}::before{{background-image:{uri(x[0])}}}.kt-{k}::after{{background-image:{uri(y[0])}}}\n'
 
 P=os.path.join(KOK,'css','oyun.css')
 s=open(P,encoding='utf-8').read();i=s.index('/* set kartları (v5.81)');j=s.index('.kt-anka::after{',i);j=s.index('\n',j)+1
