@@ -179,6 +179,9 @@ Nasıl çalışır:
 - Elmas Çerçeve v5.82'de kesimli taşlarla yeniden çizildi (kullanıcı istedi); ölçülen değeri değişmedi (1600, seviye 13, Destansı). Halkanın dışına taşan her çerçeve `tacF` listesinde olmalı, yoksa mağazada büyük çıkar.
 - v5.84: `avSvg` çıktısı `avclip` sınıfıyla kendi dairesinde kırpılır (çerçeveli `.pfa` taşmaya açıktır). Yeni sınıf adı vermeden önce `css/oyun.css` içinde ara, kısa adlar dolu (`avs` çakıştı).
 - Seti Kullan özel ses çalmaz (kullanıcı istemedi, v5.86).
+- Maçta profil kartı (v5.89, kullanıcı istedi): `miniProf` artık kariyeri de gösterir (`mpKar`: altı istatistik ve kazanılan rozetler, setler başta). Kart açıkken soru gelirse kendiliğinden kapanır. Bilgi `playerCard` ile gelir, SQL gerekmez.
+- Dev Dalga efekti (v5.89): dalga her karede `KT/KO/KI` anahtar biçimlerinden hesaplanır (kabarır, kıvrılır, 0,95. saniyede vurur, köpük yayılır); sabit resim değildir. Vuruş anı `IM`, Derin Sular sesiyle eşlidir, değişirse ses de kaydırılır.
+- Büyük Fetih gösterisinde kılıçlar çarpınca `gir_kilic` çalar (`fx_kilic` içindeki `cv.vur`, yalnızca giriş gösterisinde bağlanır). Ses oyundaki `kilic` sesinden çınlama eklenerek üretildi.
 - Set giriş sesleri (v5.88): `data/gir.js` içinde `gir_<set>`, hepsi 2,80 saniye (1,45. saniyeden sonra kademeli söner, kullanıcı ani bitiş istemedi), ilk 2 saniyesi -15 LUFS, en güçlü an efektin vuruşuna denk (yaklaşık 0,45 sn; çekiçte 0,73). `girSnd` mağazadaki oynatma düğmesinde ve maça giriş gösterisinde çalar, birden çok kart varsa en üsttekininki. Dosya inmediyse ortak ses (`mu_gir`) çalar. Kaynaklar `docs/telif-kontrol.md`'de. Yeni set eklenince sesi de aynı süre ve seviyede hazırlanır.
 - Sıradaki iş (kullanıcı söyledi, 22 Aralık 2026): zafer müzikleri de aynı yolla Freesound'dan seçilecek.
 - Kor Halkası (`fr_kor`) sezonla ilişkilendirilmez, sürekli satılan Efsanevi çerçevedir (kullanıcı kararı). Anka adı taşıyan her ürün, set ve rozet "Sezon 1" ile anılır.

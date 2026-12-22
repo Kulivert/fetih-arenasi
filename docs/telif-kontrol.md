@@ -39,6 +39,7 @@ Lisanslar 22 Aralık 2026'da Freesound sayfalarından okundu. Sesler kesildi, s�
 | gir_deniz | "Waves Crashing Against Wall/Breakwater.wav", Ali_6868, freesound.org/s/384359, CC0 | **Uygun** |
 | gir_fetih | "war horn.wav", adharca, freesound.org/s/539956, CC0 | **Uygun** |
 | gir_altin | "COINS FALLING", joejadney, freesound.org/s/719336, CC0 | **Uygun** |
+| gir_kilic | Oyundaki `kilic` sesinden üretildi (çınlama eklendi) | `kilic` ile aynı, onun lisansına bağlı |
 | gir_anka | Kullanıcının yüklediği `ankakusu.mp3` (8 sn). Kaynağı ve lisansı bilinmiyor | **Kaynak bağlantısı kullanıcıdan beklenecek**, mağaza yayınından önce doğrulanmalı |
 
 ### Freesound atıf listesi (kullanıcının hesabından, 14 Aralık 2026)

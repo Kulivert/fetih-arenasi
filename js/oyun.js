@@ -485,7 +485,7 @@ function act(p,k){
   else{if(!(neut().length>capless().length&&exp(p).includes(k)))return;busy=true;stopSel();sfx("bayrak");atkMark(p,k,()=>{pickQ(p,q=>askQ(p,QT(k,q),q,ok=>{if(ok)take(k);else note("✖","BÖLGE ALINAMADI","Yanlış cevap","#e5484d");gt(adv,900)}))},"🚩")}
   return}
  if(!targets(p).includes(k))return;if(BRG[p]){const adj=targets0(p).includes(k);BRG[p]=0;if(!adj&&JK[p]&&JK[p][17]){JK[p][17]=0;jkNote(p,17)}if(p==0)JMODE=null}{const k2=DBL2[p],ku=KUMA[p];DBL2[p]=null;KUMA[p]=0;DBX=null;KUM=null;if(k2!=null&&JK[p][11]&&k2!==k&&targets(p).includes(k2)&&!RG[k].cap&&!RG[k2].cap&&RG[k2].o===RG[k].o){JK[p][11]=0;jkNote(p,11);DBX={p,k2}}if(ku&&JK[p][12]&&!RG[k].cap&&!(RG[k].v>=1000)&&RG.some(r=>r.o===p&&!r.cap)){JK[p][12]=0;jkNote(p,12);KUM={p,k}}}busy=true;stopSel();battle(k,p,RG[k].o,fin(k))}
-const AL={ok:"dogru",no:"yanlis",take:"bolge_alindi",elim:"elenme",win:"zafer",lose:"yenilgi"},GN={gir_altin:.85,gir_kutup:.85,gir_firtina:.85,gir_deniz:.85,gir_gece:.85,gir_col:.85,gir_demir:.85,gir_ejder:.85,gir_fetih:.85,gir_anka:.85,tik_tak:.5,soru_ac:.7,sira:.6,tus:.6,isaret:.6,tikla:.7,zafer:.9,yenilgi:.9},SB={};let TS=null;
+const AL={ok:"dogru",no:"yanlis",take:"bolge_alindi",elim:"elenme",win:"zafer",lose:"yenilgi"},GN={gir_altin:.85,gir_kutup:.85,gir_firtina:.85,gir_deniz:.85,gir_gece:.85,gir_col:.85,gir_demir:.85,gir_ejder:.85,gir_fetih:.85,gir_anka:.85,gir_kilic:.95,tik_tak:.5,soru_ac:.7,sira:.6,tus:.6,isaret:.6,tikla:.7,zafer:.9,yenilgi:.9},SB={};let TS=null;
 function ac(){return AC=AC||new(window.AudioContext||window.webkitAudioContext)()}
 function loadSnd(){const L=j=>{Object.keys(j).forEach(k=>{const u=atob(j[k]),a=new Uint8Array(u.length);for(let i=0;i<u.length;i++)a[i]=u.charCodeAt(i);const dec=n=>ac().decodeAudioData(a.slice(0).buffer,b=>{SB[k]=b},()=>{if(n<2)window.setTimeout(()=>dec(n+1),500)});dec(0)})};FA_get("snd",L);window.setTimeout(()=>FA_get("gir",L),2500)}
 function play(n){const b=SB[n];if(!b||mute)return null;try{const c=ac();c.state=="suspended"&&c.resume();const o=c.createBufferSource(),g=c.createGain();o.buffer=b;g.gain.value=(GN[n]||1)*SV;o.connect(g);g.connect(c.destination);o.start();return o}catch(e){return null}}
@@ -640,6 +640,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  589:["Yeni|Maçta bir oyuncunun profiline dokununca kariyeri ve rozetleri de görünüyor.","İyileştirme|Dev Dalga efekti baştan çizildi; dalga artık kesintisiz kabarıp kıyıya vuruyor.","Yeni|Büyük Fetih gösterisinde kılıçlar çarpışınca kılıç sesi duyuluyor."],
   588:["Yeni|Her setin giriş gösterisine kendi sesi eklendi.","İyileştirme|Sezon 1: Anka koleksiyonunun bütün parçaları Efsanevi oldu."],
   587:["Yeni|Setlere bilgi düğmesi eklendi: Set Kartı, maça giriş gösterisi ve rozet kendi görüntüsüyle anlatılıyor."],
   586:["İyileştirme|Sezon 1: Anka giriş gösterisinde Anka alevlerin içinden kanat çırparak yükseliyor.","İyileştirme|Seti Kullan düğmesindeki tema sesi kaldırıldı."],
