@@ -638,6 +638,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  576:["İyileştirme|Setlerde her parçanın türü yazıyor.","İyileştirme|Sezon koleksiyonundaki avatar açıklaması güncellendi."],
   575:["İyileştirme|Sezon koleksiyonu ekranı sadeleştirildi."],
   574:["İyileştirme|Mağazadaki unvan açıklaması sadeleştirildi.","Yeni|Konuşma ve emoji paketleri baştan tasarlandı: içerik satın almadan önce görülüp denenebiliyor.","Yeni|Setler tek seferde %20 indirimle alınabiliyor.","İyileştirme|Aslan, Kurt, Kaplan, Boğa ve Ejderha avatarları yeniden çizildi.","İyileştirme|Günün fırsatında kalan süre gösteriliyor."],
   573:["Düzeltme|Bilgisayarda alttaki kaydırma çubuğu kaldırıldı."],
