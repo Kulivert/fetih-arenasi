@@ -220,6 +220,16 @@ Nasıl çalışır:
 - Web/iPhone Google kartı titremesi: v5.62'de kartın açılış animasyonu (`faPop` ölçek) kapatıldı, kök neden büyütülürken Google düğme çerçevesinin yeniden çizilmesiydi. Telefonda denenmedi; sürerse kullanıcıdan telefon kamerasıyla ekran kaydı iste. (Eski not: v5.53'te de sürdü, 21 Aralık 2026.) Kullanıcı "ilerde hatırlat" dedi. Telefon kamerasıyla çekilmiş ekran kaydı işe yarıyor.
 - Kendi alan adı (yılda ~10 dolar) alınırsa: siteyi oraya taşı, kodda eski adresi güncelle, Google Cloud ve Supabase izinli adreslerini ekle, marka onayını başlat. Yerel kayıtlar adres değişince taşınmaz.
 
+## Oynanış iyileştirme önerileri (konuşulacak, hiçbiri onaylanmadı)
+Kullanıcı maçın içini "çok basit, oynayasım gelmiyor" diye anlattı (23 Aralık 2026) ve önerileri ertesi gün konuşmak istedi. Onay almadan başlama.
+Tespit (tek botlu maç ölçümü, kabaca): 8,5 dakikalık maçın yaklaşık yarısı izlemek, en uzun bekleme 26 sn. Dağıtılan her normal bölge 200 puan, bot hedefini rastgele seçiyor, seri/heyecan yok, soru açılınca harita kayboluyor, maç sonu küçük bir kutu.
+Önerilen sıra:
+1. Beklemeyi bitirmek: rakiplerin düellosunda oyuncu da aynı soruyu cevaplar (bilirse küçük puan), botlar daha hızlı seçer.
+2. Haritaya anlam: coğrafi bölgeyi tamamlama bonusu, birkaç özel bölge (hazine, kale).
+3. Savaş hissi: kamera bölgeye yaklaşır, soru haritanın üstünde açılır, seri (üst üste bilme), son turda müzik ve tempo.
+4. Karakterli botlar: ad, avatar, set, huy, güçlü kategori.
+5. Maç sonu sahnesi: en iyi hamle, doğru oranı, en güçlü kategori, rövanş.
+
 ## Sürüm adı kuralı (kullanıcı istedi, 20 Aralık 2026)
 Üretime çıkan ilk AAB `versionName` **1.0**'dır (`android/app/build.gradle`'da `versionName '1.0'`). Üretimden sonra Play'e yüklenen her yeni AAB'de `versionName` 0,1 artırılır: 1.1, 1.2, 1.3 ... 1.9'dan sonra 1.10 (ondalık değil, sürüm sayısı gibi). Artırmayı yeni AAB derlemeden önce `build.gradle`'daki o satırı elle değiştirerek yap, depoya gönder, sonra `apk.yml`'yi başlat. `versionCode` (derleme numarası) zaten otomatik artar, ona dokunma. Üretimden önceki kapalı test AAB'leri 1.0 kalır.
 
