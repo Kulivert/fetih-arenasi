@@ -720,7 +720,7 @@ body.qo::before,body.qo::after,html.rs body.qo::before,html.rs body.qo::after{an
 #menu.mm .acc .pchip i{font-size:20px;opacity:.7}
 @media(max-width:700px),(max-height:380px){#menu.mm{padding-top:calc(max(10px,var(--sit)) + 54px)}#menu.mm .mi{min-height:52px;padding:7px 10px}#menu.mm .mi.main{min-height:60px}#menu.mm .mi:not(.main) small{display:none}#menu.mm .acc .ab{height:36px!important;font-size:12px!important}#menu.mm .mi .ic{width:34px;height:34px}}
 .pfa{flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 0 2px #ffffffb0,0 2px 6px #0005;background:#ffffff22;vertical-align:middle}
-.pfa svg,.pfa img{width:100%;height:100%;display:block;object-fit:cover}
+.pfa svg,.pfa img{width:100%;height:100%;display:block;object-fit:cover}/* çerçeveli avatarda .pfa taşmaya açıktır; avatar ve fotoğraf kendi dairesinde kırpılır */.avclip,.pfa>img{clip-path:circle(50%)}
 .pfa.ini{font-weight:900;color:#3a2a00;background:radial-gradient(circle at 35% 30%,#fff2a8,#ffb300)}
 .pfe{position:relative;flex:none;border:0;background:none;padding:0;margin:0;width:auto!important;display:block}
 .pfe i{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:#ffd54a;color:#3a2a00;font-style:normal;font-size:13px;font-weight:900;display:grid;place-items:center;border:2px solid #0d2c47}
@@ -976,7 +976,16 @@ body.lite2 *,body.lite2 *::before,body.lite2 *::after{animation-iteration-count:
 .unv.r2{color:#7cc4ff}.unv.r3{color:#d3a8ff}.unv.r4{color:#ffc83d}
 .unv.r3::after,.unv.r4::after{content:attr(data-t);position:absolute;inset:0;color:#fff;opacity:0;animation:unvO 1.6s ease-in-out infinite alternate}@keyframes unvO{from{opacity:0}to{opacity:.8}}
 .unl{display:block;font-style:normal;font-size:12px;line-height:1.2}.rk1 .unl{font-size:11px}
-.sc>.scu{position:absolute;right:8px;bottom:-14px;z-index:2;pointer-events:none;font-style:normal;font-size:10.5px;line-height:1}.scu .unv{padding:2px 9px;border-radius:999px;background:#0b1b2bf2;border:1px solid var(--c)}.scu .unv::after{padding:2px 9px}
+/* unvan (v5.84): maç panelinin sağ üstünde, adla aynı hizada. Kendi panelinde sohbet düğmesinin soluna gelir */
+.sc>.scu{position:absolute;right:9px;top:5px;z-index:2;pointer-events:none;font-style:normal;font-size:10.5px;line-height:1}.sc[data-k="0"]>.scu{right:51px}.scu .unv{padding:3px 8px;border-radius:7px;background:#07131fcc;box-shadow:inset 0 0 0 1px #ffffff2e;line-height:1.1}.scu .unv.r3{box-shadow:inset 0 0 0 1px #b57bff8c}.scu .unv.r4{box-shadow:inset 0 0 0 1px #ffc83d99}.scu .unv::after{padding:3px 8px}
+.sc:not(:has(.tm2)){min-width:0}.sc:not(:has(.tm2))>span:not(.kt){flex:1;min-width:0}.sc:not(:has(.tm2))>span>small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sc[data-un]:not([data-un=""])>span>small{margin-right:calc(var(--uw,0px) + 2px)}.sc[data-k="0"][data-un]:not([data-un=""])>span>small{margin-right:calc(var(--uw,0px) + 44px)}
+/* dar ekranda panele sığmaz: altına ortalı, panele bitişik şerit */
+@media(max-width:779px){.sc>.scu,.sc[data-k="0"]>.scu{top:100%;right:auto;left:50%;translate:-50% 0;margin-top:-1px;font-size:10px}.scu .unv{border-radius:0 0 8px 8px;background:#07131fe6;padding:2px 9px 3px}.scu .unv::after{padding:2px 9px 3px}.sc[data-un]:not([data-un=""])>span>small,.sc[data-k="0"][data-un]:not([data-un=""])>span>small{margin-right:0}}
+.lkw{display:block;border-radius:50%;background:#ffffff1f;box-shadow:inset 0 0 0 2px #ffffff30}
+.pcard .pin .unl{margin:3px auto 4px;font-size:12px}.pcard .pin .unl .unv{padding:3px 10px;border-radius:7px;background:#07131fb3;box-shadow:inset 0 0 0 1px #ffffff2e}.pcard .pin .unl .unv.r3{box-shadow:inset 0 0 0 1px #b57bff8c}.pcard .pin .unl .unv.r4{box-shadow:inset 0 0 0 1px #ffc83d99}.pcard .pin .unl .unv::after{padding:3px 10px}
+.stw.sel{position:relative}.stw.sel::after{content:"";position:absolute;inset:-2px;border-radius:17px;border:2.5px solid #ffd54a;pointer-events:none;opacity:0;animation:stwS 1.5s ease-out 1}@keyframes stwS{0%,45%{opacity:1}100%{opacity:0}}
+.ktx{border:0;background:none;color:#cfe0f2;font:inherit;font-size:12px;font-weight:700;text-decoration:underline;padding:5px 8px;margin:0;width:auto;min-height:0}
+.kt3 .ktg{display:inline-flex;align-items:center;gap:5px;width:auto;margin:0;padding:4px 12px 4px 8px;border:0;border-radius:99px;background:#ffd54a;color:#2a1d00;font:inherit;font-size:12px;font-weight:800;cursor:pointer}.kt3 .ktg svg{width:15px;height:15px;fill:currentColor}
 @media(max-width:700px){.stw{grid-template-columns:76px minmax(0,1fr) 92px;gap:6px;padding:8px}.stt b{font-size:14px}.szb,.szh{gap:16px;padding-left:20px}.stk>b{font-size:10px;letter-spacing:-.2px}.stk>em{font-size:9px;letter-spacing:-.35px}.stp{gap:4px}.stk{padding:6px 0}.gfk>b{font-size:13px}}
 body.low .unv::after,body.lite2 .unv::after{display:none}
 .pfa.fr-kor,.pfa.fr-anka,.pfa.fr-ejder,.pfa.fr-kutup,.pfa.fr-sultan,.pfa.fr-fatih{overflow:visible;position:relative;background:none;box-shadow:none}

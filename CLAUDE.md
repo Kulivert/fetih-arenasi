@@ -177,6 +177,11 @@ Nasıl çalışır:
 - Maça giriş gösterisi: `girShow` online koltuklardaki kart takan herkesi aynı anda gösterir (`girPlay`), 2 saniyeyi geçmez, görünümler için en çok 0,9 sn bekler. Ev sahibi `girG` ile bekleyip oyunu başlatır, misafir `jgo` (3 kişilik) ya da `mirrorInit4` (2v2, yalnızca yeni maçta; yeniden bağlanmada `jk` gelir, gösteri oynamaz) ile oynatır. Setin fetih efekti kartın manzara tarafında oynar. `lite2` ve azaltılmış harekette sade hâli çıkar.
 - `v300()` sunucu kataloğunda `fr_sultan` var mı diye bakar; SQL çalışmadıysa setler eski parçaları (`al`) ve eski ödülüyle görünür. Set fiyatları `docs/magaza-denge.md` içinde.
 - Elmas Çerçeve v5.82'de kesimli taşlarla yeniden çizildi (kullanıcı istedi); ölçülen değeri değişmedi (1600, seviye 13, Destansı). Halkanın dışına taşan her çerçeve `tacF` listesinde olmalı, yoksa mağazada büyük çıkar.
+- v5.84: `avSvg` çıktısı `avclip` sınıfıyla kendi dairesinde kırpılır (çerçeveli `.pfa` taşmaya açıktır). Yeni sınıf adı vermeden önce `css/oyun.css` içinde ara, kısa adlar dolu (`avs` çakıştı).
+- Seti Kullan (`stUse`): avatar + çerçeve `lookSave`, efekt/müzik/unvan/kart `walEquip` ile birlikte takılır. Avatar takılınca oyuncunun fotoğrafı kalkar.
+- Maça giriş gösterisi (`girShow`): online maçta bütün set kartı sahipleri, botlu maçta yalnızca oyuncu. Eğitimde yok. Online'da kartlar seviyeye (toplam TP) göre dizilir, en yüksek üstte; sunucu rakiplerin tam TP'sini değil seviyesini verir, eşit seviyede kimliğe bakılır.
+- Ana menüdeki mağaza şeridi her zaman durur (`shTag`): indirim bilinmiyorsa "FIRSATLAR". Kullanıcı istedi, gizlenmez.
+- Girişte görünüm: `sunucu.js` oturum olayında `lkPre(u)` çağırır, resim ve cüzdan hemen istenir. Son 3 hesabın görünümü `fa_lkc`'de durur, hesap silinince temizlenir.
 - Kullanıcı kararı: kale görünümlerini kendisi çizip gönderecek, zafer kutlaması yapılmayacak.
 
 ## Tarayıcıda oynama: fetiharenasi.com (v5.72, 22 Aralık 2026)
