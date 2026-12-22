@@ -638,6 +638,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  580:["İyileştirme|Setlerde parçaların tek tek toplam fiyatı ve indirimli set fiyatı yan yana gösteriliyor."],
   579:["İyileştirme|Ateş Çerçevesi artık Nadir ve daha uygun fiyatlı."],
   578:["İyileştirme|Köpek Balığı ve Kobra avatarları yeniden çizildi.","İyileştirme|Set ekranında her parçanın kendi fiyatı görünüyor, parçalar tek tek de alınabiliyor. Setler sekmesi öne alındı."],
   577:["Yeni|Beş yeni set: Fırtına, Derin Sular, Gece Avcısı, Çöl ve Demir Arena.","Yeni|Her sette artık avatar, çerçeve, fetih efekti, zafer müziği ve unvan bulunuyor.","Yeni|Aslan Kral, Şahin, Köpek Balığı, Panter ve Kobra avatarları eklendi."],
