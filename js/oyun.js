@@ -640,6 +640,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  590:["İyileştirme|Anka artık uçarken duraksamıyor; yükseldikten sonra da kanat çırparak süzülüyor."],
   589:["Yeni|Maçta bir oyuncunun profiline dokununca kariyeri ve rozetleri de görünüyor.","İyileştirme|Dev Dalga efekti baştan çizildi; dalga artık kesintisiz kabarıp kıyıya vuruyor.","Yeni|Büyük Fetih gösterisinde kılıçlar çarpışınca kılıç sesi duyuluyor."],
   588:["Yeni|Her setin giriş gösterisine kendi sesi eklendi.","İyileştirme|Sezon 1: Anka koleksiyonunun bütün parçaları Efsanevi oldu."],
   587:["Yeni|Setlere bilgi düğmesi eklendi: Set Kartı, maça giriş gösterisi ve rozet kendi görüntüsüyle anlatılıyor."],
