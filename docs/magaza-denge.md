@@ -38,8 +38,8 @@
 | Arenanın Efendisi | Unvan | 9,0 | 9,0 | 9,0 | 9,0 | Efsanevi | 1850 | 17 |
 | Kor Halkası (Sezon 1) | Çerçeve | 10,0 | 8,1 | 9,0 | 9,0 | Efsanevi | 1800 | 17 |
 | Büyük Fetih Çerçevesi | Çerçeve | 10,0 | 8,2 | 8,5 | 8,8 | Efsanevi | 1700 | 16 |
-| Elmas Çerçeve | Çerçeve | 10,0 | 7,1 | 9,5 | 8,7 | Destansı | 1600 | 13 |
 | Anka Yükselişi (Sezon 1) | Efekt | 6,0 | 9,7 | 10,0 | 8,7 | Destansı | 1600 | 13 |
+| Elmas Çerçeve | Çerçeve | 10,0 | 7,0 | 9,5 | 8,7 | Destansı | 1600 | 13 |
 | Altın Taç | Çerçeve | 10,0 | 8,0 | 8,0 | 8,6 | Destansı | 1550 | 13 |
 | Firavun Tacı | Çerçeve | 10,0 | 7,7 | 8,0 | 8,5 | Destansı | 1450 | 12 |
 | Kutup Tacı | Çerçeve | 10,0 | 7,6 | 8,0 | 8,4 | Destansı | 1450 | 12 |
