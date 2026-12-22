@@ -40,7 +40,7 @@ Lisanslar 22 Aralık 2026'da Freesound sayfalarından okundu. Sesler kesildi, s�
 | gir_fetih | "war horn.wav", adharca, freesound.org/s/539956, CC0 | **Uygun** |
 | gir_altin | "COINS FALLING", joejadney, freesound.org/s/719336, CC0 | **Uygun** |
 | gir_kilic | Oyundaki `kilic` sesinden üretildi (çınlama eklendi) | `kilic` ile aynı, onun lisansına bağlı |
-| gir_anka | Kullanıcının yüklediği `ankakusu.mp3` (8 sn). Kaynağı ve lisansı bilinmiyor | **Kaynak bağlantısı kullanıcıdan beklenecek**, mağaza yayınından önce doğrulanmalı |
+| gir_anka | "Monster Phoenix Voice, Angry Scream Cry Roar", Pixabay ses no 519421 (kullanıcı 22 Aralık 2026'da bağlantıyı verdi), Pixabay İçerik Lisansı. Dosya kesildi, seviyesi ayarlandı, sonu söndürüldü | **Uygun**: ticari kullanım ve oyuna ekleme serbest, isim vermek gerekmez; ses tek başına dağıtılamaz veya satılamaz. Ses sayfası buradan açılamadı, lisans özeti pixabay.com/service/license-summary aramayla okundu |
 
 ### Freesound atıf listesi (kullanıcının hesabından, 14 Aralık 2026)
 **Ticari olmayan (NC), değiştirilmeli:**
