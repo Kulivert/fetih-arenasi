@@ -39,7 +39,6 @@
 | Elmas Çerçeve | Çerçeve | 10,0 | 7,1 | 9,5 | 8,7 | Destansı | 1600 | 13 |
 | Anka Yükselişi (Sezon 1) | Efekt | 6,0 | 9,7 | 10,0 | 8,7 | Destansı | 1600 | 13 |
 | Aslan Kral | Avatar | 9,0 | 7,9 | 8,5 | 8,4 | Destansı | 1450 | 12 |
-| Ateş Çerçevesi | Çerçeve | 10,0 | 8,4 | 6,0 | 8,2 | Destansı | 1300 | 11 |
 | Gölge Çerçevesi | Çerçeve | 10,0 | 6,9 | 7,5 | 8,0 | Destansı | 1200 | 11 |
 | Ejderha | Avatar | 9,0 | 6,4 | 9,0 | 8,0 | Destansı | 1200 | 11 |
 | Yıldırım Çerçevesi | Çerçeve | 10,0 | 7,1 | 7,0 | 7,9 | Destansı | 1200 | 11 |
@@ -63,6 +62,7 @@
 | Gölge Pençesi | Efekt | 6,0 | 6,6 | 8,5 | 7,0 | Destansı | 800 | 9 |
 | Gökkuşağı Çerçeve | Çerçeve | 10,0 | 5,7 | 5,5 | 6,9 | Nadir | 750 | 7 |
 | Dev Dalga | Efekt | 6,0 | 7,5 | 7,0 | 6,9 | Nadir | 750 | 7 |
+| Ateş Çerçevesi | Çerçeve | 10,0 | 5,1 | 6,0 | 6,8 | Nadir | 750 | 7 |
 | Çelik Çerçeve | Çerçeve | 10,0 | 5,7 | 5,0 | 6,8 | Nadir | 750 | 7 |
 | Şahin | Avatar | 9,0 | 5,0 | 7,0 | 6,8 | Nadir | 750 | 7 |
 | Deprem | Efekt | 6,0 | 6,3 | 8,0 | 6,7 | Nadir | 700 | 7 |
@@ -108,4 +108,4 @@
 | Nazik Oyuncu | Konuşma | 4,0 | 3,0 | 3,0 | 3,3 | Sıradan | 170 | 1 |
 | Dostluk | Konuşma | 4,0 | 3,0 | 3,0 | 3,3 | Sıradan | 170 | 1 |
 
-Jokerlerin toplamı 11350, satıştaki görsellerin toplamı 57220 altın.
+Jokerlerin toplamı 11350, satıştaki görsellerin toplamı 56670 altın.

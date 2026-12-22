@@ -31,11 +31,13 @@ JOK={"jk4":(4.41,128),"jk5":(5.42,147),"jk7":(.87,28),"jk8":(2.15,60),"jk9":(1.8
 JAD={"jk4":"Doğru Cevap","jk5":"Tam Cevap","jk7":"Kategori","jk8":"Casus","jk9":"Soru Değiştir","jk11":"Çifte Saldırı","jk13":"Sabotaj","jk16":"Kalkan","jk17":"Köprü","jk18":"İki Deneme","jks1":"Şıklı Joker Slotu","jks2":"Tahmin Joker Slotu","jks3":"Harita Joker Slotu"}
 # --- Görsel ürünler. etki: ekran görüntüsünden ölçülen alan, hareket, renk (0-10'a çevrilir)
 cer=lambda alan,har,renk:4*min(1,max(0,alan-5606)/3400)+3*min(1,math.sqrt(har/2))+3*min(1,renk/100)
+# kullanıcı kararı (22 Aralık 2026): Ateş Çerçevesi düz halka olduğu için Destansı sayılmaz, parıltının ölçülen etkisi bu katsayıyla azaltılır
+DUZ=.6
 ava=lambda renk:min(10,renk/12.2)
 efe=lambda sure,alan,isik:5*min(1,isik/6.69)+3*min(1,sure/2.45)+2*min(1,alan/27.6)
 muz=lambda sure,guc,vur:4*min(1,sure/10)+3*min(1,guc/.17)+3*min(1,vur/29)
 # (ürün, ad, tür, görünürlük, etki, tema). görünürlük: başkaları ürünü maçta ne kadar görür. tema: konunun çekiciliği (yargı)
-G=[("fr_gumus","Gümüş Çerçeve",10,cer(5628,0,57.8),2),("fr_altin","Altın Çerçeve",10,cer(7272,0,73.2),4),("fr_ates","Ateş Çerçevesi",10,cer(8473,1.34,87.1),6),("fr_gok","Gökkuşağı Çerçeve",10,cer(5681,4.18,85.7),5.5),("fr_elmas","Elmas Çerçeve",10,cer(7320,3.89,69.6),9.5),("fr_kor","Kor Halkası",10,cer(8839,.43,98.1),9),
+G=[("fr_gumus","Gümüş Çerçeve",10,cer(5628,0,57.8),2),("fr_altin","Altın Çerçeve",10,cer(7272,0,73.2),4),("fr_ates","Ateş Çerçevesi",10,DUZ*cer(8473,1.34,87.1),6),("fr_gok","Gökkuşağı Çerçeve",10,cer(5681,4.18,85.7),5.5),("fr_elmas","Elmas Çerçeve",10,cer(7320,3.89,69.6),9.5),("fr_kor","Kor Halkası",10,cer(8839,.43,98.1),9),
  ("av_kurt","Kurt",9,ava(27.5),7),("av_kaplan","Kaplan",9,ava(91.8),6),("av_boga","Boğa",9,ava(35.5),5),("av_ejder","Ejderha",9,ava(78.4),9),("av_anka","Anka",9,ava(121.8),10),
  ("fx_konfeti","Konfeti",6,efe(1.59,24.1,.85),3),("fx_alev","Alev Fethi",6,efe(1.16,25.5,1.07),6),("fx_yildiz","Yıldız Yağmuru",6,efe(1.16,25.8,1.89),5),("fx_simsek","Şimşek",6,efe(.68,27.6,1.23),7),("fx_altin","Altın Yağmuru",6,efe(2.45,25.8,2.85),6),("fx_kilic","Kılıç Darbesi",6,efe(1.41,24.6,2.63),8),("fx_buz","Buz Patlaması",6,efe(2.4,25.8,4.7),7.5),("fx_anka","Anka Yükselişi",6,efe(2.26,26.5,6.69),10),
  ("mu_nese","Neşeli Kutlama",3,muz(4.8,.082,14),4),("mu_canlar","Zafer Çanları",3,muz(6.9,.129,8),5),("mu_epik","Epik Fanfar",3,muz(5.2,.169,8),7),("mu_mehter","Mehter Marşı",3,muz(10,.16,29),9),
