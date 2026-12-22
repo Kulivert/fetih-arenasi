@@ -996,3 +996,9 @@ body.low .unv::after,body.lite2 .unv::after{display:none}
 @keyframes shsN{50%{transform:scale(1.08)}}
 @media(max-width:700px),(max-height:380px){#menu.mm .mcr .mi.shgf .ic .ico{width:21px;height:21px}.shsr{bottom:-9px}#menu.mm .mcr .mi.shgf>span:last-of-type{margin-top:8px}}
 body.low .mi.shyn .ic::before,body.lite2 .mi.shyn .ic::before{animation:none;opacity:0}body.low .mi.shyn .ico,body.low .shsr,body.lite2 .mi.shyn .ico,body.lite2 .shsr{animation:none!important}
+/* bilgisayar (fetiharenasi.com/oyna çerçevesi): yan ikonlar biraz büyük ve dikeyde ortada */
+.web #menu.mm .mcl,.web #menu.mm .mcr{top:50%;transform:translateY(-50%);gap:16px}
+.web #menu.mm .mcl{left:26px}.web #menu.mm .mcr{right:26px}
+.web #menu.mm .mcl .mi,.web #menu.mm .mcr .mi{width:88px}
+.web #menu.mm .mcl .mi .ic,.web #menu.mm .mcr .mi .ic{width:62px;height:62px}
+.web #menu.mm .mcl .mi b,.web #menu.mm .mcr .mi b{font-size:13px}

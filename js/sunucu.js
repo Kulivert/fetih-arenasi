@@ -24,7 +24,9 @@ const gId=u=>(u&&Array.isArray(u.identities)&&u.identities.find(i=>i.provider===
 const gHas=u=>!!u&&(!!gId(u)||!!(u.app_metadata&&Array.isArray(u.app_metadata.providers)&&u.app_metadata.providers.includes("google")));
 const gNat=()=>!!(window.FetihNative&&typeof window.FetihNative.gsi==="function");
 const gMode=()=>{if(!GCID)return false;try{return localStorage.getItem("fa_gg")==="1"||localStorage.getItem("fa_gm")==="1"}catch(e){return false}};
-const gRet=()=>location.origin+location.pathname;
+// fetiharenasi.com/oyna sayfası oyunu çerçevede gösterir; Google çerçeve içinde açılmadığı için yönlendirme üst pencerede yapılır
+const gTop=()=>{try{return window.top!==window&&window.top.__faZ?window.top.location:null}catch(e){return null}};
+const gRet=()=>{const t=gTop()||location;return t.origin+t.pathname};
 const gNonce=()=>btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(24)))).replace(/[^A-Za-z0-9]/g,"");
 let GW=null;window.faGsi=(st,v)=>{const w=GW;GW=null;if(w)w(st,v)};
 let GL=null;const gStand=()=>{try{return navigator.standalone===true||matchMedia("(display-mode: standalone)").matches}catch(e){return false}};
@@ -45,7 +47,7 @@ const gWebTok=async()=>{if(GP&&GP.cb)GP.cb(null);if(!GP)await gPrep();const P=GP
   const yd=e.querySelector(".gyd");if(gStand()){yd.style.display="block";yd.onclick=()=>end("yedek");const sh=setTimeout(()=>{if(!dn){yd.style.opacity=".85";yd.style.pointerEvents="auto"}},5000),hd=()=>{clearTimeout(sh);yd.style.opacity="0";yd.style.pointerEvents="none"};window.addEventListener("blur",hd,{once:true});document.addEventListener("visibilitychange",()=>{if(document.hidden)hd()},{once:true})}
   e.className="cfm gwc";e.style.cssText=""})};
 const gTok0=n=>new Promise((res,rej)=>{if(GW)GW("iptal","");GW=(st,v)=>st==="ok"?res(v):st==="iptal"?res(null):rej(new Error(st==="yok"?"Bu telefonda Google hesabı yok. Telefonun ayarlarından bir Google hesabı ekleyip tekrar dene.":"Google ile giriş yapılamadı ("+v+")."));try{window.FetihNative.gsi(GCID,n)}catch(e){GW=null;rej(e)}});
-const gRedir=async l=>{const o={provider:"google",options:{redirectTo:gRet(),queryParams:{prompt:"select_account"}}};const r=l?await cli().auth.linkIdentity(o):await cli().auth.signInWithOAuth(o);if(r.error)throw new Error(gErr(r.error));return"git"};
+const gRedir=async l=>{const o={provider:"google",options:{redirectTo:gRet(),queryParams:{prompt:"select_account"}}},t=gTop();if(t)o.options.skipBrowserRedirect=true;const r=l?await cli().auth.linkIdentity(o):await cli().auth.signInWithOAuth(o);if(r.error)throw new Error(gErr(r.error));if(t)t.assign(r.data.url);return"git"};
 const gTok=n=>gNat()?gTok0(n):gWebTok(n);
 const gErr=e=>{const m=String((e&&(e.msg||e.message||e.error_description||e.error))||e||""),c=String(e&&(e.error_code||e.code)||"")+" "+m;
  if(/identity_already_exists|already linked/i.test(c))return"Bu Google hesabı başka bir oyun hesabına bağlı. O hesapla girmek için çıkış yapıp Google ile devam et.";

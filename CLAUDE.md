@@ -171,6 +171,13 @@ Nasıl çalışır:
 - Set ödülü çerçeveleri (`fr_sultan`, `fr_kutup`, `fr_ejder`, `fr_fatih`, `fr_anka`) satılmaz, `shop_set_check` verir.
 - Kullanıcı kararı: kale görünümlerini kendisi çizip gönderecek, zafer kutlaması yapılmayacak.
 
+## Tarayıcıda oynama: fetiharenasi.com (v5.72, 22 Aralık 2026)
+- Tanıtım sitesindeki "Tarayıcıdan Devam Et" düğmesi `/oyna/` sayfasını açar. Oyunun kopyası site deposunda `oyun/` klasöründedir. Android uygulaması eski adresten (`kulivert.github.io/fetih-arenasi`) açılmaya devam eder; o adres taşınmaz.
+- Her sürümden sonra, oyun main'e gönderilip yayınlandığı doğrulanınca: `python3 -I tools/web-yayin.py`, sonra `fetiharenasi-site` deposunda commit ve push. Bakım modu açılıp kapanırken de aynısı yapılır (site kendi `version.json` kopyasını okur).
+- `fetiharenasi-site/oyna/index.html`: telefonda doğrudan `/oyun/` açılır. Bilgisayar ve tablette oyun, içeride en az 960x540 gören ve ekrana göre büyütülen bir çerçevededir (`window.__faZ` = büyütme). Dar pencerede yatay kalır.
+- Çerçevede `html` öğesi `web` sınıfını alır, bilgisayara özel stil `.web …` ile yazılır. `devicePixelRatio` büyütmeyle çarpılır.
+- Google çerçevede açılmadığı için yedek yönlendirme üst pencerede yapılır (`gTop`, `gRedir`). Google Cloud'da yetkili JavaScript kaynağı `https://fetiharenasi.com`, Supabase'de yönlendirme adresi `https://fetiharenasi.com/oyna/` ve `https://fetiharenasi.com/oyun/` gerekir (kullanıcı ekler; yapıldığı doğrulanmadı).
+
 ## Kullanıcıya hatırlatılacaklar (kullanıcı istedi)
 - Web/iPhone Google kartı titremesi: v5.62'de kartın açılış animasyonu (`faPop` ölçek) kapatıldı, kök neden büyütülürken Google düğme çerçevesinin yeniden çizilmesiydi. Telefonda denenmedi; sürerse kullanıcıdan telefon kamerasıyla ekran kaydı iste. (Eski not: v5.53'te de sürdü, 21 Aralık 2026.) Kullanıcı "ilerde hatırlat" dedi. Telefon kamerasıyla çekilmiş ekran kaydı işe yarıyor.
 - Kendi alan adı (yılda ~10 dolar) alınırsa: siteyi oraya taşı, kodda eski adresi güncelle, Google Cloud ve Supabase izinli adreslerini ekle, marka onayını başlat. Yerel kayıtlar adres değişince taşınmaz.
