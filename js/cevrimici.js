@@ -987,7 +987,8 @@ async function walEarn(kind,amt,key){const sb=SBX();if(!sb||!sb.goldEarn||!(amt>
 async function walPen(amt){if(WAL.adm)return null;const sb=SBX();if(!sb||!sb.goldPenalty)return null;try{const r=await sb.goldPenalty(Math.round(amt));if(r&&r.gold!=null){WAL.g=+r.gold;WAL.t=Date.now();walSave();walMenu()}return r}catch(e){return null}}
 window.walPen=walPen;
 let DLG="",DLB=0;
-async function dlgLogin(){if(DLB)return;DLB=1;let u="";try{const sb=SBX();if(!sb||!sb.dailyLogin)return;let s=null;try{s=await sb.session()}catch(e){__ce(e)}u=s&&s.user&&s.user.id||"";if(!u||DLG===u)return;
+async function dlgLogin(){if(DLB||WAL.adm)return;DLB=1;let u="";try{const sb=SBX();if(!sb||!sb.dailyLogin)return;let s=null;try{s=await sb.session()}catch(e){__ce(e)}u=s&&s.user&&s.user.id||"";if(!u||DLG===u)return;
+ if(sb.wallet&&(WAL.adm==null||WAL.u!==u))await walLoad(true);if(WAL.adm)return;   // yönetici modunda cüzdan dondurulur (v274), ödül normal modda alınır
  DLG=u;const r=await sb.dailyLogin();if(!r)return;if(r.gold!=null){WAL.g=+r.gold;WAL.t=Date.now();walSave();walMenu()}if(!r.claimed)return;
  let n=0;const go=()=>{if($("menu").style.display!=="flex"&&++n<80)return setTimeout(go,1500);dlgShow(r)};setTimeout(go,900)}catch(e){if(u){const x=u;setTimeout(()=>{if(DLG===x)DLG=""},60000)}try{window.__rp&&window.__rp("GİRİŞ ÖDÜLÜ",e&&e.message||e,"daily_login",null,2)}catch(x){__ce(x)}}finally{DLB=0}}
 window.setInterval(()=>{try{if(!document.hidden&&$("menu").style.display==="flex")dlgLogin()}catch(e){__ce(e)}},2500);
@@ -1786,7 +1787,9 @@ async function miniProf(uid,nick){if(document.querySelector(".cfm.mpf"))return;c
  }catch(er){const l=e.querySelector(".mpk");if(l)l.innerHTML='<p class="mpy">Profil bilgisi alınamadı.</p>'}}
 const scKt=(c,k)=>{const v=okKt(k)||"";if((c.dataset.kt||"")===v)return;c.dataset.kt=v;const o=c.querySelector(".kt");if(o)o.remove();c.classList.toggle("hk",!!v);if(v){c.insertAdjacentHTML("afterbegin",ktH(v));ktSee(c)}};
 const scUn=(c,id)=>{const v=UNV[id]?id:"";if((c.dataset.un||"")===v)return;c.dataset.un=v;let e=c.querySelector(".scu");if(!v){if(e)e.remove();return}if(!e){e=document.createElement("em");e.className="scu";c.querySelector("small").after(e)}e.innerHTML=unT(v)};
-function barAv(){try{const bar=$("bar");if(!bar)return;M4&&m4Ord();[...bar.children].forEach(c=>{const k=+c.dataset.k;if(isNaN(k))return;const i=c.querySelector("i");if(!i)return;
+// Sağ alttaki sıra: gerçek profil resmi sonradan gelince ya da değişince yenilenir
+const ordAv=()=>{if(M4||typeof ord=="undefined"||!Array.isArray(ord))return;const oc=document.querySelectorAll("#ord .oc");ord.forEach((k,i)=>{const o=oc[i];if(!o||BOT[k])return;const u=seatUid(k),lk=k==0?lkCur():(u?LOOK[u]:null),y=(u||"")+"|"+(lk?[lk.a,lk.f,lk.p?lk.p.length:0].join(","):"")+"|"+NM[k];if(o.dataset.av===y)return;o.dataset.av=y;o.innerHTML=avP(k)})};
+function barAv(){try{const bar=$("bar");if(!bar)return;M4?m4Ord():ordAv();[...bar.children].forEach(c=>{const k=+c.dataset.k;if(isNaN(k))return;const i=c.querySelector("i");if(!i)return;
   if(M4){const us=c.querySelectorAll("i.tm2 u");[k,k+2].forEach((sk,j)=>{const m=us[j];if(!m)return;
    if(B4[sk]){const rk=rkS(sk);if(rk){const y="rk|"+rk.ad;if(m.dataset.av!==y||!m.querySelector(".pfa")){m.dataset.av=y;m.classList.add("avi");m.innerHTML=rkAv(rk,30);m.onclick=e=>{e.stopPropagation();sfx("tikla");rkKart(rk)}}return}if(m.dataset.av){delete m.dataset.av;m.classList.remove("avi");m.textContent="🤖";m.onclick=null}return}
    const uid=seatUid(sk),lk=sk==0?lkCur():(uid?LOOK[uid]:null);if(uid&&!LOOK[uid])looksLoad([uid]).catch(()=>{});
