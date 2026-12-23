@@ -1573,7 +1573,7 @@ function fxPlay(id,x,y){const d=FXS[id];if(!d)return;const low=document.body.cla
  if(id=="fx_simsek"){const f=document.createElement("div");f.className="cfxs";document.body.appendChild(f);window.setTimeout(()=>f.remove(),400)}
  requestAnimationFrame(t=>{last=t;frame(t)});window.setTimeout(()=>{try{cv.remove()}catch(e){__ce(e)}},3200)}
 window.fxPlay=fxPlay;
-function fxTake(k,po,pw){if(pw!="war"||po==null||po<0||typeof RG=="undefined"||!RG[k])return;const o=RG[k].o;if(o<0||o===po)return;let id=null;if(o===0)id=WAL&&WAL.eq&&WAL.eq.fx;else if(!M4&&!BOT[o]){const u=typeof seatUid=="function"?seatUid(o):null,l=u&&LOOK[u];id=l&&l.x;if(u&&!l)looksLoad([u])}if(!id||!FXS[id])return;const p=scr(k);fxPlay(id,p[0],p[1])}
+function fxTake(k,po,pw){if(pw!="war"||po==null||po<0||typeof RG=="undefined"||!RG[k])return;const o=RG[k].o;if(o<0||o===po)return;fetihAn(k);let id=null;if(o===0)id=WAL&&WAL.eq&&WAL.eq.fx;else if(!M4&&!BOT[o]){const u=typeof seatUid=="function"?seatUid(o):null,l=u&&LOOK[u];id=l&&l.x;if(u&&!l)looksLoad([u])}if(!id||!FXS[id])return;const p=scr(k);fxPlay(id,p[0],p[1])}
 {const _t=take;take=function(k){const po=RG[k]?RG[k].o:-1,pw=ph;const r=_t.apply(this,arguments);try{fxTake(k,po,pw)}catch(e){__ce(e)}return r}}
 async function walEquip(slot,id){const sb=SBX();const v=/_(klasik|yok)$/.test(id)?"":id;if(sb&&sb.setEquipped)await sb.setEquipped(slot,v);WAL.eq=Object.assign({},WAL.eq);if(v)WAL.eq[slot]=v;else delete WAL.eq[slot];walSave()}
 
@@ -1993,8 +1993,8 @@ function guestMsg(m){
   case"nm":NM=a[0];BOT=a[1];renderOrd();lastJ="";break;
   case"nm4":B4=a[1].slice();M4P=FNM(a[0],B4);M4P[0]="Sen";if(a[2]&&a[2].length==4)GU=a[2].slice();M4N=[M4P[0]+" & "+M4P[2],M4P[1]+" & "+M4P[3]];renderOrd();barNm();lastJ="";break;
   case"note":note(a[0],a[1],a[2],a[3],a[4]);break;
-  case"atkAnim":atkAnim(a[0],a[1],()=>{});break;
-  case"atkMark":MKU=performance.now()+1750;atkMark(a[0],a[1],()=>{},a[2]);break;
+  case"atkAnim":MKU=performance.now()+1550;atkAnim(a[0],a[1],()=>{});break;case"savunAn":savunAn(a[0]);break;case"sonAn":sonAn();break;
+  case"atkMark":MKU=performance.now()+1450;atkMark(a[0],a[1],()=>{},a[2]);break;
   case"selw":if(a[0]==null){if(SPECSEL)stopSel()}else{selTimer(a[1],m4n(a[0]),a[0]);specHl(a[2],a[0],a[3])}break;
   case"spl":specHl(a[1],a[0],a[2]);break;
   case"sqn":specN(a[0],a[1]);break;
@@ -2035,9 +2035,9 @@ function mirrorInit(d){if(d.m4)return mirrorInit4(d);{const l=JLD();GCJ=l.map.in
  prevSc=[0,0,0];lr=-1;SH=[0,0,0];TK=[];RG.forEach(r=>{r.o=-1;r.cap=false;r.v=0;r.hp=0;r.ruin=-1;r.km=0;r.sh=0});elim=[false,false,false];bonus=[0,0,0];GOLD=0;sg="";
  ord=d.ord;renderOrd();oi=0;ph="setup";round=1;busy=true;asked=[];nasked=[];$("q").style.display="none";CURSEL=null;lastJ="";draw0()}
 function applySnap(d){const j=JSON.stringify(d);if(j===lastJ)return;lastJ=j;try{if(d.st&&d.st.length==3)window.STG=d.st}catch(e){__ce(e)}const old=RG.map(r=>r.o);
- if(d.turn!=0)cjHide();ph=d.ph;round=d.round;oi=d.oi;turn=d.turn;ord=d.ord;elim=d.elim;bonus=d.bonus;lr=d.lr;if(d.jk)window.GJK=d.jk;if(d.trp)window.GTP=d.trp;
+ if(d.turn!=0)cjHide();const phO=ph;ph=d.ph;round=d.round;oi=d.oi;turn=d.turn;ord=d.ord;elim=d.elim;bonus=d.bonus;lr=d.lr;if(d.jk)window.GJK=d.jk;if(d.trp)window.GTP=d.trp;
  RG.forEach((r,k)=>{const x=d.R[k];r.o=x[0];r.cap=!!x[1];r.hp=x[2];r.v=x[3];r.ruin=x[4];r.km=x[5]?1:0;r.sh=x[6]?1:0});
- draw();RG.forEach((r,k)=>{if(r.o!=old[k]&&r.o>=0)P.filter(p=>p.rg==k).forEach(p=>{p.g.classList.remove("pop");void p.g.getBoundingClientRect();p.g.classList.add("pop")})});
+ draw();RG.forEach((r,k)=>{if(r.o!=old[k]&&r.o>=0&&(fxTake(k,old[k],phO),1))P.filter(p=>p.rg==k).forEach(p=>{p.g.classList.remove("pop");void p.g.getBoundingClientRect();p.g.classList.add("pop")})});
  if(CURSEL&&!busy)hl(CURSEL)}
 // ---------- admin ----------
 function showRq(o,x){const e=document.createElement("div");e.className="cfm";const opts=x&&x.w?[x.a].concat(x.w):null,notes=(o.notes||[]).filter(z=>z.t);
@@ -2126,7 +2126,7 @@ function adminPanel(){
   adminSubs.push(API.db.collection("approved").onSnapshot(sn=>{aps={};sn.docs.forEach(d=>aps[d.id]=d.data());draw1()}))}catch(e){__ce(e)}}
 // wrappers: forward visuals to remote players
 const wrap=(n,fn)=>{const o=window[n];window[n]=function(...a){if(OL.on&&!OL.g&&H&&H.started)fn(a);return o.apply(this,a)}};
-["note","atkAnim","atkMark","castleFall","warStart","showEnd","jkBadge","goldAnim","duelCue"].forEach(n=>wrap(n,a=>ev(n,a)));wrap("timeUp",()=>RS().forEach(x=>{if(!OL.rem[x]||Object.values(PEND).some(p=>p&&p.slot===x))return;send(x,{t:"timeUp",a:[]})}));
+["note","atkAnim","atkMark","castleFall","warStart","showEnd","jkBadge","goldAnim","duelCue","savunAn","sonAn"].forEach(n=>wrap(n,a=>ev(n,a)));wrap("timeUp",()=>RS().forEach(x=>{if(!OL.rem[x]||Object.values(PEND).some(p=>p&&p.slot===x))return;send(x,{t:"timeUp",a:[]})}));
 {const o=window.sfx,SB=new Set(["take","baskent","savunma","elim","sira"]);window.sfx=function(t){if(OL.on&&!OL.g&&H&&H.started&&SB.has(t))ev("sfx",[t]);return o.apply(this,arguments)}}
 return api})();
 

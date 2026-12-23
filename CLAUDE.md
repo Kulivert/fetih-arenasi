@@ -230,6 +230,13 @@ Nasıl çalışır:
 - `#svg` katman sırası: `.pr` (il rengi), `.pk` (seçimde karartma), seçim parıltısı `.rim/.rf`, `KAB` (kabartma), sınırlar, sayılar. Kabartmanın altında kalması gereken bir şey `KAB.before(...)` ile eklenir.
 - Tarafsız il saydamdır, sahipli il `topC()` ile %76 örtücüdür. Dolgu yalnızca renk değişince yazılır (`p.f`), her çizimde yeniden yazmak yavaşlatır.
 
+## Savaş sahnesi (v5.98)
+- `atkMark` → `odak(k)`: `#map`e `transform` verip bölgeye yaklaşır (`body.odk`), `odIs` hedefi çerçeveler, diğer illeri karartır. Yakınlaşmayı `glow()` kapatır: sıra, tur ya da evre değişince `odakSil()`. Konuk oyuncuda da aynı yol çalışır, ayrı mesaj yoktur.
+- Haritadaki bir noktanın ekrandaki yeri her zaman `scr(k)` ile okunur (yakınlaşmayı içerir). Yakınlaşma öncesi yeri `odYer(k)`.
+- Maç içinde (`body.ing`) soru ekranı yarı saydamdır, harita arkada kalır. Bu yüzden soru kartı, şıklar ve tuşlar koyu zeminli olmalıdır.
+- `fetihAn` (bayrak) `fxTake` içinden, `savunAn` (kalkan) `fin0` içinden çağrılır. `savunAn` ve `sonAn` konuklara `ev` ile gider.
+- Son tur: `sonTur()` müziği 1,12 kat hızlandırır, kenar kızarması `#sonv`.
+
 ## Oynanış yenilemesi (kullanıcı kararları, 23 Aralık 2026)
 Tespit (tek botlu maç ölçümü, kabaca): 8,5 dakikalık maçın yaklaşık yarısı izlemek, en uzun bekleme 26 sn.
 - Beklemeyi bitirmek (rakip düellosunda oyuncunun da cevaplaması): **karar verilmedi**. Kullanıcı botlar 3-5 sn'de geçerken yetişilemeyeceğinden ve oyunun karışmasından çekiniyor.
