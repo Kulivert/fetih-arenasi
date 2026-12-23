@@ -224,15 +224,20 @@ Nasıl çalışır:
 - Baş harfli resimde çerçeve varsa harf `.pfh` dairesinde, çerçevenin içinde çizilir.
 - Profil panelinde Profil Arka Planı takılıysa (`ktOf(uid)`) resim ve yazılar sola yaslanır (`.pcard.ktt`), takılı değilse ortadadır.
 
-## Oynanış iyileştirme önerileri (konuşulacak, hiçbiri onaylanmadı)
-Kullanıcı maçın içini "çok basit, oynayasım gelmiyor" diye anlattı (23 Aralık 2026) ve önerileri ertesi gün konuşmak istedi. Onay almadan başlama.
-Tespit (tek botlu maç ölçümü, kabaca): 8,5 dakikalık maçın yaklaşık yarısı izlemek, en uzun bekleme 26 sn. Dağıtılan her normal bölge 200 puan, bot hedefini rastgele seçiyor, seri/heyecan yok, soru açılınca harita kayboluyor, maç sonu küçük bir kutu.
-Önerilen sıra:
-1. Beklemeyi bitirmek: rakiplerin düellosunda oyuncu da aynı soruyu cevaplar (bilirse küçük puan), botlar daha hızlı seçer.
-2. Haritaya anlam: coğrafi bölgeyi tamamlama bonusu, birkaç özel bölge (hazine, kale).
-3. Savaş hissi: kamera bölgeye yaklaşır, soru haritanın üstünde açılır, seri (üst üste bilme), son turda müzik ve tempo.
-4. Karakterli botlar: ad, avatar, set, huy, güçlü kategori.
-5. Maç sonu sahnesi: en iyi hamle, doğru oranı, en güçlü kategori, rövanş.
+## Harita zemini (v5.97)
+- `#map` iki eş kutulu SVG tutar: `#ter` (deniz, komşular, Türkiye'nin rengi, adlar; oyun boyunca yeniden çizilmez) ve üstünde `#svg` (iller, kabartma, sınırlar, sayılar, kaleler). İkisinin `transform`u aynı olmalı.
+- Görüntüler `data/ter.js` içindedir, elle düzenlenmez: `python3 -I tools/harita/harita.py KLASÖR` ile üretilir (10 sn). İl çizgileri değişirse dosyadaki `HIZA` yeniden hesaplanır.
+- `#svg` katman sırası: `.pr` (il rengi), `.pk` (seçimde karartma), seçim parıltısı `.rim/.rf`, `KAB` (kabartma), sınırlar, sayılar. Kabartmanın altında kalması gereken bir şey `KAB.before(...)` ile eklenir.
+- Tarafsız il saydamdır, sahipli il `topC()` ile %76 örtücüdür. Dolgu yalnızca renk değişince yazılır (`p.f`), her çizimde yeniden yazmak yavaşlatır.
+
+## Oynanış yenilemesi (kullanıcı kararları, 23 Aralık 2026)
+Tespit (tek botlu maç ölçümü, kabaca): 8,5 dakikalık maçın yaklaşık yarısı izlemek, en uzun bekleme 26 sn.
+- Beklemeyi bitirmek (rakip düellosunda oyuncunun da cevaplaması): **karar verilmedi**. Kullanıcı botlar 3-5 sn'de geçerken yetişilemeyeceğinden ve oyunun karışmasından çekiniyor.
+- Haritaya anlam: **onaylandı**, "Kale iki soruyla alınır" fikri HARİÇ (başkent zaten 3 soruda düşüyor). Coğrafi bölge bonusu ve hazine gibi özel bölgeler var.
+- Savaş hissi: **onaylandı**, üst üste 3 doğruda seri ve ek puan HARİÇ. Harita saldırılan bölgeye yaklaşır, soru haritanın üstünde açılır, bilince bölge haritada fethedilir, son turda müzik ve tempo yükselir.
+- Karakterli botlar: **onaylandı**, çok çeşit olmalı.
+- Maç sonu sahnesi: **onaylandı** (en iyi hamle, doğru oranı, en güçlü kategori, rövanş).
+- Harita görünümü: kullanıcı mevcut haritayı "hiç güzel durmuyor, ilk kurduğum görüntü ve animasyonlar" diye anlattı, çok daha güzel olmasını istiyor. Kale görünümü kullanıcının işi, dokunma.
 
 ## Sürüm adı kuralı (kullanıcı istedi, 20 Aralık 2026)
 Üretime çıkan ilk AAB `versionName` **1.0**'dır (`android/app/build.gradle`'da `versionName '1.0'`). Üretimden sonra Play'e yüklenen her yeni AAB'de `versionName` 0,1 artırılır: 1.1, 1.2, 1.3 ... 1.9'dan sonra 1.10 (ondalık değil, sürüm sayısı gibi). Artırmayı yeni AAB derlemeden önce `build.gradle`'daki o satırı elle değiştirerek yap, depoya gönder, sonra `apk.yml`'yi başlat. `versionCode` (derleme numarası) zaten otomatik artar, ona dokunma. Üretimden önceki kapalı test AAB'leri 1.0 kalır.

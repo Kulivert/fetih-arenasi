@@ -37,8 +37,8 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="vendor/supabase/supabase.js?v=8596965fe9"></script><title>Fetih Arenası – v5.96 Beta</title>
-<link rel="stylesheet" href="css/oyun.css?v=0f37001e60"><script>function gen(S){
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="vendor/supabase/supabase.js?v=8596965fe9"></script><title>Fetih Arenası – v5.97 Beta</title>
+<link rel="stylesheet" href="css/oyun.css?v=bf31fd6534"><script>function gen(S){
  const R=(s=>()=>(s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296)(20261205);
  const waves=(cnt,m0,m1,ang,spr,ex)=>{const W=[];for(let i=0;i<cnt;i++){const th=ang+(R()+R()+R()-1.5)*spr,m=m0+R()*(m1-m0);let kx=Math.round(m*Math.cos(th)),ky=Math.round(m*Math.sin(th));if(!kx&&!ky)kx=1;W.push([kx,ky,Math.pow(Math.hypot(kx,ky),-ex),R()*6.2832])}return W};
  const field=(N,W)=>{const sx=new Float32Array(N*N),sy=new Float32Array(N*N),T=2*Math.PI/N;W.forEach(([kx,ky,a,ph])=>{const cx=new Float32Array(N),sn=new Float32Array(N),cy=new Float32Array(N),sy2=new Float32Array(N);for(let i=0;i<N;i++){cx[i]=Math.cos(T*kx*i);sn[i]=Math.sin(T*kx*i);cy[i]=Math.cos(T*ky*i+ph);sy2[i]=Math.sin(T*ky*i+ph)}for(let j=0;j<N;j++){const cj=cy[j],sj=sy2[j],o=j*N;for(let i=0;i<N;i++){const c=cx[i]*cj-sn[i]*sj;sx[o+i]+=a*kx*c;sy[o+i]+=a*ky*c}}});let q=0;for(let i=0;i<N*N;i++)q+=sx[i]*sx[i]+sy[i]*sy[i];q=Math.sqrt(q/(N*N));for(let i=0;i<N*N;i++){sx[i]/=q;sy[i]/=q}return[sx,sy]};
@@ -56,16 +56,17 @@
  let wu="";const fr=()=>{if(wu){try{URL.revokeObjectURL(wu)}catch(e){}wu=""}};try{wu=URL.createObjectURL(new Blob([gen.toString()+";onmessage=e=>{const r=gen(e.data);postMessage(r,[r[1].buffer,r[3].buffer])}"],{type:"text/javascript"}));const w=new Worker(wu);let ok=0;w.onmessage=e=>{ok=1;fr();use(e.data);w.terminate()};w.onerror=()=>{fr();if(!ok){ok=1;local()}};w.postMessage(S);setTimeout(()=>{fr();if(!ok){ok=1;try{w.terminate()}catch(e){}local()}},4000)}catch(e){fr();local()}
 }catch(e){}})();</script><script>{const e=document.createElement("div");e.id="vsp";e.textContent=document.title.replace(/^.*[–-]\s*/,"");document.documentElement.appendChild(e)}</script></head><body>
 <div id="top"><div id="bar"></div><button id="go">☰ Menü</button></div>
-<div id="map"><svg id="svg" viewBox="0 0 1000 422"></svg></div>
+<div id="map"><svg id="ter" viewBox="0 0 1000 422" aria-hidden="true"></svg><svg id="svg" viewBox="0 0 1000 422"></svg></div>
 <div id="msg"></div>
 <div id="q"></div><div id="st"></div><div id="ord"></div><div id="menu"></div>
 <script src="data/bank.js?v=328d6f590f"></script>
 <script src="data/img3.js?v=f840d09fd1"></script>
 <script src="data/img4.js?v=42291dbbe0"></script>
+<script src="data/ter.js?v=8d1978bc45"></script>
 <script src="data/map22.js?v=680c85e577"></script>
 <script src="data/img2.js?v=9743866133"></script>
 <script src="data/img.js?v=881c37c57e"></script>
-<script src="js/oyun.js?v=fec09e558b"></script>
+<script src="js/oyun.js?v=b8f9fb6c13"></script>
 <script src="js/simgeler.js?v=af5bb0c6c0"></script>
 <script src="js/sunucu.js?v=aed3fcbd2e"></script>
 <script src="js/cevrimici.js?v=77db2bb62c"></script><script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script><script>(function(){let on=0,gap=15000,last=-1e9;window.__fpsGuard=function(cb){if(on||document.body.classList.contains("lite2"))return;on=1;let f=0,t0=performance.now(),n=0;const lo=[];const l=t=>{f++;const d=t-t0;if(d>=2500){lo.push(f*1000/d);f=0;t0=t;n++;if(n>=3){on=0;const a=lo.slice(1);const m=a.reduce((x,y)=>x+y,0)/a.length;if(m<40&&!document.hidden&&document.body.classList.contains("ing"))document.body.classList.add("lite2");else if(cb)cb(m);return}}requestAnimationFrame(l)};requestAnimationFrame(l)};setInterval(()=>{try{if(!document.body.classList.contains("ing")){gap=15000;last=-1e9}else if(document.visibilityState==="visible"&&performance.now()-last>=gap-1000){last=performance.now();window.__fpsGuard(m=>{if(m>=40)gap=Math.min(gap*2,120000)})}}catch(e){__ce(e)}},15000)})()</script>

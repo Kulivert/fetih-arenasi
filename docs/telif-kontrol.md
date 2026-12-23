@@ -113,3 +113,8 @@ Tomentum+ ve sonically_sound'dan cevap gelmedi. Dahili/kapalı test bu iki müzi
 ## Güncelleme (16 Aralık 2026)
 Tomentum+ (Downford Abbey, `mus.menu`) Freesound mesajında şöyle cevap verdi: "Hi, yes no problem. Thank you!" (konu: re: License, 16 Aralık 2026). Kullanıcı ekran görüntüsünü kendi kaydında saklıyor (kişisel bilgi içerdiği için herkese açık depoya konmadı). Yazılı izin kısa; ticari kullanımı açıkça kapsadığı, kullanıcının ilk mesajında ticari kullanımı yazıp yazmadığına bağlı. Tam emin olmak için ticari kullanımı açıkça soran kısa bir teyit mesajı önerildi.
 sonically_sound (`mus.game`) için cevap hâlâ yok; karar yukarıdaki gibi (üretimden önce izin gelmezse değiştirilecek).
+
+## Harita zemini (`data/ter.js`, v5.97)
+- Yükseklik verisi AWS "Terrain Tiles" karolarından alındı. Türkiye karolarının dosya başlığındaki kaynak listesi SRTM, GMTED2010 (USGS) ve ETOPO1 (NOAA). Üçü de ABD kamu malı, ticari kullanım serbest. Lisanslar sayfasında adları var. **Uygun**
+- Harita adlarının harf biçimleri Cinzel ve Cormorant Garamond yazı tiplerinden (SIL Open Font License) çizgiye çevrildi, yazı tipi dosyası oyunda yok. **Uygun**
+- Gemiler, pusula, renkler ve gölgeler bu proje için üretildi (`tools/harita/harita.py`).
