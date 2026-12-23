@@ -229,6 +229,7 @@ Nasıl çalışır:
 - `#map` iki eş kutulu SVG tutar: `#ter` (deniz, komşular, Türkiye'nin rengi, adlar; oyun boyunca yeniden çizilmez) ve üstünde `#svg` (iller, kabartma, sınırlar, sayılar, kaleler). İkisinin `transform`u aynı olmalı.
 - Görüntüler `data/ter.js` içindedir, elle düzenlenmez: `python3 -I tools/harita/harita.py KLASÖR` ile üretilir (10 sn). İl çizgileri değişirse dosyadaki `HIZA` yeniden hesaplanır.
 - `#svg` katman sırası: `.pr` (il rengi), `.pk` (seçimde karartma), seçim parıltısı `.rim/.rf`, `KAB` (kabartma), sınırlar, sayılar. Kabartmanın altında kalması gereken bir şey `KAB.before(...)` ile eklenir.
+- Haritada ve maç içinde `var(--fg)`, `--bg`, `--card`, `--n` kullanma: bunlar bilgisayarın açık/koyu temasına göre değişir. Sınır rengi bu yüzden kullanıcıda beyaz, testte siyah çıkmıştı. Görünüm denemesini Playwright'ta `color_scheme="dark"` ile de yap.
 - Tarafsız il saydamdır, sahipli il `topC()` ile %76 örtücüdür. Dolgu yalnızca renk değişince yazılır (`p.f`), her çizimde yeniden yazmak yavaşlatır.
 
 ## Savaş sahnesi (v5.98)
@@ -241,7 +242,7 @@ Nasıl çalışır:
 ## Bölge bonusu ve hazine (v5.99)
 - `ALAN`: yedi coğrafi bölge, iki haritadaki parça numaralarıyla. Tamamını tutan, tuttuğu sürece parça başına 150 puan alır. Puan `SC` içinde hesaplanır (`alPu`), ayrıca saklanmaz ve sunucuya gitmez.
 - `RG[k].hz`: hazine bölgesi, puanı iki kat. Başkentler kurulunca ev sahibi seçer (`hazSec`), konuklara `snap` satırının 8. değeriyle gider.
-- Görünüm: `alCiz` (kalın bölge sınırı), `alGun` (altın çerçeve ve `alanAn` kartı, `draw` içinden iki tarafta da çalışır), `alIpu` (seçimde +/− puan etiketi), `hazCiz` (sandık).
+- Görünüm: `alCiz` (coğrafi bölge sınırı: diğer sınırlarla AYNI krem renk, yalnızca daha kalın; kullanıcı iki renkli sınırı beğenmedi), `alGun` (altın çerçeve ve `alanAn` kartı, `draw` içinden iki tarafta da çalışır), `alIpu` (seçimde +/− puan etiketi), `hazCiz` (sandık).
 - Botlar hedefi `botSec` ile seçer: hazine, bölge tamamlama ve rakibin bölgesini bozma ağır basar.
 - Denge (20.000 maçlık benzetim): bonus kazananın puanının yaklaşık %20'si, maçların %11'inde kazananı değiştiriyor.
 
