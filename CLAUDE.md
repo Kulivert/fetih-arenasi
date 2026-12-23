@@ -195,7 +195,7 @@ Nasıl çalışır:
 - Envanterim (v5.92, kullanıcı istedi; Profil > Envanterim, `envScreen`): alınan ve kazanılan her şey sekmelerde durur (`ENT`), mağazaya girmeden takılır. Çerçevesiz, Unvansız ve Kartsız seçenekleri de burada. Mağaza eskisi gibi satar ve oradan da takılır; ortak düğmeler `shWire` içindedir. "Mağazaya Git" ve kilitli kart düğmesi mağazayı açar, Geri (`jsRet`) envantere döner, ana menü `jsRet`'i temizler.
 - Arka plan ızgarasındaki önizleme (`data-gm`, `girOwn`, v5.94, kullanıcı istedi) oyuncunun şu anki avatarı, çerçevesi ve unvanıyla oynar. Mağazadaki set satırı ve set ödülleri sayfası (`data-gp`, `girDemo`) setin kendi parçalarını gösterir.
 - Stil adı çakışması (v5.94): mağazanın `.stw/.stc/.stz` adları istatistik ekranını bozmuştu, istatistik artık `is*` kullanır. Yeni stil adı vermeden önce `css/oyun.css` ve `js/*.js` içinde ara. İstatistik ekranı `tests/ekran-testi.py`'ye eklendi (hızlı kipte 40 senaryo).
-- Kullanıcı adı değiştirme 200 altın (v5.95, kullanıcı istedi; `supabase-v303.sql`, kullanıcının çalıştırması bekleniyor). Sunucu: `change_nick(n, expect)` adı ve altını birlikte yazar, ilk ad ve yönetici ücretsiz, misafir değiştiremez. `set_my_nick` yalnızca ilk ad içindir, `profiles_nick_lock` tabloya doğrudan yazmayı engeller. İstemcideki fiyat `nkPr()` (cevrimici.js) sunucuyla aynı olmalı.
+- Kullanıcı adı değiştirme 200 altın (v5.95, kullanıcı istedi; `supabase-v303.sql`, kullanıcı 23 Aralık 2026'da çalıştırdığını söyledi, kontrol satırının sonucunu yazmadı). Sunucu: `change_nick(n, expect)` adı ve altını birlikte yazar, ilk ad ve yönetici ücretsiz, misafir değiştiremez. `set_my_nick` yalnızca ilk ad içindir, `profiles_nick_lock` tabloya doğrudan yazmayı engeller. İstemcideki fiyat `nkPr()` (cevrimici.js) sunucuyla aynı olmalı.
 - Bir ekran veri gelince ya da seçim yapınca yeniden çiziliyorsa giriş animasyonu tekrar oynamamalı (yanıp söner): yeni `.mb`'ye `style.animation="none"` ver, içerik değişmediyse hiç çizme (`avatarScreen` içindeki `sh`/`son`, `envScreen`).
 - Geniş ekran ve web'de `html.tab #q>*` ayrıca büyütülür (`--tz`). Soru ekranında JS ile ölçüp `left/top` verme, konumu stil ile bağla (v5.95'te "Soruyu bildir" bu yüzden sağa kaçıyordu, artık `.dbn` içinde).
 - "Set Kartı" adı oyunda kullanılmaz (v5.93, kullanıcı "set kartı ne" dedi): oyuncuya görünen ad **Profil Arka Planı**'dır. Kodda ve SQL'de `kt_*`, `kt` alanı ve "set kartı" sözü aynen kalır. Mağazada ayrı bölümü olmaz, çünkü tek başına satılmaz.
@@ -216,9 +216,13 @@ Nasıl çalışır:
 - Google çerçevede açılmadığı için yedek yönlendirme üst pencerede yapılır (`gTop`, `gRedir`). Google Cloud'da yetkili JavaScript kaynağı `https://fetiharenasi.com`, Supabase'de yönlendirme adresi `https://fetiharenasi.com/oyna/` ve `https://fetiharenasi.com/oyun/` gerekir (kullanıcı ekler; yapıldığı doğrulanmadı).
 
 ## Kullanıcıya hatırlatılacaklar (kullanıcı istedi)
-- **SONRAKİ SOHBETİN BAŞINDA HATIRLAT (kullanıcı 23 Aralık 2026'da istedi):** `supabase/sql/supabase-v303.sql` henüz çalıştırılmadı. Supabase > SQL Editor'de çalıştırılacak, sonuç `fiyat 200`, `ad_degistirme true`, `kilit 1` olmalı. Çalışana kadar oyuncular ad değiştiremez ("kısa süreliğine kapalı" uyarısı). Kullanıcı çalıştırdığını söyleyince bu maddeyi sil.
 - Web/iPhone Google kartı titremesi: v5.62'de kartın açılış animasyonu (`faPop` ölçek) kapatıldı, kök neden büyütülürken Google düğme çerçevesinin yeniden çizilmesiydi. Telefonda denenmedi; sürerse kullanıcıdan telefon kamerasıyla ekran kaydı iste. (Eski not: v5.53'te de sürdü, 21 Aralık 2026.) Kullanıcı "ilerde hatırlat" dedi. Telefon kamerasıyla çekilmiş ekran kaydı işe yarıyor.
 - Kendi alan adı (yılda ~10 dolar) alınırsa: siteyi oraya taşı, kodda eski adresi güncelle, Google Cloud ve Supabase izinli adreslerini ekle, marka onayını başlat. Yerel kayıtlar adres değişince taşınmaz.
+
+## Profil resmi önizlemeleri (v5.96)
+- Çerçeve önizlemeleri (mağaza, envanter, satın alma, set tamamlandı) her zaman oyuncunun kendi resmini çizer: `avH({a:l.a,p:l.p,f:id},boy,ad)`. Avatar seçili değilse yerine başka avatar koyma.
+- Baş harfli resimde çerçeve varsa harf `.pfh` dairesinde, çerçevenin içinde çizilir.
+- Profil panelinde Profil Arka Planı takılıysa (`ktOf(uid)`) resim ve yazılar sola yaslanır (`.pcard.ktt`), takılı değilse ortadadır.
 
 ## Oynanış iyileştirme önerileri (konuşulacak, hiçbiri onaylanmadı)
 Kullanıcı maçın içini "çok basit, oynayasım gelmiyor" diye anlattı (23 Aralık 2026) ve önerileri ertesi gün konuşmak istedi. Onay almadan başlama.

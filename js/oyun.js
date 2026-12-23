@@ -640,6 +640,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  596:["Düzeltme|Çerçeve önizlemelerinde başka bir avatar yerine kendi profil resmin görünüyor.","Düzeltme|Baş harfli profil resminde seçilen çerçeve görünmüyordu; düzeltildi."],
   595:["Yeni|Kullanıcı adı değiştirme 200 altın oldu. İlk ad seçimi ücretsizdir.","Düzeltme|Profil resmi ve envanter ekranları artık açılırken ya da seçim yaparken yenilenip yanıp sönmüyor.","Düzeltme|Geniş ekranda ve webde Soruyu bildir düğmesi ekranın sağına kaçmıyor, cevap kutusunun yanında duruyor."],
   594:["Düzeltme|İstatistiklerim ekranı bozuk görünüyordu; yeniden düzenlendi.","İyileştirme|Arka plan önizlemesi setin avatarı yerine senin mevcut profilinle gösteriliyor."],
   593:["İyileştirme|Set Kartı'nın adı Profil Arka Planı oldu.","İyileştirme|Profil arka planı artık profil resmi ekranındaki Arka Plan bölümünden seçiliyor.","Düzeltme|Kilitli avatarlardaki kilit simgesi resmin dışına kayıyordu; düzeltildi."],

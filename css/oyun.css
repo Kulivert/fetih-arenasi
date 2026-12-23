@@ -736,7 +736,7 @@ body.qo::before,body.qo::after,html.rs body.qo::before,html.rs body.qo::after{an
 @media(max-width:700px),(max-height:380px){#menu.mm{padding-top:calc(max(10px,var(--sit)) + 54px)}#menu.mm .mi{min-height:52px;padding:7px 10px}#menu.mm .mi.main{min-height:60px}#menu.mm .mi:not(.main) small{display:none}#menu.mm .acc .ab{height:36px!important;font-size:12px!important}#menu.mm .mi .ic{width:34px;height:34px}}
 .pfa{flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 0 2px #ffffffb0,0 2px 6px #0005;background:#ffffff22;vertical-align:middle}
 .pfa svg,.pfa img{width:100%;height:100%;display:block;object-fit:cover}/* çerçeveli avatarda .pfa taşmaya açıktır; avatar ve fotoğraf kendi dairesinde kırpılır */.avclip,.pfa>img{clip-path:circle(50%)}
-.pfa.ini{font-weight:900;color:#3a2a00;background:radial-gradient(circle at 35% 30%,#fff2a8,#ffb300)}
+.pfh{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%}.pfa.ini{font-weight:900;color:#3a2a00;background:radial-gradient(circle at 35% 30%,#fff2a8,#ffb300)}
 .pfe{position:relative;flex:none;border:0;background:none;padding:0;margin:0;width:auto!important;display:block}
 .pfe i{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:#ffd54a;color:#3a2a00;font-style:normal;font-size:13px;font-weight:900;display:grid;place-items:center;border:2px solid #0d2c47}
 .pcard{gap:14px}
