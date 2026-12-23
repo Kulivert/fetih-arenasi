@@ -200,7 +200,7 @@ Nasıl çalışır:
 - Stil adı çakışması (v5.94): mağazanın `.stw/.stc/.stz` adları istatistik ekranını bozmuştu, istatistik artık `is*` kullanır. Yeni stil adı vermeden önce `css/oyun.css` ve `js/*.js` içinde ara. İstatistik ekranı `tests/ekran-testi.py`'ye eklendi (hızlı kipte 40 senaryo).
 - Kullanıcı adı değiştirme 200 altın (v5.95, kullanıcı istedi; `supabase-v303.sql`, kullanıcı 23 Aralık 2026'da çalıştırdığını söyledi, kontrol satırının sonucunu yazmadı). Sunucu: `change_nick(n, expect)` adı ve altını birlikte yazar, ilk ad ve yönetici ücretsiz, misafir değiştiremez. `set_my_nick` yalnızca ilk ad içindir, `profiles_nick_lock` tabloya doğrudan yazmayı engeller. İstemcideki fiyat `nkPr()` (cevrimici.js) sunucuyla aynı olmalı.
 - Bir ekran veri gelince ya da seçim yapınca yeniden çiziliyorsa giriş animasyonu tekrar oynamamalı (yanıp söner): yeni `.mb`'ye `style.animation="none"` ver, içerik değişmediyse hiç çizme (`avatarScreen` içindeki `sh`/`son`, `envScreen`).
-- Geniş ekran ve web'de `html.tab #q>*` ayrıca büyütülür (`--tz`). Soru ekranında JS ile ölçüp `left/top` verme, konumu stil ile bağla (v5.95'te "Soruyu bildir" bu yüzden sağa kaçıyordu, artık `.dbn` içinde).
+- Soru ekranında JS ile ölçüp `left/top` verme, konumu stil ile bağla (v5.95'te "Soruyu bildir" bu yüzden sağa kaçıyordu). Ekran kendi birimiyle büyür (`--u`), `--tz` soru ekranında kullanılmaz.
 - "Set Kartı" adı oyunda kullanılmaz (v5.93, kullanıcı "set kartı ne" dedi): oyuncuya görünen ad **Profil Arka Planı**'dır. Kodda ve SQL'de `kt_*`, `kt` alanı ve "set kartı" sözü aynen kalır. Mağazada ayrı bölümü olmaz, çünkü tek başına satılmaz.
 - Profil arka planı seçimi (v5.93, kullanıcı kararı): kalem düğmesiyle açılan profil resmi ekranındaki "Arka Plan" bölümündedir (`avatarScreen(bk,"kt")`), envanterde de "Arka Planlar" sekmesinde görünür. İkisi aynı ızgarayı kullanır (`ktGrid`, kilitli olan `ktGo` ile setine gider). Setin diğer parçalarına dokunmadan takılır, "Standart" ile çıkarılır, giriş gösterisi onunla gelir.
 - Profil panelinde set kartı (v5.92): panel setin rengine boyanır (`.ktb`), avatar solda, setin ana figürü sağ üstte açıkta kalır. Figürün çizimdeki yeri `--kf` ile verilir; yeni sete de eklenir. Avatarı ortaya alıp figürün üstüne koyma, kullanıcı "asil durmuyor" dedi.
@@ -238,9 +238,18 @@ Nasıl çalışır:
 ## Savaş sahnesi (v5.98)
 - `atkMark` → `odak(k)`: `#map`e `transform` verip bölgeye yaklaşır (`body.odk`), `odIs` hedefi çerçeveler, diğer illeri karartır. Yakınlaşmayı `glow()` kapatır: sıra, tur ya da evre değişince `odakSil()`. Konuk oyuncuda da aynı yol çalışır, ayrı mesaj yoktur.
 - Haritadaki bir noktanın ekrandaki yeri her zaman `scr(k)` ile okunur (yakınlaşmayı içerir). Yakınlaşma öncesi yeri `odYer(k)`.
-- Maç içinde (`body.ing`) soru ekranı yarı saydamdır, harita arkada kalır. Bu yüzden soru kartı, şıklar ve tuşlar koyu zeminli olmalıdır.
+- Maç içinde (`body.ing`) soru ekranı yarı saydamdır, harita arkada kalır. Bu yüzden şıklar ve tuşlar koyu zeminli olmalıdır.
 - `fetihAn` (bayrak) `fxTake` içinden, `savunAn` (kalkan) `fin0` içinden çağrılır. `savunAn` ve `sonAn` konuklara `ev` ile gider.
 - Son tur: `sonTur()` müziği 1,12 kat hızlandırır, kenar kızarması `#sonv`.
+
+## Soru ekranı (v6.11, kullanıcı seçti)
+- Kullanıcı kararları: şıklı soruda "Sahne" düzeni (üstte oyuncular, ortada süre halkası, sağda jokerler, altta 2x2 şık). Tahmin sorusunda 3x3 tuş takımı yukarıdan aşağıya 1-9, en altta sil, 0 ve Gönder. Tahmin sonucu sade fermanda çıkar; ok ve süslü ferman beğenilmedi. Tahmin sorusunun kendisi fermanlı olmaz. "Bu soruyu daha önce gördüm" düğmesi kaldırıldı, geri konmaz.
+- Bütün parçalar `sq-` önekli stil ve `sq*` işlevleridir (`oyun.js`). Ortak olanlar: `sqH` (üst satır), `sqFz` (evre yazısı), `sqKt` (kategori, `LCT.c`yi de yazar; istatistik buna bağlı), `sqMC` (şıklı gövde), `sqPs` (kim cevapladı), `vsMark` (doğru/yanlış rozetleri), `sqFit` (uzun yazıyı küçültür). Aynı parçaları oyuncu, izleyici (`watchMC`, `specQ`, `specN`) ve konuk kullanır.
+- `vs` bilgisi: `{r:"g",l:[koltuklar]}` grup, `{r:"a",a,d}` saldırı, `{r:"w",l}` izleme. Konuğa giderken `vsMap` ile çevrilir, koltuk numarası `pq` ile, takım numarası `pm` ile çevrilir. 2v2'de ikisini karıştırma.
+- `body.ing` (maç içinde) konukta `mirrorInit` ve `mirrorInit4` içinde konur, ev sahibinde ve botlu maçta `start()` içinde. v6.11'e kadar konukta yoktu, sorunun arkasında harita görünmüyordu.
+- Sayılar `sqSay` ile yazılır, dört basamaktan uzun sayıda binlikler dar boşlukla ayrılır.
+- Ferman `data/ferman.js` (`FA_D.fer`: görsel ve üç yazı tipi) içindedir, `tools/ferman/` ile üretilir. Ölçü birimi `--f`. Çok uzun cevaplarda `.gen` ve `.cok` sınıfları sütunları genişletir.
+- Tahmin sorusu eklerken cevabı soru metninde geçmesin ve metin 100 harfi aşmasın. Dünya'nın dönüş sayısı sorusunu (366) kullanıcı beğenmedi, geri eklenmez.
 
 ## Hazine bölgesi (v5.99)
 - **Coğrafi bölge bonusu v6.07'de tamamen kaldırıldı (kullanıcı istedi, 23 Aralık 2026). Geri getirme.** Puan yalnızca bölgelerden, hazineden, başkentlerden ve maç içi artılardan gelir.

@@ -25,20 +25,15 @@
 .sbon{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#2da44e;color:#fff;flex:none;box-shadow:0 0 0 2px #ffffff55}.sbon .ico{width:17px;height:17px}.sit.act{box-shadow:0 0 0 2px #ffd54a,0 0 14px #ffd54a55}
 .pgd .mi:last-child:nth-child(odd){grid-column:1/-1}
 .pfa.ini{display:flex;align-items:center;justify-content:center;color:#fff;background:radial-gradient(circle at 35% 30%,#7fa3cc,#2f4e72)}.pfa.ini .ico{width:58%;height:58%}
-#q .qa button{position:relative!important;overflow:visible!important;flex-wrap:nowrap!important}#q .qa button>span{flex:1 1 auto!important}
-#q .qa button>.wg{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;gap:4px;z-index:3;pointer-events:none}#q .qa button>.wg small.who{margin:0!important;font-size:10.5px!important;padding:1px 7px!important}
-.dl .rcs{flex:1 1 320px!important;min-width:300px!important;max-width:400px!important;gap:5px!important}
-.dc.rk{padding:4px 10px!important}.dc.rk .dh{font-size:13px;gap:6px}.dc.rk .dh i{width:20px;height:20px}.dc.rk .rr{flex-wrap:nowrap;gap:10px}.dc.rk .ds{white-space:nowrap;gap:10px}.dc.rk .dv{font-size:18px;line-height:1}.dc.rk .rr{align-items:center}.dc.rk .ds small{display:inline!important}
-.dl{gap:14px}.dqx~.dbn{margin-top:44px}.dbn{padding:3px 26px 5px!important}
-@media(max-height:360px){.dl .tg{max-height:46vh!important}.dbn b{font-size:22px}}
-.qcue{padding:7px 18px!important;gap:10px!important;border-radius:12px!important;background:linear-gradient(180deg,#16314ef5,#0b1c30f5)!important;border:1px solid #ffffff33!important;box-shadow:0 8px 20px #0008!important}.qcue.me{border:1.5px solid #ffd54a!important}.qa.spec button{opacity:.5;transition:opacity .4s}.qa.spec.rv button{opacity:1}.qa.spec button{cursor:default}.qa.spec button.shk{animation:shk .42s}@keyframes shk{20%{translate:-7px 0}40%{translate:7px 0}60%{translate:-4px 0}80%{translate:4px 0}}
-#q .nrt{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 8px 30px #000c;padding:6px 18px;border-radius:14px;background:linear-gradient(180deg,#16314ef5,#0b1c30f5);border:1.5px solid #ffd54a;text-align:center;opacity:0;pointer-events:none;z-index:9000;display:flex;flex-direction:column;gap:1px;white-space:nowrap}#q .nrt b{font-size:15px}#q .nrt b i{font-style:normal;color:#ffd54a}#q .nrt small{font-size:12px;color:#cfd6df}#q .nrt.on{animation:nrt 2s ease both}@keyframes nrt{0%{opacity:0;translate:0 8px}12%{opacity:1;translate:0 0}80%{opacity:1}100%{opacity:0}}
+.dl{gap:14px}
+.qcue{padding:7px 18px!important;gap:10px!important;border-radius:12px!important;background:linear-gradient(180deg,#16314ef5,#0b1c30f5)!important;border:1px solid #ffffff33!important;box-shadow:0 8px 20px #0008!important}.qcue.me{border:1.5px solid #ffd54a!important}@keyframes shk{20%{translate:-7px 0}40%{translate:7px 0}60%{translate:-4px 0}80%{translate:4px 0}}
+@keyframes nrt{0%{opacity:0;translate:0 8px}12%{opacity:1;translate:0 0}80%{opacity:1}100%{opacity:0}}
 .qcue b,.qcue small{width:100%;text-align:center}.qcue i{display:none!important}.qcue span{align-items:center!important;text-align:center}.qcue.me i::after{display:none!important}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="vendor/supabase/supabase.js?v=8596965fe9"></script><title>Fetih Arenası – v6.10 Beta</title>
-<link rel="stylesheet" href="css/oyun.css?v=b946afd8c1"><script>function gen(S){
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="vendor/supabase/supabase.js?v=8596965fe9"></script><title>Fetih Arenası – v6.11 Beta</title>
+<link rel="stylesheet" href="css/oyun.css?v=e4f68d4527"><script>function gen(S){
  const R=(s=>()=>(s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296)(20261205);
  const waves=(cnt,m0,m1,ang,spr,ex)=>{const W=[];for(let i=0;i<cnt;i++){const th=ang+(R()+R()+R()-1.5)*spr,m=m0+R()*(m1-m0);let kx=Math.round(m*Math.cos(th)),ky=Math.round(m*Math.sin(th));if(!kx&&!ky)kx=1;W.push([kx,ky,Math.pow(Math.hypot(kx,ky),-ex),R()*6.2832])}return W};
  const field=(N,W)=>{const sx=new Float32Array(N*N),sy=new Float32Array(N*N),T=2*Math.PI/N;W.forEach(([kx,ky,a,ph])=>{const cx=new Float32Array(N),sn=new Float32Array(N),cy=new Float32Array(N),sy2=new Float32Array(N);for(let i=0;i<N;i++){cx[i]=Math.cos(T*kx*i);sn[i]=Math.sin(T*kx*i);cy[i]=Math.cos(T*ky*i+ph);sy2[i]=Math.sin(T*ky*i+ph)}for(let j=0;j<N;j++){const cj=cy[j],sj=sy2[j],o=j*N;for(let i=0;i<N;i++){const c=cx[i]*cj-sn[i]*sj;sx[o+i]+=a*kx*c;sy[o+i]+=a*ky*c}}});let q=0;for(let i=0;i<N*N;i++)q+=sx[i]*sx[i]+sy[i]*sy[i];q=Math.sqrt(q/(N*N));for(let i=0;i<N*N;i++){sx[i]/=q;sy[i]/=q}return[sx,sy]};
@@ -59,16 +54,17 @@
 <div id="map"><svg id="ter" viewBox="0 0 1000 422" aria-hidden="true"></svg><svg id="svg" viewBox="0 0 1000 422"></svg></div>
 <div id="msg"></div>
 <div id="q"></div><div id="st"></div><div id="ord"></div><div id="menu"></div>
-<script src="data/bank.js?v=328d6f590f"></script>
+<script src="data/bank.js?v=26dcfb8ddd"></script>
 <script src="data/img3.js?v=f840d09fd1"></script>
 <script src="data/img4.js?v=42291dbbe0"></script>
 <script src="data/ter.js?v=a5b6a551f2"></script>
+<script src="data/ferman.js?v=cb9499c53b"></script>
 <script src="data/map22.js?v=680c85e577"></script>
 <script src="data/img2.js?v=9743866133"></script>
 <script src="data/img.js?v=881c37c57e"></script>
 <script src="js/rakip.js?v=b0c943e881"></script>
-<script src="js/oyun.js?v=e75555820a"></script>
+<script src="js/oyun.js?v=914c5a18dc"></script>
 <script src="js/simgeler.js?v=af5bb0c6c0"></script>
 <script src="js/sunucu.js?v=aed3fcbd2e"></script>
-<script src="js/cevrimici.js?v=65eaf526bd"></script><script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script><script>(function(){let on=0,gap=15000,last=-1e9;window.__fpsGuard=function(cb){if(on||document.body.classList.contains("lite2"))return;on=1;let f=0,t0=performance.now(),n=0;const lo=[];const l=t=>{f++;const d=t-t0;if(d>=2500){lo.push(f*1000/d);f=0;t0=t;n++;if(n>=3){on=0;const a=lo.slice(1);const m=a.reduce((x,y)=>x+y,0)/a.length;if(m<40&&!document.hidden&&document.body.classList.contains("ing"))document.body.classList.add("lite2");else if(cb)cb(m);return}}requestAnimationFrame(l)};requestAnimationFrame(l)};setInterval(()=>{try{if(!document.body.classList.contains("ing")){gap=15000;last=-1e9}else if(document.visibilityState==="visible"&&performance.now()-last>=gap-1000){last=performance.now();window.__fpsGuard(m=>{if(m>=40)gap=Math.min(gap*2,120000)})}}catch(e){__ce(e)}},15000)})()</script>
+<script src="js/cevrimici.js?v=242e868154"></script><script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script><script>(function(){let on=0,gap=15000,last=-1e9;window.__fpsGuard=function(cb){if(on||document.body.classList.contains("lite2"))return;on=1;let f=0,t0=performance.now(),n=0;const lo=[];const l=t=>{f++;const d=t-t0;if(d>=2500){lo.push(f*1000/d);f=0;t0=t;n++;if(n>=3){on=0;const a=lo.slice(1);const m=a.reduce((x,y)=>x+y,0)/a.length;if(m<40&&!document.hidden&&document.body.classList.contains("ing"))document.body.classList.add("lite2");else if(cb)cb(m);return}}requestAnimationFrame(l)};requestAnimationFrame(l)};setInterval(()=>{try{if(!document.body.classList.contains("ing")){gap=15000;last=-1e9}else if(document.visibilityState==="visible"&&performance.now()-last>=gap-1000){last=performance.now();window.__fpsGuard(m=>{if(m>=40)gap=Math.min(gap*2,120000)})}}catch(e){__ce(e)}},15000)})()</script>
 </body></html>

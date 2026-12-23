@@ -1,0 +1,15 @@
+# Ferman yazı tipleri: Cinzel 800 (yalnız rakam), Alegreya 700 (Türkçe + temel Latin), ikisi de SIL Open Font License 1.1
+# Kaynak: npm @fontsource/cinzel ve @fontsource/alegreya (5.3.1), f/cinzel ve f/alegreya altına açılır. fonttools ve brotli gerekir.
+# Çıktılar data/ferman.js içindeki "cz", "a1", "a2" alanlarına base64 olarak konur.
+import sys,base64,os;sys.path.insert(0,'pk')
+from fontTools.ttLib import TTFont
+from fontTools import subset
+from fontTools.merge import Merger
+def al(src,metin,out):
+    o=subset.Options();o.flavor='woff2';o.layout_features=['kern','lnum','liga','locl'];o.hinting=False;o.desubroutinize=True
+    f=subset.load_font(src,o);s=subset.Subsetter(o);s.populate(text=metin);s.subset(f);subset.save_font(f,out,o);return os.path.getsize(out)
+P='f/%s/package/files/%s-%s-%d-normal.woff2'
+print(al(P%('cinzel','cinzel','latin',800),'0123456789.,−-–— ','cz.woff2'))
+import string
+print(al(P%('alegreya','alegreya','latin',700),string.ascii_letters+string.digits+' .,;:!?\'"()+-–—’‘“”·…&/%_@#*=çÇöÖüÜâÂîÎûÛéÉ','al1.woff2'))
+print(al(P%('alegreya','alegreya','latin-ext',700),'ğĞıİşŞ','al2.woff2'))

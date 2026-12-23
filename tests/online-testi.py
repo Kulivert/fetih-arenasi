@@ -38,7 +38,7 @@ OYNA = r"""()=>{window.__vs=new Set();window.__und=new Set();
  new MutationObserver(()=>{const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){if(!n.nodeValue.includes('undefined'))continue;const e=n.parentElement;if(!e||/SCRIPT|STYLE/.test(e.tagName)||!e.checkVisibility())continue;__und.add(e.outerHTML.replace(/<svg.*?<\/svg>/g,'').slice(0,160))}}).observe(document.body,{subtree:true,childList:true,characterData:true});
  setInterval(()=>{const vis=e=>e.offsetParent&&e.getBoundingClientRect().width>0;
   ['jrnd','jgo'].forEach(i=>{const e=document.getElementById(i);e&&vis(e)&&e.click()});
-  const q=document.querySelector('#q');if(q&&q.style.display!='none'){const c=q.querySelector('.qhl .chip'),v=[...q.querySelectorAll('.qhl .vs .vn')].map(x=>x.textContent.trim());if(v.length)__vs.add(JSON.stringify([c?c.textContent.trim():'',v]))}
+  const q=document.querySelector('#q');if(q&&q.style.display!='none'){const c=q.querySelector('.sq-fz'),v=[...q.querySelectorAll('.vs .vn')].map(x=>x.textContent.trim());if(v.length)__vs.add(JSON.stringify([c?c.textContent.trim():'',v]))}
   const o=[...document.querySelectorAll('#q button')].filter(vis).filter(b=>!b.disabled);if(o.length){o[Math.floor(Math.random()*o.length)].click();return}
   let r=[...document.querySelectorAll('svg path.can')];if(!r.length)r=[...document.querySelectorAll('svg path[data-i], svg [data-r]')];
   if(r.length)r[Math.floor(Math.random()*r.length)].dispatchEvent(new MouseEvent('click',{bubbles:true}))},700)}"""
