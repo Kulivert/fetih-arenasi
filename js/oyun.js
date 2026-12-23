@@ -719,6 +719,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  609:["İyileştirme|Maç içinde açılan profil kartında oyuncunun profil arka planı artık kartın tamamını kaplıyor."],
   608:["İyileştirme|Hazine bölgesi artık 200 ek puan veriyor: ilk alan 400, savaşta fetheden 600 puan kazanıyor."],
   607:["İyileştirme|Coğrafi bölge bonusu kaldırıldı; bir bölgeyi alınca yalnızca o bölgenin puanı kazanılıyor."],
   606:["İyileştirme|Maç başındaki tanıtımda rakiplerin güçlü kategorisi daha belirgin yazıyor."],

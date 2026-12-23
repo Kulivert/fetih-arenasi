@@ -221,6 +221,7 @@ Nasıl çalışır:
 - Kendi alan adı (yılda ~10 dolar) alınırsa: siteyi oraya taşı, kodda eski adresi güncelle, Google Cloud ve Supabase izinli adreslerini ekle, marka onayını başlat. Yerel kayıtlar adres değişince taşınmaz.
 
 ## Profil resmi önizlemeleri (v5.96)
+- Maç içi profil kartında (`miniProf`, `.mpb.ktt`) oyuncunun profil arka planı kartın TAMAMINI kaplar, mavi zemin görünmez (v6.09, kullanıcı istedi). Bu yalnızca maç içi kart içindir; menüdeki profil paneli (`.pcard.ktt`) eski düzeninde kalır. Arka planı olmayan oyuncuda ve bot kartında normal zemin durur.
 - Çerçeve önizlemeleri (mağaza, envanter, satın alma, set tamamlandı) her zaman oyuncunun kendi resmini çizer: `avH({a:l.a,p:l.p,f:id},boy,ad)`. Avatar seçili değilse yerine başka avatar koyma.
 - Baş harfli resimde çerçeve varsa harf `.pfh` dairesinde, çerçevenin içinde çizilir.
 - Profil panelinde Profil Arka Planı takılıysa (`ktOf(uid)`) resim ve yazılar sola yaslanır (`.pcard.ktt`), takılı değilse ortadadır.
