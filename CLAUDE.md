@@ -237,6 +237,13 @@ Nasıl çalışır:
 - `fetihAn` (bayrak) `fxTake` içinden, `savunAn` (kalkan) `fin0` içinden çağrılır. `savunAn` ve `sonAn` konuklara `ev` ile gider.
 - Son tur: `sonTur()` müziği 1,12 kat hızlandırır, kenar kızarması `#sonv`.
 
+## Bölge bonusu ve hazine (v5.99)
+- `ALAN`: yedi coğrafi bölge, iki haritadaki parça numaralarıyla. Tamamını tutan, tuttuğu sürece parça başına 150 puan alır. Puan `SC` içinde hesaplanır (`alPu`), ayrıca saklanmaz ve sunucuya gitmez.
+- `RG[k].hz`: hazine bölgesi, puanı iki kat. Başkentler kurulunca ev sahibi seçer (`hazSec`), konuklara `snap` satırının 8. değeriyle gider.
+- Görünüm: `alCiz` (kalın bölge sınırı), `alGun` (altın çerçeve ve `alanAn` kartı, `draw` içinden iki tarafta da çalışır), `alIpu` (seçimde +/− puan etiketi), `hazCiz` (sandık).
+- Botlar hedefi `botSec` ile seçer: hazine, bölge tamamlama ve rakibin bölgesini bozma ağır basar.
+- Denge (20.000 maçlık benzetim): bonus kazananın puanının yaklaşık %20'si, maçların %11'inde kazananı değiştiriyor.
+
 ## Oynanış yenilemesi (kullanıcı kararları, 23 Aralık 2026)
 Tespit (tek botlu maç ölçümü, kabaca): 8,5 dakikalık maçın yaklaşık yarısı izlemek, en uzun bekleme 26 sn.
 - Beklemeyi bitirmek (rakip düellosunda oyuncunun da cevaplaması): **karar verilmedi**. Kullanıcı botlar 3-5 sn'de geçerken yetişilemeyeceğinden ve oyunun karışmasından çekiniyor.

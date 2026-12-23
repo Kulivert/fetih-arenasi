@@ -338,9 +338,9 @@ const MA={
  bn:(a,G)=>[a[0]==null?null:mapTok(a[0],G)]};
 function snap(){if(!OL.on||OL.g||!H||!H.started)return;dirty=true;if(!dTm)dTm=setTimeout(()=>{dTm=null;flush()},40)}
 function flush(){if(!dirty)return;dirty=false;if(dTm){clearTimeout(dTm);dTm=null}
- if(M4ON)return RS().forEach(G=>{if(!OL.rem[G])return;const L=x=>pm(x,G),A=a=>[0,1].map(i=>a[i^(G&1)]);send(G,{t:"snap",a:[{st:[0,1,2,3].map(i=>STS[(i+G)%4]),ph,round,oi:pq(oi,G),turn:L(turn),ord:[0,1,2,3].map(i=>L(ord[(i+G)%4])),elim:A(elim),bonus:A(bonus),lr,R:RG.map(r=>[L(r.o),r.cap?1:0,r.hp||0,r.v||0,L(r.ruin),r.km?1:0,r.sh?1:0]),jk:[0,1,2,3].map(i=>JK[(i+G)%4]),trp:Object.keys(TRP).map(k=>[+k,L(TRP[k])])}]})});
+ if(M4ON)return RS().forEach(G=>{if(!OL.rem[G])return;const L=x=>pm(x,G),A=a=>[0,1].map(i=>a[i^(G&1)]);send(G,{t:"snap",a:[{st:[0,1,2,3].map(i=>STS[(i+G)%4]),ph,round,oi:pq(oi,G),turn:L(turn),ord:[0,1,2,3].map(i=>L(ord[(i+G)%4])),elim:A(elim),bonus:A(bonus),lr,R:RG.map(r=>[L(r.o),r.cap?1:0,r.hp||0,r.v||0,L(r.ruin),r.km?1:0,r.sh?1:0,r.hz?1:0]),jk:[0,1,2,3].map(i=>JK[(i+G)%4]),trp:Object.keys(TRP).map(k=>[+k,L(TRP[k])])}]})});
  RS().forEach(G=>{if(!OL.rem[G])return;const L=x=>pm(x,G),A=a=>[0,1,2].map(i=>a[(i+G)%3]);
-  send(G,{t:"snap",a:[{st:A(STS),ph,round,oi,turn:L(turn),ord:ord.map(L),elim:A(elim),bonus:A(bonus),lr,R:RG.map(r=>[L(r.o),r.cap?1:0,r.hp||0,r.v||0,L(r.ruin),r.km?1:0,r.sh?1:0]),jk:[0,1,2].map(i=>JK[(i+G)%3]),trp:Object.keys(TRP).map(k=>[+k,L(TRP[k])])}]})})}
+  send(G,{t:"snap",a:[{st:A(STS),ph,round,oi,turn:L(turn),ord:ord.map(L),elim:A(elim),bonus:A(bonus),lr,R:RG.map(r=>[L(r.o),r.cap?1:0,r.hp||0,r.v||0,L(r.ruin),r.km?1:0,r.sh?1:0,r.hz?1:0]),jk:[0,1,2].map(i=>JK[(i+G)%3]),trp:Object.keys(TRP).map(k=>[+k,L(TRP[k])])}]})})}
 function ask(slot,pl,T,cb){flush();const r=OL.rem[slot],gid=GID;if(!r){window.setTimeout(()=>gid===GID&&cb(undefined),0);return}
  const id=++AID,p=PEND[id]={slot,cb,gid};p.t0=performance.now();p.T=T;p.to=()=>{if(PEND[id]){delete PEND[id];if(gid===GID)cb(undefined)}};p.tm=window.setTimeout(p.to,T);send(slot,Object.assign({t:"ask",id},pl))}
 function bn(ex,text){BNON=text!=null;
@@ -2036,7 +2036,7 @@ function mirrorInit(d){if(d.m4)return mirrorInit4(d);{const l=JLD();GCJ=l.map.in
  ord=d.ord;renderOrd();oi=0;ph="setup";round=1;busy=true;asked=[];nasked=[];$("q").style.display="none";CURSEL=null;lastJ="";draw0()}
 function applySnap(d){const j=JSON.stringify(d);if(j===lastJ)return;lastJ=j;try{if(d.st&&d.st.length==3)window.STG=d.st}catch(e){__ce(e)}const old=RG.map(r=>r.o);
  if(d.turn!=0)cjHide();const phO=ph;ph=d.ph;round=d.round;oi=d.oi;turn=d.turn;ord=d.ord;elim=d.elim;bonus=d.bonus;lr=d.lr;if(d.jk)window.GJK=d.jk;if(d.trp)window.GTP=d.trp;
- RG.forEach((r,k)=>{const x=d.R[k];r.o=x[0];r.cap=!!x[1];r.hp=x[2];r.v=x[3];r.ruin=x[4];r.km=x[5]?1:0;r.sh=x[6]?1:0});
+ RG.forEach((r,k)=>{const x=d.R[k];r.o=x[0];r.cap=!!x[1];r.hp=x[2];r.v=x[3];r.ruin=x[4];r.km=x[5]?1:0;r.sh=x[6]?1:0;r.hz=x[7]?1:0});
  draw();RG.forEach((r,k)=>{if(r.o!=old[k]&&r.o>=0&&(fxTake(k,old[k],phO),1))P.filter(p=>p.rg==k).forEach(p=>{p.g.classList.remove("pop");void p.g.getBoundingClientRect();p.g.classList.add("pop")})});
  if(CURSEL&&!busy)hl(CURSEL)}
 // ---------- admin ----------
