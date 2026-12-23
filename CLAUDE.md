@@ -249,6 +249,7 @@ Nasıl çalışır:
 - `body.ing` (maç içinde) konukta `mirrorInit` ve `mirrorInit4` içinde konur, ev sahibinde ve botlu maçta `start()` içinde. v6.11'e kadar konukta yoktu, sorunun arkasında harita görünmüyordu.
 - Sayılar `sqSay` ile yazılır, dört basamaktan uzun sayıda binlikler dar boşlukla ayrılır.
 - Ferman `data/ferman.js` (`FA_D.fer`: görsel ve üç yazı tipi) içindedir, `tools/ferman/` ile üretilir. Ölçü birimi `--f`. Çok uzun cevaplarda `.gen` ve `.cok` sınıfları sütunları genişletir.
+- Ferman açıkken üst çubuk, sıra çubuğu ve harita puanları gizlenir. Kural `#q` görünürken geçerli olmalı (`#q.sq-fm[style*=flex]`): v6.11'de sınıf kapanışta kaldığı için bölge seçerken üstteki profiller görünmüyordu. Bildirme bayrağı fermanın içinde, sağ üsttedir (kullanıcı istedi).
 - Tahmin sorusu eklerken cevabı soru metninde geçmesin ve metin 100 harfi aşmasın. Dünya'nın dönüş sayısı sorusunu (366) kullanıcı beğenmedi, geri eklenmez.
 
 ## Hazine bölgesi (v5.99)

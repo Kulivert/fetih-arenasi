@@ -259,8 +259,8 @@ function numStage(L,cb){
 function ferman(a,rows,fn,o){specEnd();const d=$("q"),f=x=>x.v==null||!isFinite(x.v)?null:Math.abs(x.v-a),sn=(x,k)=>(x.ms/1e3).toFixed(k).replace(".",","),N=rows.length,ge=i=>.3+(N-1-i)*.45;
  rows.forEach(x=>{const E=rows.filter(y=>y!==x&&f(x)!=null&&f(y)===f(x));x.s=!E.length?"":sn(x,[1,2,3].find(k=>E.every(y=>sn(y,k)!=sn(x,k)))||3)});
  d.classList.add("sq-fm");d.dataset.fin="1";d.style.display="flex";
- d.innerHTML=`<div class="sq-fr n${N}"><div class="sq-fb${o.q&&o.q.length>60?" uz":""}">${o.q||"Doğru Cevap"}</div><strong class="sq-fd">${sqSay(a)}</strong><div class="sq-fl${rows.some(x=>x.v!=null&&String(x.v).length>6)?" gen":""}${rows.some(x=>x.v!=null&&String(x.v).length>9)?" cok":""}">${rows.map((x,i)=>{const s=sqS(x.n),k=f(x);return`<div class="sq-fs${x.w?" bir":""}${s==0?" me":""}" style="--c:${sqC(s)};--g:${ge(i).toFixed(2)}s"><i class="sq-a">${avP(s)}</i><span class="ad">${xe(sqAd(s))}</span><b>${sqSay(x.v)}</b><span class="fk">${k==null?"Cevap yok":k==0?"Tam isabet":`<u>${sqSay(+k.toFixed(6))}</u> fark`}${x.s?`<small>${x.s} sn</small>`:""}</span><span class="so${x.w||x.iy?" iy":""}">${x.t}</span></div>`}).join("")}</div></div><span class="sq-us"></span>`;
- if(o.r)repBtn(d,o.r);let fd=0;const go=()=>{if(fd)return;fd=1;d.style.display="none";fn()};
+ d.innerHTML=`<div class="sq-fr n${N}"><div class="sq-fb${o.q&&o.q.length>60?" uz":""}">${o.q||"Doğru Cevap"}</div><strong class="sq-fd">${sqSay(a)}</strong><div class="sq-fl${rows.some(x=>x.v!=null&&String(x.v).length>6)?" gen":""}${rows.some(x=>x.v!=null&&String(x.v).length>9)?" cok":""}">${rows.map((x,i)=>{const s=sqS(x.n),k=f(x);return`<div class="sq-fs${x.w?" bir":""}${s==0?" me":""}" style="--c:${sqC(s)};--g:${ge(i).toFixed(2)}s"><i class="sq-a">${avP(s)}</i><span class="ad">${xe(sqAd(s))}</span><b>${sqSay(x.v)}</b><span class="fk">${k==null?"Cevap yok":k==0?"Tam isabet":`<u>${sqSay(+k.toFixed(6))}</u> fark`}${x.s?`<small>${x.s} sn</small>`:""}</span><span class="so${x.w||x.iy?" iy":""}">${x.t}</span></div>`}).join("")}</div><span class="sq-us"></span></div>`;
+ if(o.r)repBtn(d,o.r);let fd=0;const go=()=>{if(fd)return;fd=1;d.style.display="none";d.classList.remove("sq-fm");fn()};
  if(o.atla){d.insertAdjacentHTML("beforeend",'<button class="sq-sk">Atla</button>');d.querySelector(".sq-sk").onclick=go}
  for(let i=N-1;i>0;i--)gt(()=>!fd&&sfx("isaret"),ge(i)*1e3);gt(()=>!fd&&sfx(o.ses),ge(0)*1e3+120);gt(go,o.T)}
 function showRank(a,rows,fn){const q=window.DQT,r=window.RQT||q||window.LQN,me=rows.findIndex(x=>x[0]==0);window.DQT=null;window.RQT=null;
@@ -732,6 +732,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  612:["Düzeltme|Tahmin sonucundan sonra üstteki oyuncu bilgileri, sıra çubuğu ve harita puanları artık gizli kalmaz.","İyileştirme|Tahmin sonucunda soruyu bildirme düğmesi fermanın sağ üst köşesine alındı."],
   611:["Yeni|Soru ekranı yenilendi: oyuncular, süre ve jokerler üstte, şıklar altta. Cevaptan sonra herkesin seçimi görünür.","Yeni|Tahmin sorusunda tuşlar 3x3 düzende, sonuç fermanda cevaplar ve farklarla gösterilir.","İyileştirme|Cevabı soruda yazan ya da kafa karıştıran dört tahmin sorusu çıkarıldı.","Düzeltme|Çevrimiçi maçta odaya katılan oyuncu artık sorunun arkasında haritayı görür."],
   610:["Düzeltme|Haritadaki sıra göstergesinde oyuncunun kendi profil resmi ve çerçevesi görünüyor."],
   609:["İyileştirme|Maç içinde açılan profil kartında oyuncunun profil arka planı artık kartın tamamını kaplıyor."],
