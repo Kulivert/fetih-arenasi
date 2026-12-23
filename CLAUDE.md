@@ -238,7 +238,8 @@ Nasıl çalışır:
 ## Harita zemini (v5.97)
 - `#map` iki eş kutulu SVG tutar: `#ter` (deniz, komşular, Türkiye'nin rengi, adlar; oyun boyunca yeniden çizilmez) ve üstünde `#svg` (iller, kabartma, sınırlar, sayılar, kaleler). İkisinin `transform`u aynı olmalı.
 - Görüntüler `data/ter.js` içindedir, elle düzenlenmez: `python3 -I tools/harita/harita.py KLASÖR` ile üretilir (10 sn). İl çizgileri değişirse dosyadaki `HIZA` yeniden hesaplanır.
-- `#svg` katman sırası: `.pr` (il rengi), `.pk` (seçimde karartma), seçim parıltısı `.rim/.rf`, `KAB` (kabartma), sınırlar, sayılar. Kabartmanın altında kalması gereken bir şey `KAB.before(...)` ile eklenir.
+- `#svg` katman sırası: `.pr` (il rengi), `.pk` (seçimde karartma), seçim parıltısı `.rim/.rf`, `KAB` (kabartma), sınırlar, sayılar. Kabartmanın altında kalması gereken bir şey `KAB.before(...)` ile eklenir. Seçimde oyuncunun kendi toprağı karartılmaz, dış sınırı (kıyı dahil) `benim(l)` ile kendi renginde çizilir. Tuzak ve kalkan seçiminde çizilmez, çünkü orada seçilenler zaten kendi bölgeleridir.
+- Joker kullanımı oyunu bekletmez: Çifte Saldırı ve kumar bölgesi için açıklama kartı yoktur, aynı bölge için ikinci soru gerekince (kalkan, tuzak, kumar) kart `JKW` (1,5 sn) görünür. Yeni joker eklerken de uzun kart konmaz.
 - Haritada ve maç içinde `var(--fg)`, `--bg`, `--card`, `--n` kullanma: bunlar bilgisayarın açık/koyu temasına göre değişir. Sınır rengi bu yüzden kullanıcıda beyaz, testte siyah çıkmıştı. Görünüm denemesini Playwright'ta `color_scheme="dark"` ile de yap.
 - Tarafsız il saydamdır, sahipli il `topC()` ile %76 örtücüdür. Dolgu yalnızca renk değişince yazılır (`p.f`), her çizimde yeniden yazmak yavaşlatır.
 
