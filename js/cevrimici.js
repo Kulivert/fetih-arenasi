@@ -1091,7 +1091,7 @@ function shBtn(it,eq){const[id,ty]=it,own=WAL.own.includes(id),lk=lvLock(id),isd
  else if(SZI.includes(id)&&szSt()!="acik")a='<button class="sbn soon" disabled>1 Ocak</button>';
  else if(lk)a=`<button class="sbn soon" data-lk="${lk}" data-id="${id}">Seviye ${lk}<em>${GC(11)}${tn(prOf(it))}</em></button>`;
  else a=`<button class="sbn buy" data-b="${id}">${GC(13)} ${d?`<s>${tn(it[4])}</s>`:""}${tn(prOf(it))}</button>`;
- return`<span class="sbs">${(ty=="fx"||ty=="mu")&&!isd?`<button class="sbn pv" data-p="${id}" title="Önizle">▶</button>`:""}${a}</span>`}
+ return`<span class="sbs">${(ty=="fx"||ty=="mu")&&(!isd||id=="mu_klasik")?`<button class="sbn pv" data-p="${id}" title="Önizle">▶</button>`:""}${a}</span>`}
 const shCard=(it,eq,st)=>{const id=it[0];return`<div class="sit${rrC(id)}${WAL.own.includes(id)?" own":""}" data-id="${id}">${(st?stPc(it):shopPrev(it))}<div class="sin"><b>${unT(id)||it[2]}</b>${rrT(id)}<small>${it[3]}</small></div>${shBtn(it,eq)}</div>`};
 // konuşma ve emoji paketleri: içerik maçtaki görünümüyle listelenir, dokununca maçtaki gösterim oynar
 const pkOf=id=>{const e=/^em/.test(id),i=+id.slice(2)-1;return{e,i,x:CHPK[e?"em":"sp"][i]}};
@@ -1172,7 +1172,7 @@ async function shopScreen(tab,fid){let au=!tab;tab=tab||(CAT?"on":"jk");const SB
   };
  draw();await Promise.all([walLoad(true),catLoad().catch(e=>__ce(e))]);try{if(CAT)localStorage.setItem("fa_shs",String(CAT.de))}catch(e){__ce(e)}if(!menu().querySelector(".sgr"))return;if(au&&CAT&&tab=="jk")tab="on";draw(true);
  if(fid&&!WAL.own.includes(fid)){const r=menu().querySelector(`.sit[data-id="${fid}"]`);if(r)r.scrollIntoView({block:"center"});shopAsk(fid,()=>draw(true),()=>{tab="info";draw(true)})}}
-const shPlay=id=>{if(/^mu_/.test(id)){if(!vicPlay(id))toast("Ses kapalı")}else{const c=PT()?[innerHeight/2,innerWidth/2]:[innerWidth/2,innerHeight/2];fxPlay(id,c[0],c[1])}};
+const shPlay=id=>{if(/^mu_/.test(id)){vicStop();if(id=="mu_klasik"?!vicRec("zafer"):!vicPlay(id))toast(mute?"Ses kapalı":"Ses henüz hazır değil")}else{const c=PT()?[innerHeight/2,innerWidth/2]:[innerWidth/2,innerHeight/2];fxPlay(id,c[0],c[1])}};
 // geri sayımlar yalnızca mağaza açıkken işler; süre dolunca katalog yeniden okunur
 LOOP(()=>{const L=document.querySelectorAll("#menu .sgr [data-cd]");if(!L.length||!CAT)return;let z=0;L.forEach(e=>{const k=+e.dataset.cd-catNow();if(k<=0)z=1;setTxt(e,cdT(k))});if(z&&Date.now()-(CAT.t||0)>15e3){CAT.t=Date.now();catLoad().then(()=>{if(document.querySelector("#menu .sgr")&&window.__shd)window.__shd()}).catch(e=>__ce(e))}},1000);
 // satın alma penceresindeki büyük önizleme
@@ -1250,14 +1250,17 @@ const BAYI={bay_kartal:10,bay_aslan:6,bay_kurt:11,bay_kaplan:12,bay_boga:13,bay_
 const CKH={b:215,r:5,g:125};
 window.rcApply=()=>{if(typeof RC_SOON!="undefined"&&RC_SOON)return;const d=RCS[WAL.eq&&WAL.eq.rc];if(!d||typeof COL=="undefined")return;document.documentElement.style.setProperty("--rc",d[0]);COL[0]="--rc"};
 window.rcFilter=()=>{if(typeof RC_SOON!="undefined"&&RC_SOON)return"";const d=RCS[WAL.eq&&WAL.eq.rc];if(!d)return"";if(d[1]==null)return"filter:grayscale(.9) brightness(.6);";return"filter:hue-rotate("+(((d[1]-(CKH[CK[0]]||215))%360+360)%360)+"deg);"};
-// ===== ZAFER MÜZİĞİ (WebAudio ile üretilir, dış dosya yok) =====
+// ===== ZAFER MÜZİĞİ: SB içinde aynı adlı kayıt varsa o çalar (şu an yalnızca varsayılan "zafer"), yoksa WebAudio ile üretilir =====
+let VDUR=null;function vicStop(){if(VDUR){try{VDUR()}catch(e){__ce(e)}VDUR=null}}
+function vicRec(n){const o=play(n);if(!o)return false;VDUR=()=>{const t=ac().currentTime;o.g.gain.setTargetAtTime(0,t,.05);o.stop(t+.3)};return true}
 function vicPlay(id){if(mute)return false;id=id||(WAL.eq&&WAL.eq.mu);if(!id||!/^mu_/.test(id))return false;let c;try{c=ac();c.state=="suspended"&&c.resume()}catch(e){return false}
  if(id=="mu_klasik"||id!="mu_gir"&&!SHOP.some(x=>x[0]==id))return false;
+ if(vicRec(id))return true;
  const T=c.currentTime+.06,out=c.createGain(),comp=c.createDynamicsCompressor();out.gain.value=.55*Math.max(.25,typeof SV=="number"?SV:1);
  comp.threshold.value=-14;comp.knee.value=14;comp.ratio.value=5;comp.attack.value=.004;comp.release.value=.2;
  if(!c.__rb){const len=c.sampleRate*2.2|0,b=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const a=b.getChannelData(ch);for(let i=0;i<len;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}c.__rb=b}
  const cvb=c.createConvolver();cvb.buffer=c.__rb;const wet=c.createGain();wet.gain.value={mu_canlar:.5,mu_epik:.42,mu_anka:.5,mu_ejder:.42,mu_golge:.45,mu_firtina:.34}[id]||.26;
- out.connect(comp);out.connect(cvb);cvb.connect(wet);wet.connect(comp);comp.connect(c.destination);
+ out.connect(comp);out.connect(cvb);cvb.connect(wet);wet.connect(comp);comp.connect(c.destination);if(id!="mu_gir")VDUR=()=>comp.disconnect();
  const nz=(d)=>{const n=Math.max(64,c.sampleRate*d|0),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;return b};
  const NB=nz(2.5);
  const env=(g,t,a,d,v,h)=>{g.gain.setValueAtTime(0,T+t);g.gain.linearRampToValueAtTime(v,T+t+a);g.gain.setValueAtTime(v,T+t+Math.max(a,d*(h||0)));g.gain.exponentialRampToValueAtTime(.0008,T+t+d)};
@@ -1375,7 +1378,7 @@ function vicPlay(id){if(mute)return false;id=id||(WAL.eq&&WAL.eq.mu);if(!id||!/^
   const L=48*e;["C4","E4","G4","C5","E5","G5"].forEach(n=>{brass(F(n),L,2.5,.1);pad(F(n),L,3,.05)});brass(F("C6"),L,2.5,.15);["C4","G4","C5","E5"].forEach(n=>choir(F(n),L,2.9,.1));bass(F("C2"),L,2.6,.22);kick(L,.9,90,32);timp(65.4,L,1);timp(98,L+.38,.5);timp(65.4,L+.76,.7);crash(L,.36);["C6","E6","G6","C7"].forEach((n,i)=>bell(F(n),L+.1+i*.11,2.4,.07));for(let i=0;i<12;i++)tone(F("C7")*(1+i*.09),L+.2+i*.06,.4,{v:.035,a:.002})}
  else if(id=="mu_gir"){noise(0,.5,{v:.2,fq:400,fq2:5200,ty:"bandpass",q:.8,a:.4,h:.9});tone(F("D2"),0,.45,{w:"sawtooth",v:.05,f:300,a:.4,h:.9});const L=.42;kick(L,.95,120,34);timp(73.4,L,.8);noise(L,.9,{v:.13,fq:4200,fq2:8000,a:.003});["D3","A3","D4","F#4","A4"].forEach(n=>brass(F(n),L,1.05,.12));brass(F("D5"),L+.16,.9,.13);["A5","D6"].forEach((n,i)=>bell(F(n),L+.3+i*.1,1.2,.05))}
  return true}
-window.vicPlay=vicPlay;
+window.vicPlay=vicPlay;window.vicStop=vicStop;
 // ===== FETİH EFEKTLERİ =====
 const FXS={fx_alev:["","#ff7a1a"],fx_yildiz:["","#ffd54a"],fx_simsek:["","#7fd4ff"],fx_konfeti:["","#ffffff"],fx_altin:["","#ffd54a"],fx_kilic:["","#ffffff"],fx_buz:["","#bfe9ff"],fx_anka:["","#ff9a3a"],fx_dalga:["","#4fc8f0"],fx_pence:["","#a05bff"],fx_kum:["","#e6b04a"],fx_sarsinti:["","#ff6a2a"]};
 function fxPlay(id,x,y){const d=FXS[id];if(!d)return;const low=document.body.classList.contains("low"),dpr=low?1:Math.min(2,window.devicePixelRatio||1),W=400,H=500,AX=200,AY=350,q=low?.5:1,R=Math.random,TAU=Math.PI*2;

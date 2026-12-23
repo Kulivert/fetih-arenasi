@@ -191,7 +191,8 @@ Nasıl çalışır:
 - Dev Dalga efekti (v5.89): dalga her karede `KT/KO/KI` anahtar biçimlerinden hesaplanır (kabarır, kıvrılır, 0,95. saniyede vurur, köpük yayılır); sabit resim değildir. Vuruş anı `IM`, Derin Sular sesiyle eşlidir, değişirse ses de kaydırılır.
 - Büyük Fetih gösterisinde kılıçlar çarpınca `gir_kilic` çalar (`fx_kilic` içindeki `cv.vur`, yalnızca giriş gösterisinde bağlanır). Ses oyundaki `kilic` sesinden çınlama eklenerek üretildi.
 - Set giriş sesleri (v5.88): `data/gir.js` içinde `gir_<set>`, hepsi 2,80 saniye (1,45. saniyeden sonra kademeli söner, kullanıcı ani bitiş istemedi), ilk 2 saniyesi -15 LUFS, en güçlü an efektin vuruşuna denk (yaklaşık 0,45 sn; çekiçte 0,73). `girSnd` mağazadaki oynatma düğmesinde ve maça giriş gösterisinde çalar, birden çok kart varsa en üsttekininki. Dosya inmediyse ortak ses (`mu_gir`) çalar. Kaynaklar `docs/telif-kontrol.md`'de. Yeni set eklenince sesi de aynı süre ve seviyede hazırlanır.
-- Sıradaki iş (kullanıcı söyledi, 22 Aralık 2026): zafer müzikleri de aynı yolla Freesound'dan seçilecek.
+- Zafer müzikleri (kullanıcı, 23 Aralık 2026: "şimdilik seslerin hiçbirini değiştirme"): seçilen kayıtlar oyunda DEĞİL, `docs/zafer-muzikleri.md`'de bekliyor. Kullanıcı kalanları gönderince hepsi birlikte eklenir, seçtiklerini yeniden isteme. Ölçütü: yaklaşık 5 saniye, başı ve bitiş notası belli olacak, 10 saniye olmayacak. `tools/zafer.py` kaydı indirip hazırlar.
+- Önizleme sesleri üst üste binmez: `vicStop` öncekini susturur, ana menüye dönünce de çağrılır. Varsayılan zafer sesinin de (`mu_klasik`) dinletme düğmesi vardır.
 - Kor Halkası (`fr_kor`) sezonla ilişkilendirilmez, sürekli satılan Efsanevi çerçevedir (kullanıcı kararı). Anka adı taşıyan her ürün, set ve rozet "Sezon 1" ile anılır.
 - Maç panelinde unvan (`.scu`) adın yanında, kutusuz yazılır: set kartının manzarasını kapatmamalı. 780 pikselden dar ekranda panelin altında bitişik şerittir.
 - Anka ve Şahin avatarı (v5.85) yandan, keskin yüzeyli baş olarak çizilir; önden bakan kuş yüzü komik duruyordu. Anka set kartındaki kuşun başı `tools/set-kart.py` içinde `AVS[15]`'ten okunur: avatar değişirse araç yeniden çalıştırılır.
@@ -240,6 +241,12 @@ Nasıl çalışır:
 - `#svg` katman sırası: `.pr` (il rengi), `.pk` (seçimde karartma), seçim parıltısı `.rim/.rf`, `KAB` (kabartma), sınırlar, sayılar. Kabartmanın altında kalması gereken bir şey `KAB.before(...)` ile eklenir.
 - Haritada ve maç içinde `var(--fg)`, `--bg`, `--card`, `--n` kullanma: bunlar bilgisayarın açık/koyu temasına göre değişir. Sınır rengi bu yüzden kullanıcıda beyaz, testte siyah çıkmıştı. Görünüm denemesini Playwright'ta `color_scheme="dark"` ile de yap.
 - Tarafsız il saydamdır, sahipli il `topC()` ile %76 örtücüdür. Dolgu yalnızca renk değişince yazılır (`p.f`), her çizimde yeniden yazmak yavaşlatır.
+
+### Bölge ortaları ve kale boyu (v6.20, kullanıcı istedi: "kaleler bölgede tam ortalansın", "kaleleri biraz büyüt")
+- `LP` = bölgenin göz ortası, `LR` = kale çarpanı (1 = 52x49,5 birim). İkisini `tools/harita/orta.py` hesaplar ve `js/oyun.js` içindeki `LPC` ile `data/map22.js` içindeki `LP`/`LR`'ye yazar. Elle değiştirme. İl sınırları dikkate alınmaz.
+- Kale ile altındaki puan yazısı birlikte ortalanır: kale `KY` (10 birim) yukarı kayar. Kaleyi çizen ya da hedefleyen her yer (`drawCas`, `smkDraw`, `labY`, `hdP`, `castleFall`) bunu hesaba katar.
+- `LR` 0 olan bölgeye başkent verilmez (`basOK`): İstanbul, D.Marmara ve 2v2 haritasında O.Karadeniz 1. Kale orada küçük ya da taşmış görünüyordu (kullanıcı istedi).
+- `MAP18` sınır çizgisini `RBS.BD`'den alır, `BRD`'nin `d` değerinden değil: `draw0` onu her çizimde boşaltır (v6.19'a kadar 2v2 maçından sonra 3 kişilik haritada sınırlar kayboluyordu).
 
 ## Savaş sahnesi (v5.98)
 - `atkMark` → `odak(k)`: `#map`e `transform` verip bölgeye yaklaşır (`body.odk`), `odIs` hedefi çerçeveler, diğer illeri karartır. Yakınlaşmayı `glow()` kapatır: sıra, tur ya da evre değişince `odakSil()`. Konuk oyuncuda da aynı yol çalışır, ayrı mesaj yoktur.
