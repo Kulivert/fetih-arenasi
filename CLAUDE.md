@@ -254,6 +254,14 @@ Nasıl çalışır:
 - Portreler `data:` adresli `<img>` olarak bir kez üretilip saklanır (`rkSrc`), SVG kimlikleri çakışmaz.
 - `rkGir`: yalnız botlu oyunda maç başı tanıtımı (3,8 sn, dokununca geçer, eğitimde çıkmaz). `rkSoz`: puan kutusunun altındaki balon; en sık 2,6 sn'de bir. `rkKart`: portreye dokununca açılan kart ("Bilgisayar rakibi" yazar, oyuncu bot olduğunu bilir).
 
+## Maç sonu sahnesi (v6.01)
+- `showEnd(w,m,el,son)`: solda kürsü (taç, portre, sayarak yükselen puan, kazananın ya da ikincinin sözü), sağda maç özeti kartı `.enb`. Kupa, TP ve altın kutularını `cevrimici.js` `.enb` içine, `.eb`'nin ÖNÜNE ekler; bu iki sınıf adı değişmez. `.eb` kartın doğrudan çocuğu kalmalı.
+- `son`: online oyunda ev sahibinin olayla birlikte gönderdiği son puanlar. Durum mesajı geriden gelebildiği için konuk kendi hesabına güvenmez.
+- `MAC`: bu cihazdaki oyuncunun kendi maçı (soru, doğru, konu, fetih, savunma, en iyi hamle). `askMC` (`macSay`), `fxTake` (`macFet`) ve `savunAn` doldurur; ev sahibi ve konukta aynı yoldan çalışır, sunucuya gitmez. Yeni maçta `macSil()`.
+- Rövanş: botlu oyunda ve oda sahibinde aynı karakterlerle hemen yeni maç (`RVN` -> `rkSec`). "Yeni Oyun" zorluk seçimini açar ve yeni karakterler getirir. Konukta "Rövanş İste" `rvi` mesajı gönderir, ev sahibine bildirim çıkar ve düğmesi vurgulanır.
+- Sahne `fit()` ile puan çubuğunun altında kalan alana ölçeklenir; geniş ekranda en çok 1,45 kat büyür.
+- Yeni CSS sınıfları `ms` ile başlar (`.msn`, `.msnk`, `.msks` ...). Kısa sınıf adları (`.ks` gibi) dosyada başka yerde kullanılıyor, yeni ad seçerken önce ara.
+
 ## Oynanış yenilemesi (kullanıcı kararları, 23 Aralık 2026)
 Tespit (tek botlu maç ölçümü, kabaca): 8,5 dakikalık maçın yaklaşık yarısı izlemek, en uzun bekleme 26 sn.
 - Beklemeyi bitirmek (rakip düellosunda oyuncunun da cevaplaması): **karar verilmedi**. Kullanıcı botlar 3-5 sn'de geçerken yetişilemeyeceğinden ve oyunun karışmasından çekiniyor.

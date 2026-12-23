@@ -125,8 +125,8 @@ const rkAv=(r,sz)=>`<span class="pfa rkp${r.fr?" fr-"+r.fr:""}" style="width:${s
 const rkKs=n=>{const r=rkOf(n);return r?r.kis||r.ad.split(" ").pop():n};
 // koltuktaki bot karakteri (2v2'de koltuk 0-3, diğer oyunda oyuncu numarası); insan oyuncuda null
 const rkS=s=>s==null||s<=0||!(M4?B4[s]:BOT[s])?null:rkOf(M4?M4P[s]:NM[s]);
-// n farklı karakter; son maçlarda çıkanlar geriye atılır
-function rkSec(n){let L=[];try{L=JSON.parse(localStorage.getItem("fa_rk")||"[]")}catch(e){__ce(e)}if(!Array.isArray(L))L=[];const A=rnd(RK.map(r=>r.ad)).sort((a,b)=>L.indexOf(a)-L.indexOf(b)),S=A.slice(0,n);try{localStorage.setItem("fa_rk",JSON.stringify(L.filter(x=>!S.includes(x)).concat(S).slice(-18)))}catch(e){__ce(e)}return S}
+// n farklı karakter; son maçlarda çıkanlar geriye atılır. Rövanşta (RVN) aynı rakipler gelir
+function rkSec(n){if(RVN){const a=RVN;RVN=null;if(a.length>=n)return a.slice(0,n)}let L=[];try{L=JSON.parse(localStorage.getItem("fa_rk")||"[]")}catch(e){__ce(e)}if(!Array.isArray(L))L=[];const A=rnd(RK.map(r=>r.ad)).sort((a,b)=>L.indexOf(a)-L.indexOf(b)),S=A.slice(0,n);try{localStorage.setItem("fa_rk",JSON.stringify(L.filter(x=>!S.includes(x)).concat(S).slice(-18)))}catch(e){__ce(e)}return S}
 // oyundan ayrılanın yerine geçen karakter: addan hesaplanır, her cihazda aynı çıkar
 function rkYer(nick,dolu){let h=7;for(const c of String(nick||""))h=(h*31+c.charCodeAt(0))%9973;for(let i=0;i<RK.length;i++){const a=RK[(h+i)%RK.length].ad;if(!dolu.includes(a))return a}return RK[0].ad}
 // güçlü konuda biraz daha iyi, zayıf konuda biraz daha kötü; ortalama zorluk değişmez
