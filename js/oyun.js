@@ -754,6 +754,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  616:["Düzeltme|Alt sayfalarda sağ üstte görünen soluk Menü yazısı kaldırıldı."],
   615:["İyileştirme|Hazine bölgesi artık başkentlerin en ortasındaki bölgeye yerleştirilir; oyuncuların uzaklık farkı en aza indirildi."],
   614:["Yeni|Tahmin düellosu, saldırı, savaş başlangıcı, altın soru ve son tur ekranları sancak temasıyla yenilendi.","İyileştirme|Maç içi bildirim kartları ve süre doldu uyarısı aynı tasarıma geçirildi."],
   613:["Düzeltme|iPhone'da ana menüde oyun adının Botlarla ve Online düğmelerinin altında kalması düzeltildi.","Düzeltme|iPhone Safari'de sekmeler açıkken ekranlar görünen alana göre yerleşir.","Düzeltme|Kısa yatay ekranlarda mağaza duyurusunun düğmeleri artık kesilmez.","Düzeltme|Başkentler sağ alttaki sıraya göre kurulur; sıra her maçta rastgele belirlenir."],
