@@ -132,7 +132,7 @@ Telif ve lisans kontrolü: `docs/telif-kontrol.md`.
 
 **Müzik güncellemesi (16 Aralık 2026):** Tomentum+ (menü müziği) "yes no problem" diye yazılı cevap verdi (ekran görüntüsü kullanıcıda). sonically_sound'dan (oyun müziği) cevap yok. Aşağıdaki karar yalnızca cevap vermeyen parça için geçerli.
 
-**Müzik kararı (16 Aralık 2026):** Tomentum+ ve sonically_sound'dan cevap gelmedi. Dahili/kapalı test bu iki müzikle sürer. **Üretime (herkese açık yayın) geçmeden ÖNCE** izin gelmediyse ikisi CC0/CC BY parçalarla değiştirilecek. Üretime başvurusu istenirse önce bunu hatırlat, müzik çözülmeden "üretime çıkalım" deme.
+**Maç müziği (23 Aralık 2026, v6.18):** `mus.game` = "Epic Orchestra" (joshuaempyre, Freesound 250856, CC BY 4.0), kullanıcı seçti. sonically_sound parçası oyundan çıktı, üretim için müzik engeli kalmadı. Yapılışı: 105 vuruş/dk, 19 ölçülük döngü (43,42857142857143 sn = `ML.game`); parçanın sönen kuyruğu başa karıştırılır, bu yüzden bitiş duyulmaz. Ses -22,5 LUFS (kullanıcı bu düzeyden çok memnun, yeni müzik de aynı düzeyde olmalı), dosyanın başında ve sonunda döngünün devamı var, `loopStart` .15 değişmez.
 
 
 Web/iPhone Google girişi (v5.47): `sunucu.js` Google Identity Services penceresini (`accounts.google.com/gsi/client`) bir kart içinde açar; nonce Google'a SHA-256 hex, Supabase'e ham gider. Betik yüklenemezse eski `signInWithOAuth`/`linkIdentity` yönlendirmesine döner. v5.48: ana ekran (standalone) modunda da kart açılır, iPhone pencereyi engellerse karttaki "buraya dokun" bağlantısı eski yönlendirmeye geçirir (denemek kullanıcıya bırakıldı, çalışmazsa standalone'ı yeniden dışarıda bırak). v5.53: Google düğmesi (`gPrep`) giriş ekranı çizilince (`gBtn`) arka planda hazırlanır, tıklanınca kart anında açılır; betik başka ekranlarda yüklenmez (oyun testinde `gis is not defined` hatası başlangıçta yüklemekten çıktı). Google Cloud marka onayı: uygulama adı yalnızca onaydan sonra görünür, ana sayfa ve gizlilik sayfası sahibi olunan doğrulanmış bir alan adında olmalı (github.io olmaz); alan adı alınırsa yeniden bakılır. Gerçek GIS penceresi gerçek tarayıcıda denenmedi, testte sahte GIS kullanıldı.
@@ -279,7 +279,8 @@ Nasıl çalışır:
 - `showEnd(w,m,el,son)`: solda kürsü (taç, portre, sayarak yükselen puan, kazananın ya da ikincinin sözü), sağda maç özeti kartı `.enb`. Kupa, TP ve altın kutularını `cevrimici.js` `.enb` içine, `.eb`'nin ÖNÜNE ekler; bu iki sınıf adı değişmez. `.eb` kartın doğrudan çocuğu kalmalı.
 - `son`: online oyunda ev sahibinin olayla birlikte gönderdiği son puanlar. Durum mesajı geriden gelebildiği için konuk kendi hesabına güvenmez.
 - `MAC`: bu cihazdaki oyuncunun kendi maçı (`q` soru, `ok` doğru, `k` kategori, `f` fetih, `s` savunma, `y` kayıp, `m` en uzun doğru serisi). `askMC` (`macSay`), `fxTake` (`macFet`, `MAC.y`) ve `savunAn` doldurur; ev sahibi ve konukta aynı yoldan çalışır, sunucuya gitmez. Yeni maçta `macSil()`. Panel (v6.17, kullanıcı istedi): üstte Fethettiğin / Savunduğun / Kaybettiğin bölge (`.msv`), altta Doğru cevap / Üst üste doğru / En iyi kategorin (`.mslk`). Bölgenin harita kısaltması ("DA Batı" gibi) oyuncuya gösterilmez; "konu" değil "kategori" denir.
-- Rövanş: botlu oyunda ve oda sahibinde aynı karakterlerle hemen yeni maç (`RVN` -> `rkSec`). "Yeni Oyun" zorluk seçimini açar ve yeni karakterler getirir. Konukta "Rövanş İste" `rvi` mesajı gönderir, ev sahibine bildirim çıkar ve düğmesi vurgulanır.
+- Rövanş: botlu oyunda aynı karakterlerle hemen yeni maç (`RVN` -> `rkSec`). "Yeni Oyun" zorluk seçimini açar ve yeni karakterler getirir.
+- Online rövanş (v6.18, kullanıcı istedi, `cevrimici.js` `RV`): maçta kalan **herkes** Rövanş'a basınca aynı kişilerle başlar. Basanın resminde "Rövanş" etiketi, düğmede sayı (1/3), basmayanlara bildirim çıkar. Listeyi ev sahibi tutar, `rvs` ile dağıtır ve 4 sn'de bir yineler; konuk `rvi` ile kabul eder. **Biri ayrıldıysa (maç sırasında ya da sonuç ekranında) rövanş yapılamaz** (kullanıcı kararı, yerine bot konmaz): düğme soluk durur, basınca ayrılanların hepsinin adı söylenir ("Can ve Emre ayrıldı"). Oda sahibi ayrılırsa konuğun sonuç ekranı açık kalır (maç bitince ev sahipliği devredilmez). Test: `python3 -I tests/rovans-testi.py 3` ve `4` (2v2).
 - Sahne `fit()` ile puan çubuğunun altında kalan alana ölçeklenir; geniş ekranda en çok 1,45 kat büyür.
 - Yeni CSS sınıfları `ms` ile başlar (`.msn`, `.msnk`, `.msks` ...). Kısa sınıf adları (`.ks` gibi) dosyada başka yerde kullanılıyor, yeni ad seçerken önce ara.
 
@@ -291,6 +292,8 @@ Tespit (tek botlu maç ölçümü, kabaca): 8,5 dakikalık maçın yaklaşık ya
 - Karakterli botlar: **onaylandı**, çok çeşit olmalı.
 - Maç sonu sahnesi: **onaylandı** (en iyi hamle, doğru oranı, en güçlü kategori, rövanş).
 - Harita görünümü: kullanıcı mevcut haritayı "hiç güzel durmuyor, ilk kurduğum görüntü ve animasyonlar" diye anlattı, çok daha güzel olmasını istiyor. Kale görünümü kullanıcının işi, dokunma.
+
+**Slogan yok (23 Aralık 2026, kullanıcı kararı):** "Bilgiyle fethet" başka bir oyunun adına benzediği için oyundan kaldırıldı. Menüde, sitede ve mağaza metinlerinde slogan olarak kullanma.
 
 ## Sürüm adı kuralı (kullanıcı istedi, 20 Aralık 2026)
 Üretime çıkan ilk AAB `versionName` **1.0**'dır (`android/app/build.gradle`'da `versionName '1.0'`). Üretimden sonra Play'e yüklenen her yeni AAB'de `versionName` 0,1 artırılır: 1.1, 1.2, 1.3 ... 1.9'dan sonra 1.10 (ondalık değil, sürüm sayısı gibi). Artırmayı yeni AAB derlemeden önce `build.gradle`'daki o satırı elle değiştirerek yap, depoya gönder, sonra `apk.yml`'yi başlat. `versionCode` (derleme numarası) zaten otomatik artar, ona dokunma. Üretimden önceki kapalı test AAB'leri 1.0 kalır.
@@ -305,7 +308,7 @@ Kullanıcı "üretime geçiyorum / üretime başvuracağım" dediği an bu liste
    - `MainActivity` ekranı yalnızca maçta/online odada açık tutma ve `offline` bayrağının sıfırlanması (denetim 1.3 ve 3.4, 19 Aralık 2026). Kodda hazır.
    - **Google ile giriş (kullanıcı 21 Aralık 2026'da bu köprünün yeni AAB'yle yüklendiğini söyledi; sonraki AAB'lere zaten dahil, tekrar eklemeye gerek yok):** Credential Manager köprüsü (`MainActivity` `gsi`/`gsOut`), `androidx.credentials` 1.6.0, `credentials-play-services-auth` 1.6.0, `googleid` 1.2.1 (`android/app/build.gradle`). Derlemeden önce kullanıcıdan onay al; sunucu kurulumu (`GCID`, Supabase, Google Cloud) bitmeden `google` bayrağı açılmaz.
    - **androidx.fragment 1.8.9 (kodda eklendi, 19 Aralık 2026):** `android/app/build.gradle`'da `playImplementation 'androidx.fragment:fragment:1.8.9'` satırı var; doğrudan kullanılmıyor, silme. Play Console'daki "androidx.fragment:fragment 1.0.0" SDK uyarısını giderir (eski sürümü `app-update` 2.1.0 → `play-services-basement` 18.1.0 getiriyor). Satırın yazımı Gradle ile doğrulandı; bağımlılık çözümlemesi bu ortamda denenmedi (`dl.google.com` kapalı, Google Maven'a erişilemiyor), ilk gerçek deneme yeni AAB derlemesidir. Yükledikten sonra uyarının Console'dan kalktığını kontrol et.
-2. **sonically_sound müziği** (oyun içi): izin gelmediyse CC0/CC BY müzikle değiştir.
+2. ~~sonically_sound müziği~~: v6.18'de değiştirildi, tamam.
 3. **Beta yazısı:** oyun içi "vX.XX Beta", mağaza açıklamasındaki "BETA SÜRÜM" paragrafı ve menü ekran görüntüsü.
 4. Kapalı test: 12+ test kullanıcısı 14 gün kesintisiz kalmış mı (Console "Üretime erişim başvurusu" kartı).
 
