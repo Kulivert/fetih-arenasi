@@ -1573,7 +1573,7 @@ function fxPlay(id,x,y){const d=FXS[id];if(!d)return;const low=document.body.cla
  if(id=="fx_simsek"){const f=document.createElement("div");f.className="cfxs";document.body.appendChild(f);window.setTimeout(()=>f.remove(),400)}
  requestAnimationFrame(t=>{last=t;frame(t)});window.setTimeout(()=>{try{cv.remove()}catch(e){__ce(e)}},3200)}
 window.fxPlay=fxPlay;
-function fxTake(k,po,pw){if(pw!="war"||po==null||po<0||typeof RG=="undefined"||!RG[k])return;const o=RG[k].o;if(o<0||o===po)return;fetihAn(k);if(o===0)try{macFet(k,po)}catch(e){__ce(e)}window.setTimeout(()=>{try{rkFetih(o,po)}catch(e){__ce(e)}},700);let id=null;if(o===0)id=WAL&&WAL.eq&&WAL.eq.fx;else if(!M4&&!BOT[o]){const u=typeof seatUid=="function"?seatUid(o):null,l=u&&LOOK[u];id=l&&l.x;if(u&&!l)looksLoad([u])}if(!id||!FXS[id])return;const p=scr(k);fxPlay(id,p[0],p[1])}
+function fxTake(k,po,pw){if(pw!="war"||po==null||po<0||typeof RG=="undefined"||!RG[k])return;const o=RG[k].o;if(o<0||o===po)return;fetihAn(k);if(o===0)macFet();else if(po===0)MAC.y++;window.setTimeout(()=>{try{rkFetih(o,po)}catch(e){__ce(e)}},700);let id=null;if(o===0)id=WAL&&WAL.eq&&WAL.eq.fx;else if(!M4&&!BOT[o]){const u=typeof seatUid=="function"?seatUid(o):null,l=u&&LOOK[u];id=l&&l.x;if(u&&!l)looksLoad([u])}if(!id||!FXS[id])return;const p=scr(k);fxPlay(id,p[0],p[1])}
 {const _t=take;take=function(k){const po=RG[k]?RG[k].o:-1,pw=ph;const r=_t.apply(this,arguments);try{fxTake(k,po,pw)}catch(e){__ce(e)}return r}}
 async function walEquip(slot,id){const sb=SBX();const v=/_(klasik|yok)$/.test(id)?"":id;if(sb&&sb.setEquipped)await sb.setEquipped(slot,v);WAL.eq=Object.assign({},WAL.eq);if(v)WAL.eq[slot]=v;else delete WAL.eq[slot];walSave()}
 

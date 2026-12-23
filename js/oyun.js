@@ -364,10 +364,10 @@ function castleFall(k,c,s0,s1,cb){const I=casI(k),A=IM2[CK[c]][s0],B=IM2[CK[c]][
 function timeUp(){gcAc("gc-sd",`<span class="gc-z"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><b>Süre doldu</b></span>`,1500)}
 /* Maç özeti: bu cihazdaki oyuncunun kendi maçı (ev sahibi ve konukta aynı yoldan dolar).
    Şıklı cevaplar askMC'den, fetihler fxTake'ten, savunmalar savunAn'dan gelir. Yeni maçta macSil() sıfırlar. */
-let MAC={q:0,ok:0,k:{},f:0,s:0,b:null};const macSil=()=>{MAC={q:0,ok:0,k:{},f:0,s:0,b:null}};
-const macSay=(q,ok)=>{MAC.q++;if(ok)MAC.ok++;const c=q&&CATM.get(q[0]);if(!c)return;const a=MAC.k[c]=MAC.k[c]||[0,0];a[0]++;if(ok)a[1]++};
-// k bölgesini po'dan aldım: en değerli hamle saklanır
-function macFet(k,po){if(M4&&oi!==0)return;MAC.f++;const r=RG[k],d=r.v;if(MAC.b&&MAC.b.d>=d)return;MAC.b={d,n:r.n,t:r.ruin>=0&&r.v>=1000?"Başkent fethi":r.hz?"Hazine bölgesi":M4?"Rakip bölge fethi":"Rakip: "+rkAd(po)}}
+let MAC;const macSil=()=>{MAC={q:0,ok:0,k:{},f:0,s:0,y:0,r:0,m:0}};macSil(); // f fetih, s savunma, y kayıp, r süren seri, m en uzun seri
+const macSay=(q,ok)=>{MAC.q++;if(ok){MAC.ok++;MAC.m=Math.max(MAC.m,++MAC.r)}else MAC.r=0;const c=q&&CATM.get(q[0]);if(!c)return;const a=MAC.k[c]=MAC.k[c]||[0,0];a[0]++;if(ok)a[1]++};
+// savaşta bir bölge rakipten bana geçti (2v2'de yalnızca kendi saldırım sayılır)
+const macFet=()=>{if(!M4||oi===0)MAC.f++};
 // en iyi konu: en çok doğru bilinen; eşitlikte oranı yüksek olan
 const macKat=()=>Object.entries(MAC.k).filter(x=>x[1][1]>0).sort((a,b)=>b[1][1]-a[1][1]||a[1][0]-b[1][0])[0];
 let RVN=null;const rvAd=()=>M4?OL.on?["",...M4P.slice(1)]:[M4P[2],M4P[1],M4P[3]]:NM.slice(1);
@@ -379,12 +379,15 @@ function showEnd(w,m,el,son){const e=document.createElement("div");e.className="
  const sn=Array.isArray(son)&&son.every(Number.isFinite)?son:null,sc=OWN().map(k=>k==w?m:sn&&sn[k]!=null?sn[k]:SC(k)),sr=OWN().sort((a,b)=>(b==w)-(a==w)||sc[b]-sc[a]||a-b),yer=sr.indexOf(0)+1,us=k=>M4?[k,k+2]:[k],ad=k=>k==0?(M4?"Takımın":"Sen"):M4?M4N[1]:NM[k],
   bt=us(yer==1?sr[1]:w).find(x=>rkS(x)),rk=bt!=null&&rkS(bt),kt=macKat(),yz=MAC.q?Math.round(MAC.ok/MAC.q*100):0,ci=2*Math.PI*17;
  const kur=k=>{const y=sr.indexOf(k)+1;return`<div class="msks msk${y}" style="--c:${cv(COL[k])}"><div class="mskp">${y==1?'<svg class="mskt" viewBox="0 0 40 28"><path d="M4 25L1.5 7l10 7L20 1.5 28.5 14l10-7L36 25z" fill="#ffd54a" stroke="#8a5a00" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 25h30" stroke="#b97f00" stroke-width="3"/><circle cx="20" cy="18" r="2.6" fill="#e5484d"/><circle cx="11" cy="20" r="1.8" fill="#4cc9f0"/><circle cx="29" cy="20" r="1.8" fill="#4cc9f0"/></svg>':""}${us(k).map(s=>`<span class="mskv">${avP(s)}</span>`).join("")}</div><b>${xe(ad(k))}</b><div class="mskb"><strong data-v="${sc[k]}">${sc[k]}</strong><i>${y}</i></div></div>`},
-  ozt=(t,v,a,x)=>`<div class="mslk">${x||""}<span><small>${t}</small><strong>${v}</strong><em>${a}</em></span></div>`;
- e.innerHTML=cf+`<div class="msn"><div class="msnk"><h2>${yer==1?"KAZANDIN!":el?"ELENDİN":M4?"RAKİP TAKIM KAZANDI":xe(NM[w]).toLocaleUpperCase("tr")+" KAZANDI"}</h2><div class="mskr">${(sr.length>2?[sr[1],sr[0],sr[2]]:sr).map(kur).join("")}</div>${rk?`<p class="mskz"><b>${xe(rk.ad)}:</b> ${xe(rk.soz[yer==1?3:2])}</p>`:""}</div><div class="enb"><h3>Maç özetin${M4?"":`<em>${yer}. sıra</em>`}</h3><div class="mslg">${
-  ozt("En iyi hamlen",MAC.b?xe(MAC.b.n):MAC.s?MAC.s+" savunma":"Fetih yok",MAC.b?`${xe(MAC.b.t)} · +${MAC.b.d}`:MAC.s?"Toprağını korudun":"Bu maçta bölge alamadın")+
-  ozt("Doğru cevap",MAC.q?"%"+yz:"–",MAC.q?`${MAC.q} soruda ${MAC.ok}`:"Soru cevaplamadın",`<svg class="mslh" viewBox="0 0 42 42"><circle cx="21" cy="21" r="17"/>${yz?`<circle class="d" cx="21" cy="21" r="17" stroke-dasharray="${(ci*yz/100).toFixed(1)} ${ci.toFixed(1)}" transform="rotate(-90 21 21)"/>`:""}</svg>`)+
-  ozt("En güçlü konun",kt?kt[0]:"–",kt?`${kt[1][0]} soruda ${kt[1][1]} doğru`:"Doğru cevap yok",kt?`<i class="mslc" style="--k:${CTI[kt[0]][1]}">${CTI[kt[0]][0]}</i>`:"")+
-  ozt("Aldığın bölge",MAC.f,MAC.s?MAC.s+" başarılı savunma":"Savaş turlarında")}</div><div class="eb"><button class="b1">${OL.g?"Rövanş İste":"Rövanş"}</button>${OL.on?"":'<button class="b3">Yeni Oyun</button>'}<button class="b2">Menü</button></div></div></div>`;
+  ozs=(c,i,v,t)=>`<div class="msv" style="--k:${c}"><span><svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg><strong>${v}</strong></span><small>${t}</small></div>`,
+  ozt=(x,v,t)=>`<div class="mslk">${x}<strong>${v}</strong><small>${t}</small></div>`,klk='<path d="M12 2.5C15 4.7 17.8 5.6 20.5 5.7C20.6 13 18 18.600 12 21.500C6 18.600 3.400 13 3.500 5.700C6.200 5.600 9 4.700 12 2.500Z" fill="currentColor"/>';
+ e.innerHTML=cf+`<div class="msn"><div class="msnk"><h2>${yer==1?"KAZANDIN!":el?"ELENDİN":M4?"RAKİP TAKIM KAZANDI":xe(NM[w]).toLocaleUpperCase("tr")+" KAZANDI"}</h2><div class="mskr">${(sr.length>2?[sr[1],sr[0],sr[2]]:sr).map(kur).join("")}</div>${rk?`<p class="mskz"><b>${xe(rk.ad)}:</b> ${xe(rk.soz[yer==1?3:2])}</p>`:""}</div><div class="enb"><h3>MAÇ ÖZETİN${M4?"":`<em>${yer}. sıra</em>`}</h3><div class="mslg">${
+  ozs("#5fe08a",'<path d="M5.500 2.500V21.500" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/><path d="M7 3.500C11 1.800 13.500 5.500 19.500 3.800V13C13.500 14.700 11 11 7 12.700Z" fill="currentColor"/>',MAC.f,"Fethettiğin bölge")+
+  ozs("#6fb4ff",klk+'<path d="M8 11.800L11 14.800L16 8.800" fill="none" stroke="#0a2036" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"/>',MAC.s,"Savunduğun bölge")+
+  ozs("#ff8d86",klk+'<path d="M13.500 2L10 8.500L14 12L10.500 22" fill="none" stroke="#0a2036" stroke-width="2.200" stroke-linejoin="round"/>',MAC.y,M4?"Takımın kaybettiği":"Kaybettiğin bölge")+
+  ozt(`<svg class="mslh" viewBox="0 0 42 42"><circle cx="21" cy="21" r="17"/>${yz?`<circle class="d" cx="21" cy="21" r="17" stroke-dasharray="${(ci*yz/100).toFixed(1)} ${ci.toFixed(1)}" transform="rotate(-90 21 21)"/>`:""}<text x="21" y="25.300">${MAC.q?"%"+yz:"–"}</text></svg>`,MAC.q?`${MAC.ok} / ${MAC.q}`:"–","Doğru cevap")+
+  ozt('<i class="mslc" style="--k:#ff9a3a"><svg viewBox="0 0 24 24"><path d="M13.500 2L5 13.500H11L9.500 22L19 9.500H12.500Z" fill="currentColor"/></svg></i>',MAC.m,"Üst üste doğru")+
+  ozt(kt?`<i class="mslc" style="--k:${CTI[kt[0]][1]}">${CTI[kt[0]][0]}</i>`:'<i class="mslc" style="--k:#7d8694">–</i>',kt?kt[0]:"–","En iyi kategorin")}</div><div class="eb"><button class="b1">${OL.g?"Rövanş İste":"Rövanş"}</button>${OL.on?"":'<button class="b3">Yeni Oyun</button>'}<button class="b2">Menü</button></div></div></div>`;
  const b1=e.querySelector(".b1"),b3=e.querySelector(".b3");
  b1.onclick=()=>{sfx("tikla");if(OL.g){b1.disabled=true;b1.textContent="İstek Gönderildi";OLH.rvi();return}RVN=rvAd();start()};
  if(b3)b3.onclick=()=>{sfx("tikla");dfPick(start,null)};
@@ -754,6 +757,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  617:["İyileştirme|Maç özeti yenilendi: fethettiğin, savunduğun ve kaybettiğin bölge ayrı ayrı; doğru cevap, üst üste doğru ve en iyi kategorin tek bakışta."],
   616:["Düzeltme|Alt sayfalarda sağ üstte görünen soluk Menü yazısı kaldırıldı."],
   615:["İyileştirme|Hazine bölgesi artık başkentlerin en ortasındaki bölgeye yerleştirilir; oyuncuların uzaklık farkı en aza indirildi."],
   614:["Yeni|Tahmin düellosu, saldırı, savaş başlangıcı, altın soru ve son tur ekranları sancak temasıyla yenilendi.","İyileştirme|Maç içi bildirim kartları ve süre doldu uyarısı aynı tasarıma geçirildi."],
