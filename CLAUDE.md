@@ -91,6 +91,9 @@ Karar (14 Aralık 2026): Google Play'e çıkınca sitedeki APK dağıtımı kald
 
 ## Dikkat
 - `data/*.js` dosyaları tek satırlık büyük JSON'lar. Bunlarda grep/regex çalıştırma, `tools/veri.py` ile oku/yaz.
+- Soru metni kuralı (v6.19): kurum ve kulüp adı tam yazılır ("Beşiktaş Jimnastik Kulübü"), geçmiş olaylar "-mıştır/-miştir" kalıbıyla sorulur ("kuruldu?" değil "kurulmuştur?"), soru parantezle bitmez, sayı sorusu en fazla 100 karakterdir ve cevabı içinde yazmaz. Aynı bilgiyi soran ikinci soru eklenmez.
+- Fetih boyaması soru ekranı kapandıktan sonra yapılır (v6.19). Konukta bölge sahibi değişen `snap`, `#q` açıkken `HLD` kuyruğunda bekler (en çok 1,8 sn, `cevrimici.js`). Fetih ya da savunmadan sonra bot saldırısı `BKL` kadar bekler (`oyun.js`).
+- Çifte Saldırı'da ikinci bölge için 15 sn turda bir kez verilir (`SEL2`; konuk `s2` mesajıyla bildirir, oda sahibi de süreyi bir kez uzatır). Joker iptal edilip yeniden açılınca süre baştan başlamaz. Savunulan Çifte Saldırı'da işaret iki bölgede de çıkar.
 - Soru bankası `data/bank.js`: `{mc:[...],num:[...]}`. Kimlikler benzersiz, yeni kimlik = en büyük + 1. Kesme işareti olarak ’ kullanılır. Zorluk `d` (yoksa kolay, 2 orta, 3 zor).
 - Ana betiğin üst düzey sembolleri global, ama online/mağaza/profil kodu (OLH) kapalı bir blok içinde ve menüden sonra tanımlanır. Dışarıdan erişim gerekirse `window`'a aç, erken çağrılarda `typeof OLH!="undefined"` ile koru.
 - Boş `catch` yazma: `catch(e){__ce(e)}` kullan. `__ce` son 10 yutulan hatayı tutar, otomatik hata raporu bunları "Yutulan:" diye ekler. İstisna: `gen()` fonksiyonu Worker'a metin olarak gönderilir, orada `__ce` yok.
