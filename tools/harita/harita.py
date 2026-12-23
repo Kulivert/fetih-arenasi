@@ -142,7 +142,7 @@ def adlar():
         return f
     ul=[('BULGARİSTAN',40,26,8.5,-2,2),('YUNANİSTAN',-84,96,10,-62,3),('GÜRCİSTAN',938,58,8.5,14,1.8),('ERMENİSTAN',962,102,6.6,34,.9),('AZERBAYCAN',1078,96,9,24,1.6),('İRAN',1050,262,17,0,8),('IRAK',905,392,15,0,8),('SURİYE',664,372,13,-3,6),('ROMANYA',40,-136,12,0,4),('UKRAYNA',330,-226,14,0,8),('RUSYA',850,-120,16,10,9),('KIBRIS',430,452,7,-14,1.6)]
     A=''.join(yaz(CZ,t,s,ls,duz(x,y,r))for t,x,y,s,r,ls in ul)
-    D=yaz(CG,'Karadeniz',23,5,egri(186,56,262,24,344,32))+yaz(CG,'Akdeniz',16,3.2,egri(236,404,296,396,352,384))+yaz(CG,'Ege Denizi',14,2.4,egri(52,330,30,262,44,186))
+    D=yaz(CG,'Karadeniz',26,13,egri(330,30,482,-10,634,30))+yaz(CG,'Akdeniz',16,3.2,egri(236,404,296,396,352,384))+yaz(CG,'Ege Denizi',14,2.4,egri(52,330,30,262,44,186))
     def pus(x,y,r):
         o=f'<g transform="translate({x},{y})" stroke="#0b2c49" stroke-width=".5" opacity=".9"><circle r="{r*.74}" fill="none" stroke="#f3e3b4" stroke-opacity=".55" stroke-width=".9"/><circle r="{r*.62}" fill="none" stroke="#f3e3b4" stroke-opacity=".35" stroke-width=".5" stroke-dasharray="1.2 2.2"/>'
         for q,(l,w,a,b) in(((45),(r*.62,r*.13,'#cdb67c','#7d6a3e')),((0),(r,r*.17,'#fff3cf','#b9964e'))):

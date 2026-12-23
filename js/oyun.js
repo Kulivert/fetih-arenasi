@@ -729,6 +729,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  605:["Düzeltme|Karadeniz yazısı denizin ortasına alındı."],
   604:["İyileştirme|Harita sadeleşti: sarı bonus çizgileri ve bölgelerin içindeki ince çizgiler kaldırıldı, hazine sandığı puanın tam üstünde duruyor.","İyileştirme|Puan çubuğunda rakiplerin yalnızca adı ve puanı yazıyor."],
   603:["İyileştirme|Bölge seçerken harita sadeleşti: seçebileceğin her yerin üstünde yalnızca kazanacağın puan yazıyor, daha kazançlı yerler altın renkte.","İyileştirme|Sıran geldiğinde ne yapacağın süre çubuğunda yazıyor.","Düzeltme|Süre çubuğu geniş ekranda oyuncu kartlarının üstüne binmiyor."],
   602:["Düzeltme|Haritadaki bütün sınırlar tek renk oldu; bonus veren coğrafi bölgelerin sınırı yalnızca biraz daha kalın çiziliyor.","Düzeltme|Soru ekranındaki profil simgesi artık yuvarlağın tam ortasında.","Düzeltme|Maç özetinde bir coğrafi bölgeyi tamamlayan hamlenin puanı doğru hesaplanıyor."],
