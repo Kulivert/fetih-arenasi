@@ -116,7 +116,7 @@ function hazCiz(){const k=RG.findIndex(r=>r.hz);if(HZG&&(HZG.k!=k||HZG.n!=RG.len
 // bot seçimi: hazine ve karakterin tarzı ağır basar; biraz da şans
 const botDeg=(p,k)=>Math.random()*2.4+(RG[k].hz?1.5:0)+(ph=="war"&&RG[k].cap?-.5:0)+rkDeg(p,k),botSec=(p,l)=>l.map(k=>[k,botDeg(p,k)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
 const SC=k=>RG.reduce((a,r)=>a+(r.o==k?r.v:0),0)+bonus[k];
-const rnd=a=>a.sort(()=>Math.random()-.5),neut=()=>RG.map((r,i)=>i).filter(i=>RG[i].o<0),capOK=()=>{const a=neut().filter(k=>![...RN[k]].some(j=>RG[j].cap));return a.length?a:neut()},capless=()=>OWN().filter(k=>!RG.some(r=>r.cap&&r.o==k)),exp=k=>{const a=targets(k).filter(j=>RG[j].o<0);return a.length?a:neut()};
+const rnd=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a},neut=()=>RG.map((r,i)=>i).filter(i=>RG[i].o<0),capOK=()=>{const a=neut().filter(k=>![...RN[k]].some(j=>RG[j].cap));return a.length?a:neut()},capless=()=>OWN().filter(k=>!RG.some(r=>r.cap&&r.o==k)),exp=k=>{const a=targets(k).filter(j=>RG[j].o<0);return a.length?a:neut()};
 const d1=(a,u,cat)=>{const hs=[SEEN].concat(OL.on&&!OL.g&&typeof OLH!="undefined"?OLH.sets():[]),c=[];let best=1e9;
  for(let z=0;z<a.length;z++){if(u.includes(z)||(cat&&a[z].c!=cat))continue;let n=0;for(const h of hs)if(h.has(a[z].i))n++;if(n<best){best=n;c.length=0}if(n==best)c.push(z)}
  let z;if(c.length){const W=c.map(j=>a[j].d==3?.25:1);let t=Math.random()*W.reduce((x,y)=>x+y,0);z=c[c.length-1];for(let k=0;k<c.length;k++){t-=W[k];if(t<=0){z=c[k];break}}}else{const L=[];a.forEach((r,i)=>{if(!cat||r.c==cat)L.push(i)});z=L.length?L[Math.random()*L.length|0]:Math.random()*a.length|0}
@@ -154,7 +154,7 @@ function step0(first){draw();turn=ord[oi];glow();OL.on&&!OL.g&&OLH.snap();sfx("s
  if(ph=="setup"&&(!neut().length||(!capless().length&&!OWN().some(k=>exp(k).length)))){ph="war";oi=0;round=1;busy=true;warStart();gt(step,2700);return}
  if(ph=="war"){const al=OWN().filter(k=>!elim[k]);if(al.length==1||round>ROUNDS){const sc=OWN().map(SC),m=Math.max(...sc),TG=al.filter(k=>sc[k]==m);if(TG.length>1&&!GOLD){GOLD=1;busy=true;return goldQ(TG,w=>{bonus[w]+=100;draw();step()})}sfx(!elim[0]&&sc.indexOf(m)==0?"win":"lose");showEnd(sc.indexOf(m),m,elim[0]);busy=true;ph="over";glow();OL.on&&!OL.g&&OLH.snap();return}}
 
- if(ph=="setup"&&capless().length){busy=true;const cl=capless(),n=[];rnd(capOK().slice()).forEach(k=>{if(n.length<cl.length&&!n.some(x=>[...RN[x]].includes(k)))n.push(k)});rnd(neut().slice()).forEach(k=>{if(n.length<cl.length&&!n.includes(k))n.push(k)});
+ if(ph=="setup"&&capless().length){busy=true;const cs=capless(),cl=[...new Set(ord)].filter(k=>cs.includes(k)),n=[];rnd(capOK().slice()).forEach(k=>{if(n.length<cl.length&&!n.some(x=>[...RN[x]].includes(k)))n.push(k)});rnd(neut().slice()).forEach(k=>{if(n.length<cl.length&&!n.includes(k))n.push(k)});
   cl.forEach((p,i)=>gt(()=>{const k=n[i];RG[k].cap=true;turn=p;glow();take(k);OL.on&&!OL.g&&OLH.snap();note("🏛","BAŞKENT","\u0001"+p+"\u0001 başkentini kurdu",cv(COL[p]),1500)},1000+i*2000));
   gt(step,1000+cl.length*2000+1200);return}
  if(ph=="setup"){const nc=capless();
@@ -732,6 +732,8 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  613:["Düzeltme|iPhone'da ana menüde oyun adının Botlarla ve Online düğmelerinin altında kalması düzeltildi.","Düzeltme|iPhone Safari'de sekmeler açıkken ekranlar görünen alana göre yerleşir.","Düzeltme|Kısa yatay ekranlarda mağaza duyurusunun düğmeleri artık kesilmez.","Düzeltme|Başkentler sağ alttaki sıraya göre kurulur; sıra her maçta rastgele belirlenir."],
+  
   612:["Düzeltme|Tahmin sonucundan sonra üstteki oyuncu bilgileri, sıra çubuğu ve harita puanları artık gizli kalmaz.","İyileştirme|Tahmin sonucunda soruyu bildirme düğmesi fermanın sağ üst köşesine alındı."],
   611:["Yeni|Soru ekranı yenilendi: oyuncular, süre ve jokerler üstte, şıklar altta. Cevaptan sonra herkesin seçimi görünür.","Yeni|Tahmin sorusunda tuşlar 3x3 düzende, sonuç fermanda cevaplar ve farklarla gösterilir.","İyileştirme|Cevabı soruda yazan ya da kafa karıştıran dört tahmin sorusu çıkarıldı.","Düzeltme|Çevrimiçi maçta odaya katılan oyuncu artık sorunun arkasında haritayı görür."],
   610:["Düzeltme|Haritadaki sıra göstergesinde oyuncunun kendi profil resmi ve çerçevesi görünüyor."],
@@ -1402,4 +1404,11 @@ function gqAsk2(cb,w){let d=null;try{d=localStorage.getItem("fa_gqs")}catch(e){_
 {const RGL=document.createElement("div");RGL.id="rgl";document.body.appendChild(RGL);let sig="",tm=0;
  const sync=()=>{const sv=document.querySelector("#map svg");if(!sv){RGL.innerHTML="";sig="";return}const ms=[...sv.querySelectorAll(".mk:not(.dsel) .mr")],g=ms.map(c=>c.parentNode.dataset.k).join(",");if(g===sig)return;sig=g;RGL.innerHTML="";ms.forEach(c=>{const r=c.getBoundingClientRect();if(!r.width)return;const i=document.createElement("i");i.style.cssText="left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px";RGL.appendChild(i)})};
  const q=()=>{cancelAnimationFrame(tm);tm=requestAnimationFrame(sync)};const sv=document.querySelector("#map svg");if(sv&&window.MutationObserver)new MutationObserver(q).observe(sv,{childList:true,subtree:true});addEventListener("resize",()=>{sig="";q()})}
-const tzApply=()=>{const W=PT()?innerHeight:innerWidth,H=PT()?innerWidth:innerHeight,z=Math.min(innerWidth,innerHeight)<500||Math.min(screen.width||9999,screen.height||9999)<500?1:Math.max(1,Math.min(W/760,H/360,1.8)),v=z>1.2?z.toFixed(2):1,d=document.documentElement;d.style.setProperty("--tz",v);d.classList.toggle("tab",v>1)};addEventListener("resize",tzApply);addEventListener("orientationchange",()=>{tzApply();[150,500,1200].forEach(t=>setTimeout(tzApply,t))});try{window.visualViewport&&visualViewport.addEventListener("resize",tzApply)}catch(e){__ce(e)}tzApply();showMenu();setTimeout(()=>document.documentElement.classList.add("rdy"),7000);
+/* iPhone Safari'de sekmeler açıkken max-height kuralları görünen alana değil, sekmeler kapalıykenki büyük alana göre değerlendirilir.
+   Böyle bir fark varsa kurallar gerçek yüksekliğe göre açılıp kapatılır. Fark yoksa hiçbir şeye dokunulmaz. */
+const MQO=new Map();
+function mqFix(){try{const H=innerHeight,fark=!matchMedia(`(max-height:${Math.ceil(H)+1}px)`).matches;if(!fark&&!MQO.size)return;
+ const gez=L=>{for(const r of L){if(r.media&&!MQO.has(r)&&/max-height/.test(r.media.mediaText))MQO.set(r,r.media.mediaText);if(r.cssRules&&!r.selectorText)gez(r.cssRules)}};
+ if(fark)for(const s of document.styleSheets){let L=null;try{L=s.cssRules}catch(e){continue}gez(L)}
+ MQO.forEach((o,r)=>{const y=fark?o.replace(/\(max-height:\s*([\d.]+)px\)/g,(m,n)=>H<=+n?"(min-height:0px)":"(max-height:0px)"):o;if(r.media.mediaText!==y)r.media.mediaText=y});if(!fark)MQO.clear()}catch(e){__ce(e)}}
+const tzApply=()=>{mqFix();const W=PT()?innerHeight:innerWidth,H=PT()?innerWidth:innerHeight,z=Math.min(innerWidth,innerHeight)<500||Math.min(screen.width||9999,screen.height||9999)<500?1:Math.max(1,Math.min(W/760,H/360,1.8)),v=z>1.2?z.toFixed(2):1,d=document.documentElement;d.style.setProperty("--tz",v);d.classList.toggle("tab",v>1)};addEventListener("resize",tzApply);addEventListener("orientationchange",()=>{tzApply();[150,500,1200].forEach(t=>setTimeout(tzApply,t))});try{window.visualViewport&&visualViewport.addEventListener("resize",tzApply)}catch(e){__ce(e)}tzApply();showMenu();setTimeout(()=>document.documentElement.classList.add("rdy"),7000);
