@@ -2083,7 +2083,7 @@ function mirrorInit(d){if(d.m4)return mirrorInit4(d);RV=null;rvClr();if(SESS)ses
 function applySnap(d){const j=JSON.stringify(d);if(j===lastJ)return;lastJ=j;try{if(d.st&&d.st.length==3)window.STG=d.st}catch(e){__ce(e)}const old=RG.map(r=>r.o);
  if(d.turn!=0)cjHide();const phO=ph;ph=d.ph;round=d.round;oi=d.oi;turn=d.turn;ord=d.ord;elim=d.elim;bonus=d.bonus;lr=d.lr;if(d.jk)window.GJK=d.jk;if(d.trp)window.GTP=d.trp;
  RG.forEach((r,k)=>{const x=d.R[k];r.o=x[0];r.cap=!!x[1];r.hp=x[2];r.v=x[3];r.ruin=x[4];r.km=x[5]?1:0;r.sh=x[6]?1:0;r.hz=x[7]?1:0});
- draw();RG.forEach((r,k)=>{if(r.o!=old[k]&&r.o>=0&&(fxTake(k,old[k],phO),1))P.filter(p=>p.rg==k).forEach(p=>{p.g.classList.remove("pop");void p.g.getBoundingClientRect();p.g.classList.add("pop")})});
+ draw();RG.forEach((r,k)=>{if(r.o!=old[k]&&r.o>=0)fxTake(k,old[k],phO)});
  if(CURSEL&&!busy)hl(CURSEL)}
 // ---------- admin ----------
 function showRq(o,x){const e=document.createElement("div");e.className="cfm";const opts=x&&x.w?[x.a].concat(x.w):null,notes=(o.notes||[]).filter(z=>z.t);
