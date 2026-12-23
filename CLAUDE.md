@@ -258,7 +258,7 @@ Nasıl çalışır:
 
 ## Hazine bölgesi (v5.99)
 - **Coğrafi bölge bonusu v6.07'de tamamen kaldırıldı (kullanıcı istedi, 23 Aralık 2026). Geri getirme.** Puan yalnızca bölgelerden, hazineden, başkentlerden ve maç içi artılardan gelir.
-- `RG[k].hz`: hazine bölgesi, `HZP` (200) ek puan: ilk alan 400, savaşta fetheden 600 (v6.08; kullanıcı 800'ü istemedi). Başkentler kurulunca ev sahibi seçer (`hazSec`), konuklara `snap` satırının 8. değeriyle gider.
+- `RG[k].hz`: hazine bölgesi, `HZP` (200) ek puan: ilk alan 400, savaşta fetheden 600 (v6.08; kullanıcı 800'ü istemedi). Başkentler kurulunca ev sahibi seçer (`hazSec`): kullanıcı isteğiyle (23 Aralık 2026) başkentlerin en ortasındaki bölge. Adım farkı (rakip başkentin içinden geçmeden) ile haritadaki uzaklık farkı birlikte tartılır, konuklara `snap` satırının 8. değeriyle gider.
 - Görünüm: `hdP`/`hdV` (seçimde hedefin tek etiketi), `hazCiz` (sandık).
 - **Harita oyuncuya karışık görünmemeli, bakınca anlaşılmalı (kullanıcı kuralı, 23 Aralık 2026).** Haritaya yeni çizgi, rozet ya da yazı eklemeden önce onay al. v6.04'te kaldırılanlar: tamamlanan bölgenin sarı çerçevesi, belirgin il çizgileri, sandıktaki "x2", puan çubuğunda botların lakabı (lakap yalnızca maç başı tanıtımında ve profil kartında durur). Bunları geri getirme.
 - **Seçim ekranı sade kalmalı (kullanıcı "çok karışık" dedi, v6.03).** Seçilebilen bölgenin üstünde yalnızca BİR etiket durur: simge + orayı alınca kazanılacak toplam puan. Altın rengi hazine demek; başkentte son kaleye kadar "Kale yık" yazar. Seçim boyunca (`svg.hd`) diğer sayılar gizlidir. Eksi puan gösterilmez, oyuncu kendisi kaybediyor sanıyor. Ne yapılacağı süre çubuğunda yazar (`selYz`, jokere göre değişir).

@@ -111,7 +111,12 @@ let ord,oi,ph,nasked,elim=[false,false,false],bonus=[0,0,0],sg="",GOLD=0;
 let HZG=null;const HZP=200;
 /* Hazine bölgesi: her maçta yeri değişir, başkentlere uzaklığı dengeli bir bölgeden seçilir, HZP kadar ek puan verir (ilk alan 400, savaşta fetheden 600) */
 const HZS='<path d="M-13 -2Q-13 -11 -5 -11H5Q13 -11 13 -2Z" fill="#c9781f"/><path d="M-13 -2H13V10H-13Z" fill="#a85a14"/><path d="M-13 -2Q-13 -11 -5 -11H5Q13 -11 13 -2V10H-13Z" fill="none" stroke="#3b1c04" stroke-width="2.2" stroke-linejoin="round"/><path d="M-8.5 -10V10M8.5 -10V10" stroke="#ffd54a" stroke-width="2.6"/><path d="M-13 -2H13" stroke="#ffd54a" stroke-width="2.6"/><rect x="-3.4" y="-4.6" width="6.8" height="8" rx="1.6" fill="#ffe58a" stroke="#3b1c04" stroke-width="1.4"/><circle cy="-1" r="1.3" fill="#3b1c04"/>';
-function hazSec(){const c=RG.map((r,i)=>i).filter(i=>RG[i].cap),u=c.map(s=>{const d={[s]:0},q=[s];while(q.length){const x=q.shift();RN[x].forEach(j=>{if(d[j]==null){d[j]=d[x]+1;q.push(j)}})}return d}),l=neut().filter(k=>!RG[k].cap).map(k=>{const v=u.map(d=>d[k]==null?9:d[k]);return[k,Math.max(...v)-Math.min(...v)]});if(!c.length||!l.length)return false;const m=Math.min(...l.map(x=>x[1])),s=l.filter(x=>x[1]<=m);RG[s[Math.random()*s.length|0][0]].hz=1;draw();sfx("baskent");note(`<svg viewBox="-16 -14 32 27" width="34" height="30">${HZS}</svg>`,"HAZİNE BÖLGESİ","Sandığın durduğu bölge 200 ek puan kazandırır","#e0a526",2500);return true}
+/* Hazine başkentlerin en ortasındaki bölgeye konur. İki ölçü birlikte tartılır: sınır komşuluğuyla kaç adım (rakip başkentin içinden geçilmez)
+   ve haritadaki uzaklık. En yakınla en uzak oyuncu arasındaki adım farkı, başka seçenek varken 1'i geçmez. */
+function hazSec(){const c=RG.map((r,i)=>i).filter(i=>RG[i].cap),uz=(a,b)=>Math.hypot(LP[a][0]-LP[b][0],LP[a][1]-LP[b][1]);let t=0,n=0;RN.forEach((x,i)=>x.forEach(j=>{t+=uz(i,j);n++}));
+ const u=c.map(s=>{const d={[s]:0},q=[s];while(q.length){const x=q.shift();RN[x].forEach(j=>{if(d[j]==null&&!RG[j].cap){d[j]=d[x]+1;q.push(j)}})}return d}),
+  l=neut().map(k=>{const a=u.map(d=>d[k]==null?9:d[k]),g=c.map(s=>uz(s,k)*n/t),fa=Math.max(...a)-Math.min(...a),U=Math.max(...g);return[k,Math.max(0,fa-1)*99+fa+U-Math.min(...g)+U/2]});
+ if(!c.length||!l.length)return false;const m=Math.min(...l.map(x=>x[1])),s=l.filter(x=>x[1]<m+1e-6);RG[s[Math.random()*s.length|0][0]].hz=1;draw();sfx("baskent");note(`<svg viewBox="-16 -14 32 27" width="34" height="30">${HZS}</svg>`,"HAZİNE BÖLGESİ","Sandığın durduğu bölge 200 ek puan kazandırır","#e0a526",2500);return true}
 function hazCiz(){const k=RG.findIndex(r=>r.hz);if(HZG&&(HZG.k!=k||HZG.n!=RG.length||!HZG.isConnected)){HZG.remove();HZG=null}if(k<0||HZG)return;HZG=mk("g",{class:"hzg",transform:`translate(${LP[k][0]},${LP[k][1]-24}) scale(.92)`,style:"pointer-events:none"});HZG.k=k;HZG.n=RG.length;HZG.innerHTML='<ellipse cy="11" rx="17" ry="4.5" fill="#0006"/>'+HZS}
 // bot seçimi: hazine ve karakterin tarzı ağır basar; biraz da şans
 const botDeg=(p,k)=>Math.random()*2.4+(RG[k].hz?1.5:0)+(ph=="war"&&RG[k].cap?-.5:0)+rkDeg(p,k),botSec=(p,l)=>l.map(k=>[k,botDeg(p,k)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
@@ -749,6 +754,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  615:["İyileştirme|Hazine bölgesi artık başkentlerin en ortasındaki bölgeye yerleştirilir; oyuncuların uzaklık farkı en aza indirildi."],
   614:["Yeni|Tahmin düellosu, saldırı, savaş başlangıcı, altın soru ve son tur ekranları sancak temasıyla yenilendi.","İyileştirme|Maç içi bildirim kartları ve süre doldu uyarısı aynı tasarıma geçirildi."],
   613:["Düzeltme|iPhone'da ana menüde oyun adının Botlarla ve Online düğmelerinin altında kalması düzeltildi.","Düzeltme|iPhone Safari'de sekmeler açıkken ekranlar görünen alana göre yerleşir.","Düzeltme|Kısa yatay ekranlarda mağaza duyurusunun düğmeleri artık kesilmez.","Düzeltme|Başkentler sağ alttaki sıraya göre kurulur; sıra her maçta rastgele belirlenir."],
   
