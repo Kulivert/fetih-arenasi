@@ -239,14 +239,13 @@ Nasıl çalışır:
 - `fetihAn` (bayrak) `fxTake` içinden, `savunAn` (kalkan) `fin0` içinden çağrılır. `savunAn` ve `sonAn` konuklara `ev` ile gider.
 - Son tur: `sonTur()` müziği 1,12 kat hızlandırır, kenar kızarması `#sonv`.
 
-## Bölge bonusu ve hazine (v5.99)
-- `ALAN`: yedi coğrafi bölge, iki haritadaki parça numaralarıyla. Tamamını tutan, tuttuğu sürece parça başına 150 puan alır. Puan `SC` içinde hesaplanır (`alPu`), ayrıca saklanmaz ve sunucuya gitmez.
+## Hazine bölgesi (v5.99)
+- **Coğrafi bölge bonusu v6.07'de tamamen kaldırıldı (kullanıcı istedi, 23 Aralık 2026). Geri getirme.** Puan yalnızca bölgelerden, hazineden, başkentlerden ve maç içi artılardan gelir.
 - `RG[k].hz`: hazine bölgesi, puanı iki kat. Başkentler kurulunca ev sahibi seçer (`hazSec`), konuklara `snap` satırının 8. değeriyle gider.
-- Görünüm: `alCiz` (coğrafi bölge sınırı: diğer sınırlarla AYNI krem renk, yalnızca daha kalın; kullanıcı iki renkli sınırı beğenmedi), `alGun` (tamamlanan bölgenin altın yazısı ve `alanAn` kartı, `draw` içinden iki tarafta da çalışır), `hdP`/`hdV` (seçimde hedefin tek etiketi), `hazCiz` (sandık).
+- Görünüm: `hdP`/`hdV` (seçimde hedefin tek etiketi), `hazCiz` (sandık).
 - **Harita oyuncuya karışık görünmemeli, bakınca anlaşılmalı (kullanıcı kuralı, 23 Aralık 2026).** Haritaya yeni çizgi, rozet ya da yazı eklemeden önce onay al. v6.04'te kaldırılanlar: tamamlanan bölgenin sarı çerçevesi, belirgin il çizgileri, sandıktaki "x2", puan çubuğunda botların lakabı (lakap yalnızca maç başı tanıtımında ve profil kartında durur). Bunları geri getirme.
-- **Seçim ekranı sade kalmalı (kullanıcı "çok karışık" dedi, v6.03).** Seçilebilen bölgenin üstünde yalnızca BİR etiket durur: simge + orayı alınca kazanılacak toplam puan. Altın rengi, hazine ya da bölge tamamlama demek; başkentte son kaleye kadar "Kale yık" yazar. Seçim boyunca (`svg.hd`) diğer sayılar ve sarı bonus çizgileri gizlidir. Rakibin kaybedeceği bonus (−300) gösterilmez, oyuncu kendisi kaybediyor sanıyor. Ne yapılacağı süre çubuğunda yazar (`selYz`, jokere göre değişir).
-- Botlar hedefi `botSec` ile seçer: hazine, bölge tamamlama ve rakibin bölgesini bozma ağır basar.
-- Denge (20.000 maçlık benzetim): bonus kazananın puanının yaklaşık %20'si, maçların %11'inde kazananı değiştiriyor.
+- **Seçim ekranı sade kalmalı (kullanıcı "çok karışık" dedi, v6.03).** Seçilebilen bölgenin üstünde yalnızca BİR etiket durur: simge + orayı alınca kazanılacak toplam puan. Altın rengi hazine demek; başkentte son kaleye kadar "Kale yık" yazar. Seçim boyunca (`svg.hd`) diğer sayılar gizlidir. Eksi puan gösterilmez, oyuncu kendisi kaybediyor sanıyor. Ne yapılacağı süre çubuğunda yazar (`selYz`, jokere göre değişir).
+- Botlar hedefi `botSec` ile seçer: hazine ve karakterin tarzı ağır basar.
 
 ## Karakterli rakipler (v6.00)
 - `js/rakip.js`, `RK` listesi: 32 karakter. Alanlar: ad, lakap, portre parçaları, `guc`/`zay` (güçlü ve zayıf konu), `tarz` (`RKT`), `h` (cevap hızı çarpanı), `soz` ([selam, saldırı, sevinç, üzüntü]). Yeni karakter eklemek için listeye satır eklemek yeter; adlar birbirinden farklı olmalı.
@@ -268,7 +267,7 @@ Nasıl çalışır:
 ## Oynanış yenilemesi (kullanıcı kararları, 23 Aralık 2026)
 Tespit (tek botlu maç ölçümü, kabaca): 8,5 dakikalık maçın yaklaşık yarısı izlemek, en uzun bekleme 26 sn.
 - Beklemeyi bitirmek (rakip düellosunda oyuncunun da cevaplaması): **karar verilmedi**. Kullanıcı botlar 3-5 sn'de geçerken yetişilemeyeceğinden ve oyunun karışmasından çekiniyor.
-- Haritaya anlam: **onaylandı**, "Kale iki soruyla alınır" fikri HARİÇ (başkent zaten 3 soruda düşüyor). Coğrafi bölge bonusu ve hazine gibi özel bölgeler var.
+- Haritaya anlam: **onaylandı**, "Kale iki soruyla alınır" fikri HARİÇ (başkent zaten 3 soruda düşüyor). Hazine bölgesi var; coğrafi bölge bonusu denendi, v6.07'de kullanıcı isteğiyle kaldırıldı.
 - Savaş hissi: **onaylandı**, üst üste 3 doğruda seri ve ek puan HARİÇ. Harita saldırılan bölgeye yaklaşır, soru haritanın üstünde açılır, bilince bölge haritada fethedilir, son turda müzik ve tempo yükselir.
 - Karakterli botlar: **onaylandı**, çok çeşit olmalı.
 - Maç sonu sahnesi: **onaylandı** (en iyi hamle, doğru oranı, en güçlü kategori, rövanş).

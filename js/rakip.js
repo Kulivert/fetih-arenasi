@@ -1,7 +1,7 @@
 /* Botların oynadığı karakterler. Karakter adından tanınır: online oyunda da ad gider, portre ve özellik her cihazda buradan bulunur.
    Alanlar: ad, lakap, z zemin, t ten, b başlık [tür, renk, süs], s saç rengi, k yüz kılı, g giysi [tür, renk, süs], e ekler, y yaşlı/kadın,
    guc güçlü konu, zay zayıf konu, tarz (RKT), h hız çarpanı, soz [selam, saldırı, sevinç, üzüntü] */
-const RKT={atak:["Atılgan","Bulduğu her açığa saldırır"],kale:["Kale avcısı","Başkentleri hedef alır"],hazine:["Hazineci","Sandığın peşini bırakmaz"],bolge:["Bölgeci","Coğrafi bölgeleri tamamlamaya çalışır"],lider:["Rakip kollayan","En çok puanı olana saldırır"],zayif:["Fırsatçı","En zayıf rakibe yüklenir"],temkin:["Temkinli","Kolay ve güvenli hedefleri seçer"]};
+const RKT={atak:["Atılgan","Bulduğu her açığa saldırır"],kale:["Kale avcısı","Başkentleri hedef alır"],hazine:["Hazineci","Sandığın peşini bırakmaz"],bolge:["Birleştirici","Topraklarını birbirine bağlamaya çalışır"],lider:["Rakip kollayan","En çok puanı olana saldırır"],zayif:["Fırsatçı","En zayıf rakibe yüklenir"],temkin:["Temkinli","Kolay ve güvenli hedefleri seçer"]};
 const GK="Genel Kültür",SK="Sanat ve Kültür",TA="Tarih",CO="Coğrafya",BI="Bilim",SP="Spor";
 const RK=[
 {fr:"gumus",ad:"Demir Usta",kis:"Demir",la:"Örsün Efendisi",z:"#8a3b12",t:2,b:["kel"],s:"#2a1c14",k:"pala",g:["onluk","#5b3a22","#c98a3c"],guc:BI,zay:SK,tarz:"temkin",h:1.15,soz:["Demir tavında dövülür.","Çekicim ağırdır, dikkat et!","Sağlam iş oldu.","Bu sefer örs kaydı."]},
@@ -131,9 +131,9 @@ function rkSec(n){if(RVN){const a=RVN;RVN=null;if(a.length>=n)return a.slice(0,n
 function rkYer(nick,dolu){let h=7;for(const c of String(nick||""))h=(h*31+c.charCodeAt(0))%9973;for(let i=0;i<RK.length;i++){const a=RK[(h+i)%RK.length].ad;if(!dolu.includes(a))return a}return RK[0].ad}
 // güçlü konuda biraz daha iyi, zayıf konuda biraz daha kötü; ortalama zorluk değişmez
 const rkK=(s,q)=>{const r=rkS(s),c=r&&q&&CATM.get(q[0]);return!c?0:c==r.guc?.14:c==r.zay?-.14:0},rkH=s=>{const r=rkS(s);return r?r.h:1};
-// oyun tarzı: hedef seçiminde eklenen ağırlık (p oyuncu ya da takım, tam: bölgenin tamamlanma oranı)
-const rkDeg=(p,k,tam)=>{const r=rkS(M4?oi:p);if(!r)return 0;const o=RG[k].o,w=ph=="war"&&o>=0&&o!=p,uc=y=>{const L=[0,1,2].filter(x=>x!=p&&x<NM.length&&!elim[x]&&RG.some(g=>g.o==x));return L.length?L.sort((a,b)=>y*(SC(b)-SC(a)))[0]:-1};
- return r.tarz=="atak"?(w?1.1:0):r.tarz=="kale"?(w&&RG[k].cap?1.8:0):r.tarz=="hazine"?(RG[k].hz?2.4:0):r.tarz=="bolge"?tam*1.5:r.tarz=="lider"?(w&&o==uc(1)?1.8:0):r.tarz=="zayif"?(w&&o==uc(-1)?1.8:0):(RG[k].cap?-1.4:0)+[...RN[k]].filter(j=>RG[j].o==p).length*.4};
+// oyun tarzı: hedef seçiminde eklenen ağırlık (p oyuncu ya da takım)
+const rkDeg=(p,k)=>{const r=rkS(M4?oi:p);if(!r)return 0;const o=RG[k].o,w=ph=="war"&&o>=0&&o!=p,ko=[...RN[k]].filter(j=>RG[j].o==p).length,uc=y=>{const L=[0,1,2].filter(x=>x!=p&&x<NM.length&&!elim[x]&&RG.some(g=>g.o==x));return L.length?L.sort((a,b)=>y*(SC(b)-SC(a)))[0]:-1};
+ return r.tarz=="atak"?(w?1.1:0):r.tarz=="kale"?(w&&RG[k].cap?1.8:0):r.tarz=="hazine"?(RG[k].hz?2.4:0):r.tarz=="bolge"?ko*.8:r.tarz=="lider"?(w&&o==uc(1)?1.8:0):r.tarz=="zayif"?(w&&o==uc(-1)?1.8:0):(RG[k].cap?-1.4:0)+ko*.4};
 // konuşma: puan kutusunun altında kısa balon. i: 1 saldırı, 2 sevinç, 3 üzüntü
 let rkT=0;
 function rkSoz(s,i){const r=rkS(s);if(!r)return;const n=performance.now();if(n<rkT)return;rkT=n+2600;const c=document.querySelector('#bar .sc[data-k="'+(M4?s&1:s)+'"]');if(!c)return;c.querySelectorAll(".rks").forEach(e=>e.remove());const e=document.createElement("q");e.className="rks";e.innerHTML=(M4?`<b>${xe(rkKs(r.ad))}</b> `:"")+xe(r.soz[i]);c.appendChild(e);window.setTimeout(()=>e.remove(),2400)}
