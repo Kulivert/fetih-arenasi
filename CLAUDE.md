@@ -5,6 +5,7 @@ Türkçe bilgi yarışması ve bölge fethi oyunu. Site GitHub Pages'te. Android
 ## Dosya yapısı
 - `index.html` (~14 KB): sayfa iskeleti, küçük açılış betikleri ve diğer dosyalara bağlantılar (`?v=` özetleriyle).
 - `css/oyun.css`: tüm arayüz stili.
+- `js/rakip.js`: botların oynadığı karakterler (portre, özellik, konuşma); `oyun.js`'ten önce yüklenir.
 - `js/oyun.js`: oyun kodu (harita, sorular, botlar, jokerler, 3 kişilik ve 2v2 oyun, ayarlar). `RELN` (sürüm notları) burada.
 - `js/simgeler.js`: SVG simge tablosu. `js/sunucu.js`: Supabase istemcisi (`window.FA_SRV.__supa`). `js/cevrimici.js`: `OLH` bloğu (online oda, mağaza, profil, arkadaşlar, engelleme).
 - Bu `js/` dosyaları klasik betiktir ve `index.html`'de bu sırayla yüklenir (`oyun`, `simgeler`, `sunucu`, `cevrimici`). Hepsi aynı genel kapsamı paylaşır. Modül (`import/export`) değildir. Sırayı değiştirme.
@@ -243,6 +244,15 @@ Nasıl çalışır:
 - Görünüm: `alCiz` (kalın bölge sınırı), `alGun` (altın çerçeve ve `alanAn` kartı, `draw` içinden iki tarafta da çalışır), `alIpu` (seçimde +/− puan etiketi), `hazCiz` (sandık).
 - Botlar hedefi `botSec` ile seçer: hazine, bölge tamamlama ve rakibin bölgesini bozma ağır basar.
 - Denge (20.000 maçlık benzetim): bonus kazananın puanının yaklaşık %20'si, maçların %11'inde kazananı değiştiriyor.
+
+## Karakterli rakipler (v6.00)
+- `js/rakip.js`, `RK` listesi: 32 karakter. Alanlar: ad, lakap, portre parçaları, `guc`/`zay` (güçlü ve zayıf konu), `tarz` (`RKT`), `h` (cevap hızı çarpanı), `soz` ([selam, saldırı, sevinç, üzüntü]). Yeni karakter eklemek için listeye satır eklemek yeter; adlar birbirinden farklı olmalı.
+- Karakter ADINDAN tanınır (`rkOf`). Online oyunda konuklara zaten ad gidiyor, portre ve özellik her cihazda addan bulunur; ayrı veri gönderilmez. Bir insan aynı adı kullanırsa etkilenmez, çünkü `rkS(koltuk)` önce `BOT`/`B4`'e bakar.
+- `rkS(s)`: koltuktaki karakter (2v2'de koltuk 0-3, diğer oyunda oyuncu numarası). Dar yerlerde `rkAd`/`rkKs` kısa adı verir.
+- Zorluk değişmedi: `bp(koltuk,soru)`/`bq` güçlü konuda +0,14, zayıf konuda −0,14 ekler. Hedef seçimi `botDeg` içindeki `rkDeg` ile tarza göre değişir.
+- `rkSec(n)`: son 18 karakteri sona atarak seçer (`fa_rk`). `rkYer(ad,dolu)`: oyundan ayrılanın yerine geçen karakter, addan hesaplanır ve her cihazda aynı çıkar.
+- Portreler `data:` adresli `<img>` olarak bir kez üretilip saklanır (`rkSrc`), SVG kimlikleri çakışmaz.
+- `rkGir`: yalnız botlu oyunda maç başı tanıtımı (3,8 sn, dokununca geçer, eğitimde çıkmaz). `rkSoz`: puan kutusunun altındaki balon; en sık 2,6 sn'de bir. `rkKart`: portreye dokununca açılan kart ("Bilgisayar rakibi" yazar, oyuncu bot olduğunu bilir).
 
 ## Oynanış yenilemesi (kullanıcı kararları, 23 Aralık 2026)
 Tespit (tek botlu maç ölçümü, kabaca): 8,5 dakikalık maçın yaklaşık yarısı izlemek, en uzun bekleme 26 sn.
