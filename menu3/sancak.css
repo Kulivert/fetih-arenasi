@@ -1,0 +1,58 @@
+/* oyuncu sancakları: eşleşme, oda hazır ve bekleme ekranları. --sh sancak boyu, iç ölçüler ona göre (kumaş görseli 240x327,3) */
+#menu:not(.mm):has(.san-r){padding-top:var(--ush)!important}
+#menu:not(.mm):has(.san-r)>.mb{margin-top:0!important;flex:1 1 auto!important;max-width:min(96%,900px)!important;width:min(96%,900px)!important;overflow:visible;padding:0}
+.san-r{--sh:min(calc((100*var(--vh) - var(--ush))*.6),calc(var(--vw)*36));display:flex;justify-content:center;gap:calc(var(--sh)*.05);flex:none}
+.san-r.n4{--sh:min(calc((100*var(--vh) - var(--ush))*.6),calc(var(--vw)*28))}
+.san{--k:1;--u:calc(var(--sh)/327.3);position:relative;flex:none;width:calc(240*var(--u));height:var(--sh);margin-top:-3px;color:#fff}
+.san.yeni{animation:gcs .55s calc(var(--i)*.07s) cubic-bezier(.2,.75,.25,1) both}
+.san>.gc-k{position:absolute;inset:0}
+.san.bos{--c:#33475f}.san.bos>.gc-k{opacity:.82}
+.san-i{position:absolute;left:13%;right:13%;top:17%;display:flex;flex-direction:column;align-items:center;gap:calc(9*var(--u));text-align:center}
+.san-i>b,.san-p>b{font:700 max(13px,calc(30*var(--u)))/1.1 FAl,Georgia,serif;color:#fff6df;text-shadow:0 1px 2px #000c,0 3px 10px #000b;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.san-i>b.uz{font-size:max(11.5px,calc(23*var(--u)))}.san b.bk{color:#dfe8f3c9;font-weight:700}
+.san-i>small{margin-top:calc(-5*var(--u));font:700 max(11px,calc(18*var(--u)))/1.1 FAl,Georgia,serif;color:#f6dc9a;text-shadow:0 1px 3px #000}
+.san .gc-m .sq-a{display:block}.san .gc-m .sq-a>svg{width:100%!important;height:100%!important}
+.san-b{--b:104;position:relative;display:grid;place-items:center;flex:none;width:calc(var(--b)*var(--u));height:calc(var(--b)*var(--u));border-radius:50%;background:radial-gradient(circle at 50% 35%,#1b2c44,#0b1626);box-shadow:inset 0 0 0 calc(3*var(--u)) #d9a94a40}
+.san-b i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ffd98a00 0 55%,#ffd98a);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 5*var(--u)),#000 calc(100% - 4*var(--u)));mask:radial-gradient(closest-side,#0000 calc(100% - 5*var(--u)),#000 calc(100% - 4*var(--u)));animation:olr 1.5s linear infinite}
+.san-b u{text-decoration:none;font:800 calc(46*var(--u))/1 FCz,Georgia,serif;color:#ffe3a1c9}
+/* takım seçimi: iki sancak, her birinde iki oyuncu */
+.san-r.tk{--sh:min(calc((100*var(--vh) - var(--ush))*.68),calc(var(--vw)*27));gap:calc(var(--sh)*.09)}
+.san.tmc{width:calc(296*var(--u));cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .25s,transform .25s;transform-origin:50% 0}
+.san.tmc:not(.me){opacity:.72;transform:scale(.93)}.san.tmc:active{transform:scale(.9)}
+.san.tmc h5{margin:0;font:800 max(13px,calc(30*var(--u)))/1.1 FCz,Georgia,serif;letter-spacing:.05em;text-transform:uppercase;color:#fbeecb;text-shadow:0 2px 4px #000b}
+.san.tmc .san-i{left:12.500%;right:12.500%;top:13%;gap:calc(12*var(--u))}
+.san-2{display:grid;grid-template-columns:1fr 1fr;gap:calc(6*var(--u));width:100%}
+.san-p{display:flex;flex-direction:column;align-items:center;gap:calc(7*var(--u));min-width:0}.san-p .gc-m{--b:88}.san-p .san-b{--b:88}.san-p .san-b u{font-size:calc(36*var(--u))}.san-p>b{font-size:max(11px,calc(20*var(--u)))}.san-p>b.uz{font-size:max(10.5px,calc(17*var(--u)))}
+.san-p.gir>.gc-m{animation:sqpop .35s ease-out both}
+.san.tmc em{font:700 max(11px,calc(19*var(--u)))/1.1 FAl,Georgia,serif;font-style:normal;color:#f6dc9a;text-shadow:0 1px 3px #000}
+/* hızlı başlamayı onaylayanın sancağında tik */
+.san .gc-m{position:relative}.san.onay .gc-m::after{content:"";position:absolute;right:-5%;bottom:-3%;width:36%;height:36%;box-sizing:border-box;border-radius:50%;border:max(1.500px,calc(2.500*var(--u))) solid #ffe9b0;background:#2c9a50 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.600' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.500 4.800 4.800L19 7.500'/%3E%3C/svg%3E") 50% 50%/70% no-repeat;box-shadow:0 2px 6px #000a;animation:sqpop .32s ease-out both}
+/* eşleşme sayfası: üstte sancaklar, altta tek panel */
+#menu>.mb:has(>.esl){display:flex!important}
+.esl{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:clamp(6px,calc(2.4*var(--vh)),16px);width:100%;height:calc(100*var(--vh) - var(--ush) - max(8px,var(--sib)))}
+.esl .san-r{--sh:min(calc((100*var(--vh) - var(--ush))*.62),calc(var(--vw)*34));margin-bottom:auto}.esl .san-r.n4{--sh:min(calc((100*var(--vh) - var(--ush))*.62),calc(var(--vw)*27))}
+.esl.iki .san-r{--sh:min(calc((100*var(--vh) - var(--ush))*.55),calc(var(--vw)*30))}.esl.iki:has(#qdf:not(:empty)) .san-r{--sh:min(calc((100*var(--vh) - var(--ush))*.54),calc(var(--vw)*30))}
+.esl-p{flex:none;margin-bottom:auto;box-sizing:border-box;width:min(100%,clamp(420px,calc(92*var(--vw)),800px));display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:clamp(6px,calc(2.2*var(--vh)),11px) clamp(12px,calc(2.4*var(--vw)),26px);padding:clamp(7px,calc(2.6*var(--vh)),14px) clamp(10px,calc(2*var(--vw)),20px);border-radius:16px;color:#fff;background:linear-gradient(180deg,#1b4169f5,#0b2140f7);border:1.200px solid #d9a94a99;box-shadow:0 6px 20px #0007,inset 0 1px 0 #ffffff24}
+.esl:not(.iki) .esl-p{width:min(100%,clamp(340px,calc(56*var(--vw)),560px))}
+.esl.iki .esl-p{grid-template-columns:minmax(0,1fr) minmax(0,1.700fr)}
+.esl-p b{display:block;font-size:clamp(13px,calc(4*var(--vh)),18px);font-weight:800;line-height:1.200}.esl-p small{display:block;opacity:1;color:#cfe0f2;font-size:clamp(11.500px,calc(3.100*var(--vh)),13.500px);line-height:1.250;margin-top:2px}
+.esl-p .qcd{padding:0;text-align:center}.esl.iki .qcd{text-align:left}
+.esl-p .qcd:has(.qn){display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 10px;align-items:center}.esl-p .qcd:has(.qn) small{font-size:clamp(12.500px,calc(3.500*var(--vh)),15px);font-weight:700;color:#fff;margin:0;align-self:end}
+.esl-p .qn{font:800 clamp(28px,calc(9.500*var(--vh)),44px)/1 FCz,Georgia,serif;font-variant-numeric:lining-nums;color:#ffe29a;grid-row:1/3;min-width:1.300em;text-align:center}
+.esl-p .qbar{width:100%;height:7px;margin:0;align-self:start;margin-top:4px;border-radius:9px;background:#04122699;box-shadow:inset 0 1px 2px #0009}.esl-p .qbar i{border-radius:9px;background:linear-gradient(180deg,#ffe08a,#e8a22c);transition:transform .3s linear}
+#qok:not(:empty),#qbo:not(:empty){display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,calc(1.600*var(--vw)),16px);min-width:0}.esl.iki #qok{padding-left:clamp(12px,calc(2.400*var(--vw)),26px);border-left:1px solid #d9a94a66}
+#qok>span,#qbo>span{min-width:0}#qok>.rsp{flex:none;margin-right:10px}
+.hzb{flex:none;min-height:clamp(36px,calc(10*var(--vh)),46px);padding:0 clamp(14px,calc(2.200*var(--vw)),24px);border:0;border-radius:12px;font-family:inherit;font-weight:800;font-size:clamp(13.500px,calc(3.700*var(--vh)),16px);line-height:1;color:#4a2705;cursor:pointer;-webkit-tap-highlight-color:transparent;background:linear-gradient(180deg,#fff0b4 0,#ffd257 40%,#f0a624 64%,#ffcb52 100%);box-shadow:0 0 0 1.500px #6b4110,0 0 0 3px #f2d183,0 4px 12px #0007,inset 0 1px 0 #fff9;text-shadow:0 1px 0 #fff6;transition:transform .12s}.hzb:active{transform:scale(.96)}
+#qdf:empty,#qok:empty,#qbo:empty{display:none}
+#qdf{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,calc(1.600*var(--vw)),16px);padding-top:clamp(5px,calc(2*var(--vh)),10px);border-top:1px solid #d9a94a40}
+#menu:not(.mm) #qdf .sr{padding:0;margin:0;border:0;background:none;box-shadow:none;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:clamp(12px,calc(3.300*var(--vh)),14px)}#menu:not(.mm) #qdf .sr>span{white-space:nowrap}#menu:not(.mm) #qdf .seg{margin:0;flex:0 1 230px;width:auto;min-width:0}
+@media(max-height:350px){.esl.iki #qok small,.esl.iki .qcd b+small{display:none}#menu:not(.mm) #qdf .seg button{min-height:28px;padding:3px 4px;font-size:12px}.esl.iki .esl-p{grid-template-columns:minmax(0,1fr) minmax(0,1.500fr)}}
+/* oda kodu kart genişliğine uyar */
+#menu.rm:not(.mm) .rcard .code{font-size:min(calc(11*var(--vh)),calc(4.400*var(--vw)),58px);letter-spacing:.12em;margin-right:-.12em;white-space:nowrap}
+/* oda ekranları: solda kod, sağda sancaklar */
+#menu.rm:not(.mm) .rg{align-items:start;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)!important;gap:clamp(10px,calc(2.2*var(--vw)),24px)!important;width:100%}
+#menu.rm:not(.mm) .rg>div:first-child{align-self:center;padding-top:10px}
+#menu.rm:not(.mm) .rg .san-r{--sh:min(calc((100*var(--vh) - var(--ush))*.64),calc(var(--vw)*25))}
+#menu.rm:not(.mm) .rg .san-r.tk{--sh:min(calc((100*var(--vh) - var(--ush))*.7),calc(var(--vw)*30))}
+#menu.rm:not(.mm) .rg .rrow{margin-top:clamp(5px,calc(2*var(--vh)),10px)}
+#menu.rm:not(.mm) .rwt{width:max-content;max-width:100%;margin:clamp(5px,calc(2.4*var(--vh)),12px) auto 0}
+body.low .san-b i{animation-duration:3s}

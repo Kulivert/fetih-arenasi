@@ -1,0 +1,53 @@
+/* şeritte başlığı olmayan sayfalar: gizli .mh şeritte görünür; Kariyer'in sekmeleri şeride oturur */
+#menu.wd:not(.mm):not(:has(.wt)):not(:has(.vx))>.mh{position:fixed!important;left:0;right:0;top:0;height:var(--ush);z-index:30;display:flex!important;align-items:center;justify-content:center;margin:0!important;padding:0 calc(max(14px,var(--sir)) + 4px) 0 calc(max(14px,var(--sil)) + 4px)!important;box-sizing:border-box;pointer-events:none;animation:none!important}
+#menu.wd:not(.mm)>.mh>.mlogo,#menu.wd:not(.mm)>.mh>.mver{display:none!important}
+#menu.wd:not(.mm)>.mh>.mtt{margin:0!important;font:800 clamp(17px,calc(5.4*var(--vh)),25px)/1.25 FCz,Georgia,serif!important;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;background:linear-gradient(180deg,#fff8dd 14%,#f9dd92 46%,#d79a3a 64%,#f6d27c 88%);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 2px 3px #0009)}
+#menu.wd:not(.mm)>.mh>.msb{position:absolute;right:calc(max(14px,var(--sir)) + 4px);top:50%;transform:translateY(-50%);margin:0!important;max-width:27%;text-align:right;font-size:11.5px!important;line-height:1.25;color:#cfe0f2;opacity:.85}
+#menu.wd:not(.mm):has(.vx){padding-top:0!important}
+#menu.wd:not(.mm) .vx{position:relative;z-index:30}
+#menu.wd:not(.mm) .vxh{height:var(--ush);min-height:0}
+#menu.wd:not(.mm) .vxe>b{font:800 clamp(15px,calc(4.6*var(--vh)),21px)/1.2 FCz,Georgia,serif;letter-spacing:.05em;color:#ffe3a1;text-transform:uppercase}
+#menu .vxt{background:#061630d9;border-color:#d9a94a77}
+#menu .vxt button.on{background:linear-gradient(180deg,#fff0b4 0,#ffd257 40%,#f0a624 64%,#ffcb52 100%);box-shadow:0 0 0 1px #6b4110,inset 0 1px 0 #fff9}
+/* ortak kart yüzeyi */
+#menu:not(.mm){--knv:linear-gradient(180deg,#1b4169f0,#0e2848f0);--kbr:#d9a94a5c}
+#menu:not(.mm) :is(.isc,.mst,.jcd,.jdp,.rcard,.rps:not(.e),.rwt,.ksk,.rk1:not(.hk),.stc:not(.hk),.vwr>div,.vrk){background:var(--knv);border-color:var(--kbr);box-shadow:0 3px 10px #0004,inset 0 1px 0 #ffffff1f}
+#menu:not(.mm) .vgo{background:linear-gradient(180deg,#4a3a12f0,#221a08f0);border-color:#ffd257}
+#menu:not(.mm) .vpt{background:#081c38d9;border-color:#d9a94a44}
+#menu:not(.mm) .sit{background:var(--knv);border:1.200px solid var(--kbr);box-shadow:0 3px 10px #0004,inset 0 1px 0 #ffffff1f}
+#menu:not(.mm) .sit[class*=" rr"]{border-color:color-mix(in srgb,var(--rr) 75%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--rr) 30%,#14335a),#0e2848f0 62%)}
+#menu:not(.mm) .sit.own,#menu:not(.mm) .sit.own[class*=" rr"]{border-color:#7ee2a8aa}
+#menu:not(.mm) .wr .mi,#menu:not(.mm) .mb.ol>.mi:not(.main):not(.bkb):not(.rhid){background:var(--knv);border:1.200px solid var(--kbr);border-radius:14px;box-shadow:0 3px 10px #0004,inset 0 1px 0 #ffffff1f}
+/* mağaza başlığı: altın miktarı şeritte sağda */
+#menu:not(.mm) .shh{position:fixed;left:0;right:0;top:0;height:var(--ush);z-index:30;margin:0;justify-content:flex-end;padding:0 max(14px,var(--sir));box-sizing:border-box;pointer-events:none}
+#menu:not(.mm) .shh .sht{display:none}
+#menu:not(.mm) .shg{box-shadow:0 0 0 1.500px #6b4110,inset 0 1px 0 #fff9;padding:5px 13px;font-size:16px}
+#menu:not(.mm) .shg b{font-size:16px}
+#menu:not(.mm) .isc .ish i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#ffdf94;background:radial-gradient(circle at 38% 28%,#2f6699,#0d2749 78%);box-shadow:0 0 0 1.200px #d9a94a}
+#menu:not(.mm) .isg span{background:#061630a6}
+#menu:not(.mm) .isg b{color:#fff1cf}
+#menu:not(.mm) .mst.top{border-color:var(--k);box-shadow:0 0 14px -3px var(--k),inset 0 1px 0 #ffffff1f}
+#menu:not(.mm) .jcd.jcur{border-color:#ffd778;box-shadow:0 0 0 1px #ffd77866,0 3px 10px #0005,inset 0 1px 0 #ffffff2e;background:linear-gradient(180deg,#265683f5,#123359f5)}
+/* sekmeler */
+#menu:not(.mm) :is(.tabs button,.stb,.jtab){background:linear-gradient(180deg,#17395ff0,#0c2342f0);border:1.200px solid #d9a94a5c;color:#dfeaf7;box-shadow:inset 0 1px 0 #ffffff1c}
+#menu:not(.mm) :is(.tabs button,.stb,.jtab).on{background:linear-gradient(180deg,#fff0b4 0,#ffd257 40%,#f0a624 64%,#ffcb52 100%);border-color:#6b4110;color:#4a2705;box-shadow:0 0 0 1.500px #f2d183,inset 0 1px 0 #fff9;text-shadow:0 1px 0 #fff6}
+#menu:not(.mm) :is(.stb,.jtab).on em{background:#4a270526;color:#4a2705}
+#menu:not(.mm) .tabs button{padding:9px 7px;border-radius:12px}
+/* oda ekranları */
+#menu.rm:not(.mm){padding-top:calc(var(--ush) + 12px)!important}
+#menu:not(.mm) .rmd button{background:var(--knv);border:1.500px solid var(--kbr);box-shadow:0 3px 10px #0005,inset 0 1px 0 #ffffff21}
+#menu:not(.mm) .rmd button.on{border-color:#ffd257;background:linear-gradient(180deg,#2b5c8bf5,#14375ff5);box-shadow:0 0 0 1.500px #ffd25766,0 4px 14px #0007,inset 0 1px 0 #ffffff30}
+#menu:not(.mm) .rin,#menu:not(.mm) .rcd i{background:#061630d9;border:1.200px solid #d9a94a77;box-shadow:inset 0 2px 6px #0008}
+#menu:not(.mm) .rin:focus-within,#menu:not(.mm) .rcd i.rc{border-color:#ffe08a;box-shadow:inset 0 2px 6px #0008,0 0 0 2.500px #ffd25740}
+#menu:not(.mm) .rcd i.f{border-color:#ffd257;background:#123359f0}
+#menu:not(.mm) :is(.rin,.rcd) .in{background:none;border:0;box-shadow:none}
+#menu:not(.mm) .rcard .code{color:#ffe9b0;font-family:FCz,Georgia,serif}
+#menu:not(.mm) .rl2,#menu:not(.mm) .shcat{color:#ffe3a1;letter-spacing:.06em}
+/* diğer ana düğmeler (oda, davet, mağaza dışı) */
+#menu:not(.mm) .mi.rsm{background:var(--knv);border:1.200px solid var(--kbr)}
+#menu:not(.mm) .rmb .mi.main b,#menu:not(.mm) .mb .mi.main b{color:#4a2705}
+#menu:not(.mm) .mb .mi.main .ic{color:#4a2705;background:none!important}
+#menu:not(.mm) .mb>.mi:not(.main):not(.bkb):not(.rhid){color:#fff}
+/* jokerler */
+#menu>.jkw{height:calc(100*var(--vh) - var(--ush) - 24px)!important;height:calc(100*var(--dvh) - var(--ush) - 24px)!important}
+@media(max-height:350px){#menu.ayr:not(.mm):not(.wd)>.mb>.mi:not(.bkb){padding-right:22px;gap:8px}#menu.ayr:not(.mm):not(.wd)>.mb>.mi:not(.bkb)::after{right:9px;width:6px;height:6px}#menu.ayr:not(.mm):not(.wd)>.mb>.mi:not(.bkb) .ic{width:28px;height:28px}#menu.ayr:not(.mm):not(.wd)>.mb>.mi:not(.bkb) b{font-size:12.5px}#menu.wd:not(.mm)>.mb>.pcard .pun{font-size:10.5px;letter-spacing:-.1px}#menu>.jkw{height:calc(100*var(--dvh) - var(--ush) - 16px)!important}#menu.rm:not(.mm){padding-top:calc(var(--ush) + 8px)!important}}

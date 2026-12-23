@@ -1,0 +1,20 @@
+/* ---- alt sayfalar, ince işçilik: Kariyer, Sezon, Arkadaşlar, Profil, boş durumlar ---- */
+#menu:not(.mm) .vtl>div:not(.vwr),#menu:not(.mm) .vsn,#menu:not(.mm) .vdt{background:var(--knv);border:1.2px solid var(--kbr);box-shadow:0 3px 10px #0004,inset 0 1px 0 #ffffff1f}
+#menu:not(.mm) .vsl>div{background:linear-gradient(180deg,#17395ff0,#0a2040f2);border:1.2px solid #d9a94a59;box-shadow:0 3px 10px #0004,inset 0 1px 0 #ffffff14}
+#menu:not(.mm) .vsl>div.on{background:linear-gradient(180deg,#2d5786f5,#12315af5);border-color:#ffd257;box-shadow:0 0 0 1px #ffd257,0 0 16px #ffc83d4d,inset 0 1px 0 #ffffff2e}
+#menu:not(.mm) .vem{border-color:#d9a94a66;color:#cfe0f2}
+/* arkadaş listesi üstten başlar, alta kadar uzanır */
+#menu.frw:not(.mm){justify-content:flex-start}
+#menu.frw:not(.mm)>.mb{flex:1 1 auto!important;min-height:0;margin-top:0!important;margin-bottom:0!important;max-height:none!important;height:auto!important;overflow:hidden}
+#menu.frw:not(.mm)>.mb>#frl{flex:1 1 auto;min-height:0;max-height:none!important;padding-bottom:6px}
+/* sıralama altındaki düğme de halkalı simge taşır, bütün satıra yayılır */
+#menu:not(.mm) .wr>.mi:not(.main):not(.bkb){background:linear-gradient(180deg,#1b4169f0,#0e2848f0);border:1.2px solid #d9a94a5c;border-radius:14px;box-shadow:0 3px 10px #0005,inset 0 1px 0 #ffffff21}
+#menu:not(.mm) .wr>.mi:not(.main):not(.bkb) .ic{flex:none;border-radius:50%;color:#ffdf94;background:radial-gradient(circle at 38% 28%,#2f6699,#0d2749 78%);box-shadow:0 0 0 1.2px #d9a94a,0 2px 5px #0007}
+/* boş durum: tek kart, ortada halkalı simge */
+#menu:not(.mm) .bosd{width:min(100%,460px);margin:0 auto;box-sizing:border-box;padding:clamp(14px,calc(5*var(--vh)),26px) clamp(16px,calc(3*var(--vw)),30px);display:flex;flex-direction:column;align-items:center;gap:clamp(6px,calc(2.4*var(--vh)),12px);text-align:center;border-radius:18px;background:var(--knv);border:1.2px solid var(--kbr);box-shadow:0 8px 26px #0006,inset 0 1px 0 #ffffff24;color:#fff}
+.bosd>i{display:grid;place-items:center;width:clamp(48px,calc(15*var(--vh)),66px);height:clamp(48px,calc(15*var(--vh)),66px);border-radius:50%;color:#ffd257;border:1.5px solid #d9a94a;background:radial-gradient(circle at 38% 28%,#2f6699,#0d2a4c 72%);box-shadow:0 3px 10px #0006,inset 0 1px 0 #ffffff30}.bosd>i svg{width:54%;height:54%}
+.bosd>b{font-size:clamp(16px,calc(4.6*var(--vh)),20px);line-height:1.25}.bosd>p{margin:0;font-size:clamp(13px,calc(3.5*var(--vh)),15px);line-height:1.4;color:#d5e2f0}
+@media(max-height:350px){#menu:not(.mm) .pgd{gap:5px;grid-auto-rows:45px}#menu:not(.mm) .pgd .mi{min-height:0;height:45px}#menu:not(.mm) .pgd .mi .ic{width:32px;height:32px}#menu:not(.mm) #pcs{font-size:11px;white-space:nowrap}
+.vgo{gap:7px;padding:4px 9px 4px 6px}.vgi{width:32px;height:36px}.vgt small{font-size:10px}.vgt b{font-size:13px;line-height:1.15}.vpt button>span{width:32px}.vpt button{gap:0 4px;padding:2px 0}.vpt b{font-size:11.5px}}
+@media(max-height:350px){.vgo{gap:5px}.vgi{width:28px;height:32px}.vgt small{font-size:9.5px;letter-spacing:-.02em;white-space:nowrap}.vgz{font-size:12px}}
+#menu.frw:not(.mm) .fcard .lvw{margin-right:4px}
