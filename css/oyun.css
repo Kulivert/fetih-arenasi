@@ -1148,7 +1148,7 @@ body.son #ord .rd{color:#ffd54a;opacity:1}
 #sonv{position:fixed;inset:0;z-index:6;pointer-events:none;background:radial-gradient(ellipse at center,transparent 58%,#e0451a66 100%);animation:snv 1.5s ease-in-out infinite alternate}@keyframes snv{from{opacity:.5}to{opacity:1}}
 /* v5.99 coğrafi bölge bonusu ve hazine */
 .alt{font:900 12.5px system-ui;letter-spacing:.6px;fill:#ffe08a;text-anchor:middle;stroke:#2a1802;stroke-width:4.5px;stroke-linejoin:round;paint-order:stroke}
-svg.sel .alt{opacity:0}
+svg.sel .alt,svg.sel.hd .alo,svg.sel.hd .rlb{opacity:0}.hdg{transform-box:fill-box;transform-origin:center;animation:hdg .34s cubic-bezier(.2,1.5,.4,1) both}@keyframes hdg{from{transform:scale(.35);opacity:0}}.mk.dsel .hdr{stroke:#f97316;stroke-width:4.5}
 .ala{position:fixed;z-index:12;left:50%;top:max(66px,calc(17*var(--vh)));display:flex;align-items:center;gap:12px;padding:8px 20px 8px 14px;border-radius:16px;color:#fff;pointer-events:none;background:linear-gradient(180deg,#3b2806f7,#1c1203f7);border:2px solid #ffcf3f;box-shadow:0 10px 28px #000a,inset 0 0 0 1px #0006,inset 5px 0 0 var(--c);animation:ala 2.6s ease both}
 .ala b{display:block;font-size:clamp(16px,calc(4.4*var(--vh)),24px);letter-spacing:2px;color:#ffe08a;font-weight:900;white-space:nowrap}.ala small{display:block;font-size:clamp(11px,calc(2.9*var(--vh)),14px);font-weight:600;opacity:.92;white-space:nowrap}.ala em{font-style:normal;font-weight:900;font-size:clamp(20px,calc(6*var(--vh)),32px);color:#ffd54a}
 @keyframes ala{0%{transform:translate(-50%,-30px) scale(.8);opacity:0}10%{transform:translate(-50%,0) scale(1.05);opacity:1}15%,86%{transform:translate(-50%,0);opacity:1}100%{transform:translate(-50%,-14px);opacity:0}}
