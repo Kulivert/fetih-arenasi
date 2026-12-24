@@ -1,0 +1,3 @@
+S=/tmp/claude-0/s/974029130000/scratchpad; cd $S/menu3; K=$S/oda2; i=0
+for b in 932x430 568x320 1536x730; do i=$((i+1)); (timeout 52 python3 -I gor3.py 98${i}1 $K oy "()=>{OLH.open()}@@()=>{document.querySelector('[data-a=mk]').click()}@@()=>{document.querySelector('[data-m=\"4\"]').click()}@@()=>{document.querySelector('#menu .bkb, #menu .mb>.mi').click()}@@()=>{document.querySelector('[data-a=jn]').click()}@@()=>{const c=document.getElementById('cd');c.focus();c.value='k7m';c.dispatchEvent(new Event('input'))}" $b 2>&1 | tail -2) & done; wait
+python3 -I ../pencere/pano.py ../akici/od.png 3 620 g/oy{1,2,5}_932.png g/oy{1,2,5}_568.png g/oy{1,2,5}_1536.png | tail -1
