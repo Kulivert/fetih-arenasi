@@ -486,7 +486,7 @@ function askMC(t,q,cb,opp,onpick,dfr,J,vs){if(!cb.mac){const c0=cb;cb=(...a)=>{m
   else if(k==1){const el=performance.now()-t0;T+=10000;tbRun(tf,T,el);stopTick();tm.classList.remove("lo")}
   else if(k==2){dbl=1;sqHn(d,"x2",JSV(2)+"<span>İlk cevabın yanlışsa bir şık daha seçebilirsin</span>")}
   else if(k==4){const g=[...qa.children].find(x=>x.dataset.a==q[1]);if(g)fin2(true,g)}
-  else if(k==8){OL.g&&jkPop(0,8);let sn=0;const tot=Math.max(1,(OLs.length||(dfr&&window.DFR0n)||2));const mark=(c,pk)=>{if(d.style.display=="none")return;const x=[...qa.children].find(b=>b.dataset.a==pk);if(x){x.insertAdjacentHTML("beforeend",sqPk([c],"spyg"));sfx("isaret")}sn++;if(sn>=tot)sqHn(d,"spy",null)};if(dfr){sqHn(d,"spy",JSV(8)+"<span>Casus bekliyor · Rakiplerin seçimi gösterilecek</span>");window.SPYF=(c,pk)=>mark(c,pk)}else OLs.forEach(o=>mark(o.c,o.pk));J.send&&J.send(k)}
+  else if(k==8){OL.g&&jkPop(0,8);let sn=0;const tot=Math.max(1,(OLs.length||(dfr&&window.DFR0n)||2));const mark=(c,pk)=>{if(d.style.display=="none")return;const x=[...qa.children].find(b=>b.dataset.a==pk);if(x){const g=x.querySelector(".spyg");x.insertAdjacentHTML("beforeend",sqPk([c],"spyg"));if(g){const y=x.lastElementChild;g.append(y.querySelector(".sq-a"));y.remove()}sfx("isaret")}sn++;if(sn>=tot)sqHn(d,"spy",null)};if(dfr){sqHn(d,"spy",JSV(8)+"<span>Casus bekliyor · Rakiplerin seçimi gösterilecek</span>");window.SPYF=(c,pk)=>mark(c,pk)}else OLs.forEach(o=>mark(o.c,o.pk));J.send&&J.send(k)}
   else if(k==9&&dfr){if(!OL.on||OL.g){}}else if(k==9){done=true;clearInterval(iv);stopTick();const c=CATM.get(q[0]),nq=d1(Q,asked,c)||d1(Q,asked),nt=(i<0?"":t.slice(0,i))+'<span class="qq">'+nq[0]+'</span>',sw=o=>({c:o.c,ok:o.pk==q[1],pk:o.pk==q[1]?nq[1]:rnd(nq.slice(2))[0]}),nop=opp?(opp.m?{m:OLs.map(sw)}:sw(OLs[0])):null;d.classList.add("qswap");gt(()=>{d.classList.remove("qswap");askMC(nt,nq,cb,nop,onpick,dfr,J,vs)},420)}
   else if(k==3){sqHn(d,"kal",JSV(3)+"<span>Kalkan hazır: saldırı başarılı olursa engellenir</span>")}}})}
 const OJK=[4,5,7,8,9,11,13,16,17,18];var OJL=[],OJR=0,OJG=-1,OJM="b",OJP=-1;
@@ -787,6 +787,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  631:["Düzeltme|Takım Savaşı haritasında Trakya ile İstanbul arasındaki sınır artık görünüyor.","Düzeltme|Casus jokeri, aynı şıkkı seçen oyuncuların hepsini yan yana gösterir.","İyileştirme|Online sayfasındaki oyun modu kartları yenilendi."],
   630:["İyileştirme|Giriş ekranı sadeleştirildi."],
   629:["İyileştirme|Girişten ana menüye geçiş daha akıcı oldu, bulutlar iki yana süzülerek açılıyor.","İyileştirme|Ana menüde telefonu yoran gereksiz çizimler kaldırıldı."],
   628:["Yeni|Ana menü baştan tasarlandı: canlı harita, kaleler ve yenilenen düğmeler.","Yeni|Giriş ekranı yenilendi, girişten sonra menüye kısa bir uçuşla geçilir.","Yeni|Eğitim baştan yapıldı: Komutan Gökçe kısa bir maçta oyunu adım adım gösterir.","Yeni|Menüden maça bulutların arasından geçilir.","İyileştirme|Ayarlar, profil, arkadaşlar, online ve diğer menüler yeni görünüme geçti.","İyileştirme|Günlük ödül, seviye atlama, lig atlama, sezon sonu ve mağaza pencereleri yeni görünüme geçti.","İyileştirme|Maç içindeki oyuncu panelleri, menü düğmesi ve maç sonu ekranı yenilendi.","İyileştirme|Zafer müziklerinin resimleri yeniden çizildi."],
@@ -1357,7 +1358,7 @@ const RELN={
 60:["Güncelleme kontrolü 15 saniyede bir yapılmaya başlandı.","Şifre sıfırlama hız sınırı hatası Türkçeleştirildi."]};
 // ===== ANA MENÜ SAHNESİ (v6.28) =====
 // Sahne data/menu.js'te (üretimi tasarim-yedek dalında: menu2/, menu3/), kaleler IM3'ten, yerler sahnenin kesri. Ölçü birimi --m, stiller css/oyun.css sonunda.
-const anB=b=>{try{return URL.createObjectURL(new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))],{type:"image/webp"}))}catch(e){return"data:image/webp;base64,"+b}},ANZ={z:anB(FA_D.menu.z),b0:anB(FA_D.menu.b0),b1:anB(FA_D.menu.b1)};document.documentElement.style.setProperty("--anz",`url("${ANZ.z}")`);
+const anB=b=>{try{return URL.createObjectURL(new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))],{type:"image/webp"}))}catch(e){return"data:image/webp;base64,"+b}},ANZ={z:anB(FA_D.menu.z),b0:anB(FA_D.menu.b0),b1:anB(FA_D.menu.b1),t:anB(FA_D.menu.t)};document.documentElement.style.setProperty("--anz",`url("${ANZ.z}")`);
 const anmU=n=>Math.round(n*Math.min((PT()?innerWidth:innerHeight)/430,(PT()?innerHeight:innerWidth)/750)),
  ANK=[["b",.2442,.5977,8.6],["r",.7522,.5818,8.6],["g",.4632,.6015,11.4]],
  anG='<defs><linearGradient id="anG" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#ffd15c"/><stop offset="1" stop-color="#e29a25"/></linearGradient><linearGradient id="anD" x2="0" y2="1"><stop offset="0" stop-color="#d9973a"/><stop offset="1" stop-color="#96591a"/></linearGradient></defs>',

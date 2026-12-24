@@ -82,6 +82,18 @@ if __name__ == "__main__":
         sd.append(B36[a + 1] + B36[b + 1])
         if b >= 0:
             sinir[tuple(sorted((a, b)))] += math.dist(*k)
+    # İstanbul Boğazı haritada görünmeyecek kadar dar: iki bölge tek parça gibi durmasın diye boğazın ortasına sınır çizilir (kuzeyden güneye, Trakya çizginin sağında)
+    kiyi = lambda ad: [p for n, d in P if n == ad for c in halkalar(d) for p in c]
+    dogu = kiyi("İstanbul Anadolu")
+    orta = []
+    for p in sorted(kiyi("İstanbul"), key=lambda p: p[1]):
+        q = min(dogu, key=lambda q: math.dist(p, q))
+        if p[0] > 200 and math.dist(p, q) < 3 and (not orta or (p[1] + q[1]) / 2 - orta[-1][1] > 1.1):
+            orta.append((round((p[0] + q[0]) / 2, 1), round((p[1] + q[1]) / 2, 1)))
+    for p, q in zip(orta, orta[1:]):
+        brd.append("M%s %sL%s %s" % tuple(say(v) for v in p + q))
+        sd.append(B36[ad.index("Trakya") + 1] + B36[ad.index("İstanbul") + 1])
+    print("boğaz çizgisi:", orta)
     for a, b in BOGAZ:
         sinir[tuple(sorted((ad.index(a), ad.index(b))))] += 1000
     RN = [sorted({b if a == q else a for (a, b), u in sinir.items() if q in (a, b) and u >= EN_KISA}) for q in range(22)]
