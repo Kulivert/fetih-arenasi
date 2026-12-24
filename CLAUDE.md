@@ -247,6 +247,7 @@ Nasıl çalışır:
 
 ### Bölge ortaları ve kale boyu (v6.20, kullanıcı istedi: "kaleler bölgede tam ortalansın", "kaleleri biraz büyüt")
 - `LP` = bölgenin göz ortası, `LR` = kale çarpanı (1 = 52x49,5 birim). İkisini `tools/harita/orta.py` hesaplar ve `js/oyun.js` içindeki `LPC` ile `data/map22.js` içindeki `LP`/`LR`'ye yazar. Elle değiştirme. İl sınırları dikkate alınmaz.
+- Seçimde bölgenin tamamı dokunma alanıdır: `hl()` seçilebilir bölgenin `RG[k].g` öğesine `can` sınıfı ile `onclick` verir, `clr()` ve `rimClear()` geri alır. Etiketin görünmez dokunma dairesi (`.mkh`) bölgelerin altında durur, komşu bölgenin dokunuşunu kapmasın. Seçim açıldıktan sonraki ilk 350 ms dokunuş sayılmaz, önceki ekrana ait olabilir.
 - Kale ile altındaki puan yazısı birlikte ortalanır: kale `KY` (10 birim) yukarı kayar. Kaleyi çizen ya da hedefleyen her yer (`drawCas`, `smkDraw`, `labY`, `hdP`, `castleFall`) bunu hesaba katar.
 - `LR` 0 olan bölgeye başkent verilmez (`basOK`): klasik haritada İstanbul ve D.Marmara, 2v2 haritasında yalnızca İstanbul. Kale orada küçük ya da taşmış görünüyordu (kullanıcı istedi).
 - **2v2 haritası (v6.24, kullanıcı tam yetki verdi):** 22 bölge `tools/harita/bol22.py` içindeki `BOLGE` listesinden kurulur; araç `data/map22.js`'i (sınır parçaları, komşuluk) yazar, ardından `orta.py` kale yerlerini hesaplar. Kurallar: bölge sayısı 22 kalır, bölgeler derli toplu ve birbirine yakın büyüklükte olur (alan 6.900-13.900), haritanın ortasında üst üste küçük parça olmaz, kale her bölgenin ortasında tam boy durur. Bölge adları ekranda görünmez.
