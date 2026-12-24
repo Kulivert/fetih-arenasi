@@ -178,7 +178,7 @@ public class MainActivity extends Activity {
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
     web = new WebView(this);
-    web.setBackgroundColor(Color.parseColor("#103b5c"));
+    web.setBackgroundColor(Color.parseColor("#0b1a3c"));
     setContentView(web);
     WebSettings s = web.getSettings();
     s.setJavaScriptEnabled(true);

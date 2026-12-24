@@ -58,7 +58,7 @@ def serve():
 
 
 def menu_tikla(p, metin):
-    ok = p.evaluate("t=>{const x=[...document.querySelectorAll('#menu button')].find(x=>x.offsetParent&&x.innerText.includes(t));if(x){x.click();return true}return false}", metin)
+    ok = p.evaluate("t=>{const x=[...document.querySelectorAll('#menu button')].find(x=>x.offsetParent&&x.innerText.toLocaleUpperCase('tr').includes(t.toLocaleUpperCase('tr')));if(x){x.click();return true}return false}", metin)
     if not ok:
         bad("düğme bulunamadı: " + metin)
     p.wait_for_timeout(1200)

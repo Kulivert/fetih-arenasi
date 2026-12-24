@@ -1396,7 +1396,7 @@ body.low .san-b i{animation-duration:3s}
 .cfb:not(.mpb){box-sizing:border-box;max-height:calc(100*var(--vh) - 12px);overflow:auto;padding:clamp(11px,calc(4.2*var(--vh)),18px) 20px}
 .gmn .sr{margin:clamp(6px,calc(2.3*var(--vh)),10px) 0;padding:clamp(6px,calc(2.8*var(--vh)),12px) 16px}.gmn .sr input[type=range]{margin-top:0}.gmn .tbn{margin-top:clamp(9px,calc(3.2*var(--vh)),14px)}
 /* giriş ekranı (v6.28): sahne data/giris.js'te, ölçü birimi --m = ekran yüksekliğinin 1/430'u */
-#gir{--m:min(calc(var(--vh)/4.3),calc(var(--vw)/7.5));position:fixed;inset:0;z-index:40;overflow:hidden;color:#fff;background:linear-gradient(180deg,#0b1a3c 0,#33427f 20%,#a95f80 34%,#ffb877 43%,#33406b 44%,#0a1730 100%);animation:faFade .35s ease backwards;touch-action:manipulation}
+#gir{--m:min(calc(var(--vh)/4.3),calc(var(--vw)/7.5));position:fixed;inset:0;z-index:40;overflow:hidden;color:#fff;background:linear-gradient(180deg,#0b1a3c 0,#33427f 20%,#a95f80 34%,#ffb877 43%,#33406b 44%,#0a1730 100%);touch-action:manipulation}
 #gir.gizli{display:none}
 .gr-n{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 #gir button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -1885,3 +1885,26 @@ body #bkm #bkmu{border:0;background:linear-gradient(180deg,#24507f,#12305a);box-
 
 body:is(.low,.lite2) :is(.lvr,.fxr,.gun .dgc,.gun .dgc.nw::after,.lvx>small,.lvg){animation:none}
 @media (prefers-reduced-motion:reduce){:is(.lvr,.fxr,.gun .dgc,.gun .dgc.nw::after,.lvx>small,.lvg){animation:none}}
+/* ---- Oda Kur ve Odaya Katıl: online sayfasındaki sahneli kartlar (mdS), altta şifre ve ana düğme ---- */
+#menu.rm:not(.mm)>.rmb:has(>.onl){width:min(96%,max(780px,calc(150*var(--vh))))!important;max-width:none!important;gap:clamp(8px,calc(2.600*var(--vh)),18px)}
+#menu>.onl,.rmb>.onl{width:min(96%,max(860px,calc(150*var(--vh))))}.rmb>.onl{width:100%}
+.onl .oc{--oh:clamp(138px,calc(47*var(--vh)),max(250px,calc(42*var(--vh))))}
+.rmb>.onl .oc{--oh:clamp(134px,calc(48*var(--vh)),max(250px,calc(46*var(--vh))))}
+.rmb .oc .rck{position:absolute;z-index:3;right:12px;top:12px;width:clamp(24px,calc(7.400*var(--vh)),34px);height:clamp(24px,calc(7.400*var(--vh)),34px);border-radius:50%;display:grid;place-items:center;border:1.500px solid #ffffff8c;background:#06152b99;color:#0000}
+.rmb .oc .rck svg{width:62%;height:62%}
+.rmb .oc.on .rck{background:linear-gradient(180deg,#fff0b4 0,#ffd257 40%,#f0a624 64%,#ffcb52 100%);border-color:#6b4110;color:#4a2705;box-shadow:0 0 0 1.500px #ffe9ad,0 2px 6px #0009}
+.rmb #md .oc{transition:transform .18s ease-out}
+.rmb #md .oc:not(.on){transform:scale(.965)}
+.rmb #md .oc:not(.on) .gl{background:linear-gradient(180deg,#061a36a8 0,#061a3699 45%,#04101fe6 100%)}
+.rmb #md .oc:not(.on) .oy{opacity:.82}
+.rmb #md .oc.on{box-shadow:0 0 0 1.500px #5c390f,0 0 0 4.200px #ffd66b,0 0 0 5.400px #5c390f,0 10px 26px #000a,0 0 26px #ffd2574d}
+.rpl{display:grid;gap:6px;width:100%;box-sizing:border-box;padding:clamp(8px,calc(2.600*var(--vh)),14px) clamp(12px,calc(1.600*var(--vw)),20px);border-radius:16px;background:var(--knv);border:1.200px solid var(--kbr);box-shadow:0 4px 14px #0006,inset 0 1px 0 #ffffff21}
+.rpl .mi.main{justify-content:center}.rpl .rl2{margin:0}.rpl .rrow{margin:0}
+/* Odaya Katıl: kod kutuları geniş sahnenin üstünde */
+.onl .oc.rkp{cursor:default}.onl .oc.rkp::after{display:none}
+.onl .oz.gn .oza{width:100%;top:46%}
+.onl .oz.gn>.gl{background:linear-gradient(180deg,#0a234a40 0,#0000 30%,#04101f8c 62%,#04101fe0 100%)}
+#menu .rkp .rcd{position:absolute;z-index:2;left:50%;bottom:clamp(10px,calc(3.600*var(--vh)),22px);width:min(88%,560px);transform:translateX(-50%);margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(7px,calc(1*var(--vw)),12px)}
+#menu .rkp .rcd>b{display:block;position:static;grid-column:1/-1;text-align:center;font:800 clamp(14px,calc(4.400*var(--vh)),21px)/1.1 FCz,Georgia,serif;letter-spacing:.05em;text-transform:uppercase;color:#fff3d2;text-shadow:0 2px 5px #000c;justify-self:center;padding:clamp(3px,calc(1.200*var(--vh)),7px) clamp(34px,calc(6*var(--vw)),80px);background:linear-gradient(90deg,#04101f00,#04101fd9 26%,#04101fd9 74%,#04101f00)}
+#menu:not(.mm) .rkp .rcd i{width:auto;height:clamp(44px,calc(15*var(--vh)),74px);background:#061630e8;border:1.500px solid #e2b35a;box-shadow:inset 0 2px 8px #000a,0 3px 8px #0007}
+#menu:not(.mm) .rkp .rcd i.f{background:linear-gradient(180deg,#1f4f7ff5,#0f2f55f5)}

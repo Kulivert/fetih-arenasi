@@ -787,6 +787,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  633:["Yeni|Açılış ekranı oyunun yeni görünümüyle baştan tasarlandı.","Yeni|Oda Kur ve Odaya Katıl sayfaları yenilendi; oyun türü haritalı kartlardan seçilir."],
   632:["Yeni|Rakiplere dört yeni kadın karakter eklendi: Çiçekçi Nergis, Kâşif Defne, Binici Asya ve Şair Leyla.","İyileştirme|Seyyah Nilüfer ve Hanzade Hatun'un görünümü yenilendi. Ozan Cemre artık Kemancı Cemre, Mimar Ferah ise Mimar İnci adıyla oynar.","Düzeltme|Joker seçiminde birden fazla joker kilitli olduğunda gösterilen uyarı metni düzeltildi."],
   631:["Düzeltme|Takım Savaşı haritasında Trakya ile İstanbul arasındaki sınır artık görünüyor.","Düzeltme|Casus jokeri, aynı şıkkı seçen oyuncuların hepsini yan yana gösterir.","İyileştirme|Online sayfasındaki oyun modu kartları yenilendi."],
   630:["İyileştirme|Giriş ekranı sadeleştirildi."],

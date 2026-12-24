@@ -374,3 +374,9 @@ Kullanıcı "üretime geçiyorum / üretime başvuracağım" dediği an bu liste
 ## Üretimden sonraki işler (kullanıcı onayıyla, şimdilik yapılmaz)
 - **Anlık bildirim sistemi (FCM):** oyun kapalıyken telefona bildirim ("Şef geri dön…", düello/oda daveti). Gerekenler: Firebase projesi, uygulamaya bildirim izni ve kodu (yeni AAB, Play incelemesi), telefon kimliğini Supabase'e kaydeden yeni tablo (SQL'i kullanıcı çalıştırır), gizlilik politikası ve Play veri güvenliği formunun güncellenmesi. İki seviye: (1) Firebase Console'dan elle toplu bildirim, (2) oyun olaylarıyla tetiklenen otomatik bildirim. Android 13+ oyuncudan izin ister, reddedenlere gitmez. Kapalı test sürerken yapma.
 - Online sayfasındaki mod kartları (`.oc`, v6.31): kart sahnesi ana menü sahnesinin aynısıdır (`.oza` genişliği kartın %150'si, kaleler `ANK` yerlerinde), bu yüzden kaleler hiçbir ekran oranında kesilmez. Takım Savaşı kartının iki renkli haritası `data/menu.js` içindeki `t` görselidir (`ANZ.t`).
+
+## Açılış ekranı ve oda sayfaları (kullanıcı onaylı tasarım)
+- Açılış ekranı `index.html` içindeki `html::before` (logo, çizgiye çevrilmiş SVG), `html::after` (gökyüzü, güneş, bulut) ve `#vsp` (ilerleme çubuğu, sürüm) ile çizilir; dosya beklemez. Gökyüzü renkleri `#gir` ve sitedeki `oyna/index.html` ile aynıdır, biri değişirse üçü birlikte değişir.
+- Oda Kur ve Odaya Katıl (`cevrimici.js`, `rshell`): oyun türü kartları çevrimiçi sayfadakiyle aynı sahneyi kullanır (`mdS`). Kart başlıkları büyük harflidir, testler yazıyı büyük-küçük harf ayırmadan arar.
+- Tanıtım sitesi (`fetiharenasi-site`): görseller `gorsel/` klasöründe. Sahne ya da kale çizimi değişirse `sahne*.webp`, `paylas.jpg` ve ekran görüntüleri yeniden alınır.
+- Android açılış rengi (`styles.xml` `bg`, `MainActivity` `setBackgroundColor`) `#0b1a3c` yapıldı; oyunculara ancak bir sonraki AAB ile ulaşır.
