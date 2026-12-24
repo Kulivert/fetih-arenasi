@@ -8,8 +8,8 @@ Türkçe bilgi yarışması ve bölge fethi oyunu. Site GitHub Pages'te. Android
 - `js/rakip.js`: botların oynadığı karakterler (portre, özellik, konuşma); `oyun.js`'ten önce yüklenir.
 - `js/oyun.js`: oyun kodu (harita, sorular, botlar, jokerler, 3 kişilik ve 2v2 oyun, ayarlar). `RELN` (sürüm notları) burada.
 - `js/simgeler.js`: SVG simge tablosu. `js/sunucu.js`: Supabase istemcisi (`window.FA_SRV.__supa`). `js/cevrimici.js`: `OLH` bloğu (online oda, mağaza, profil, arkadaşlar, engelleme).
-- Bu `js/` dosyaları klasik betiktir ve `index.html`'de bu sırayla yüklenir (`oyun`, `simgeler`, `sunucu`, `cevrimici`). Hepsi aynı genel kapsamı paylaşır. Modül (`import/export`) değildir. Sırayı değiştirme.
-- `data/*.js`: soru bankası (`bank`), görseller (`img`, `img2`, `img3`, `img4`), 2v2 haritası (`map22`), sesler (`snd`) ve müzik (`mus`). Her dosya `(self.FA_D=self.FA_D||{}).AD=<JSON>;` biçiminde. Kod bunları `FA_D.AD` olarak okur. `snd` ve `mus` açılıştan sonra `FA_get` ile yüklenir, diğerleri açılışta yüklenir.
+- Bu `js/` dosyaları klasik betiktir ve `index.html`'de bu sırayla yüklenir (`oyun`, `simgeler`, `sunucu`, `cevrimici`, `egitim`). Hepsi aynı genel kapsamı paylaşır. Modül (`import/export`) değildir. Sırayı değiştirme.
+- `data/*.js`: soru bankası (`bank`), görseller (`img`, `img2`, `img3`, `img4`), 2v2 haritası (`map22`), sesler (`snd`) ve müzik (`mus`). Her dosya `(self.FA_D=self.FA_D||{}).AD=<JSON>;` biçiminde. Kod bunları `FA_D.AD` olarak okur. `snd`, `mus`, `giris`, `gecis`, `gir` ve `plak` gerektiğinde `FA_get` ile yüklenir, diğerleri açılışta yüklenir.
 - `vendor/supabase/`: Supabase kitaplığı 2.45.4 (yerel kopya, CDN kullanılmıyor).
 - `sw.js`: çevrimdışı önbellek. `tools/surum.py` üretir, elle düzenlenmez (`css/`, `js/`, `data/`, `vendor/` dosyalarını `?v=` özetiyle önbelleğe alır).
 - `tools/surum.py`: sürüm aracı. `tools/veri.py`: data dosyalarını okuma/yazma.
@@ -312,6 +312,28 @@ Tespit (tek botlu maç ölçümü, kabaca): 8,5 dakikalık maçın yaklaşık ya
 - Harita görünümü: kullanıcı mevcut haritayı "hiç güzel durmuyor, ilk kurduğum görüntü ve animasyonlar" diye anlattı, çok daha güzel olmasını istiyor. Kale görünümü kullanıcının işi, dokunma.
 
 **Slogan yok (23 Aralık 2026, kullanıcı kararı):** "Bilgiyle fethet" başka bir oyunun adına benzediği için oyundan kaldırıldı. Menüde, sitede ve mağaza metinlerinde slogan olarak kullanma.
+
+## Giriş ekranı, uçuş, ana menü ve alt sayfalar (v6.28, kullanıcı istedi; telefonda denenmedi)
+- **Giriş kapısı:** Oturumu olmayan oyuncu arayüze ulaşamaz. `showMenu()` oturum yoksa (`girVar()`) `girAc()` ile `#gir` ekranını açar. Adımlar (`data-s`): `sec` Google / misafir, `ad` misafir adı, `yuk` bekleme. Eski şifreli misafir girişi kullanıcı kararıyla kalktı; cihazdaki misafir (`fa_guest`) aynı hesaba döner. Testlerde oturum için `sb-test-auth-token` kaydı gerekir.
+- **Uçuş:** Girişten sonra kısa film (`data/gecis.js`) gün doğumundaki giriş sahnesinden öğlendeki menü sahnesine gider. Yalnız giriş yapınca oynar, her açılışta değil. Filmin ilk ve son karesi iki sahneyle birebir aynıdır; sahnelerden biri değişirse film yeniden üretilir. `GRU=0` kapatır. Düşük grafikte ya da film inmediyse yumuşak solma.
+- **Ana menü:** Sahne `data/menu.js`, kaleler `IM3`, giriş sahnesi `data/giris.js`. Ölçü birimi `--m`. Mavi, yeşil ve kırmızı topraklar iki sahnede birebir aynı olmalı (kullanıcı istedi).
+- **Alt sayfalar ve pencereler** (`#menu:not(.mm)`): arkada menü sahnesi, lacivert plaka (`--knv`), ince altın çerçeve (`--kbr`), altın ana düğme. Yeni sayfa ya da pencere de bu görünümde yapılır. Onay pencereleri `.cfm > .cfb`: `.nx` ana düğme, `.sk` ikinci düğme, `.go` ve `.kir` geri alınamayan işlem. Eşleşme ve oda ekranlarında oyuncular `.gc-k` kumaşlı sancakla görünür.
+- **Ödül, kutlama ve mağaza pencereleri** (`.nws .lvu .ovl.fx .ovl.ss .vfx .updo .shq .lkp .tmo .rdx .mup .ojt #chp #bkm #apkb`): kuralları `css/oyun.css` sonundaki ortak bölümde. Ölçü birimi `--q`, plaka `--plk`, çerçeve `--cer`, altın başlık `--alt`. İki satıra bölünen başlıkta ton her satırda baştan başlar (`background-size:100% 1.2em`). `.tmo`, `#chp` ve `#bkm` stilleri çalışırken eklendiği için kuralları `body` önekiyle yazılır.
+- **Başlık yazısı `FCz` yalnızca BÜYÜK harf, rakam ve noktalama içerir.** Kullanıldığı yerde `text-transform:uppercase`, rakam için `font-variant-numeric:lining-nums` gerekir.
+- Genel `svg{max-height:100%}` kuralı yüzünden yüksekliği sıfır olan kutudaki satır içi svg'ye `max-height:none` yazılır. `--fg`, `--bg`, `--card` telefon temasına göre değişir, maç içinde kullanılmaz.
+- Çizimlerin kaynakları ve üretim betikleri `tasarim-yedek` dalında (`menu2`, `menu3`, `giris`, `gecis2`, `bulut`, `egitim`, `madalya`, `hud`). O dal yayına karışmaz.
+
+## Menüden maça bulutlu geçiş ve maç içi üst satır (v6.28)
+- `bulKap(fn)`: bulutlar kapanır, tam örtünce `fn` çalışır. Joker seçimi ve rakip tanıtımı bulutların üstünde açılır, `bulAc()` bulutları aralar. Maç başlatan her yol `bulKap` üzerinden gider (menü, oda, eşleşme, rövanş, Yeni Oyun, konuk). `BLG=0` tümüyle kapatır. Düşük grafikte çalışmaz. Maç başına yaklaşık 1,4 sn ekler.
+- Üst satır: `.scw` oyuncu plakaları, taç önde olan oyuncuda, altın ok sırası gelende. Ölçü birimi `--tu`.
+
+## Eğitim (v6.28, kullanıcı istedi; telefonda denenmedi)
+- `js/egitim.js`, `js/cevrimici.js`'ten sonra yüklenir. Komutan Gökçe'nin yönettiği kısa maç (hiç duraksamadan 2 dakika, okuyarak yaklaşık 2,5 dakika): başkent, boş bölge, tahmin sorusu, saldırı ve joker, savunma, son turda başkent. Gerçek harita, soru ekranı ve savaş parçaları kullanılır.
+- İlk hesapta (misafir ya da Google) zorunludur ve çıkılamaz: `fa_egt` "0" bekliyor, "1" bitti. "Atla" yalnızca menüden açılınca çıkar. Yarıda kapatılırsa sonraki açılışta baştan başlar.
+- Süre işlemez; istatistik, görev ve ödül yazılmaz (`TUT.on`). `egBit()` bitirip menüye döner. Yeni bir maç içi pencere eklenirse `body.egm, body.tutm` sırasında açılmaması denetlenir.
+
+## Zafer müziği resimleri (v6.28)
+- `data/plak.js`: 12 altın çerçeveli plak (webp, tembel yüklenir). `muIc(id)` resmi verir, dinletirken `muCal(id)` plağı oynatır. Simgelerin on tanesi game-icons.net (CC BY 3.0), adları Lisanslar sayfasında. Yeni zafer müziği eklenirse resmi `tasarim-yedek` dalındaki `madalya/ciz.py` ile üretilir.
 
 ## Sürüm adı kuralı (kullanıcı istedi, 20 Aralık 2026)
 Üretime çıkan ilk AAB `versionName` **1.0**'dır (`android/app/build.gradle`'da `versionName '1.0'`). Üretimden sonra Play'e yüklenen her yeni AAB'de `versionName` 0,1 artırılır: 1.1, 1.2, 1.3 ... 1.9'dan sonra 1.10 (ondalık değil, sürüm sayısı gibi). Artırmayı yeni AAB derlemeden önce `build.gradle`'daki o satırı elle değiştirerek yap, depoya gönder, sonra `apk.yml`'yi başlat. `versionCode` (derleme numarası) zaten otomatik artar, ona dokunma. Üretimden önceki kapalı test AAB'leri 1.0 kalır.

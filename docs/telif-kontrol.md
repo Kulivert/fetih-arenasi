@@ -125,3 +125,10 @@ sonically_sound (`mus.game`) için cevap hâlâ yok; karar yukarıdaki gibi (ür
 
 ## Maç müziği değişti (23 Aralık 2026, v6.18)
 `mus.game` artık "Epic Orchestra - LOOP.wav", joshuaempyre, freesound.org/s/250856, CC BY 4.0 (kullanıcı beş adaydan seçti). **Uygun**, adı Lisanslar sayfasında. sonically_sound parçası oyundan çıktı, izin beklemeye gerek kalmadı. v6.23'te aynı parçanın boru vuruşları azaltıldı; CC BY değişikliğe izin verir, değişiklik Lisanslar sayfasında yazılıdır. Ticari olmayan (NC) lisanslı tek parça Tomentum+ menü müziği, sahibinin yazılı izni var.
+
+## Zafer müziği resimleri (`data/plak.js`, v6.28)
+- Plaklar bu proje için kodla üretildi. Üzerlerindeki on simgenin ana hattı game-icons.net'ten (Delapouite: trumpet, drum, trumpet-flag, party-popper, spiked-dragon-head, ship-wheel, djembe; Lorc: ringing-bell, hood, eagle-emblem), CC BY 3.0. Ticari kullanım ve değiştirme serbest, ad anma zorunlu: Lisanslar sayfasında var. **Uygun**
+- Hilal, şimşek, bulut, güneş ve savaş davulu kendi çizimimiz.
+
+## Ana menü, giriş ve eğitim (v6.28)
+- Sahneler aynı yükseklik verisinden (yukarıdaki harita zemini) kodla üretildi, uçuş filmi bu sahnelerden kare kare çizildi. Bulutlar ve Komutan Gökçe kendi çizimimiz. Dışarıdan görsel alınmadı. **Uygun**

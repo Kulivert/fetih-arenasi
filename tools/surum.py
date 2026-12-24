@@ -118,8 +118,12 @@ def lint():
     return True
 
 
+# gerektiğinde inen büyük dosya önceden yüklenmez: giriş filmi yalnızca giriş yapana lazım
+TEMBEL = {"data/gecis.js"}
+
+
 def write_sw(ver, size, assets):
-    pre = STATIC + [a + "?v=" + h10(a) for a in assets + local_files()]
+    pre = STATIC + [a + "?v=" + h10(a) for a in assets + local_files() if a not in TEMBEL]
     lazy_chunk = "vendor/supabase/591.supabase.js"
     if os.path.exists(os.path.join(ROOT, lazy_chunk)):
         pre.append(lazy_chunk)
@@ -205,7 +209,7 @@ def main():
     if os.path.exists(jt):
         os.remove(jt)
     print("Hazır: v%s · toplam %d bayt (index.html + js + css) · sw.js %d dosya önbelleğe alır · version.json %s" % (
-        ver, size, len(STATIC) + len(assets) + len(local_files()), json.dumps(vj, ensure_ascii=False)))
+        ver, size, len(STATIC) + len([a for a in assets if a not in TEMBEL]) + len(local_files()), json.dumps(vj, ensure_ascii=False)))
 
 
 if __name__ == "__main__":

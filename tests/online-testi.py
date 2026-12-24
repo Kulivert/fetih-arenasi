@@ -31,7 +31,7 @@ MOCK = r"""([UID,NICK,USERS])=>{
  window.FA_SRV.__supa.session=async()=>({user:{id:UID,email:"x@x"}});
  const S=window.FA_SRV.__supa;window.__mj=[];window.__rp=[];S.matchJoin=async(mid,ids)=>{__mj.push([mid,ids]);return true};
  S.reportMatch=S.reportMatch4=async(mid,ids,gone)=>{__rp.push([mid,ids,gone]);return{applied:false}};S.matchResult=async()=>null;
- try{localStorage.setItem("fa_nick",NICK)}catch(e){}}"""
+ try{localStorage.setItem("fa_nick",NICK);localStorage.setItem("sb-test-auth-token","0123456789")}catch(e){}}"""
 
 # Rastgele oynayan tıklayıcı + gözlemci: düello başlıkları ve görünür "undefined" yazıları
 OYNA = r"""()=>{window.__vs=new Set();window.__und=new Set();

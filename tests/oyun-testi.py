@@ -74,7 +74,7 @@ def serve():
     return srv, "http://127.0.0.1:%d/" % port
 
 
-INIT = ("localStorage.setItem('fa_rn','9999');localStorage.setItem('fa_tut','1');"
+INIT = ("localStorage.setItem('sb-test-auth-token','0123456789');localStorage.setItem('fa_rn','9999');localStorage.setItem('fa_tut','1');"
         "localStorage.setItem('fa_shopnews2','1');localStorage.setItem('fa_gqs','1');")
 # İnsan oyuncunun yerine rastgele seçim yapan basit tıklayıcı
 CLICKER = r"""()=>{window.__fr=[];let n=0,t0=performance.now();(function L(t){n++;if(t-t0>=1000){__fr.push(n);n=0;t0=t}requestAnimationFrame(L)})(t0);
@@ -167,13 +167,15 @@ def back_test(b, url):
     p.goto(url); p.wait_for_timeout(2500)
     clear = "()=>document.querySelectorAll('.cfm,.ovl,.updo,#gacv').forEach(e=>e.remove())"
     where = "()=>{const m=document.getElementById('menu');return document.querySelector('.cfm')?'onay':document.querySelector('.ovl.dl')?'görevler':document.querySelector('.jsel')?'joker':getComputedStyle(m).display=='none'?'maç':m.classList.contains('mm')?'menü':'sayfa'}"
-    steps = [("ana menü", "0", "menü", 0, "menü")] + [(n, f, "sayfa", 1, "menü") for n, f in (("ayarlar", "showSettings()"), ("jokerler", "jkCat()"), ("mağaza", "shopScreen()"))]
+    steps = [("ana menü", "0", "menü", 0, "menü")] + [(n, f, "sayfa", 1, "menü") for n, f in (("ayarlar", "showSettings()"), ("jokerler", "jkCat()"))]
     steps += [("görevler", "dlShow()", "görevler", 1, "menü"), ("sayfa üstünde onay penceresi", "showSettings();askExit()", "onay", 1, "sayfa"),
               ("joker seçimi", "M4REQ=false;offGo()", "joker", 1, "menü")]
+    # oturumu olan oyuncunun bağlantısı yokken mağaza açılmaz, giriş ekranı da çıkmaz: menüde kalır
+    steps += [("bağlantısız mağaza", "shopScreen()", "menü", 0, "menü")]
     n = 0
     for name, js, before, want, after in steps:
         p.evaluate("()=>{showMenu()}"); p.wait_for_timeout(250); p.evaluate(clear)
-        p.evaluate("()=>{%s}" % js); p.wait_for_timeout(1500 if before == "joker" else 700)
+        p.evaluate("()=>{%s}" % js); p.wait_for_timeout(2800 if before == "joker" else 700)
         if before != "onay":
             p.evaluate("()=>document.querySelectorAll('.cfm,.updo,#gacv').forEach(e=>e.remove())")
         a = p.evaluate(where); r = p.evaluate(back); p.wait_for_timeout(700); z = p.evaluate(where)
