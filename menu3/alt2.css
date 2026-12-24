@@ -29,7 +29,7 @@
 #menu:not(.mm) .mst.top{border-color:var(--k);box-shadow:0 0 14px -3px var(--k),inset 0 1px 0 #ffffff1f}
 #menu:not(.mm) .jcd.jcur{border-color:#ffd778;box-shadow:0 0 0 1px #ffd77866,0 3px 10px #0005,inset 0 1px 0 #ffffff2e;background:linear-gradient(180deg,#265683f5,#123359f5)}
 /* sekmeler */
-#menu:not(.mm) :is(.tabs button,.stb,.jtab){background:linear-gradient(180deg,#17395ff0,#0c2342f0);border:1.200px solid #d9a94a5c;color:#dfeaf7;box-shadow:inset 0 1px 0 #ffffff1c}
+#menu:not(.mm) .sht2{padding:3px;margin:-3px -3px 5px}#menu:not(.mm) :is(.tabs button,.stb,.jtab){background:linear-gradient(180deg,#17395ff0,#0c2342f0);border:1.200px solid #d9a94a5c;color:#dfeaf7;box-shadow:inset 0 1px 0 #ffffff1c}
 #menu:not(.mm) :is(.tabs button,.stb,.jtab).on{background:linear-gradient(180deg,#fff0b4 0,#ffd257 40%,#f0a624 64%,#ffcb52 100%);border-color:#6b4110;color:#4a2705;box-shadow:0 0 0 1.500px #f2d183,inset 0 1px 0 #fff9;text-shadow:0 1px 0 #fff6}
 #menu:not(.mm) :is(.stb,.jtab).on em{background:#4a270526;color:#4a2705}
 #menu:not(.mm) .tabs button{padding:9px 7px;border-radius:12px}

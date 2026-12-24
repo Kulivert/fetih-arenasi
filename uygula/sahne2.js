@@ -1,0 +1,1 @@
+()=>{GID++;document.querySelectorAll('.pop,.nt,.note').forEach(e=>e.remove());const O=[1,1,1,0,1,0,0,0,0,0,0,2,0,2,2,2,0,2],b=[1,6,14];RG.forEach((r,j)=>{r.o=O[j];r.cap=0;r.v=[200,400,200,300,200][j%5]});[[b[0],1],[b[1],0],[b[2],2]].forEach(([k,o])=>{RG[k].o=o;RG[k].cap=1;RG[k].v=1000;RG[k].hp=3});ph='war';turn=0;draw()}

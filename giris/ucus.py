@@ -1,5 +1,5 @@
 # girişten menüye uçuşun kareleri: python3 -I ucus.py PORT KÖK WxH [ad]
-import sys,json,threading,functools,re,base64
+import os,sys,json,threading,functools,re,base64
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 PORT,KOK=sys.argv[1:3];W,Hh=map(int,(sys.argv[3] if len(sys.argv)>3 else '932x430').split('x'));D='/tmp/claude-0/s/974029130000/scratchpad/giris/'
@@ -17,10 +17,11 @@ NAT="window.FetihNative={lv:()=>1000000,pv:()=>'%s',playUpdate(){},gsi(c,n){setT
 n=[0,0]
 def chk(a,c,i=''):n[0 if c else 1]+=1;print(('TAMAM ' if c else 'HATA  ')+a+('' if c else '  '+str(i)[:240]),flush=True)
 def ac(b,native=False,google=1):
-    cx=b.new_context(viewport={'width':W,'height':Hh},has_touch=True,is_mobile=True,service_workers='block');cx.set_default_timeout(5000);pg=cx.new_page();pg.E=[];pg.on('pageerror',lambda e:pg.E.append(str(e)[:200]))
+    cx=b.new_context(viewport={'width':W,'height':Hh},has_touch=True,is_mobile=True,service_workers='block',device_scale_factor=float(os.environ.get('OLC','1')));cx.set_default_timeout(5000);pg=cx.new_page();pg.E=[];pg.on('pageerror',lambda e:pg.E.append(str(e)[:200]))
     pg.route('**/vendor/supabase/supabase.js*',lambda q:q.fulfill(body=open(D+'sahte.js',encoding='utf-8').read(),content_type='application/javascript'))
     pg.route('**/js/sunucu.js*',lambda q:q.fulfill(body=SUN,content_type='application/javascript'));pg.route('**/version.json*',lambda q:q.fulfill(body=json.dumps({'v':VER,'apk':6,'google':google}),content_type='application/json'));pg.route('https://**',lambda q:q.abort())
     if native:pg.add_init_script(NAT)
+    if os.environ.get('GFX'):pg.add_init_script("localStorage.setItem('fa_gfx','%s')"%os.environ['GFX'])
     pg.goto('http://127.0.0.1:%s/index.html'%PORT);return cx,pg
 gir="()=>!!document.querySelector('#gir:not(.son)')";men="()=>document.getElementById('menu').classList.contains('mm')&&document.getElementById('menu').style.display=='flex'"
 def bekle(pg,f,t=9000):
@@ -31,7 +32,9 @@ AD=sys.argv[4] if len(sys.argv)>4 else 'u'
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
     try:
-        cx,pg=ac(b);print('giriş',bekle(pg,gir));pg.evaluate("()=>localStorage.setItem('fa_gfx','high')");pg.wait_for_timeout(3800);pg.click('#grm');pg.wait_for_timeout(300);pg.fill('#nk','Deneme_Bir')
+        cx,pg=ac(b);print('giriş',bekle(pg,gir));
+        if os.environ.get('GFX'):pg.evaluate('()=>{GQ=1;saveSet()}');pg.reload();print('düşük',bekle(pg,gir),pg.evaluate('()=>document.body.className'))
+        os.environ.get('GFX') or pg.evaluate("()=>localStorage.setItem('fa_gfx','high')");pg.wait_for_timeout(3800);pg.click('#grm');pg.wait_for_timeout(300);pg.fill('#nk','Deneme_Bir')
         pg.evaluate("()=>{const t0=performance.now();window.__L=[];const f=()=>{const e=document.getElementById('gir'),v=document.querySelector('.gr-v');window.__L.push([Math.round(performance.now()-t0),e?e.className:'-',v?+v.currentTime.toFixed(2):null]);if(performance.now()-t0<9000)requestAnimationFrame(f)};f()}")
         pg.click('#gro');t0=time.time();k=0
         while time.time()-t0<7.5:

@@ -1,0 +1,7 @@
+Yeni|Ana menü baştan tasarlandı: canlı harita, kaleler ve yenilenen düğmeler.
+Yeni|Giriş ekranı yenilendi, girişten sonra menüye kısa bir uçuşla geçilir.
+Yeni|Eğitim baştan yapıldı: Komutan Gökçe kısa bir maçta oyunu adım adım gösterir.
+Yeni|Menüden maça bulutların arasından geçilir.
+İyileştirme|Ayarlar, profil, arkadaşlar, online ve diğer menüler yeni görünüme geçti.
+İyileştirme|Maç içindeki oyuncu panelleri, menü düğmesi ve maç sonu ekranı yenilendi.
+İyileştirme|Zafer müziklerinin resimleri yeniden çizildi.

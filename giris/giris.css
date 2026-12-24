@@ -73,6 +73,8 @@
 /* girişten menüye uçuş */
 .gr-v{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;opacity:0;transition:opacity .14s linear}
 #gir.uc{background:#0a1c33;animation:none}#gir.uc .gr-s{animation:none;transform-origin:0 0;transition:transform var(--ucs) cubic-bezier(.45,.02,.38,1);will-change:transform}
+/* sahnenin alt kenarı uçuşta keskin görünmesin (tablette menü çubuğunun arkasında kalan pay) */
+.gr-s::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:15%;z-index:2;background:linear-gradient(#0a1c3300,#0a1c33 94%);opacity:0}#gir.uc .gr-s::after{opacity:1;transition:opacity .7s linear}
 #gir.uc .gr-v{opacity:1}#gir.uc .gr-h{z-index:1;animation:none;opacity:0;transition:opacity .7s linear}
 #gir.uc .gr-a,#gir.uc .mver{opacity:0;transition:opacity .25s linear;pointer-events:none}
 #gir.uc .gr-l{transform-origin:50% 0;transition:transform calc(var(--ucs)*.9) cubic-bezier(.45,.02,.38,1),opacity .3s}#gir.uc .gr-l>svg,#gir.uc .gr-l hr{animation:none;opacity:0;transition:opacity .35s linear}#gir.uc .gr-l h1 span{animation:none}
