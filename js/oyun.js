@@ -685,7 +685,7 @@ function flyPts(){const ns=OWN().map(SC),bar=OWN().map(bc);ns.forEach((v,k)=>{co
 function showDuel(v,ms,a,g,tb,bot,hw,fn,p0=0){const q=window.DQT,r=window.LQN;window.DQT=null;window.LQN=null;const R=[{n:p0,v,ms,w:!!hw,t:hw?"Kazandı":"Kaybetti"},{n:bot,v:g,ms:tb,w:!hw,t:hw?"Kaybetti":"Kazandı"}];if(!hw)R.reverse();
  ferman(a,R,fn,{q,r,ses:p0==0&&!hw?"no":"kazandi_duello",T:p0!=0?3400:4800})}
 /* ferman görseli ve yazı tipleri (tools/ferman/ ile üretilir) */
-{const F=FA_D.fer,e=document.createElement("style");e.textContent=`@font-face{font-family:FCz;font-weight:800;src:url(data:font/woff2;base64,${F.cz})}@font-face{font-family:FCz;font-weight:800;unicode-range:U+11E,U+130,U+15E;src:url(data:font/woff2;base64,${F.cx})}@font-face{font-family:FAl;font-weight:700;src:url(data:font/woff2;base64,${F.a1})}@font-face{font-family:FAl;font-weight:700;unicode-range:U+11E-11F,U+130-131,U+15E-15F;src:url(data:font/woff2;base64,${F.a2})}.sq-fr{background-image:url(data:image/webp;base64,${F.bg})}.gc-k{--gcs:url(data:image/webp;base64,${F.sn});--gcm:url(data:image/webp;base64,${F.sm})}`;document.head.appendChild(e);
+{const F=FA_D.fer,e=document.createElement("style");e.textContent=`@font-face{font-family:FCz;font-weight:800;src:url(data:font/woff2;base64,${F.cz})}@font-face{font-family:FCz;font-weight:800;unicode-range:U+11E,U+130,U+15E;src:url(data:font/woff2;base64,${F.cx})}@font-face{font-family:FAl;font-weight:700;src:url(data:font/woff2;base64,${F.a1})}@font-face{font-family:FAl;font-weight:700;unicode-range:U+11E-11F,U+130,U+15E-15F;src:url(data:font/woff2;base64,${F.a2})}.sq-fr{background-image:url(data:image/webp;base64,${F.bg})}.gc-k{--gcs:url(data:image/webp;base64,${F.sn});--gcm:url(data:image/webp;base64,${F.sm})}`;document.head.appendChild(e);
  window.setTimeout(()=>{try{document.fonts.load("800 20px FCz","A0Ş");document.fonts.load("700 20px FAl","aş");[F.bg,F.sn,F.sm].forEach(x=>{const i=new Image();i.src="data:image/webp;base64,"+x;i.decode().catch(()=>{})})}catch(x){__ce(x)}},3000)}
 /* harita zemini: tools/harita/ ile üretilir (gerçek yükseklik verisi). Ayrı katmandır, oyun boyunca yeniden çizilmez. */
 (()=>{const T=FA_D.ter,I=(k,x,y,w,h)=>`<image href="data:image/webp;base64,${T[k]}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`;document.getElementById("ter").innerHTML=I("c",-240,-360,1480,920)+T.v+I("t",-20,-16,1040,456);
@@ -776,6 +776,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  627:["Düzeltme|Tanıtım ve geçiş ekranlarında ı harfi diğer harflerle aynı yazı tipinde görünüyor."],
   626:["Düzeltme|Android uygulamasında geri tuşu artık alt sayfadan ve açık pencereden bir önceki ekrana döner."],
   625:["Düzeltme|Seçim sırasında bölgenin her yerine dokunulabilir, kaleye dokunmak da saldırıyı başlatır."],
   624:["Yeni|Takım Savaşı haritası yenilendi: 22 bölge birbirine yakın büyüklükte, kaleler bölgelerin tam ortasında."],
