@@ -428,6 +428,12 @@ function gameMenu(){if(document.querySelector(".cfm"))return;if(ph=="over"){exqD
  e.querySelector("#grm").oninput=x=>{MV=x.target.value/100;e.querySelector("#gvm").textContent=x.target.value;saveSet();applyMus()};
  e.querySelector("#gok").onclick=()=>{sfx("tikla");cl()};
  e.querySelector("#gex").onclick=()=>{sfx("tikla");cl();askExit()}}
+// Android geri tuşu: kabuk (MainActivity.back) ilk .bkb/.jbk/#bk öğesine bakar, offsetParent'ı doluysa tıklar, değilse uygulamayı arkaya atar. Sayfaların Geri düğmesi position:fixed olduğundan
+// offsetParent'ı hep boştur. Bu yüzden gövdenin başında görünmez bir vekil durur: kapatılacak bir şey varken dolu görünür ve tıklanınca en üsttekini kapatır. Sıra üstten alta: [pencere, kapatan düğme]; tanınmayan bir örtü açıksa alttaki sayfaya dokunulmaz.
+const GERI=[[".shq",".shx"],[".cfm",".sk"],[".ovl.nws",".nw2,.nw1"],[".ovl.lvu",""],[".ovl.dl,.ovl.fx,.ovl.ss",".b2"],[".ovl",":not(*)"],[".srl",".srx,.sg2"],[".jsel",".jbk"],["#menu",".bkb,.jbk"]],
+ geriBul=()=>{const v=e=>e.getClientRects().length>0&&getComputedStyle(e).visibility!="hidden";if(document.querySelector("#blkov,#gacv,.updo"))return null;
+  for(const[p,d]of GERI){const w=[...document.querySelectorAll(p)].filter(v).pop();if(w)return d?[...w.querySelectorAll(d)].find(v):w}return null};
+{const b=document.createElement("button");b.className="jbk";b.type="button";b.tabIndex=-1;b.style.display="none";Object.defineProperty(b,"offsetParent",{get:()=>geriBul()?document.body:null});b.onclick=()=>{const e=geriBul();if(e)e.click()};document.body.prepend(b)}
 function askExit(){if(document.querySelector(".cfm"))return;const e=document.createElement("div");e.className="cfm";e.innerHTML=`<div class="cfb"><b>Oyundan çıkmak istiyor musun?</b>${OL.on?`<p>${(OL.g?"Online oyundan ayrılırsan yerine bot geçer ve 20 altın kaybedersin. Ana menüdeki “Oturuma Devam Et” ile geri dönebilirsin.":"Oda sahibi olarak çıkarsan oyun diğer oyuncular için de sona erer ve 20 altın kaybedersin.")}</p>`:""}<div class="tbn"><button class="sk">Oyuna Dön</button><button class="nx" style="background:linear-gradient(180deg,#e5484d,#b02a2f)">Çık</button></div></div>`;document.body.appendChild(e);e.querySelector(".sk").onclick=()=>{sfx("tikla");e.remove()};e.querySelector(".nx").onclick=()=>{sfx("tikla");e.remove();const ol=OL.on;exqDraw({});showMenu();if(ol&&window.walPen)window.walPen(20).then(r=>{if(r&&r.lost>0)toast("Oyundan ayrıldığın için "+r.lost+" altın kaybettin")})}}
 let SPI=0,SPECSEL=0;function specEnd(){clearInterval(SPI);window.__spk=0;stopTick()}
 function stopSel(){specClr();stopTick();clearInterval(window.SI);SPECSEL=0;const el=$("st");if(el){el.style.display="none";el.classList.remove("lo")}OL.on&&!OL.g&&OLH.selwEnd()}
@@ -770,6 +776,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  626:["Düzeltme|Android uygulamasında geri tuşu artık alt sayfadan ve açık pencereden bir önceki ekrana döner."],
   625:["Düzeltme|Seçim sırasında bölgenin her yerine dokunulabilir, kaleye dokunmak da saldırıyı başlatır."],
   624:["Yeni|Takım Savaşı haritası yenilendi: 22 bölge birbirine yakın büyüklükte, kaleler bölgelerin tam ortasında."],
   623:["İyileştirme|Maç müziğindeki kalın boru sesi kaldırıldı, müzik daha yumuşak."],

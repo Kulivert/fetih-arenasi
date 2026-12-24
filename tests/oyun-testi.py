@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Oyun testi: soru bankası denetimi + botlu oyun duman testi + çevrimdışı açılış.
+"""Oyun testi: soru bankası denetimi + botlu oyun duman testi + çevrimdışı açılış + Android geri tuşu.
 Kullanım: python3 -I tests/oyun-testi.py [--hızlı]
 Masaüstü Chromium'da çalışır. Gerçek telefon ve online sunucu yerine geçmez.
 """
@@ -154,6 +154,40 @@ def offline_test(b, url):
     ctx.close()
 
 
+# Android kabuğundaki geri tuşu betiğini aynen çalıştırır: sayfa ve pencereler kapanmalı, ana menüde ve maçta 0 dönmeli (uygulama arkaya gider)
+def back_test(b, url):
+    print("4. Android geri tuşu")
+    java = open(os.path.join(ROOT, "android/app/src/main/java/com/kulivert/fetiharenasi/MainActivity.java"), encoding="utf-8").read()
+    back = re.search(r'evaluateJavascript\("(\(function\(\)\{try\{var b=.*?\)\(\))"', java)[1]
+    ctx = b.new_context(viewport={"width": 851, "height": 393}, has_touch=True, service_workers="block")
+    p = ctx.new_page(); errs = []
+    p.on("pageerror", lambda e: errs.append(str(e)[:200]))
+    p.route(re.compile("^https://"), lambda r: r.abort())  # dış ağdaki betiklerin hatası sonucu bozmasın
+    p.add_init_script(INIT)
+    p.goto(url); p.wait_for_timeout(2500)
+    clear = "()=>document.querySelectorAll('.cfm,.ovl,.updo,#gacv').forEach(e=>e.remove())"
+    where = "()=>{const m=document.getElementById('menu');return document.querySelector('.cfm')?'onay':document.querySelector('.ovl.dl')?'görevler':document.querySelector('.jsel')?'joker':getComputedStyle(m).display=='none'?'maç':m.classList.contains('mm')?'menü':'sayfa'}"
+    steps = [("ana menü", "0", "menü", 0, "menü")] + [(n, f, "sayfa", 1, "menü") for n, f in (("ayarlar", "showSettings()"), ("jokerler", "jkCat()"), ("mağaza", "shopScreen()"))]
+    steps += [("görevler", "dlShow()", "görevler", 1, "menü"), ("sayfa üstünde onay penceresi", "showSettings();askExit()", "onay", 1, "sayfa"),
+              ("joker seçimi", "M4REQ=false;offGo()", "joker", 1, "menü")]
+    n = 0
+    for name, js, before, want, after in steps:
+        p.evaluate("()=>{showMenu()}"); p.wait_for_timeout(250); p.evaluate(clear)
+        p.evaluate("()=>{%s}" % js); p.wait_for_timeout(1500 if before == "joker" else 700)
+        if before != "onay":
+            p.evaluate("()=>document.querySelectorAll('.cfm,.updo,#gacv').forEach(e=>e.remove())")
+        a = p.evaluate(where); r = p.evaluate(back); p.wait_for_timeout(700); z = p.evaluate(where)
+        if (a, r, z) == (before, want, after):
+            n += 1
+        else:
+            bad("geri tuşu, %s: beklenen %s, olan %s" % (name, (before, want, after), (a, r, z)))
+    ctx.close()
+    for e in sorted(set(errs)):
+        bad("geri tuşu: sayfa hatası: %s" % e)
+    if n == len(steps):
+        ok("%d ekranda geri tuşu doğru çalıştı" % n)
+
+
 def main():
     bank_test()
     srv, url = serve()
@@ -165,6 +199,7 @@ def main():
         game_test(b, url, False)
         game_test(b, url, True)
         offline_test(b, url)
+        back_test(b, url)
         b.close()
     srv.shutdown()
     print("\nSONUÇ:", "BAŞARILI" if not HATA else "%d HATA" % len(HATA))
