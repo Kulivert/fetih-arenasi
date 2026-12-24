@@ -7,7 +7,7 @@ if [ ! -d $Y ]; then
   else git worktree add -q --detach $Y HEAD && cd $Y && git checkout -q --orphan tasarim-yedek && git rm -rfq . ; fi
 fi
 cd $Y || exit 1
-for d in menu2 menu3 giris gecis2 egit hud m22 muzik zafer joker bask gtest vit online bulut egitim madalya uygula pencere font akici acilis site3 onay gorev titre; do
+for d in menu2 menu3 giris gecis2 egit hud m22 muzik zafer joker bask gtest vit online bulut egitim madalya uygula pencere font akici acilis site3 onay gorev titre dunya; do
   [ -d $S/$d ] || continue; mkdir -p $d
   find $S/$d -maxdepth 1 -type f \( -name '*.py' -o -name '*.js' -o -name '*.css' -o -name '*.sh' -o -name '*.json' -o -name '*.md' -o -name '*.webp' -o -name '*.svg' -o -name '*.woff2' -o -name 'il.npz' -o -name 'kam.npz' -o -name 'kale_?.png' \) -size -1100k -exec cp -u {} $d/ \;
 done
