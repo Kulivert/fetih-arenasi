@@ -3,7 +3,7 @@
 taşan / kesilen / üst üste binen öğeleri arar, ekran görüntüsü kaydeder.
 Kullanım: python3 -I tests/ekran-testi.py [çıktı_klasörü] [--hızlı] [--sahne=ad]
 """
-import sys,os,json
+import sys,os,json,re
 from playwright.sync_api import sync_playwright
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEK=next((a[8:] for a in sys.argv[1:] if a.startswith("--sahne=")),None)
@@ -25,6 +25,8 @@ SCENES=[
  ("istatistik","()=>{localStorage.setItem('fa_gst',JSON.stringify({b:{g:1204,w:903,ok:15570,q:20530,rg:4140,dw:3150,best:16900},o:{g:18,w:13,ok:239,q:351,rg:44,dw:86,best:7500},c:{}}));OLH.stats()}"),
  # Alt sayfa aşağı kaydırılıp başka sayfaya geçilince yeni sayfa en üstten, ana menü de kaymadan açılmalı (v6.36 hatası)
  ("menu-donus","()=>{const m=document.getElementById('menu'),alt=()=>{m.scrollTop=9999;m.scrollLeft=9999;return m.scrollTop};jkCat();alt();showSettings();window.__ky=[m.scrollTop,m.scrollLeft];alt();showMenu();window.__ky.push(m.scrollTop,m.scrollLeft);alt()}"),
+ # Önceki sayfanın düzen sınıfı sonraki sayfaya kalmamalı (v6.40 hatası: Arkadaşlar'dan sonra 16 sayfa geniş açılıyordu)
+ ("sayfa-izi","()=>{const m=document.getElementById('menu'),iz=window.__iz=[],bak=(ad,f,w)=>{m.className='wd rm frw ayr';f();const c=m.className.split(' ').filter(x=>x&&x!='noan').sort().join(' ');if(c!==w)iz.push(ad+': '+c)};bak('jokerler',()=>jkCat(),'wd');bak('ayarlar',()=>showSettings(),'ayr');bak('menü',()=>showMenu(),'mm');bak('istatistik',()=>OLH.stats(),'wd')}"),
  ("joker-sec","()=>jsOpen({})"),
  ("harita",BASLA),
  ("soru-sikli",BASLA[:-1]+";setTimeout(()=>askMC('Soru: <span class=\"qq\">Türkiye’nin başkenti neresidir?</span>',['Türkiye’nin başkenti neresidir?','Ankara','İstanbul','İzmir','Bursa'],()=>{},null,()=>{},false,{av:[1,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0],def:false,send:()=>{}}),5400)}"),
@@ -42,6 +44,7 @@ CHECK=r"""()=>{
  const mn=document.getElementById('menu');
  const rot=document.getElementById('rot'); /* dikeyde menünün üstünü "Telefonu yatay çevir" uyarısı bilerek örter */
  if(window.__tik&&!(rot&&vis(rot))){for(const e of mn.querySelectorAll('button')){if(!e.offsetParent||e.disabled)continue;const r=e.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(!h||!e.contains(h))res.push(['tiklanmiyor',nm(e),tx(e),''])}if(!document.getElementById('updb')||!mn.querySelector('[data-k="res"]'))res.push(['dugme-yok','#menu','',''])}
+ if(window.__iz&&window.__iz.length)res.push(['onceki-sayfanin-duzeni-kaldi','#menu',window.__iz.join(' / '),'']);
  if(window.__ky&&window.__ky.some(Boolean))res.push(['sayfa-kayik-acildi','#menu',window.__ky.join(','),'']);
  if(mn.classList.contains('mm')&&(mn.scrollTop||mn.scrollLeft))res.push(['menu-kaymis','#menu.mm',mn.scrollTop+','+mn.scrollLeft,'']);
  for(const e of [document.documentElement,document.body])if(e.scrollTop||e.scrollLeft)res.push(['sayfa-kaymis',e.tagName,e.scrollTop+','+e.scrollLeft,'']);
@@ -61,6 +64,11 @@ CHECK=r"""()=>{
  return res}"""
 os.makedirs(OUT,exist_ok=True)
 rep={}
+# #menu'ye eklenen her düzen sınıfını mnUst temizlemeli; yeni sınıf eklenip oraya yazılmazsa burada yakalanır
+KOD={f:open(ROOT+"/js/"+f,encoding="utf-8").read() for f in("oyun.js","cevrimici.js")}
+SIL=set(re.findall(r'"(\w+)"',"".join(re.findall(r'function mnUst\(.*?classList\.remove\(([^)]*)\)',KOD["oyun.js"]))))
+EKLE={c for m in re.finditer(r'b\.parentNode\.classList\.add\(([^)]*)\)',KOD["cevrimici.js"]) for c in re.findall(r'"(\w+)"',m.group(1))}
+if EKLE-SIL or not EKLE:rep["sayfa-sinifi|kaynak"]=[["mnUst-temizlemiyor","#menu",",".join(sorted(EKLE-SIL)) or "sınıf bulunamadı",""]]
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=CHROME,args=["--no-sandbox"])
     for w,h,ad in SIZES:
