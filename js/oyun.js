@@ -787,6 +787,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  629:["İyileştirme|Girişten ana menüye geçiş daha akıcı oldu, bulutlar iki yana süzülerek açılıyor.","İyileştirme|Giriş ekranında 100 altın hediyesinin ilk kayıtta verildiği açıkça yazıyor.","İyileştirme|Ana menüde telefonu yoran gereksiz çizimler kaldırıldı."],
   628:["Yeni|Ana menü baştan tasarlandı: canlı harita, kaleler ve yenilenen düğmeler.","Yeni|Giriş ekranı yenilendi, girişten sonra menüye kısa bir uçuşla geçilir.","Yeni|Eğitim baştan yapıldı: Komutan Gökçe kısa bir maçta oyunu adım adım gösterir.","Yeni|Menüden maça bulutların arasından geçilir.","İyileştirme|Ayarlar, profil, arkadaşlar, online ve diğer menüler yeni görünüme geçti.","İyileştirme|Günlük ödül, seviye atlama, lig atlama, sezon sonu ve mağaza pencereleri yeni görünüme geçti.","İyileştirme|Maç içindeki oyuncu panelleri, menü düğmesi ve maç sonu ekranı yenilendi.","İyileştirme|Zafer müziklerinin resimleri yeniden çizildi."],
   627:["Düzeltme|Tanıtım ve geçiş ekranlarında ı harfi diğer harflerle aynı yazı tipinde görünüyor."],
   626:["Düzeltme|Android uygulamasında geri tuşu artık alt sayfadan ve açık pencereden bir önceki ekrana döner."],
