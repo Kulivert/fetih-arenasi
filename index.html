@@ -32,7 +32,7 @@
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="vendor/supabase/supabase.js?v=8596965fe9"></script><title>Fetih Arenası – v6.31 Beta</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#103b5c"><script async src="vendor/supabase/supabase.js?v=8596965fe9"></script><title>Fetih Arenası – v6.32 Beta</title>
 <link rel="stylesheet" href="css/oyun.css?v=929456032c"><script>function gen(S){
  const R=(s=>()=>(s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296)(20261205);
  const waves=(cnt,m0,m1,ang,spr,ex)=>{const W=[];for(let i=0;i<cnt;i++){const th=ang+(R()+R()+R()-1.5)*spr,m=m0+R()*(m1-m0);let kx=Math.round(m*Math.cos(th)),ky=Math.round(m*Math.sin(th));if(!kx&&!ky)kx=1;W.push([kx,ky,Math.pow(Math.hypot(kx,ky),-ex),R()*6.2832])}return W};
@@ -63,8 +63,8 @@
 <script src="data/map22.js?v=779993b9bd"></script>
 <script src="data/img2.js?v=9743866133"></script>
 <script src="data/img.js?v=881c37c57e"></script>
-<script src="js/rakip.js?v=eb4ed630ff"></script>
-<script src="js/oyun.js?v=50c83ceb98"></script>
+<script src="js/rakip.js?v=87d14cd1fd"></script>
+<script src="js/oyun.js?v=ab4c4f41ae"></script>
 <script src="js/simgeler.js?v=af5bb0c6c0"></script>
 <script src="js/sunucu.js?v=0559102421"></script>
 <script src="js/cevrimici.js?v=019898f1b8"></script><script src="js/egitim.js?v=80d019c949"></script><script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script><script>(function(){let on=0,gap=15000,last=-1e9;window.__fpsGuard=function(cb){if(on||document.body.classList.contains("lite2"))return;on=1;let f=0,t0=performance.now(),n=0;const lo=[];const l=t=>{f++;const d=t-t0;if(d>=2500){lo.push(f*1000/d);f=0;t0=t;n++;if(n>=3){on=0;const a=lo.slice(1);const m=a.reduce((x,y)=>x+y,0)/a.length;if(m<40&&!document.hidden&&document.body.classList.contains("ing"))document.body.classList.add("lite2");else if(cb)cb(m);return}}requestAnimationFrame(l)};requestAnimationFrame(l)};setInterval(()=>{try{if(!document.body.classList.contains("ing")){gap=15000;last=-1e9}else if(document.visibilityState==="visible"&&performance.now()-last>=gap-1000){last=performance.now();window.__fpsGuard(m=>{if(m>=40)gap=Math.min(gap*2,120000)})}}catch(e){__ce(e)}},15000)})()</script>

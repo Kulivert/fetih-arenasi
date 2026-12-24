@@ -284,7 +284,7 @@ Nasıl çalışır:
 - Botlar hedefi `botSec` ile seçer: hazine ve karakterin tarzı ağır basar.
 
 ## Karakterli rakipler (v6.00)
-- `js/rakip.js`, `RK` listesi: 32 karakter. Alanlar: ad, lakap, portre parçaları, `guc`/`zay` (güçlü ve zayıf konu), `tarz` (`RKT`), `h` (cevap hızı çarpanı), `soz` ([selam, saldırı, sevinç, üzüntü]). Yeni karakter eklemek için listeye satır eklemek yeter; adlar birbirinden farklı olmalı.
+- `js/rakip.js`, `RK` listesi: 35 karakter, 15'i kadın ve bunların 3'ü başörtülü (kullanıcı kararı: kapalı oranı %20, yeni karakter eklenince korunur; Falcı Zühre kullanıcı isteğiyle çıkarıldı, falcı karakteri eklenmez). Açık saç biçimi `sc` (dalga, kuyruk, kut, kivir, topuz; `b:["yok"]` ile). Alanlar: ad, lakap, portre parçaları, `guc`/`zay` (güçlü ve zayıf konu), `tarz` (`RKT`), `h` (cevap hızı çarpanı), `soz` ([selam, saldırı, sevinç, üzüntü]). Yeni karakter eklemek için listeye satır eklemek yeter; adlar birbirinden farklı olmalı.
 - Karakter ADINDAN tanınır (`rkOf`). Online oyunda konuklara zaten ad gidiyor, portre ve özellik her cihazda addan bulunur; ayrı veri gönderilmez. Bir insan aynı adı kullanırsa etkilenmez, çünkü `rkS(koltuk)` önce `BOT`/`B4`'e bakar.
 - `rkS(s)`: koltuktaki karakter (2v2'de koltuk 0-3, diğer oyunda oyuncu numarası). Dar yerlerde `rkAd`/`rkKs` kısa adı verir.
 - Zorluk değişmedi: `bp(koltuk,soru)`/`bq` güçlü konuda +0,14, zayıf konuda −0,14 ekler. Hedef seçimi `botDeg` içindeki `rkDeg` ile tarza göre değişir.

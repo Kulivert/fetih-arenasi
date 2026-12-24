@@ -1,8 +1,9 @@
 /* Botların oynadığı karakterler. Karakter adından tanınır: online oyunda da ad gider, portre ve özellik her cihazda buradan bulunur.
-   Alanlar: ad, lakap, z zemin, t ten, b başlık [tür, renk, süs], s saç rengi, k yüz kılı, g giysi [tür, renk, süs], e ekler, y yaşlı/kadın,
+   Alanlar: ad, lakap, z zemin, t ten, b başlık [tür, renk, süs], s saç rengi, sc açık saç biçimi (dalga, kuyruk, kut, kivir, topuz; b "yok" ile), k yüz kılı, g giysi [tür, renk, süs], e ekler, y yaşlı/kadın,
    guc güçlü konu, zay zayıf konu, tarz (RKT), h hız çarpanı, soz [selam, saldırı, sevinç, üzüntü] */
 const RKT={atak:["Atılgan","Bulduğu her açığa saldırır"],kale:["Kale avcısı","Başkentleri hedef alır"],hazine:["Hazineci","Sandığın peşini bırakmaz"],bolge:["Birleştirici","Topraklarını birbirine bağlamaya çalışır"],lider:["Rakip kollayan","En çok puanı olana saldırır"],zayif:["Fırsatçı","En zayıf rakibe yüklenir"],temkin:["Temkinli","Kolay ve güvenli hedefleri seçer"]};
 const GK="Genel Kültür",SK="Sanat ve Kültür",TA="Tarih",CO="Coğrafya",BI="Bilim",SP="Spor";
+// 15 kadın karakterin 3'ü başörtülü (%20, kullanıcı kararı); yeni karakter eklenince oran korunur
 const RK=[
 {fr:"gumus",ad:"Demir Usta",kis:"Demir",la:"Örsün Efendisi",z:"#8a3b12",t:2,b:["kel"],s:"#2a1c14",k:"pala",g:["onluk","#5b3a22","#c98a3c"],guc:BI,zay:SK,tarz:"temkin",h:1.15,soz:["Demir tavında dövülür.","Çekicim ağırdır, dikkat et!","Sağlam iş oldu.","Bu sefer örs kaydı."]},
 {fr:"gok",ad:"Kaptan Rüzgâr",la:"Yedi Denizin Kurdu",z:"#0e5a78",t:2,b:["bandana","#c0392b","#f6d9a8"],s:"#1d1512",k:"sakal",g:["kaftan","#17324a","#e0b04a"],e:["bant","kupe"],guc:CO,zay:TA,tarz:"atak",h:.85,soz:["Yelkenler açıldı!","Rüzgâr benden yana!","Limanı aldık!","Fırtınaya yakalandık."]},
@@ -11,11 +12,11 @@ const RK=[
 {ad:"Okçu Aybüke",la:"Yayın Sesi",z:"#2f6b2f",t:1,b:["bag","#b8372e","#ffd54a"],s:"#3a2114",y:"genc",g:["zirh","#4d6b35","#c9a35a"],e:["orgu"],guc:SP,zay:BI,tarz:"zayif",h:.7,soz:["Nişan aldım bile.","Okum yaydan çıktı!","Tam on ikiden!","Rüzgârı hesaba katmadım."]},
 {fr:"gumus",ad:"Bozkır Alpi",kis:"Bozkır",la:"Kurt Bakışlı",z:"#4b5563",t:1,b:["kalpak","#8b7b6b","#a33226"],s:"#241a14",k:"sarkik",g:["kurk","#5d4a3a","#b9a48c"],guc:TA,zay:SK,tarz:"atak",h:.9,soz:["Bozkır geniştir.","At sırtında konuşalım!","Tuğ dikildi!","Atlar yoruldu."]},
 {fr:"gumus",ad:"Şahbaz Bey",kis:"Şahbaz",la:"Sipahi Başı",z:"#7a1f2b",t:1,b:["migfer","#aeb9c6","#e0b04a"],s:"#2b1d15",k:"biyik",g:["zirh","#8b97a6","#e0b04a"],guc:SP,zay:CO,tarz:"kale",h:.95,soz:["Kalene iyi bak.","Kapıya dayandım!","Sancak dikildi!","Kapı sağlammış."]},
-{fr:"gok",ad:"Seyyah Nilüfer",la:"Yolların Yıldızı",z:"#1f6f7a",t:0,b:["kapuson","#2f8f9d","#ffe0a0"],s:"#6b3a1e",y:"genc",g:["pelerin","#2f8f9d","#ffe0a0"],guc:CO,zay:SP,tarz:"hazine",h:1,soz:["Haritam hazır.","Bu yolu bilirim!","Aradığımı buldum.","Yanlış sapağa girmişim."]},
+{fr:"gok",ad:"Seyyah Nilüfer",la:"Yolların Yıldızı",z:"#1f6f7a",t:0,b:["yok","#2f8f9d","#ffe0a0"],s:"#7a4320",sc:"dalga",y:"genc",g:["pelerin","#2f8f9d","#ffe0a0"],guc:CO,zay:SP,tarz:"hazine",h:1,soz:["Haritam hazır.","Bu yolu bilirim!","Aradığımı buldum.","Yanlış sapağa girmişim."]},
 {fr:"gumus",ad:"Müneccim Yıldırım",la:"Göğü Okuyan",z:"#1c2466",t:0,b:["kavuk","#3b4bc0","#ffd54a"],s:"#e4e4ea",k:"uzun",g:["kaftan","#2b358f","#ffd54a"],e:["yildiz"],guc:BI,zay:SP,tarz:"bolge",h:1.2,soz:["Yıldızlar bugün parlak.","Bunu gökte gördüm!","Hesap doğru çıktı.","Bulut girdi araya."]},
-{ad:"Ozan Cemre",la:"Telin Ustası",z:"#8f2f63",t:0,b:["tuylu","#c23a7a","#ffd97a"],s:"#a2461f",y:"genc",g:["kaftan","#7a2352","#ffd97a"],guc:SK,zay:BI,tarz:"zayif",h:1,soz:["Bu maçın türküsü yazılır.","Nakarat geliyor!","Alkış isterim!","Telim koptu."]},
+{ad:"Kemancı Cemre",la:"Nağmelerin Ustası",z:"#8f2f63",t:0,b:["tuylu","#c23a7a","#ffd97a"],s:"#a2461f",y:"genc",g:["kaftan","#7a2352","#ffd97a"],guc:SK,zay:BI,tarz:"zayif",h:1,soz:["Bu maçın türküsü yazılır.","Nakarat geliyor!","Alkış isterim!","Telim koptu."]},
 {fr:"gumus",ad:"Gölge",la:"Gecenin Sessizi",z:"#2a1f45",t:1,b:["kapuson","#241c38","#7d5bd0"],s:"#111",g:["pelerin","#1d1730","#7d5bd0"],e:["pece"],guc:GK,zay:SK,tarz:"lider",h:.75,soz:["Beni görmedin.","Arkandayım.","İz bırakmam.","Işık yandı."]},
-{fr:"altin",ad:"Hanzade Hatun",kis:"Hanzade",la:"Sarayın Sesi",z:"#7a2a5a",t:0,b:["hotoz","#d9a92f","#e94f8a"],s:"#2a1712",y:"kadin",g:["kaftan","#9c2f62","#ffd97a"],e:["kupe"],guc:SK,zay:SP,tarz:"bolge",h:1.05,soz:["Hoş geldiniz.","Bu bölge saraya yakışır.","Zarif bir hamleydi.","Hoş olmadı."]},
+{fr:"altin",ad:"Hanzade Hatun",kis:"Hanzade",la:"Sarayın Sesi",z:"#7a2a5a",t:0,b:["hotoz","#d9a92f","#e94f8a"],s:"#2a1712",sc:"dalga",y:"kadin",g:["kaftan","#9c2f62","#ffd97a"],e:["kupe"],guc:SK,zay:SP,tarz:"bolge",h:1.05,soz:["Hoş geldiniz.","Bu bölge saraya yakışır.","Zarif bir hamleydi.","Hoş olmadı."]},
 {fr:"ates",ad:"Topçu Bahadır",la:"Barut Kokusu",z:"#5a3a1a",t:2,b:["bork","#efe7d6","#c0392b"],s:"#1f1712",k:"pala",g:["kaftan","#a33226","#e0b04a"],guc:BI,zay:SK,tarz:"kale",h:1.05,soz:["Toplar hazır.","Ateş!","Sur düştü!","Barut ıslanmış."]},
 {ad:"Yörük Ece",la:"Yaylanın Kızı",z:"#a5531c",t:1,b:["ortu","#d2442f","#ffd54a"],s:"#4a2614",y:"genc",g:["kaftan","#2f7a5c","#ffd54a"],guc:CO,zay:BI,tarz:"temkin",h:.95,soz:["Yayladan selam!","Göç yola çıktı!","Çadırı kurduk.","Sürü dağıldı."]},
 {ad:"Hekim Selvi",la:"Şifa Veren",z:"#1f6b57",t:0,b:["ortu","#e9f1ec","#3aa07f"],s:"#5a3822",y:"kadin",g:["pelerin","#3aa07f","#e9f1ec"],guc:BI,zay:TA,tarz:"temkin",h:1.1,soz:["Geçmiş olsun.","Reçeten hazır.","İlaç tuttu.","Doz az gelmiş."]},
@@ -25,17 +26,20 @@ const RK=[
 {fr:"altin",ad:"Kervancı Tahir",la:"Kumların Kılavuzu",z:"#a8742a",t:3,b:["posu","#e8d6b0","#a5492f"],s:"#1a120d",k:"sakal",g:["pelerin","#c9a86a","#8a4a2a"],guc:CO,zay:SK,tarz:"zayif",h:1.1,soz:["Kervan yola düzüldü.","Kestirmeden gidiyorum!","Vahaya vardık.","Seraba kandım."]},
 {ad:"Avcı Tuna",la:"İz Süren",z:"#33502a",t:0,b:["tuylu","#4d6b35","#d2442f"],s:"#5a3a20",k:"kirli",g:["kurk","#4d5a35","#8b7355"],guc:SP,zay:TA,tarz:"zayif",h:.8,soz:["İzler taze.","Av başladı!","Pusu tuttu.","Dal kırıldı, ses çıktı."]},
 {fr:"gok",ad:"Haberci Poyraz",la:"Rüzgârdan Hızlı",z:"#1f5d8f",t:0,b:["tuylu","#2f81c7","#ffd54a"],s:"#7a4a22",y:"cocuk",g:["cepken","#2f6fa8","#ffd54a"],guc:GK,zay:BI,tarz:"atak",h:.6,soz:["Haber getirdim!","Yetiştim bile!","İlk ben söyledim!","Nefesim kesildi."]},
-{ad:"Mimar Ferah",la:"Taşa Söz Geçiren",z:"#6a5a48",t:2,b:["bag","#3f6f8f","#ffe0a0"],s:"#1f1512",y:"kadin",g:["cepken","#6b7a86","#ffe0a0"],e:["gozluk"],guc:TA,zay:SP,tarz:"bolge",h:1.15,soz:["Temel sağlam olmalı.","Köşe taşını koydum!","Kubbe tamam.","Ölçü kaçmış."]},
+{ad:"Mimar İnci",la:"Taşa Söz Geçiren",z:"#6a5a48",t:2,b:["bag","#3f6f8f","#ffe0a0"],s:"#1f1512",y:"kadin",g:["cepken","#6b7a86","#ffe0a0"],e:["gozluk"],guc:TA,zay:SP,tarz:"bolge",h:1.15,soz:["Temel sağlam olmalı.","Köşe taşını koydum!","Kubbe tamam.","Ölçü kaçmış."]},
 {ad:"Değirmenci Hızır",la:"Buğdayın Sırrı",z:"#8a6a3a",t:0,b:["kulah","#efe3c8","#b5622a"],s:"#dcdce0",k:"dolgun",g:["onluk","#efe3c8","#b5622a"],guc:GK,zay:BI,tarz:"temkin",h:1.25,soz:["Su aksın, taş dönsün.","Sıra bende!","Un elendi.","Değirmen durdu."]},
 {fr:"gumus",ad:"Bekçi Korkut",la:"Surların Gözü",z:"#28415e",t:1,b:["migfer","#6f7d8c","#c0392b"],s:"#3a2a1c",k:"pala",g:["zirh","#59687a","#c0392b"],guc:TA,zay:CO,tarz:"temkin",h:1.1,soz:["Dur, kim var orada?","Nöbet değişimi!","Sur bizde.","Gözüm dalmış."]},
 {ad:"Aşçı Melek",la:"Kazanın Hanımı",z:"#a33a24",t:0,b:["kulah","#fbf7ee","#d2442f"],s:"#a2521f",y:"kadin",g:["onluk","#f4efe4","#d2442f"],guc:GK,zay:CO,tarz:"hazine",h:1.05,soz:["Sofra kuruldu.","Tuzu biraz kaçacak!","Ellerime sağlık.","Dibi tuttu."]},
 {fr:"gok",ad:"Balıkçı Temel",la:"Ağın Reisi",z:"#0f6a73",t:1,b:["bere","#26445c","#d2442f"],s:"#6b4a2c",k:"sakal",g:["cepken","#d9a92f","#26445c"],guc:CO,zay:SK,tarz:"zayif",h:.95,soz:["Ağlar suda.","Oltaya geldi!","Kasa doldu.","Balık kaçtı."]},
 {fr:"ates",ad:"Süvari Alp",la:"Dörtnala",z:"#6e2a16",t:1,b:["migfer","#c98a3c","#7a1f2b"],s:"#2a1a10",y:"genc-e",g:["zirh","#a5672c","#ffe0a0"],guc:SP,zay:GK,tarz:"kale",h:.75,soz:["Atım eyerli.","Hücum!","Meydan bizim!","Nal düştü."]},
-{fr:"gumus",ad:"Falcı Zühre",la:"Fincanın Dili",z:"#3f1f5c",t:0,b:["bandana","#7d2fa0","#ffd54a"],s:"#150e14",y:"kadin",g:["kaftan","#4a1f6b","#ffd54a"],e:["kupe","uzunsac"],guc:SK,zay:TA,tarz:"lider",h:.9,soz:["Fincanında ben varım.","Üç vakte kadar!","Falım çıktı.","Telve bulanık."]},
 {fr:"gumus",ad:"Derviş Kerem",la:"Sabrın Yolcusu",z:"#4b5a3a",t:1,b:["sikke","#b08a55","#8a6a3a"],s:"#7d7266",k:"uzun",g:["pelerin","#e8dcc0","#8a6a3a"],guc:SK,zay:SP,tarz:"temkin",h:1.35,soz:["Selam olsun.","Vakit geldi.","Sabrın sonu.","Bir dahaki sefere."]},
 {fr:"altin",ad:"Komutan Gökçe",la:"Tuğun Bekçisi",z:"#8f1f2a",t:0,b:["migfer","#d9b04a","#8f1f2a"],s:"#7a2a14",y:"kadin",g:["zirh","#b8862f","#8f1f2a"],e:["orgu"],guc:TA,zay:SK,tarz:"kale",h:.9,soz:["Saflar sıkı dursun.","Kol, ileri!","Zafer bizim!","Geri çekilin."]},
 {ad:"Çırak Can",la:"Meraklı Göz",z:"#2f7a8f",t:0,b:["yok"],s:"#8a4a1e",y:"cocuk",g:["onluk","#7a5232","#e8d6b0"],e:["cil"],guc:BI,zay:TA,tarz:"atak",h:.8,soz:["Ustam izin verdi!","Ben de yaparım!","Oldu, oldu!","Tekrar deneyeyim."]},
-{ad:"Bahçıvan Lale",la:"Çiçeklerin Sırdaşı",z:"#7a2f3a",t:1,b:["bag","#e94f8a","#ffe0a0"],s:"#6b2f16",y:"kadin",g:["onluk","#3f6b3a","#e8d6b0"],e:["cil"],guc:BI,zay:GK,tarz:"bolge",h:1.05,soz:["Toprak uyanıyor.","Tohumu attım!","Çiçek açtı.","Don vurdu."]}];
+{ad:"Bahçıvan Lale",la:"Çiçeklerin Sırdaşı",z:"#7a2f3a",t:1,b:["bag","#e94f8a","#ffe0a0"],s:"#6b2f16",y:"kadin",g:["onluk","#3f6b3a","#e8d6b0"],e:["cil"],guc:BI,zay:GK,tarz:"bolge",h:1.05,soz:["Toprak uyanıyor.","Tohumu attım!","Çiçek açtı.","Don vurdu."]},
+{ad:"Çiçekçi Nergis",kis:"Nergis",la:"Bahçelerin Neşesi",z:"#7a2f5a",t:0,b:["yok","#e94f6a","#ffd54a"],s:"#8f4a22",sc:"kuyruk",y:"genc",g:["cepken","#c23a5e","#ffe0b0"],e:["cicek"],guc:SK,zay:SP,tarz:"bolge",h:1,soz:["Günün çiçek gibi geçsin.","Buraya da bir çiçek dikelim!","Bahçem genişledi.","Bir dal kırıldı, yenisi çıkar."]},
+{fr:"gok",ad:"Kâşif Defne",kis:"Defne",la:"Bilinmeyenin Peşinde",z:"#1d5a52",t:1,b:["yok","#2d7a6a","#e0b04a"],s:"#1b1412",sc:"kut",y:"genc",g:["pelerin","#a8662c","#ffe0a0"],e:["gozluk"],guc:BI,zay:SP,tarz:"hazine",h:.95,soz:["Yeni bir yol deneyelim.","Burayı keşfetmek istiyorum!","Notlarım işe yaradı.","Hesapta bir hata yapmışım."]},
+{fr:"gumus",ad:"Binici Asya",kis:"Asya",la:"Rüzgârın Yoldaşı",z:"#8a4a1c",t:2,b:["yok","#c9702c","#ffd97a"],s:"#2b1a12",sc:"kivir",y:"genc",g:["zirh","#7a4a2a","#e0b04a"],e:["kupe"],guc:SP,zay:TA,tarz:"atak",h:.8,soz:["Atım hazır, sen de hazır mısın?","Dörtnala geliyorum!","İlk ben vardım!","Nalım düştü."]},
+{ad:"Şair Leyla",kis:"Leyla",la:"Dizelerin Efendisi",z:"#3c2f6e",t:0,b:["yok","#b8508f","#ffe0a0"],s:"#a3451f",sc:"topuz",y:"kadin",g:["kaftan","#6a3f8f","#e8c9f0"],e:["kupe"],guc:SK,zay:CO,tarz:"temkin",h:1.1,soz:["Söze seninle başlayalım.","Bu dize senin toprağında biter!","Kafiyeyi tutturdum.","Vezin şaştı."]}];
 // ad -> karakter; "Rüzgâr (Bot)" gibi eski ekleri de tanır
 const RKN=new Map(RK.map(r=>[r.ad,r])),rkOf=n=>RKN.get(String(n==null?"":n).replace(/ \(Bot\)$/,""))||null;
 /* portre: 64x64, ışık soldan gelir, yüzün sağı gölgelidir */
@@ -49,10 +53,16 @@ const rkSvg=(()=>{
  return r=>{const id="rk"+(++N),[ta,tb]=TEN[r.t||0],e=r.e||[],kad=/kadin|genc$|nine/.test(r.y||""),coc=r.y=="cocuk",nine=r.y=="nine",S=r.s,[bt,bc="#888",bs="#ffd54a"]=r.b,[gt_,gc,gs]=r.g;
   let o=`<defs><clipPath id="${id}"><path d="M32-4H70V70H32Z"/></clipPath><radialGradient id="${id}z" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="${lt(r.z,.18)}"/><stop offset=".55" stop-color="${r.z}"/><stop offset="1" stop-color="${dk(r.z,.62)}"/></radialGradient></defs><circle cx="32" cy="32" r="32" fill="url(#${id}z)"/>`;
   // arkadaki saç
-  if(kad&&bt!="kapuson"){if(e.includes("orgu"))o+=ik("M17 30Q15 13 32 11Q49 13 47 30L46 44H18Z",S,id);else if(nine)o+="";else o+=ik("M16 30Q14 12 32 11Q50 12 48 30L51 55Q45 59 41 54H23Q19 59 13 55Z",S,id)}
+  const SC=r.sc,cr=(L,k)=>L.map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="${c[0]>32?dk(S,k||.2):S}"/>`).join("");
+  if(SC=="dalga")o+=ik("M15 27Q14 9.6 32 9.4Q50 9.6 49 27Q48.4 33 51.4 38Q54.4 44 51 49.4Q53.6 53.6 50 58.4Q45.6 61.4 42 56.6H22Q18.4 61.4 14 58.4Q10.4 53.6 13 49.4Q9.6 44 12.6 38Q15.6 33 15 27Z",S,id,.22);
+  else if(SC=="kuyruk")o+=p("M42 13.6Q55 10.6 57.4 23Q59 34.4 53.4 41Q55.6 48 49.4 53.6Q50.4 45.6 47.6 40Q51 31 46 24Z",dk(S,.2))+l("M47 16Q53.4 21 52.6 31Q51.6 38 51.4 46",lt(S,.12),1)+ik("M17 31Q14.6 11 32 10.2Q49.4 11 47 31L46 37H18Z",S,id,.2)+`<path d="M43.4 13.4L48 21.6" stroke="${bc}" stroke-width="3.2" stroke-linecap="round"/>`;
+  else if(SC=="kut")o+=ik("M15.4 27Q14 9.8 32 9.6Q50 9.8 48.6 27L50.4 44.6Q45 48.4 40.4 46.4H23.6Q19 48.4 13.6 44.6Z",S,id,.22);
+  else if(SC=="kivir")o+=ik("M14 30Q13 9 32 8.4Q51 9 50 30L52 46Q46 52 41 49H23Q18 52 12 46Z",S,id,.2)+cr([[18,15,5.4],[25,10.6,5.2],[32.4,9,5.2],[39.6,10.8,5.2],[46,15.4,5.4],[14,22.4,5.2],[50,22.8,5.2],[12.2,30.4,5.2],[51.8,30.8,5.2],[12,38.6,5.2],[52,38.8,5.2],[14.4,46,4.8],[49.6,46.2,4.8]]);
+  else if(SC=="topuz")o+=ik("M24.6 9.4Q23.4 1.6 32 1.2Q40.6 1.6 39.4 9.4Q37 13 32 13T24.6 9.4Z",S,id,.22)+l("M27.4 9Q28 4.6 33.4 4.2M30.6 10.6Q32 7 36.6 7.4",dk(S,.3),1)+ik("M17 31Q14.6 11 32 10.2Q49.4 11 47 31L45.4 38H18.6Z",S,id,.2)+p("M25.6 10.4Q32 13.4 38.4 10.4L38 12.8Q32 15.4 26 12.8Z",bc);
+  else if(kad&&bt!="kapuson"){if(e.includes("orgu"))o+=ik("M17 30Q15 13 32 11Q49 13 47 30L46 44H18Z",S,id);else if(nine)o+="";else o+=ik("M16 30Q14 12 32 11Q50 12 48 30L51 55Q45 59 41 54H23Q19 59 13 55Z",S,id)}
   if(bt=="posu")o+=ik("M13 40Q9 9 32 7Q55 9 51 40L54 60H10Z",bc,id,.3);
   if(bt=="ortu")o+=ik("M14 38Q9 9 32 7Q55 9 50 38L52 58H12Z",dk(bc,.18),id,.3);
-  if(bt=="hotoz")o+=ik("M15 26Q14 14 32 12Q50 14 49 26L54 58H10Z",mix(bs,"#ffffff",.55),id,.2);
+  if(bt=="hotoz"&&!SC)o+=ik("M15 26Q14 14 32 12Q50 14 49 26L54 58H10Z",mix(bs,"#ffffff",.55),id,.2);
   // omuz ve giysi
   const om="M4 66Q5 54 20 51.5L27 49H37L44 51.5Q59 54 60 66Z";
   o+=ik(om,gc,id);
@@ -90,7 +100,13 @@ const rkSvg=(()=>{
   if(r.k=="kirli")o+=`<g opacity=".34">${p(sk,S)}</g>`+l("M28.8 43.6Q32 44.8 35.2 43.4",dk(tb,.55),1.3);
   if(r.k=="uzun")o+=ik("M20.2 33Q21 38.4 25 40.4Q28.4 38.6 32 40.4Q35.6 38.6 39 40.4Q43 38.4 43.8 33Q46.4 48 40 57L32 66L24 57Q17.6 48 20.2 33Z",S,id)+l("M27 47L29 58M32 47V61M37 47L35 58",dk(S,.22),.9)+p("M28.4 43Q32 44.6 35.6 43Q34 45.6 32 45.6T28.4 43Z",dk(tb,.55));
   // saç önü
-  if(kad&&!nine&&/bag|yok|tuylu|hotoz|bandana|migfer|kulah/.test(bt))o+=ik("M19.4 31Q17.6 13 32 12.4Q46.4 13 44.6 31Q43.4 24 38 20.6Q30 21.4 25 21Q20.6 24.6 19.4 31Z",S,id);
+  // açık saçın önü: yandan ayrılmış kâkül; kısa ve kıvırcık saçta düz ya da bukleli
+  const YA="M19 33Q17 12.6 33 12.2Q47 12.6 45 33Q44.4 25.4 38.6 21.4Q33.4 20.4 29.4 16.6Q27.6 22.4 22.6 24.4Q19.8 27.6 19 33Z";
+  if(SC=="dalga"||SC=="kuyruk"||SC=="topuz")o+=ik(YA,S,id,.2)+l("M29.8 16.4Q31.4 13.6 35 13M24 19Q26.6 16.6 28.4 15.4M41.6 20.4Q39 17 35.4 15.6",lt(S,.16),.9);
+  if(SC=="topuz")o+=l("M19.6 31Q18.4 37 20 41.4M44.4 31Q45.6 37 44 41.4",S,1.3);
+  if(SC=="kut")o+=ik("M18.4 35Q16.6 12.6 32 12.2Q47.4 12.6 45.6 35Q44.8 29.4 43.8 25.4Q38 23.4 32 24.2Q26 23.4 20.2 25.4Q19.2 29.4 18.4 35Z",S,id,.2)+l("M26 14.6Q24.4 18.6 24.2 23M32 13.4V23.4M38 14.6Q39.6 18.6 39.8 23",dk(S,.35),.8);
+  if(SC=="kivir")o+=ik("M19 31Q18 13 32 12.4Q46 13 45 31Q43.6 24 38 20.8Q32 19.4 26 20.8Q20.4 24 19 31Z",S,id,.2)+cr([[22,20.6,3.4],[27,17.8,3.4],[32.2,17,3.4],[37.2,17.8,3.4],[42.2,20.8,3.4]],.14);
+  if(!SC&&kad&&!nine&&/bag|yok|tuylu|hotoz|bandana|migfer|kulah/.test(bt))o+=ik("M19.4 31Q17.6 13 32 12.4Q46.4 13 44.6 31Q43.4 24 38 20.6Q30 21.4 25 21Q20.6 24.6 19.4 31Z",S,id);
   if(kad&&bt=="kapuson")o+=ik("M20 32Q19 16 32 15Q45 16 44 32Q42 22.6 32 20Q22 22.6 20 32Z",S,id);
   if(kad&&bt=="ortu")o+=ik("M21 27Q22 16 32 15Q42 16 43 27Q38 20.6 32 20Q26 20.6 21 27Z",S,id);
   if(!kad&&/yok|bag|tuylu|bere|kulah|sikke/.test(bt))o+=ik("M19 33L18.6 25Q19 12 32 11.6Q45 12 45.4 25L45 33Q43.6 25 40 21.6Q36 23 32 21.6Q26 23 23 21.8Q20.6 26 19 33Z",S,id);
@@ -116,6 +132,7 @@ const rkSvg=(()=>{
   if(e.includes("gozluk"))o+=`<g fill="#bfe6ff" fill-opacity=".16" stroke="${nine?"#e8c26a":"#2a1a12"}" stroke-width="1.25"><circle cx="26.3" cy="33.2" r="4.7"/><circle cx="37.7" cy="33.2" r="4.7"/></g>`+l("M31 32.6Q32 31.6 33 32.6",nine?"#e8c26a":"#2a1a12",1.25);
   if(e.includes("bant"))o+=p("M33.4 30Q37.6 28.2 42 30.2Q42.4 36.6 37.8 37.6Q33.4 36.4 33.4 30Z","#16100d")+l("M33.4 30.4L21 25M42 30.6L45 29.6","#16100d",1.3);
   if(e.includes("kupe"))o+=`<circle cx="19.6" cy="39.6" r="1.7" fill="none" stroke="#ffd54a" stroke-width="1.1"/>`+(kad?`<circle cx="44.4" cy="39.6" r="1.7" fill="none" stroke="#d9a92f" stroke-width="1.1"/>`:"");
+  if(e.includes("cicek"))o+=[0,1,2,3,4].map(i=>{const a=i*1.2566-1.57;return`<circle cx="${(20.6+Math.cos(a)*2.7).toFixed(1)}" cy="${(20.4+Math.sin(a)*2.7).toFixed(1)}" r="2.1" fill="${bc}" stroke="${dk(bc,.35)}" stroke-width=".5"/>`}).join("")+`<circle cx="20.6" cy="20.4" r="1.6" fill="${bs}"/>`;
   if(e.includes("yildiz"))o+=p("M32 11.6L33.4 15.6L37.6 15.8L34.4 18.4L35.4 22.4L32 20.2L28.6 22.4L29.6 18.4L26.4 15.8L30.6 15.6Z","#ffd54a",' stroke="#7a5310" stroke-width=".7"')+[[10,18],[54,14],[8,36],[56,34]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r=".9" fill="#fff" opacity=".8"/>`).join("");
   return`<g clip-path="circle(32px at 32px 32px)">${o}</g>`}})();
 
