@@ -21,6 +21,8 @@ html.tab :is(.shc,.lkc,.rdc,.mup,.ojt,#ntfs){zoom:var(--zk)}
 /* yazı tipi verilmeyen düğme ve kutular tarayıcının kendi yazısını değil oyununkini kullanır */
 button,input,textarea,select{font-family:inherit}
 
+.sbn.use{padding:8px 9px;font-size:12px}
+
 /* nasıl oynamak istersin */
 .cfb.ngc{width:min(86%,430px)}
 .ngc .mi{box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;min-height:clamp(46px,calc(14*var(--vh)),60px);margin:0 0 clamp(7px,calc(2.3*var(--vh)),10px);padding:5px 18px 5px 14px;border:0;border-radius:14px;text-align:left;color:#fff;background:linear-gradient(180deg,#1d4170,#0c2342);box-shadow:0 0 0 1.3px #d9a94a99,inset 0 1px 0 #ffffff24,0 3px 10px #0006;transition:transform .1s}
