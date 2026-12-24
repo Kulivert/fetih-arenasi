@@ -1008,7 +1008,7 @@ body:has(.ovl.gc:not(.gc-sd)) :is(#top,#ord,#chb,#svg>text),body:has(.elb) #chb{
 .elb{text-align:center;color:#fff}.elb img{height:clamp(70px,calc(24*var(--vh)),150px);width:auto;filter:drop-shadow(0 8px 16px #000)}.elb b{display:block;font:800 clamp(34px,calc(11*var(--vh)),60px)/1.1 FCz,Georgia,serif;letter-spacing:.06em;color:#fbeecb;text-shadow:0 2px 0 #6b4415,0 6px 18px #000c}.elb small{font:700 clamp(15px,calc(4.2*var(--vh)),21px)/1.3 FAl,Georgia,serif;color:#ffc9bd}
 body.low .ovl.gc *,body.low .ntc{animation:none}@media(prefers-reduced-motion:reduce){.ovl.gc *,.ntc{animation:none!important}}
 /* ana menü (v6.28): sahne data/menu.js'te, ölçü birimi --m = ekran yüksekliğinin 1/430'u */
-#menu.mm{--m:min(calc(var(--vh)/4.3),calc(var(--vw)/7.5));--anl:max(calc(16*var(--m)),var(--sil));--anr:max(calc(16*var(--m)),var(--sir));--anb:calc(var(--sib)*.55);display:block;padding:0;overflow:hidden;background:#0a1d36}
+#menu.mm{--m:min(calc(var(--vh)/4.3),calc(var(--vw)/7.5));--anl:max(calc(16*var(--m)),var(--sil));--anr:max(calc(16*var(--m)),var(--sir));--anb:calc(var(--sib)*.55);display:block;padding:0;overflow:hidden;overflow:clip;background:#0a1d36}
 #menu.mm button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #menu.mm button:focus-visible{outline:calc(2*var(--m)) solid #ffe9a8;outline-offset:calc(2*var(--m))}
 #menu.mm>.mb{position:static;display:block;margin:0;padding:0;max-height:none;overflow:visible;width:auto;max-width:none}

@@ -32,7 +32,7 @@ function renderKb(){const sym=!!(KT&&KT.dataset.sym),k=c=>`<button data-k="${c}"
 function kpaste(){const el=KT;if(!el)return;const fail=()=>{const er=document.getElementById("er");if(er)er.textContent="Yapıştırılamadı. Çıkan ‘Yapıştır’ onayına dokunmayı dene veya kodu tuşlarla yaz."};try{navigator.clipboard.readText().then(t=>{if(!KT)return;t=String(t||"").trim();if(el.id==="cd")t=t.replace(/\D/g,"");t=t.slice(0,+el.maxLength||99);if(!t)return fail();el.value=t;KC=false;renderKb()}).catch(fail)}catch(e){fail()}}
 function kpress(k){sfx("tus");if(!KT)return;if(k=="📋")return kpaste();if(k=="✔")return closeKb();if(k=="⇧"){if(!KT.dataset.nc)KC=!KC;return renderKb()}let v=KT.value;if(k=="⌫")v=v.slice(0,-1);else if(v.length<(+KT.maxLength||99)){v+=KC?k.toLocaleUpperCase("tr"):k;KC=false}KT.value=v;renderKb()}
 function bindKb(root){root.querySelectorAll("input.in").forEach(i=>{i.readOnly=false;i.removeAttribute("inputmode");i.onclick=null;if(i.dataset.na||i.dataset.nc||i.dataset.sym||i.type=="password"){i.setAttribute("autocapitalize","none");i.setAttribute("autocorrect","off");i.spellcheck=false}if(/@|posta/i.test(i.placeholder||"")){i.setAttribute("inputmode","email");i.setAttribute("autocomplete","email")}i.setAttribute("enterkeyhint","done");i.addEventListener("keydown",e=>{if(e.key=="Enter")i.blur()});i.addEventListener("focus",()=>setTimeout(()=>{try{i.scrollIntoView({block:"center"})}catch(e){__ce(e)}},350))})}
-function shell(t,sub,body){closeKb();const m=menu();m.style.display="flex";m.classList.remove("mm");m.classList.remove("wd");m.classList.remove("rm");m.classList.remove("ayr");m.innerHTML=`<div class="mh"><img class="mlogo" alt="" src="${cu("o")}"><div class="mtt">${t}</div><div class="msb">${sub||""}</div><div class="mver">${document.title.replace(/^.*[–-]\s*/,"")}</div></div><div class="mb ol">${body||""}</div>`;const r=m.querySelector(".mb");bindKb(r);return r}
+function shell(t,sub,body){closeKb();const m=menu();mnUst(t);m.style.display="flex";m.classList.remove("mm");m.classList.remove("wd");m.classList.remove("rm");m.classList.remove("ayr");m.innerHTML=`<div class="mh"><img class="mlogo" alt="" src="${cu("o")}"><div class="mtt">${t}</div><div class="msb">${sub||""}</div><div class="mver">${document.title.replace(/^.*[–-]\s*/,"")}</div></div><div class="mb ol">${body||""}</div>`;const r=m.querySelector(".mb");bindKb(r);return r}
 (()=>{const m=document.getElementById("menu");if(!m)return;const f=()=>m.querySelectorAll("button.mi:not(.bkb)").forEach(b=>{const i=b.querySelector(".ic");if(i&&(i.textContent.trim()=="‹"||i.querySelector(".i-chevL")))b.classList.add("bkb")});new MutationObserver(f).observe(m,{childList:true,subtree:true})})();
 function rKbFit(){const m=menu(),b=m&&m.querySelector(".mb.rmb");if(!b)return;b.style.transform="";const a=document.activeElement,vv=window.visualViewport;if(!vv||!a||!a.matches||!a.matches(".rmb input")||vv.height>innerHeight-60)return;const r=(a.closest(".rcd,.rin")||a).getBoundingClientRect(),lo=vv.offsetTop+vv.height-10,hi=vv.offsetTop+6;let d=0;if(r.bottom>lo)d=r.bottom-lo;if(r.top-d<hi)d=r.top-hi;if(d>0)b.style.transform="translateY("+(-Math.round(d))+"px)"}
 function rKbOn(){if(window.__rkb)return;window.__rkb=1;const f=()=>{rKbFit();[120,350,700].forEach(t=>setTimeout(rKbFit,t))};document.addEventListener("focusin",f);document.addEventListener("focusout",()=>setTimeout(rKbFit,60));try{const vv=window.visualViewport;if(vv){vv.addEventListener("resize",rKbFit);vv.addEventListener("scroll",rKbFit)}}catch(e){__ce(e)}}
@@ -435,9 +435,9 @@ const MA={
  bn:(a,G)=>[a[0]==null?null:mapTok(a[0],G)]};
 function snap(){if(!OL.on||OL.g||!H||!H.started)return;dirty=true;if(!dTm)dTm=setTimeout(()=>{dTm=null;flush()},40)}
 function flush(){if(!dirty)return;dirty=false;if(dTm){clearTimeout(dTm);dTm=null}
- if(M4ON)return RS().forEach(G=>{if(!OL.rem[G])return;const L=x=>pm(x,G),A=a=>[0,1].map(i=>a[i^(G&1)]);send(G,{t:"snap",a:[{st:[0,1,2,3].map(i=>STS[(i+G)%4]),ph,round,oi:pq(oi,G),turn:L(turn),ord:[0,1,2,3].map(i=>L(ord[(i+G)%4])),elim:A(elim),bonus:A(bonus),lr,R:RG.map(r=>[L(r.o),r.cap?1:0,r.hp||0,r.v||0,L(r.ruin),r.km?1:0,r.sh?1:0,r.hz?1:0]),jk:[0,1,2,3].map(i=>JK[(i+G)%4]),trp:Object.keys(TRP).map(k=>[+k,L(TRP[k])])}]})});
+ if(M4ON)return RS().forEach(G=>{if(!OL.rem[G])return;const L=x=>pm(x,G),A=a=>[0,1].map(i=>a[i^(G&1)]);send(G,{t:"snap",a:[{st:[0,1,2,3].map(i=>STS[(i+G)%4]),ph,round,oi:pq(oi,G),turn:L(turn),ord:[0,1,2,3].map(i=>L(ord[(i+G)%4])),elim:A(elim),bonus:A(bonus),lr,R:RG.map(r=>[L(r.o),r.cap?1:0,r.hp||0,r.v||0,L(r.ruin),r.km?1:0,r.sh?1:0,r.hz?1:0]),jk:[0,1,2,3].map(i=>JK[(i+G)%4]),trp:Object.keys(TRP).map(k=>[+k,L(TRP[k])]),dn:[TDN,TDK,M4ON?pq(RB0,G):0]}]})});
  RS().forEach(G=>{if(!OL.rem[G])return;const L=x=>pm(x,G),A=a=>[0,1,2].map(i=>a[(i+G)%3]);
-  send(G,{t:"snap",a:[{st:A(STS),ph,round,oi,turn:L(turn),ord:ord.map(L),elim:A(elim),bonus:A(bonus),lr,R:RG.map(r=>[L(r.o),r.cap?1:0,r.hp||0,r.v||0,L(r.ruin),r.km?1:0,r.sh?1:0,r.hz?1:0]),jk:[0,1,2].map(i=>JK[(i+G)%3]),trp:Object.keys(TRP).map(k=>[+k,L(TRP[k])])}]})})}
+  send(G,{t:"snap",a:[{st:A(STS),ph,round,oi,turn:L(turn),ord:ord.map(L),elim:A(elim),bonus:A(bonus),lr,R:RG.map(r=>[L(r.o),r.cap?1:0,r.hp||0,r.v||0,L(r.ruin),r.km?1:0,r.sh?1:0,r.hz?1:0]),jk:[0,1,2].map(i=>JK[(i+G)%3]),trp:Object.keys(TRP).map(k=>[+k,L(TRP[k])]),dn:[TDN,TDK,M4ON?pq(RB0,G):0]}]})})}
 function ask(slot,pl,T,cb){flush();const r=OL.rem[slot],gid=GID;if(!r){window.setTimeout(()=>gid===GID&&cb(undefined),0);return}
  const id=++AID,p=PEND[id]={slot,cb,gid};p.t0=performance.now();p.T=T;p.to=()=>{if(PEND[id]){delete PEND[id];if(gid===GID)cb(undefined)}};p.tm=window.setTimeout(p.to,T);send(slot,Object.assign({t:"ask",id},pl))}
 function bn(ex,text){BNON=text!=null;
@@ -2045,7 +2045,7 @@ function becomeHost(){
   subs=[room.on("m",hostMsg),room.onPeers(ch=>ch.left.forEach(p=>peerLeft(p.peer)))];
   stR();GID++;if(!jkRest()){JK=JK0();JK[0]=jkArr(JLD())}TRP=trpRest();DBL2=[null,null,null];KUMA=[0,0,0];DBX=null;KUM=null;CJ=0;ARM=[0,0,0];GCJ=1;BT=[0,0,0];SHD=[0,0,0];EXPP=null;asked=[];nasked=[];busy=false;stopSel();clearInterval(window.QI);stopTick();
   document.querySelectorAll(".ovl,.atm,.atr,#pst,.fly").forEach(e=>e.remove());$("q").style.display="none";clr();showBn(null);
-  SH=[0,1,2].map(SC);prevSc=SH.slice();renderOrd();draw();startResync();note("📡","OYUN SENDE","Oyuna devam ediyorsun","#3fb950",2600);gt(()=>step(),2200);return}
+  SH=[0,1,2].map(SC);prevSc=SH.slice();renderOrd();draw();startResync();note("📡","OYUN SENDE","Oyuna devam ediyorsun","#3fb950",2600);gt(devral,2200);return}
  const G=OL.G,o0=(3-G)%3,ot=3-o0,mode=GMODE||2;
  subs.forEach(u=>{try{u()}catch(e){__ce(e)}});
  OL.g=false;OL.G=0;OL.on=true;OL.st=false;OL.rem=[null,null,null];MIG=false;
@@ -2057,7 +2057,7 @@ function becomeHost(){
  document.querySelectorAll(".ovl,.atm,.atr,#pst,.fly").forEach(e=>e.remove());$("q").style.display="none";clr();showBn(null);
  SH=[0,1,2].map(SC);prevSc=SH.slice();renderOrd();draw();startResync();
  note("📡","OYUN SENDE","Oda sahibi olarak devam ediyorsun","#3fb950",2600);
- gt(()=>step(),2200)}
+ gt(devral,2200)}
 function hostGone(){if(RV&&rvE())return rvOff((M4ON?4:3)-OL.G);if(OL.g&&OL.st&&ME.id&&GU&&GU.some(Boolean)&&room)return migrate();const rq=OL.auto&&!OL.st;sessSet(null);dropRoom();abortGame();OL.auto=false;OL.st=false;if(rq&&ME.id)return quickMatch(QM4);const b=shell("Bağlantı Koptu","Ev sahibi oyundan ayrıldı",btn("‹","Menüye Dön"));wire(b,[back])}
 const ans=(id,v,ms)=>{if(room)room.emit("m",{t:"a",id,v,ms,s:++seq}).catch(()=>{})};
 let GV={df:1,bj:0};
@@ -2161,7 +2161,7 @@ function mirrorInit(d){if(d.m4)return mirrorInit4(d);RV=null;rvClr();if(SESS)ses
  prevSc=[0,0,0];lr=-1;SH=[0,0,0];TK=[];RG.forEach(r=>{r.o=-1;r.cap=false;r.v=0;r.hp=0;r.ruin=-1;r.km=0;r.sh=0});elim=[false,false,false];bonus=[0,0,0];GOLD=0;sg="";
  ord=d.ord;renderOrd();oi=0;ph="setup";round=1;busy=true;asked=[];nasked=[];$("q").style.display="none";CURSEL=null;lastJ="";draw0()}
 function applySnap(d){const j=JSON.stringify(d);if(j===lastJ)return;lastJ=j;try{if(d.st&&d.st.length==3)window.STG=d.st}catch(e){__ce(e)}const old=RG.map(r=>r.o);
- if(d.turn!=0)cjHide();const phO=ph;ph=d.ph;round=d.round;oi=d.oi;turn=d.turn;ord=d.ord;elim=d.elim;bonus=d.bonus;lr=d.lr;if(d.jk)window.GJK=d.jk;if(d.trp)window.GTP=d.trp;
+ if(d.turn!=0)cjHide();const phO=ph;ph=d.ph;round=d.round;oi=d.oi;turn=d.turn;ord=d.ord;elim=d.elim;bonus=d.bonus;lr=d.lr;if(d.jk)window.GJK=d.jk;if(d.trp)window.GTP=d.trp;{const x=Array.isArray(d.dn)?d.dn:[0,-1,0];TDN=x[0]|0;TDK=x[1]==null?-1:x[1]|0;RB0=x[2]|0}
  RG.forEach((r,k)=>{const x=d.R[k];r.o=x[0];r.cap=!!x[1];r.hp=x[2];r.v=x[3];r.ruin=x[4];r.km=x[5]?1:0;r.sh=x[6]?1:0;r.hz=x[7]?1:0});
  draw();RG.forEach((r,k)=>{if(r.o!=old[k]&&r.o>=0)fxTake(k,old[k],phO)});
  if(CURSEL&&!busy)hl(CURSEL)}

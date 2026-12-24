@@ -20,6 +20,8 @@ SCENES=[
  ("ayarlar","()=>showSettings()"),
  ("joker-katalog","()=>jkCat()"),
  ("istatistik","()=>{localStorage.setItem('fa_gst',JSON.stringify({b:{g:1204,w:903,ok:15570,q:20530,rg:4140,dw:3150,best:16900},o:{g:18,w:13,ok:239,q:351,rg:44,dw:86,best:7500},c:{}}));OLH.stats()}"),
+ # Alt sayfa aşağı kaydırılıp başka sayfaya geçilince yeni sayfa en üstten, ana menü de kaymadan açılmalı (v6.36 hatası)
+ ("menu-donus","()=>{const m=document.getElementById('menu'),alt=()=>{m.scrollTop=9999;m.scrollLeft=9999;return m.scrollTop};jkCat();alt();showSettings();window.__ky=[m.scrollTop,m.scrollLeft];alt();showMenu();window.__ky.push(m.scrollTop,m.scrollLeft);alt()}"),
  ("joker-sec","()=>jsOpen({})"),
  ("harita",BASLA),
  ("soru-sikli",BASLA[:-1]+";setTimeout(()=>askMC('Soru: <span class=\"qq\">Türkiye’nin başkenti neresidir?</span>',['Türkiye’nin başkenti neresidir?','Ankara','İstanbul','İzmir','Bursa'],()=>{},null,()=>{},false,{av:[1,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0],def:false,send:()=>{}}),5400)}"),
@@ -33,6 +35,10 @@ CHECK=r"""()=>{
  const inScroll=e=>{for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement){const o=getComputedStyle(p);if(/(auto|scroll)/.test(o.overflowY)&&p.scrollHeight>p.clientHeight)return true}return false};
  const clip=e=>{let r=e.getBoundingClientRect(),L=r.left,T=r.top,R=r.right,B=r.bottom;for(let p=e.parentElement;p&&p!==document.documentElement;p=p.parentElement){const o=getComputedStyle(p);if(o.overflowX!=='visible'||o.overflowY!=='visible'){const q=p.getBoundingClientRect();if(o.overflowX!=='visible'){L=Math.max(L,q.left);R=Math.min(R,q.right)}if(o.overflowY!=='visible'){T=Math.max(T,q.top);B=Math.min(B,q.bottom)}}}return {left:L,top:T,right:R,bottom:B,width:R-L,height:B-T}};
  const top=e=>{const r=clip(e);const l=Math.max(0,r.left),t=Math.max(0,r.top),rr=Math.min(vw,r.right),bb=Math.min(vh,r.bottom);if(rr-l<1||bb-t<1)return 'disarida';const x=Math.min(vw-1,(l+rr)/2),y=Math.min(vh-1,(t+bb)/2);const h=document.elementFromPoint(x,y);return h&&(e===h||e.contains(h)||h.contains(e))};
+ const mn=document.getElementById('menu');
+ if(window.__ky&&window.__ky.some(Boolean))res.push(['sayfa-kayik-acildi','#menu',window.__ky.join(','),'']);
+ if(mn.classList.contains('mm')&&(mn.scrollTop||mn.scrollLeft))res.push(['menu-kaymis','#menu.mm',mn.scrollTop+','+mn.scrollLeft,'']);
+ for(const e of [document.documentElement,document.body])if(e.scrollTop||e.scrollLeft)res.push(['sayfa-kaymis',e.tagName,e.scrollTop+','+e.scrollLeft,'']);
  const all=[...document.querySelectorAll('body *')].filter(e=>!e.closest('svg')&&vis(e)&&top(e));
  const bt=all.filter(e=>e.matches('button,.mi,.btn,input,a,.jtab,.jcd'));
  for(const e of bt){const r=e.getBoundingClientRect();
