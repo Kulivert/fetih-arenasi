@@ -100,7 +100,12 @@ def oyun(b, url, m4, sure, kopan=None):
         k.wait_for_timeout(15000)
         k.evaluate("()=>window.__cut=false")
         h.wait_for_timeout(sure * 600)
-        d = [p.evaluate("()=>({on:OL.on,g:OL.g,ph,round,ad:(M4?M4P:NM).map(String),bot:(M4?B4:BOT).slice(),jk:OL.g?Object.values(GMJ).reduce((a,b)=>a+(+b||0),0):JK.slice(0,4).reduce((a,x)=>a+x.reduce((u,v)=>u+(+v||0),0),0)})") for p in sayfalar]
+        DURUM = "()=>({on:OL.on,g:OL.g,ph,round,ad:(M4?M4P:NM).map(String),bot:(M4?B4:BOT).slice(),jk:OL.g?Object.values(GMJ).reduce((a,b)=>a+(+b||0),0):JK.slice(0,4).reduce((a,x)=>a+x.reduce((u,v)=>u+(+v||0),0),0)})"
+        d = [p.evaluate(DURUM) for p in sayfalar]
+        if (d[0]["ph"], d[0]["round"]) != (d[1]["ph"], d[1]["round"]):
+            # Savaş aşaması tam bu anda başlamış olabilir: misafir yeni aşamayı "Savaş başlıyor" duyurusundan sonra (~3 sn) öğrenir
+            h.wait_for_timeout(6000)
+            d = [p.evaluate(DURUM) for p in sayfalar]
         print("  kopma sonrası:", d)
         if sum(1 for x in d if x["on"] and not x["g"]) != 1 or sum(1 for x in d if x["on"] and x["g"]) != 1:
             bad("kopmadan sonra tek ev sahibi + tek misafir yok: %s" % d)
