@@ -1,5 +1,5 @@
 # Tahmin sonucu ferman görseli (sade.webp). Çalıştırma: python3 -I ferman.py (numpy, scipy, Pillow gerekir, çalışılan klasöre yazar)
-# Çıktı data/ferman.js içindeki "bg" alanına base64 olarak konur.
+# Çıktı data/kart.js içindeki "bg" alanına base64 olarak konur.
 import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter as G, zoom, distance_transform_edt as EDT

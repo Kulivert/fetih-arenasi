@@ -25,21 +25,30 @@ Deno.serve(async (req) => {
 
     // Sınır kontrolü ile kullanıcı adı kontrolü aynı anda çalışır (hız için).
     // Aynı bağlantıdan günde en çok 10 yeni misafir hesabı (supabase-v287.sql). IP açık tutulmaz, gizli anahtarla özeti saklanır.
+    // Adres önce Cloudflare'in yazdığı başlıktan okunur: x-forwarded-for'un başına istemci istediği değeri koyabilir.
+    // Kayıt önce yazılır, sonra sayılır: aynı anda gelen istekler sınırı birlikte aşamaz. Hesap açılmazsa kayıt geri alınır.
     // Tablo henüz yoksa ya da IP bilinmiyorsa sınır uygulanmaz.
-    const ip = (req.headers.get("x-forwarded-for") ?? req.headers.get("x-real-ip") ?? "").split(",")[0].trim();
-    let iph = "";
+    const ip = (req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for") ?? req.headers.get("x-real-ip") ?? "").split(",")[0].trim();
+    let geri = async () => {};
     const freeP = admin.rpc("nick_free", { n: nick });
     if (ip) {
       const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(key), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
       const sig = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(ip)));
-      iph = [...sig.slice(0, 16)].map((b) => b.toString(16).padStart(2, "0")).join("");
-      const since = new Date(Date.now() - 86400_000).toISOString();
-      const { count, error: le } = await admin.from("guest_signup_log").select("ip", { count: "exact", head: true }).eq("ip", iph).gte("at", since);
-      if (!le && (count ?? 0) >= 10) return json({ error: "Bu bağlantıdan bugün çok fazla misafir hesabı açıldı. Yarın tekrar dene ya da Google ile giriş yap." }, 429);
+      const iph = [...sig.slice(0, 16)].map((b) => b.toString(16).padStart(2, "0")).join("");
+      const { data: row, error: le } = await admin.from("guest_signup_log").insert({ ip: iph }).select("at").single();
+      if (!le && row) {
+        geri = async () => { await admin.from("guest_signup_log").delete().eq("ip", iph).eq("at", row.at); };
+        const since = new Date(Date.now() - 86400_000).toISOString();
+        const { count, error: ce } = await admin.from("guest_signup_log").select("ip", { count: "exact", head: true }).eq("ip", iph).gte("at", since);
+        if (!ce && (count ?? 0) > 10) {
+          await geri();
+          return json({ error: "Bu bağlantıdan bugün çok fazla misafir hesabı açıldı. Yarın tekrar dene ya da Google ile giriş yap." }, 429);
+        }
+      }
     }
 
     const { data: free } = await freeP;
-    if (free === false) return json({ error: "Bu kullanıcı adı alınmış. Başka bir ad dene." }, 409);
+    if (free === false) { await geri(); return json({ error: "Bu kullanıcı adı alınmış. Başka bir ad dene." }, 409); }
 
     const hex = [...new TextEncoder().encode(nick.toLocaleLowerCase("tr"))]
       .map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -49,19 +58,15 @@ Deno.serve(async (req) => {
       email, password, email_confirm: true, user_metadata: { nick, guest: true },
     });
     if (error) {
+      await geri();
       const m = String(error.message || "");
       return json({ error: /already|exists|registered/i.test(m) ? "Bu kullanıcı adı alınmış. Başka bir ad dene." : "Hesap oluşturulamadı." }, 400);
     }
-    if (iph) {
-      // Kayıt ve eski kayıtların temizliği yanıtı bekletmesin.
-      const bg = (async () => {
-        await admin.from("guest_signup_log").insert({ ip: iph });
-        await admin.from("guest_signup_log").delete().lt("at", new Date(Date.now() - 86400_000).toISOString());
-      })().catch(() => {});
-      // deno-lint-ignore no-explicit-any
-      const er = (globalThis as any).EdgeRuntime;
-      if (er && er.waitUntil) er.waitUntil(bg); else await bg;
-    }
+    // Bir günden eski kayıtların temizliği yanıtı bekletmesin.
+    const bg = (async () => { await admin.from("guest_signup_log").delete().lt("at", new Date(Date.now() - 86400_000).toISOString()); })().catch(() => {});
+    // deno-lint-ignore no-explicit-any
+    const er = (globalThis as any).EdgeRuntime;
+    if (er && er.waitUntil) er.waitUntil(bg); else await bg;
     return json({ ok: true });
   } catch (_e) {
     return json({ error: "İstek işlenemedi." }, 500);

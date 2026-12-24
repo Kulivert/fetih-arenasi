@@ -75,7 +75,7 @@ function egBit(){try{localStorage.setItem("fa_egt","1");localStorage.setItem("fa
 async function egAkis1(){const ad=xe(egAd());egAdim(0);
  await egKon(EG.zor?`Hoş geldin${ad?`, <b>${ad}</b>`:""}. Ben Komutan Gökçe. Fetih Arenası’nda sana yol göstereceğim.`:`Yeniden hoş geldin${ad?`, <b>${ad}</b>`:""}. Kuralları kısa bir maçla birlikte tekrar edelim.`);
  await egKon("Birlikte <b>kısa bir maç</b> oynayacağız. Süre işlemez, acele etmene gerek yok.",{dug:"Başlayalım"});egSus();
- bulKap(()=>{document.body.classList.remove("egm");$("menu").style.display="none";M4REQ=false;window.PMN=[0,1,2];RVN=["Demir Usta","Okçu Aybüke"];TUT.on=1;TUT.bas=()=>egAkis2().catch(egHata);start()})}
+ macKap(()=>{document.body.classList.remove("egm");$("menu").style.display="none";M4REQ=false;window.PMN=[0,1,2];RVN=["Demir Usta","Okçu Aybüke"];TUT.on=1;TUT.bas=()=>egAkis2().catch(egHata);start()})}
 async function egAkis2(){const B=EG.b=[11,16,2],ad=p=>`<b>${xe(rkKs(NM[p]))}</b>`;ord=[0,1,2];oi=0;renderOrd();JK=JK0();JK[0]=jkArr({mc:[0],num:[],map:[]});JK[1]=jkArr({mc:[],num:[],map:[]});JK[2]=jkArr({mc:[],num:[],map:[]});busy=true;turn=-1;draw();
  await egB(450);egAdim(1);
  // 1. başkentler

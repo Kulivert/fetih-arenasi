@@ -39,7 +39,11 @@ with sync_playwright() as pw:
     C.evaluate("()=>{window.__cut=true}");bas('Can');C.wait_for_timeout(300);C.evaluate("()=>{window.__cut=false}");ok(d('Ali')['b']=='Rövanş 1/3',"kaybolan istek henüz ulaşmadı")
     bekle(5200);ok(d('Ali')['b']=='Rövanş 2/3',"kaybolan istek kendiliğinden yeniden gitti: "+d('Ali')['b'])
     cek(A,"b_Ali.png")
-    bas('Ali');bekle(500);print('başlıyor:',[d(n)['b'] for n in P]);bekle(3200);x={n:d(n) for n in P}
+    bas('Ali');bekle(500);print('başlıyor:',[d(n)['b'] for n in P]);bekle(1500)
+    for _ in range(32): # yavaş makinede konuğun durumu biraz geç gelir: sabit süre değil durum beklenir (en çok 8 sn)
+        if all(d(n)['ph']!='over' and not d(n)['end'] for n in P):break
+        bekle(200)
+    x={n:d(n) for n in P}
     ok(all(not v['end'] for v in x.values()) and len({v['mid'] for v in x.values()})==1 and x['Ali']['mid']!=mid1,"üçü basınca yeni maç başladı, maç kimliği tek ve yeni")
     ok(all({'Ali','Emre','Can'}-{n}<=set(v['ad']) for n,v in x.items()),"aynı kişiler: %s"%[v['ad'] for v in x.values()])
     ok(all(v['bot'].count(True)==(1 if M4 else 0) for v in x.values()),"bot sayısı doğru: %s"%[v['bot'] for v in x.values()])

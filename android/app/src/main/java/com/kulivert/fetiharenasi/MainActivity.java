@@ -14,6 +14,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -21,6 +22,7 @@ import android.view.WindowManager;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebResourceError;
+import android.webkit.RenderProcessGoneDetail;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
@@ -31,7 +33,9 @@ import android.webkit.WebChromeClient;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.PermissionRequest;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.Signature;
 import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
 import android.os.CancellationSignal;
@@ -46,16 +50,22 @@ import androidx.credentials.exceptions.ClearCredentialException;
 import androidx.credentials.exceptions.GetCredentialCancellationException;
 import androidx.credentials.exceptions.GetCredentialException;
 import androidx.credentials.exceptions.NoCredentialException;
+import androidx.webkit.WebMessageCompat;
+import androidx.webkit.WebViewCompat;
+import androidx.webkit.WebViewFeature;
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 import java.security.MessageDigest;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.concurrent.Executor;
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 public class MainActivity extends Activity {
-  static final String URL = "https://kulivert.github.io/fetih-arenasi/";
-  static final String HOST = "kulivert.github.io";
-  static final int NL = 6;
+  static final String URL = Guvenlik.KAYNAK + Guvenlik.YOL + "/";
+  static final int NL = 7;
   WebView web;
   ValueCallback<Uri[]> fileCb;
   PermissionRequest camReq;
@@ -67,6 +77,7 @@ public class MainActivity extends Activity {
   boolean keepOn = false;
   static final String KEEP_JS = "(function(){try{var b=document.body;return (b&&b.classList.contains('ing'))||(typeof OL!='undefined'&&OL&&OL.on)?1:0}catch(e){return 0}})()";
   final Runnable keepChk = new Runnable() { public void run() {
+    if (olu) return;
     web.evaluateJavascript(KEEP_JS, r -> keep("1".equals(r)));
     ui.postDelayed(this, 3000);
   } };
@@ -79,18 +90,65 @@ public class MainActivity extends Activity {
 
   void retryOnline() { if (!loading) offline = false; }
 
-  class Bridge {
-    // Play sürümünde kabuk güncellemesi Play'den gelir: oyun güncelleme kartını hiç göstermez.
-    @JavascriptInterface public int lv() { return BuildConfig.SELF_UPDATE ? NL : 1000000; }
-    // Play sürümünde uygulamanın derlendiği oyun sürümü (örn. "5.07"); sitedeki APK'da boş.
-    @JavascriptInterface public String pv() { return BuildConfig.SELF_UPDATE ? "" : BuildConfig.GAME_V; }
-    @JavascriptInterface public void playUpdate() { if (BuildConfig.SELF_UPDATE) return; runOnUiThread(new Runnable() { public void run() { PlayUpdater.start(MainActivity.this); } }); }
-    @JavascriptInterface public void install(final String url) { if (!BuildConfig.SELF_UPDATE) return; runOnUiThread(new Runnable() { public void run() { startUpdate(url); } }); }
-    // Google ile giriş: telefondaki Google hesap penceresi açılır, sonuç window.faGsi(durum, değer) ile oyuna döner.
-    // cid: web istemci kimliği (oyun kodundan gelir), nonce: ham nonce (burada SHA-256 ile özetlenip Google'a verilir).
-    @JavascriptInterface public void gsi(final String cid, final String nonce) { runOnUiThread(new Runnable() { public void run() { googleSignIn(cid, nonce); } }); }
-    // Çıkışta telefondaki "son kullanılan Google hesabı" bilgisini siler; sonraki girişte hesap seçme penceresi yine çıkar.
-    @JavascriptInterface public void gsOut() { runOnUiThread(new Runnable() { public void run() { googleSignOut(); } }); }
+  boolean olu = false; // sayfa kapatıldı: web nesnesine artık dokunulmaz
+  void kapat() {
+    if (olu) return;
+    olu = true;
+    ui.removeCallbacks(keepChk);
+    ViewGroup g = (ViewGroup) web.getParent();
+    if (g != null) g.removeView(web);
+    web.destroy();
+  }
+
+  /** Ana çerçevede şu an oyunun kendi sayfası mı açık? Köprüden gelen hiçbir istek bu denetimden geçmeden işlenmez. */
+  boolean guvenli() { return !olu && Guvenlik.oyun(web.getUrl()); }
+
+  /*
+   * Oyunla uygulama arasındaki köprü (oyun kodunda window.FetihNative).
+   * İstekler WebMessageListener ile gelir: nesne yalnızca https://kulivert.github.io kaynağına verilir, çerçeve (iframe) içinden gelen istek reddedilir.
+   * Oyunun kullandığı arayüz sayfa başlamadan eklenen küçük betikle kurulur; oyun kodu eski uygulamadaki gibi FetihNative.x() çağırır.
+   *   lv(): kabuk sürümü (Play sürümünde güncelleme kartı çıkmasın diye 1000000)   pv(): Play sürümünün derlendiği oyun sürümü, sitedeki APK'da boş
+   *   install(adres), playUpdate(): güncelleme   gsi(istemci, nonce), gsOut(): Google ile giriş ve çıkış; sonuç window.faGsi(durum, değer) ile döner
+   */
+  static final String KOPRU = "FetihKopru";
+  static int lv() { return BuildConfig.SELF_UPDATE ? NL : 1000000; }
+  static String pv() { return BuildConfig.SELF_UPDATE ? "" : BuildConfig.GAME_V; }
+
+  static String kopruJs() {
+    return "(function(){try{var k=window." + KOPRU + ";if(!k||window.top!==window||window.FetihNative)return;"
+      + "var g=function(a,b,c){k.postMessage(JSON.stringify([a,b==null?'':String(b),c==null?'':String(c)]))};"
+      + "Object.defineProperty(window,'FetihNative',{value:Object.freeze({lv:function(){return " + lv() + "},pv:function(){return " + JSONObject.quote(pv()) + "},"
+      + "playUpdate:function(){g('playUpdate')},install:function(u){g('install',u)},gsi:function(c,n){g('gsi',c,n)},gsOut:function(){g('gsOut')}})})}catch(e){}})()";
+  }
+
+  void kopruKur() {
+    if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER) && WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+      WebViewCompat.addWebMessageListener(web, KOPRU, Collections.singleton(Guvenlik.KAYNAK), (v, m, kaynak, ana, yanit) -> {
+        if (!ana || Guvenlik.bizim(String.valueOf(kaynak)) == null || m.getType() != WebMessageCompat.TYPE_STRING) return;
+        try { JSONArray a = new JSONArray(m.getData()); istek(a.getString(0), a.optString(1), a.optString(2)); } catch (Exception e) {}
+      });
+      WebViewCompat.addDocumentStartJavaScript(web, kopruJs(), Collections.singleton(Guvenlik.KAYNAK));
+    } else web.addJavascriptInterface(new EskiKopru(), "FetihNative"); // çok eski WebView: arayüz bütün çerçevelere açık, her istek yine sayfa denetiminden geçer
+  }
+
+  void istek(String ad, String a, String b) {
+    if (!guvenli()) return;
+    switch (ad) {
+      case "playUpdate": if (!BuildConfig.SELF_UPDATE) PlayUpdater.start(this); break;
+      case "install": if (BuildConfig.SELF_UPDATE) startUpdate(a); break;
+      case "gsi": googleSignIn(a, b); break;
+      case "gsOut": googleSignOut(); break;
+      default: break;
+    }
+  }
+
+  class EskiKopru {
+    @JavascriptInterface public int lv() { return MainActivity.lv(); }
+    @JavascriptInterface public String pv() { return MainActivity.pv(); }
+    @JavascriptInterface public void playUpdate() { ui.post(() -> istek("playUpdate", "", "")); }
+    @JavascriptInterface public void install(final String url) { ui.post(() -> istek("install", url, "")); }
+    @JavascriptInterface public void gsi(final String cid, final String nonce) { ui.post(() -> istek("gsi", cid, nonce)); }
+    @JavascriptInterface public void gsOut() { ui.post(() -> istek("gsOut", "", "")); }
   }
 
   boolean gsiBusy = false;
@@ -98,6 +156,7 @@ public class MainActivity extends Activity {
 
   void gsiDone(String st, String v) {
     gsiBusy = false;
+    if (!guvenli()) return; // giriş bilgisi yalnızca oyunun kendi sayfasına verilir
     web.evaluateJavascript("window.faGsi&&faGsi(" + JSONObject.quote(st) + "," + JSONObject.quote(v == null ? "" : v) + ")", null);
   }
 
@@ -138,11 +197,12 @@ public class MainActivity extends Activity {
   }
 
   void st(final String c) {
-    web.post(new Runnable() { public void run() { web.evaluateJavascript("window.faApkSt&&faApkSt('" + c + "')", null); } });
+    ui.post(new Runnable() { public void run() { if (guvenli()) web.evaluateJavascript("window.faApkSt&&faApkSt('" + c + "')", null); } });
   }
 
-  void startUpdate(String url) {
-    if (url == null || !url.startsWith(URL)) return;
+  void startUpdate(String istenen) {
+    String url = Guvenlik.apk(istenen);
+    if (url == null) return;
     if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
       st("perm");
       try { startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))); } catch (Exception e) {}
@@ -161,13 +221,28 @@ public class MainActivity extends Activity {
     } catch (Exception e) { st("fail"); }
   }
 
+  /** İnen dosya bu uygulamanın kendisi mi? Paket adı ve imza aynı olmalı. İmza okunamazsa karar Android'in kurulum ekranına kalır (farklı imzayı o da kurmaz). */
+  boolean bizimPaket(java.io.File f) {
+    try {
+      int b = Build.VERSION.SDK_INT >= 28 ? PackageManager.GET_SIGNING_CERTIFICATES : PackageManager.GET_SIGNATURES;
+      PackageInfo y = getPackageManager().getPackageArchiveInfo(f.getPath(), b);
+      if (y == null || !getPackageName().equals(y.packageName)) return false;
+      Signature[] yeni = imza(y), biz = imza(getPackageManager().getPackageInfo(getPackageName(), b));
+      return yeni == null || biz == null || new HashSet<>(Arrays.asList(yeni)).equals(new HashSet<>(Arrays.asList(biz)));
+    } catch (Exception e) { return false; }
+  }
+  static Signature[] imza(PackageInfo p) {
+    if (Build.VERSION.SDK_INT >= 28) return p.signingInfo == null ? null : p.signingInfo.getApkContentsSigners();
+    return p.signatures;
+  }
+
   final BroadcastReceiver dlRcv = new BroadcastReceiver() {
     @Override public void onReceive(Context c, Intent i) {
       long id = i.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1);
       if (id < 0 || id != dlId) return;
       DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
       Uri u = dm.getUriForDownloadedFile(id);
-      if (u == null) { st("fail"); return; }
+      if (u == null || !bizimPaket(new java.io.File(getExternalFilesDir(null), "fetih-update.apk"))) { st("fail"); return; }
       Intent in = new Intent(Intent.ACTION_VIEW);
       in.setDataAndType(u, "application/vnd.android.package-archive");
       in.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -188,7 +263,7 @@ public class MainActivity extends Activity {
     s.setAllowFileAccess(false);
     s.setCacheMode(WebSettings.LOAD_DEFAULT);
     s.setUserAgentString(s.getUserAgentString() + " FetihApp/1");
-    web.addJavascriptInterface(new Bridge(), "FetihNative");
+    kopruKur();
     if (BuildConfig.SELF_UPDATE) {
       IntentFilter dlf = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
       if (Build.VERSION.SDK_INT >= 33) registerReceiver(dlRcv, dlf, Context.RECEIVER_EXPORTED); else registerReceiver(dlRcv, dlf);
@@ -207,7 +282,8 @@ public class MainActivity extends Activity {
         runOnUiThread(new Runnable() { public void run() {
           boolean cam = false;
           for (String x : r.getResources()) if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(x)) cam = true;
-          if (!cam) { r.deny(); return; }
+          // Kamera yalnızca oyunun kendi sayfasına açılır; başka kaynak ve başka izin reddedilir.
+          if (!cam || Guvenlik.bizim(String.valueOf(r.getOrigin())) == null || !guvenli()) { r.deny(); return; }
           if (Build.VERSION.SDK_INT < 23 || checkSelfPermission(android.Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
             r.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE});
           } else {
@@ -216,6 +292,7 @@ public class MainActivity extends Activity {
           }
         } });
       }
+      @Override public void onPermissionRequestCanceled(PermissionRequest r) { if (camReq == r) camReq = null; }
     });
     web.setWebViewClient(new WebViewClient() {
       // Play sürümü: internet varsa oyun siteden açılır (güncellemeler anında gelir). İnternet yoksa ya da site açılmazsa
@@ -223,10 +300,8 @@ public class MainActivity extends Activity {
       @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
         if (!BuildConfig.BUNDLED || !"GET".equals(r.getMethod())) return null;
         if (!offline && online()) return null;
-        Uri u = r.getUrl();
-        String p = u.getPath();
-        if (!HOST.equals(u.getHost()) || p == null || !(p.equals("/fetih-arenasi") || p.startsWith("/fetih-arenasi/"))) return null;
-        String f = p.substring("/fetih-arenasi".length());
+        if (!Guvenlik.oyun(r.getUrl().toString())) return null;
+        String f = r.getUrl().getPath().substring(Guvenlik.YOL.length());
         if (f.startsWith("/")) f = f.substring(1);
         if (f.isEmpty()) f = "index.html";
         if (f.contains("..") || f.equals("version.json") || f.equals("sw.js")) return null;
@@ -242,9 +317,17 @@ public class MainActivity extends Activity {
         if (BuildConfig.BUNDLED && r.isForMainFrame() && !offline) { offline = true; v.reload(); }
       }
       @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
-        Uri u = r.getUrl();
-        if (HOST.equals(u.getHost()) && u.getPath() != null && u.getPath().startsWith("/fetih-arenasi")) return false;
-        try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) {}
+        String u = r.getUrl().toString();
+        if (Guvenlik.oyun(u)) return false;
+        // Başka adres uygulamanın içinde açılmaz. https ve e-posta bağlantısı telefonun kendi uygulamasında açılır (çerçeve içinden yalnızca dokunuşla); intent:, file: gibi adresler yok sayılır.
+        if (Guvenlik.disari(u) && (r.isForMainFrame() || r.hasGesture())) {
+          try { startActivity(new Intent(Intent.ACTION_VIEW, r.getUrl()).addCategory(Intent.CATEGORY_BROWSABLE)); } catch (Exception e) {}
+        }
+        return true;
+      }
+      // Sistem bellek için sayfanın işlemini kapatırsa (çoğunlukla uygulama arkadayken) uygulama çökmesin: sayfa yeniden kurulur.
+      @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
+        if (v == web && !olu) { kapat(); if (!isFinishing()) recreate(); }
         return true;
       }
     });
@@ -254,7 +337,7 @@ public class MainActivity extends Activity {
         ((ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE)).registerDefaultNetworkCallback(netCb);
       } catch (Exception e) { netCb = null; }
     }
-    if (b != null) web.restoreState(b); else web.loadUrl(URL);
+    if (b == null || web.restoreState(b) == null) web.loadUrl(URL);
     immersive();
   }
 
@@ -319,17 +402,19 @@ public class MainActivity extends Activity {
   }
 
   @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) immersive(); }
-  @Override protected void onSaveInstanceState(Bundle o) { super.onSaveInstanceState(o); web.saveState(o); }
+  @Override protected void onSaveInstanceState(Bundle o) { super.onSaveInstanceState(o); if (!olu) web.saveState(o); }
   @Override protected void onDestroy() {
     ui.removeCallbacks(keepChk);
     try { unregisterReceiver(dlRcv); } catch (Exception e) {}
     if (netCb != null) { try { ((ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE)).unregisterNetworkCallback(netCb); } catch (Exception e) {} }
+    kapat(); // kapatılmayan sayfa bellekte kalır ve arkada çalışmayı sürdürür
     super.onDestroy();
   }
-  @Override protected void onPause() { ui.removeCallbacks(keepChk); super.onPause(); web.onPause(); }
-  @Override protected void onResume() { super.onResume(); web.onResume(); retryOnline(); ui.removeCallbacks(keepChk); ui.post(keepChk); if (!BuildConfig.SELF_UPDATE) PlayUpdater.resume(this); }
+  @Override protected void onPause() { ui.removeCallbacks(keepChk); super.onPause(); if (!olu) web.onPause(); }
+  @Override protected void onResume() { super.onResume(); if (olu) return; web.onResume(); retryOnline(); ui.removeCallbacks(keepChk); ui.post(keepChk); if (!BuildConfig.SELF_UPDATE) PlayUpdater.resume(this); }
   @Override public void onBackPressed() { back(); }
   void back() {
+    if (olu) return;
     web.evaluateJavascript("(function(){try{var b=document.querySelector('.bkb,.jbk,#bk');if(b&&b.offsetParent!==null){b.click();return 1}var c=document.querySelector('.cfm .sk');if(c){c.click();return 1}}catch(e){}return 0})()", r -> {
       if (!"1".equals(r)) moveTaskToBack(true);
     });

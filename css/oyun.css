@@ -577,7 +577,7 @@ body.lite2 *,body.lite2 *::before,body.lite2 *::after{animation-iteration-count:
 .nwa button{min-width:130px;padding:12px 20px;border-radius:14px;font-size:15px;font-weight:900;border:1px solid #ffffff55;background:#ffffff22;color:#fff}
 .nwa .nw1{background:linear-gradient(180deg,#ffe27a,#ffb300);color:#4a3200;border-color:#fff0b0;box-shadow:0 4px 14px #0006}
 @keyframes nwf{from{transform:translateY(0) scale(1)}to{transform:translateY(-5px) scale(1.05)}}
-.ovl.nws,.ovl.nws .nwb,.ovl.nws button{pointer-events:auto!important}
+.ovl.nws,.ovl.nws .nwb,.ovl.nws button{pointer-events:auto!important}.ovl.nws.gd,.ovl.nws.gd *{pointer-events:none!important}
 .rem{display:flex;align-items:center;gap:8px;margin:6px 2px 2px;font-size:13px;font-weight:700;color:#fff;cursor:pointer;text-align:left}.rem input{width:18px;height:18px;accent-color:#3fbf62;flex:none}
 .frb{margin-left:auto;width:26px;height:26px;border:1.5px solid #fffc;background:linear-gradient(180deg,#ffffff38,#00000059);box-shadow:0 1px 4px #0006,inset 0 1px 0 #ffffff55}.frb b{font-size:19px;font-weight:500;margin-top:-1px}
 /* kısa yatay ekranlar (örn. 340 px yükseklik): menü ögeleri birbirine binmesin */
@@ -978,12 +978,13 @@ body.ing #q.sq-fm:not(.qth){background:#06121fa6}#q.sq-fm{align-items:center;jus
 .jkps.qo .jkp{padding:4px 16px 4px 5px!important}.jkps.qo .jkp .jki{width:28px!important;height:28px!important}
 body.low .sq-hn,body.low .sq-pk .sq-a,body.low .vm{animation:none}
 @media(prefers-reduced-motion:reduce){.sq-fr,.sq-fs,.sq-hn,.vm,.sq-pk .sq-a,.tm.lo,.sq-c.good{animation:none!important}}
-/* ---- geçiş ekranları: Sancak teması. Birim --u soru ekranıyla aynıdır. Kumaş görseli data/ferman.js içindedir (tools/ferman/sancak.py) ---- */
+/* ---- geçiş ekranları: Sancak teması. Birim --u soru ekranıyla aynıdır. Kumaş görseli data/kart.js içindedir (tools/ferman/sancak.py), menü göründükten sonra iner (html.krt) ---- */
 .ovl.gc{--g:#e9cf94;--u:clamp(.7px,min(calc(var(--vh)*.2564),calc(var(--vw)*.1185)),1.7px);z-index:60;display:block;color:#fff;background:radial-gradient(90% 100% at 50% 45%,#060d1a8c,#03070fe0);animation:gcf var(--t) linear both}
 @keyframes gcf{0%,100%{opacity:0}7%,90%{opacity:1}}
 body:has(.ovl.gc:not(.gc-sd)) :is(#top,#ord,#chb,#svg>text),body:has(.elb) #chb{opacity:0}
 .gc-s{position:absolute;top:0;left:calc(50% + var(--x)*var(--u));width:calc(240*var(--u)*var(--k));height:calc(327.3*var(--u)*var(--k));margin-left:calc(-120*var(--u)*var(--k));animation:gcs .5s cubic-bezier(.2,.75,.25,1) both}.gc-s+.gc-s{animation-delay:.06s}.gc-s+.gc-s+.gc-s{animation-delay:.12s}
 @keyframes gcs{from{transform:translateY(-102%)}}
+html:not(.krt) .gc-k{visibility:hidden}html:not(.krt) .sq-fr{background-color:#e6cf9c}
 .gc-k,.gc-k::before,.gc-k::after{position:absolute;inset:0}.gc-k::before,.gc-k::after{content:""}.gc-k::before{background:color-mix(in srgb,var(--c) 84%,#1a0608);-webkit-mask:var(--gcm) 0 0/100% 100%;mask:var(--gcm) 0 0/100% 100%}.gc-k::after{background:var(--gcs) 0 0/100% 100%}
 .gc-i{position:absolute;left:14%;right:14%;top:19%;display:flex;flex-direction:column;align-items:center;gap:calc(5*var(--u)*var(--k));text-align:center}
 .gc-p{display:flex;flex-direction:column;align-items:center;gap:calc(9*var(--u)*var(--k));max-width:100%;min-width:0}
