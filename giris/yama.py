@@ -11,7 +11,8 @@ class S:
     def yaz(z):yaz(z.p,z.s)
 shutil.copy(D+'giris_veri.js',K+'data/giris.js')
 # --- index.html: sahne yalnızca gerekince iner
-h=S('index.html');h.deg('"gir":"data/gir.js?v=','"giris":"data/giris.js?v=0000000000","gir":"data/gir.js?v=');h.yaz()
+shutil.copy(D+'gecis_veri.js',K+'data/gecis.js')
+h=S('index.html');h.deg('"gir":"data/gir.js?v=','"giris":"data/giris.js?v=0000000000","gecis":"data/gecis.js?v=0000000000","gir":"data/gir.js?v=');h.yaz()
 # --- sunucu.js
 u=S('js/sunucu.js')
 u.deg('localStorage.getItem("fa_gg")==="1"||localStorage.getItem("fa_gm")==="1"}','localStorage.getItem("fa_gg")==="1"||(localStorage.getItem("fa_gm")??"1")==="1"}')

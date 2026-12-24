@@ -58,6 +58,7 @@ def suz(L):
 c=suz(ayir(c));c=re.sub(r'@keyframes (?:srt|srd)\{(?:[^{}]|\{[^{}]*\})*\}','',c);c=re.sub(r'\n{2,}','\n',c).rstrip()+'\n'+open(S+'/menu3/stil.css',encoding='utf-8').read()+open(S+'/menu3/alt.css',encoding='utf-8').read()+open(S+'/menu3/alt2.css',encoding='utf-8').read()+open(S+'/menu3/alt3.css',encoding='utf-8').read()+open(S+'/menu3/gorev.css',encoding='utf-8').read()+open(S+'/menu3/seri.css',encoding='utf-8').read()+open(S+'/menu3/sancak.css',encoding='utf-8').read()
 # Seri maçtaki soru parçalarını kullanır: şık ve soru metni kuralları ona da geçer
 n=c.count('#q .sq-c')+c.count('#q .sq-t{');c=c.replace('#q .sq-c',':is(#q,.srl) .sq-c').replace('#q .sq-t{',':is(#q,.srl) .sq-t{');assert n>8,n
+c=c.rstrip()+'\n'+open(S+'/menu3/pencere.css',encoding='utf-8').read()
 yaz('css/oyun.css',c);print('silinen seçici',sil[0],'css',n0,'→',len(c))
 # --- oyun.js
 s=oku('js/oyun.js')
@@ -86,6 +87,7 @@ deg('<a class="pvl" id="pvl" href="gizlilik.html">Gizlilik Politikası</a><a cla
 # jokerler sayfası: ortak başlık şeridi
 deg('<div class="jsh2"><button class="jbk" id="bk">‹ Geri</button><div class="jst"><b>Jokerler</b><small>Oyun başında şıklı soru için 3, tahmin sorusu için 2, harita için 1 joker seçilir.</small></div></div>','<div class="wt"><b>Jokerler</b><small></small></div><button class="mi bkb" id="bk"><span class="ic">‹</span><span><b>Geri</b></span></button>')
 deg("'Ayrıntılarını görmek için bir jokere dokun'","'Oyun başında şıklı soru için 3, tahmin sorusu için 2, harita için 1 joker seçilir.'")
+assert s.count('<button class="nx">Verileri Sil</button>')==1;s=s.replace('<button class="nx">Verileri Sil</button>','<button class="nx kir">Verileri Sil</button>')
 yaz('js/oyun.js',s)
 # --- cevrimici.js: mağaza şeridi ve sezon plaketi
 s=oku('js/cevrimici.js')

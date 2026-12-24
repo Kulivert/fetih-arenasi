@@ -1,0 +1,13 @@
+/* ---- Onay ve bilgi pencereleri (.cfm > .cfb): lacivert plaka, altın çerçeve; .nx asıl düğme, .sk ikinci düğme, .go ve .kir geri alınamayan işlem ---- */
+.cfm{background:#030c18bf}
+.cfb{background:radial-gradient(130% 95% at 50% 0,#24508a 0,#0000 60%),linear-gradient(180deg,#12305a,#081a33);border:0;box-shadow:0 0 0 1.5px #e3b75c,0 0 0 3px #2c1a06,0 18px 50px #000c,inset 0 1px 0 #ffffff26;color:#eaf1fa}
+.cfb>b{font:800 21px/1.2 FCz,Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:.02em;color:#ffdf94;background:linear-gradient(180deg,#fff6d8 12%,#ffd679 52%,#e2a02f 88%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1.5px 1px #0009)}
+.cfb>b :is(svg,img){-webkit-text-fill-color:initial}
+.cfb .tbn button,.rfc .tbn button{position:relative;border:0;border-radius:13px;color:#eaf1fa;font-weight:800;background:linear-gradient(180deg,#1d4170,#0c2342);box-shadow:0 0 0 1.3px #d9a94a99,inset 0 1px 0 #ffffff24,0 4px 12px #0007;transition:transform .1s}
+.cfb .tbn button:active,.rfc .tbn button:active{transform:scale(.96)}
+.cfb .tbn .nx,.rfc .tbn .nx,.dfp .tbn .nx{color:#4a2705;background:linear-gradient(180deg,#fff1b8,#ffd257 40%,#f0a624 66%,#ffcb52);box-shadow:0 0 0 1.5px #6b4110,0 0 0 2.8px #ffe6a0,inset 0 1px 0 #fff9,0 5px 14px #0008}
+.cfb .tbn :is(.go,.kir),.cfb .tbn .nx[style*="e5484d"]{color:#fff;background:linear-gradient(180deg,#f0625c,#c22a31 60%,#a81f28)!important;box-shadow:0 0 0 1.5px #4d0b10,0 0 0 2.8px #ffb3a8,inset 0 1px 0 #ffffff55,0 5px 14px #0008}
+.mpb.ktt .tbn button{background:#08060ed1;box-shadow:0 0 0 1.3px #ffd54a88}
+#menu.mm #updb b,#menu.mm .mi[data-k="res"] b{display:inline}
+.cfb:not(.mpb){box-sizing:border-box;max-height:calc(100*var(--vh) - 12px);overflow:auto;padding:clamp(11px,calc(4.2*var(--vh)),18px) 20px}
+.gmn .sr{margin:clamp(6px,calc(2.3*var(--vh)),10px) 0;padding:clamp(6px,calc(2.8*var(--vh)),12px) 16px}.gmn .sr input[type=range]{margin-top:0}.gmn .tbn{margin-top:clamp(9px,calc(3.2*var(--vh)),14px)}

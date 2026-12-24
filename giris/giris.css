@@ -70,11 +70,28 @@
 .gr-w{display:flex;align-items:center;gap:calc(12*var(--m));height:calc(54*var(--m));padding:0 calc(26*var(--m)) 0 calc(20*var(--m));margin-bottom:calc(26*var(--m));border-radius:99px;background:#0a1b32e6;border:calc(1.4*var(--m)) solid #d9a94a;font-size:calc(16*var(--m));font-weight:700;box-shadow:0 calc(8*var(--m)) calc(20*var(--m)) #0009}
 .gr-w i{width:calc(24*var(--m));height:calc(24*var(--m));border-radius:50%;box-sizing:border-box;border:calc(3*var(--m)) solid #ffffff2e;border-top-color:#ffd257;animation:grDon .9s linear infinite}
 #gir .mver{position:absolute;left:max(calc(16*var(--m)),var(--sil));bottom:calc(var(--sib)*.6 + 12*var(--m));font-size:calc(11*var(--m));color:#d5deee;opacity:.75;pointer-events:none}
+/* girişten menüye uçuş */
+.gr-v{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;opacity:0;transition:opacity .14s linear}
+#gir.uc{background:#0a1c33;animation:none}#gir.uc .gr-s{animation:none;transform-origin:0 0;transition:transform var(--ucs) cubic-bezier(.45,.02,.38,1);will-change:transform}
+#gir.uc .gr-v{opacity:1}#gir.uc .gr-h{z-index:1;animation:none;opacity:0;transition:opacity .7s linear}
+#gir.uc .gr-a,#gir.uc .mver{opacity:0;transition:opacity .25s linear;pointer-events:none}
+#gir.uc .gr-l{transform-origin:50% 0;transition:transform calc(var(--ucs)*.9) cubic-bezier(.45,.02,.38,1),opacity .3s}#gir.uc .gr-l>svg,#gir.uc .gr-l hr{animation:none;opacity:0;transition:opacity .35s linear}#gir.uc .gr-l h1 span{animation:none}
+#gir.uc .gr-c,#gir.uc .gr-p,#gir.uc .gr-d{opacity:0!important;transition:opacity .8s linear}
+#gir.in{pointer-events:none;opacity:0;transition:opacity .5s linear}
+body.gruc #menu{z-index:41;background:none!important}body.gruc #menu,body.gruc #menu *{pointer-events:none!important}
+body.gruc #menu.mm :is(.mh,.anm-z,.acc,.mi,.anm-a,.anm-o,.mpl,.anm-s,.mver){animation:none!important}
+body.gruc #menu.mm :is(.anm-s,.anm-b,.anm-k,.mtt){opacity:0}
+body.gruc #menu.mm :is(.anm-z,.acc,.mi[data-k="set"],.anm-o,.mi[data-k="new"],.mver){opacity:0;transition:opacity .4s ease,translate .55s cubic-bezier(.2,.9,.3,1)}
+body.gruc #menu.mm .anm-a{translate:0 130%;transition:translate .6s cubic-bezier(.2,.9,.3,1)}body.gruc #menu.mm :is(.acc,.mi[data-k="set"]){translate:0 -26px}body.gruc #menu.mm .anm-z{translate:0 -12px}body.gruc #menu.mm .anm-o{translate:0 22px}body.gruc #menu.mm .mi[data-k="new"]{translate:0 56px}
+body.gru2 #menu.mm :is(.anm-z,.acc,.mi[data-k="set"],.anm-o,.mi[data-k="new"],.mver,.anm-a){opacity:1!important;translate:none!important}body.gru2 #menu.mm .mver{opacity:.6!important}
+body.gru2 #menu.mm .anm-z{transition-delay:.12s}body.gru2 #menu.mm .anm-o{transition-delay:.2s}body.gru2 #menu.mm .mi[data-k="new"]{transition-delay:.28s}
+body.gru3 #menu.mm :is(.anm-s,.anm-b,.anm-k){opacity:1;transition:opacity .42s linear}body.gru3 #menu.mm .mtt{opacity:1}
+body:is(.gruc,.gruw) :is(.cfm,.ovl){visibility:hidden}
 #gir.son{pointer-events:none;animation:grSon .7s cubic-bezier(.4,0,.2,1) forwards}
 /* çıkıştan sonra gelen ekran bekletmez */
 #gir.hiz .gr-s,#gir.hiz .gr-k>img,#gir.hiz .gr-k::before,#gir.hiz .gr-l>svg,#gir.hiz .gr-l h1 span,#gir.hiz .gr-l hr{animation:none}#gir.hiz .gr-k>u{display:none}#gir.hiz .gr-c.c1{animation:grB1b 46s linear infinite alternate}#gir.hiz .gr-c.c2{animation:grB2b 54s linear infinite alternate}
 .low .gr-p,.lite .gr-p{display:none}.low .gr-c,.lite .gr-c{animation:none!important;opacity:.3}.low .gr-c.c1,.lite .gr-c.c1{transform:translate(-60%,14%)}.low .gr-c.c2,.lite .gr-c.c2{transform:translate(60%,16%)}.low .gr-h,.lite .gr-h{animation:none}
-@media(max-aspect-ratio:8/5){.gr-k.k1{left:22.4%;top:65%;width:9.6%}.gr-k.k2{left:77.6%;top:67%;width:9.6%}}
+@media(max-aspect-ratio:8/5){.gr-k.k1{left:22.4%;top:63.5%;width:9.6%}.gr-k.k2{left:77.6%;top:64.5%;width:9.6%}}
 @keyframes grCam{from{transform:scale(1.34) translateY(4%)}}
 @keyframes grGun{50%{transform:scale(1.13);opacity:.8}}
 @keyframes grKale{0%{transform:translateY(-70%) scale(1.12);opacity:0}45%{opacity:1}62%{transform:translateY(0) scale(1.04,.94)}100%{transform:none}}
