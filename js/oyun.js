@@ -34,14 +34,18 @@ const $=id=>document.getElementById(id),svg=$("svg"),S="http://www.w3.org/2000/s
 const cv=k=>getComputedStyle(document.documentElement).getPropertyValue(k);
 const xe=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 /* Online mesaj temizleyici: diğer oyunculardan gelen her metin buradan geçer (sunucu.js join).
-   İzin verilen birkaç biçim etiketi ve simge SVG'si dışındaki HTML atılır, tırnakla öznitelik kaçışı engellenir.
-   Soru bankasındaki metinler (tırnaklı olanlar dahil) değişmeden kalır. */
-const NS_TAG=new Set(["B","I","EM","STRONG","SMALL","SPAN","BR","SUB","SUP","U","DIV","P","svg","path","text","tspan","g","circle","rect","line","polyline","polygon","ellipse"]),
+   Yalnızca birkaç biçim etiketi ve simge SVG'si kalır. Öznitelik değerinde tırnak, eşittir, <, > ve & bulunamaz:
+   metin bir özniteliğin içine yazılsa bile oradan dışarı taşamaz. Sınıf ve stil de yalnızca oyunun kullandıklarıdır,
+   böylece ileti ekranın üstüne sahte bir katman açamaz. Soru bankasındaki metinler (tırnaklı olanlar dahil) değişmeden kalır. */
+const NS_TAG=new Set(["B","I","EM","STRONG","SMALL","SPAN","BR","svg","path","text","tspan","g","circle","rect","line","polyline","polygon","ellipse"]),
  NS_ATR=new Set(["class","style","viewBox","d","transform","x","y","dx","dy","text-anchor","font-size","font-weight","font-family","fill","stroke","stroke-width","stroke-linecap","stroke-linejoin","width","height","cx","cy","r","rx","ry","points","x1","y1","x2","y2","opacity","fill-opacity","stroke-opacity","fill-rule","clip-rule","paint-order","aria-hidden"]),
- NS_SIL=/^(SCRIPT|STYLE|TEMPLATE|IFRAME|OBJECT|EMBED|NOSCRIPT|TITLE|TEXTAREA|SELECT|script|style|foreignObject)$/;
+ NS_SIL=/^(script|style|template|iframe|object|embed|noscript|title|textarea|select|foreignobject)$/i,
+ NS_DGR=/^[\w\s.,:;#%()+-]*$/,NS_SNF=/^(qq|jsv)$/,NS_STL=/^\s*(?:(?:paint-order|stroke|stroke-width|stroke-linejoin|stroke-linecap|fill|color)\s*:[^:;]*(?:;\s*|$))*$/,NS_BOY=/^\d{1,2}(?:\.\d+)?$/,
+ nsAt=(k,v)=>NS_ATR.has(k)&&NS_DGR.test(v)&&!/url\s*\(|expression|javascript/i.test(v)&&(k!="class"||NS_SNF.test(v))&&(k!="style"||NS_STL.test(v))&&(k!="width"&&k!="height"||NS_BOY.test(v));
 let NS_BK=null;
 function nsTx(s){if(!/["']/.test(s))return s;if(!NS_BK){try{const b=new Set();Q.concat(NQ).forEach(r=>r.forEach(x=>{if(typeof x=="string"&&/["']/.test(x))b.add(x)}));NS_BK=b}catch(e){__ce(e)}}if(NS_BK&&NS_BK.has(s))return s;let o=0;return s.replace(/["']/g,c=>c=="'"?"’":o++%2?"”":"“")}
-function nsHtml(s){const t=document.createElement("template");t.innerHTML=s;const yur=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType==3){c.nodeValue=nsTx(c.nodeValue);return}if(c.nodeType!=1||NS_SIL.test(c.tagName)){c.remove();return}yur(c);if(!NS_TAG.has(c.tagName)){c.replaceWith(...c.childNodes);return}[...c.attributes].forEach(a=>{if(!NS_ATR.has(a.name)||/url\s*\(|expression|javascript|@import|\\/i.test(a.value))c.removeAttribute(a.name)})})};yur(t.content);return t.innerHTML}
+// önce yasak düğümler atılır ve yan yana kalan yazılar birleşir, tırnak denetimi en son yapılır: parça parça gelen metin denetimden kaçamaz
+function nsHtml(s){const t=document.createElement("template");t.innerHTML=s;const yur=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType==3)return;if(c.nodeType!=1||NS_SIL.test(c.tagName)){c.remove();return}yur(c);if(!NS_TAG.has(c.tagName)){c.replaceWith(...c.childNodes);return}[...c.attributes].forEach(a=>{if(!nsAt(a.name,a.value))c.removeAttribute(a.name)})})};yur(t.content);t.content.normalize();const w=document.createTreeWalker(t.content,4);while(w.nextNode())w.currentNode.nodeValue=nsTx(w.currentNode.nodeValue);return t.innerHTML}
 function netSafe(x,dp){dp=dp|0;if(dp>12)return null;if(typeof x=="string")return x.indexOf("<")>=0?nsHtml(x):nsTx(x);if(Array.isArray(x))return x.map(y=>netSafe(y,dp+1));if(x&&typeof x=="object"){const o={};for(const k of Object.keys(x))if(k!=="__proto__")o[netSafe(k,dp+1)]=netSafe(x[k],dp+1);return o}return x}
 function tstShow(t,ms){try{document.querySelectorAll(".tst").forEach(e=>e.remove());const d=document.createElement("div");d.className="tst";d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffd54a"/><path d="M12 7v6" stroke="#2b2f3a" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="17" r="1.5" fill="#2b2f3a"/></svg><span></span>';d.lastChild.textContent=t;document.body.appendChild(d);setTimeout(()=>{d.classList.add("out");setTimeout(()=>d.remove(),300)},Math.max(900,(ms||3000)-300))}catch(e){__ce(e)}}
 const avP=n=>{if(M4?B4[n]:BOT[n]){const rk=rkS(n);return rk?rkAv(rk,24):'<svg viewBox="0 0 24 24" style="width:100%!important;height:100%!important;padding:15%;box-sizing:border-box" fill="none" stroke="#e8f2ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4.5M10.5 4.5h3"/><circle cx="9.3" cy="13" r="1.2" fill="#e8f2ff"/><circle cx="14.7" cy="13" r="1.2" fill="#e8f2ff"/><path d="M9.5 16.5h5"/></svg>'}try{if(window.avPill)return window.avPill(n,24)}catch(e){__ce(e)}return'<svg viewBox="0 0 24 24" style="width:100%!important;height:100%!important;padding:15%;box-sizing:border-box" fill="none" stroke="#e8f2ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-4 3.6-6 7-6s6.2 2 7 6"/></svg>'};
@@ -54,7 +58,7 @@ const SQI={like:'<path d="M7 11v9H4v-9zM7 11l4-8c1.7 0 2.5 1 2.5 2.5L13 9h5.5c1.
  sqAd=s=>!sqM()?rkAd(s):s==0?"Sen":rkS(s)?rkKs(M4P[s]):M4P[s]==null?"":M4P[s],
  sqC=s=>cv(COL[sqM()?s&1:s]),
  sqSay=n=>{if(n==null||!isFinite(n))return"—";const[t,k]=String(Math.abs(n)).split(".");return(n<0?"-":"")+(t.length>4?t.replace(/\B(?=(\d{3})+(?!\d))/g,"\u202f"):t)+(k?","+k:"")},
- sqP=(t,s)=>`<span class="vp sq-p${s==0?" me":""}" data-p="${t}" data-s="${s}" style="--c:${sqC(s)}"><i class="sq-a">${avP(s)}</i><span class="vn">${xe(sqAd(s))}</span></span>`,
+ sqP=(t,s)=>`<span class="vp sq-p${s==0?" me":""}" data-p="${+t}" data-s="${+s}" style="--c:${sqC(s)}"><i class="sq-a">${avP(s)}</i><span class="vn">${xe(sqAd(s))}</span></span>`,
  sqTemiz=s=>String(s||"").replace(/<br>/g," · ").replace(/\p{Extended_Pictographic}\uFE0F?\s*/gu,"").replace(/[\s:·]+$/,"").trim();
 // başlık: solda oyuncular, ortada süre halkası, sağda jokerler (vs.r: a saldırı, g grup, w izleme)
 function sqH(vs,ic){let b="";if(vs&&vs.r=="a")b=(vs.a>=0?sqP(vs.a,sqS(vs.a)):"")+`<i class="sq-vs">${sqI("kilic")}</i>`+(vs.d>=0?sqP(vs.d,sqS(vs.d)):`<span class="vp sq-p" style="--c:#8a8f98"><i class="sq-a bos">${sqI("bayrak")}</i><span class="vn">Tarafsız</span></span>`);
@@ -292,7 +296,7 @@ function ferman(a,rows,fn,o){specEnd();const d=$("q"),f=x=>x.v==null||!isFinite(
  if(o.r)repBtn(d,o.r);let fd=0;const go=()=>{if(fd)return;fd=1;d.style.display="none";d.classList.remove("sq-fm");fn()};
  for(let i=N-1;i>0;i--)gt(()=>!fd&&sfx("isaret"),ge(i)*1e3);gt(()=>!fd&&sfx(o.ses),ge(0)*1e3+120);gt(go,o.T)}
 function showRank(a,rows,fn){const q=window.DQT,r=window.RQT||q||window.LQN,me=rows.findIndex(x=>x[0]==0);window.DQT=null;window.RQT=null;
- ferman(a,rows.map(([n,v,ms,c],i)=>({n,v,ms,w:i==0&&c>0,iy:c>0,t:c?"+"+c+" bölge":"Bölge yok"})),fn,{q,r,ses:me<0?"take":rows[me][3]>0?"kazandi_duello":"no",T:5600})}
+ ferman(a,rows.map(([n,v,ms,x],i)=>{const c=+x||0;return{n,v,ms,w:i==0&&c>0,iy:c>0,t:c?"+"+c+" bölge":"Bölge yok"}}),fn,{q,r,ses:me<0?"take":rows[me][3]>0?"kazandi_duello":"no",T:5600})}
 function expRound4(){
  busy=true;EXPP=null;clr();turn=-1;glow();
  const q=d1(Q,asked);exqSet({});
@@ -394,7 +398,7 @@ let RVN=null;const rvAd=()=>M4?OL.on?["",...M4P.slice(1)]:[M4P[2],M4P[1],M4P[3]]
 /* Maç sonu sahnesi: solda kürsü, sağda oyuncunun maç özeti, kazanç kutuları ve düğmeler.
    son: konukta ev sahibinin gönderdiği son puanlar (anlık durum mesajı geriden gelebilir).
    Kupa, TP ve altın kutularını cevrimici.js .enb içine, .eb düğmelerinin önüne ekler. */
-function showEnd(w,m,el,son){document.querySelectorAll(".ovl.el").forEach(x=>x.remove());const e=document.createElement("div");e.className="ovl end"+(w==0?"":" ky");document.body.classList.add("endd");
+function showEnd(w,m,el,son){w=+w;m=+m||0;document.querySelectorAll(".ovl.el").forEach(x=>x.remove());const e=document.createElement("div");e.className="ovl end"+(w==0?"":" ky");document.body.classList.add("endd");
  let cf="";if(w==0)for(let i=0;i<46;i++)cf+=`<s style="left:${Math.random()*100}%;background:${["#ffd54a","#e5484d","#2f6fed","#2da44e","#fff"][i%5]};animation-delay:${.9+Math.random()*2.5}s;animation-duration:${2.6+Math.random()*2}s"></s>`;
  const sn=Array.isArray(son)&&son.every(Number.isFinite)?son:null,sc=OWN().map(k=>k==w?m:sn&&sn[k]!=null?sn[k]:SC(k)),sr=OWN().sort((a,b)=>(b==w)-(a==w)||sc[b]-sc[a]||a-b),yer=sr.indexOf(0)+1,us=k=>M4?[k,k+2]:[k],ad=k=>k==0?(M4?"Takımın":"Sen"):M4?M4N[1]:NM[k],
   bt=us(yer==1?sr[1]:w).find(x=>rkS(x)),rk=bt!=null&&rkS(bt),kt=macKat(),yz=MAC.q?Math.round(MAC.ok/MAC.q*100):0,ci=2*Math.PI*17;
@@ -797,6 +801,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  638:["Düzeltme|Online maçta diğer oyunculardan gelen verilerin denetimi sıkılaştırıldı."],
   637:["Düzeltme|Online maçta oda sahibi elenince oyunun beklemesi, sahibi ayrılınca da aynı oyuncuya ikinci kez sıra gelmesi giderildi.","Düzeltme|2v2'de oda sahibi ayrıldığında turların yanlış sayılması giderildi.","İyileştirme|Son hamlede elenen oyuncuya doğrudan maç sonucu gösteriliyor.","Düzeltme|Aşağı kaydırılmış bir sayfadan (örneğin Mağaza) dönünce ana menünün yukarı kaymış açılması giderildi.","Düzeltme|Online maçta bağlantısı kopan oyuncunun nadiren maça geri dönememesi giderildi."],
   636:["İyileştirme|Online düğmesindeki dünya simgesi yeniden çizildi."],
   635:["İyileştirme|Görevler ekranı sadeleştirildi: bugünün görevleri ve günlük seri artık iki ayrı bölümde, seride yalnızca sıradaki ödül gösteriliyor."],

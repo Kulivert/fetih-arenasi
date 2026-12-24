@@ -2093,6 +2093,8 @@ const SW4=f=>{if(!M4)return f();const c=COL,n=NM,b=BOT;COL=[c[0],c[1],c[0],c[1]]
    arkasından gelenler de sırayla bekler ki harita ekran kapanmadan boyanmasın */
 let HLD=[],HLT=0;
 function hldGo(){if(HLT)return;const t0=performance.now();HLT=setInterval(()=>{if(OL.g&&room&&$("q").style.display!="none"&&performance.now()-t0<1800)return;clearInterval(HLT);HLT=0;const l=HLD;HLD=[];if(OL.g&&room)l.forEach(guestMsg)},40)}
+// ev sahibinden gelen maç sayıları: yalnızca sayı ve evet/hayır
+const sySay=o=>{if(!o||typeof o!="object")return null;const r={};Object.keys(o).forEach(k=>{r[k]=typeof o[k]=="boolean"?o[k]:Math.max(0,Math.min(1e6,+o[k]||0))});return r};
 function guestMsg(m){
  const d=m.data;if(!d)return;
  if(m.isMe&&m.sameTab){if(d.t=="hello")myPeer=m.peer;return}
@@ -2111,7 +2113,7 @@ function guestMsg(m){
   case"chat":if(window.CHATSHOW&&/^[peqf]$/.test(a[1]))CHATSHOW(+a[0],a[1],+a[2]);break;
   case"rvs":rvMsg(a);break;
   case"mres":kupaReport(a[0],a[1],a[2]);break;
-  case"msum":SUMD=a[0];try{const m=SUMD[0];if(m)dlRecord(m,m.sc>=Math.max(SUMD[0].sc,SUMD[1].sc,SUMD[2].sc)),dlToast()}catch(e){__ce(e)}break;
+  case"msum":SUMD=Array.isArray(a[0])?a[0].map(sySay):null;try{const m=SUMD&&SUMD[0];if(m)dlRecord(m,m.sc>=Math.max(SUMD[0].sc,SUMD[1].sc,SUMD[2].sc)),dlToast()}catch(e){__ce(e)}break;
   case"init":mirrorInit(a[0]);break;
   case"snap":applySnap(a[0]);break;
   case"nm":NM=a[0];BOT=a[1];renderOrd();lastJ="";break;
