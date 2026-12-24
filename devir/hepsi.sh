@@ -1,0 +1,3 @@
+# bash hepsi.sh KÖK önek senaryo...
+K=$1;O=$2;shift 2;cd /tmp/claude-0/s/974029130000/scratchpad/devir
+for n in $*;do timeout 80 python3 -I dene.py $K $n > $O$n.txt 2>&1 & done;wait;for n in $*;do cut -c1-600 $O$n.txt;done

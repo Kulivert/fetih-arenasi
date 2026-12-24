@@ -12,4 +12,4 @@ Henüz yayınlanmamış tasarımların kaynakları. Oyuna ve siteye etkisi yoktu
 - `uygula/`: onaydan sonra tasarımı oyuna tek adımda uygulayan betik, sürüm notları ve CLAUDE.md ekleri
 - `m22/`: 2v2 haritası
 - `muzik/`, `zafer/`: ses düzenleme betikleri ve seçilen sesler (kaynak ve lisanslar oyundaki docs/zafer-muzikleri.md dosyasında)
-- `gtest/`, `egit/`, `vit/`: deneme araçları
+- `gtest/`, `egit/`, `vit/`, `ortam/`, `son_test/`, `kayma/`, `gnc/`: deneme ve ölçüm araçları

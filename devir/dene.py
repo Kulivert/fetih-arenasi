@@ -1,0 +1,60 @@
+# ev sahibi elenince / ayrılınca sıra düzeni: python3 -I dene.py KÖK [senaryo...]
+import sys,threading,functools,json,re
+from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+from playwright.sync_api import sync_playwright
+K=sys.argv[1];SEC=sys.argv[2:]
+T=open('/home/user/fetih-arenasi/tests/online-testi.py',encoding='utf-8').read();MOCK=re.search(r'MOCK = r"""(.*?)"""',T,re.S)[1]
+class H(SimpleHTTPRequestHandler):
+    def log_message(self,*a):pass
+s=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=K));threading.Thread(target=s.serve_forever,daemon=True).start();U='http://127.0.0.1:%d/index.html'%s.server_address[1]
+IZ="""()=>{window.__t0=performance.now();window.__iz=[];const w=(n,f)=>{const o=window[n];window[n]=function(...a){const r0=[Math.round(performance.now()-__t0)];try{r0.push(n,...f(a))}catch(e){}const r=o.apply(this,a);__iz.push(r0);return r}};
+ const T=()=>[round,NM&&!M4?String(NM[ord[oi]]):'yuva'+oi+'/ad '+String(M4P[oi])];w('step0',a=>T());w('showEnd',a=>['kazanan',a[0]===0?'Sen':a[0]]);w('elimScreen',a=>[])}"""
+KUR="""([tur,oyn,hed])=>{// oyn: hamleyi yapan yuva, hed: başkenti düşen yuva, sıra: oyn sondan bir önce, hed son
+ GID++;stopSel();clearInterval(window.QI);stopTick();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());$('q').style.display='none';
+ ph='war';round=tur;ord=[3-oyn-hed,oyn,hed];oi=1;turn=oyn;elim=[false,false,false];RG.forEach((r,i)=>{r.o=i%3;r.cap=false;r.v=200;r.hz=0;r.hp=0});RG[0].cap=RG[1].cap=RG[2].cap=true;renderOrd();busy=true;draw();OLH.snap();
+ window.__go=k=>{turn=ord[oi];fin(k)(1)}}"""
+def ac(b,m4,ads):
+    x=b.new_context(viewport={'width':932,'height':430});US={'u%d'%i:a for i,a in enumerate(ads)};P=[]
+    for u,a in US.items():
+        p=x.new_page();p.on('pageerror',lambda e,a=a:print('  SAYFA HATASI',a,str(e)[:200]));p.goto(U);p.wait_for_timeout(1300);p.evaluate("()=>document.querySelectorAll('.ovl,.coach,#tut,.updo').forEach(e=>e.remove())");p.evaluate(MOCK,[u,a,US]);p.evaluate('()=>OLH.open()');P.append(p)
+    h=P[0];h.wait_for_timeout(900)
+    for m in('Oda Kur','Takım Savaşı' if m4 else '3 Kişilik','Odayı Aç'):
+        assert h.evaluate("t=>{const x=[...document.querySelectorAll('#menu button')].find(x=>x.offsetParent&&x.innerText.toLocaleUpperCase('tr').includes(t.toLocaleUpperCase('tr')));if(x)x.click();return !!x}",m),m
+        h.wait_for_timeout(700)
+    k=h.evaluate("()=>document.querySelector('#menu .code').textContent.trim().toLowerCase()")
+    for p in P[1:]:p.evaluate("c=>OLH.join(c,'')",k);p.wait_for_timeout(1300)
+    h.evaluate("()=>{const x=[...document.querySelectorAll('#menu button')].find(x=>x.offsetParent&&x.innerText.toLocaleUpperCase('tr').includes('OYUNU BAŞLAT'));x&&x.click()}");h.wait_for_timeout(700);h.evaluate("()=>{const b=document.querySelector('#tmbq button');b&&b.click()}");h.wait_for_timeout(2600)
+    for p in P:p.evaluate(IZ)
+    return x,P
+def goster(ad,P,n):
+    print('==',ad)
+    for p,a in zip(P,n):
+        z=p.evaluate("()=>({iz:__iz,ph,round,g:OL.g,on:OL.on,el:!!document.querySelector('.ovl.el'),end:!!document.querySelector('.ovl.end')})");print('  %-5s'%a,'ELENDİN açık' if z['el'] else '','MAÇ SONU' if z['end'] else '','tur',z['round'],'ev sahibi' if z['on'] and not z['g'] else '',json.dumps(z['iz'],ensure_ascii=False))
+def cik(P,js):
+    e=P[0].evaluate('()=>__me');P[0].evaluate(js)
+    for p in P[1:]:p.evaluate("e=>{__iz.push(['--- ev sahibi çıktı']);setTimeout(()=>{const o=window.__seen;window.__seen=new Set([e]);__left();window.__seen=o},400)}",e)
+def S(b,n):
+    A=['Ali','Berk','Cem','Deniz']
+    if n in('1','2','3','4','5','6'):
+        x,P=ac(b,False,A[:3]);h=P[0]
+        if n=='1':ad='son tur, ev sahibi eleniyor, Menüye Dön';h.evaluate(KUR,[6,2,0]);[p.evaluate('()=>{__t0=performance.now()}') for p in P];h.wait_for_timeout(300);h.evaluate('()=>__go(0)');h.wait_for_timeout(6500);cik(P,"()=>{const e=document.querySelector('.ovl.el .b2');e?e.click():showMenu()}");h.wait_for_timeout(9000)
+        if n=='2':ad='son tur, ev sahibi eleniyor, hiçbir şeye basmıyor';h.evaluate(KUR,[6,2,0]);h.wait_for_timeout(300);h.evaluate('()=>__go(0)');h.wait_for_timeout(13000)
+        if n=='3':ad='3. tur, ev sahibi eleniyor, hiçbir şeye basmıyor (sıra Berk)';h.evaluate(KUR,[3,2,0]);h.wait_for_timeout(300);h.evaluate('()=>__go(0)');h.wait_for_timeout(12000)
+        if n=='4':ad='son tur, misafir Berk eleniyor';h.evaluate(KUR,[6,2,1]);h.wait_for_timeout(300);h.evaluate('()=>__go(1)');h.wait_for_timeout(11000)
+        if n=='5':ad='3. tur, Cem bölge aldıktan hemen sonra ev sahibi çıkıyor (sıra Ali botu ya da Berk, Cem DEĞİL)';h.evaluate(KUR,[3,2,0]);h.wait_for_timeout(300);h.evaluate('()=>__go(3)');h.wait_for_timeout(500);cik(P,'()=>showMenu()');h.wait_for_timeout(9000)
+        if n=='6':ad='son tur, kale yıkılırken ev sahibi çıkıyor (maç bitmeli, kale Cemin)';h.evaluate(KUR,[6,2,0]);h.wait_for_timeout(300);h.evaluate('()=>__go(0)');h.wait_for_timeout(500);cik(P,'()=>showMenu()');h.wait_for_timeout(14000)
+    else:
+        x,P=ac(b,True,A);h=P[0];ad='2v2 son tur, Cem oynarken ev sahibi çıkıyor (sonra yalnız Deniz oynamalı)'
+        h.evaluate("""()=>{GID++;stopSel();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());ph='war';round=6;oi=2;turn=ord[2];RG.forEach((r,i)=>{r.o=i%2;r.cap=i<2;r.v=200;r.hz=0;r.hp=0});renderOrd();draw();OLH.snap();gt(step,300)}""");h.wait_for_timeout(1500);cik(P,'()=>showMenu()');h.wait_for_timeout(5000)
+        # yeni ev sahibinde turu hızla ilerlet
+        for i in range(5):
+            for p in P[1:]:p.evaluate("()=>{if(OL.on&&!OL.g&&ph=='war'){stopSel();GID++;document.querySelectorAll('.ovl').forEach(e=>e.remove());adv()}}")
+            h.wait_for_timeout(900)
+    goster(n+' '+ad,P,A);x.close()
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    for n in SEC:
+        try:S(b,n)
+        except Exception as e:print('SENARYO',n,'olmadı',str(e)[:300])
+    b.close()
+s.shutdown()
