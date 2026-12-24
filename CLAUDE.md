@@ -52,6 +52,7 @@ Kaynak: affaan-m/everything-claude-code (MIT), yalnızca web kuralları.
 - Süre çubuğunu (`#tf`, `.trk i`) başlatmak ya da yeniden başlatmak için `tbRun(öğe, süre_ms, geçen_ms)` kullanılır; rengi üstteki iki katmanın saydamlığıyla değişir. Sayaç gibi sık yazılan metinler `setTxt(öğe, değer)` ile yazılır; değer değişmediyse sayfaya dokunulmaz.
 - Tekrarlayan zamanlayıcılar (`setInterval`) uygulama arka plandayken iş yapmaz: başına `if(document.hidden)return;` konur. Oda oturumu zaman damgası (`__sk`) bilerek bu kuralın dışında; geri dönüşte odaya yeniden bağlanmayı sağlar. `cevrimici.js`'te tekrarlayan işler için `OLH` bloğunun başındaki `LOOP(f, ms)` kullanılır (sayfa gizliyken çalışmaz).
 - Küçük düğmelerde dokunma alanı görünümü değiştirmeden saydam kenarlıkla büyütülür (v5.32): `border` saydam, `background-clip:padding-box`, görünen çizgi `box-shadow:inset 0 0 0 1px …`, kenarlık kadar negatif `margin`. Örnekler: menüdeki `.mfm` düğmeleri, soru kartındaki `#q .qcr .lkb/.skb/.rpt`. Bu düğmelerde `border-color` verme (saydam kenarlık boyanır), rengi `box-shadow` ile değiştir.
+- Bakım açıkken test: çalışma kopyasındaki `version.json`'dan `bakim` ve `bitis` geçici çıkarılır (yoksa bakım ekranı bütün testleri örter), yayınlamadan hemen önce geri yazılır. Bakım `bitis` saatinde kendiliğinden kalkar (en geç 15 sn sonra).
 - `version.json` yalnızca `verJ()` ile okunur (`oyun.js`). 5 saniye içindeki çağrılar aynı isteği paylaşır; güncelleme kontrolü ve bakım ekranı aynı yanıtı kullanır.
 - `supabase-v289.sql` (Google girişi için, kullanıcı çalıştırır): `profiles.nick` boş olabilir (Google hesabı adı seçene kadar NULL), `handle_new_user` e-posta/misafir adlarını 3-14 karakterde ve temiz üretir, `set_my_nick` 14 karakterden uzun adı reddeder, `season_board` adsız oyuncuyu saymaz. Çalıştırılmadan Google açılmaz.
 
@@ -247,7 +248,9 @@ Nasıl çalışır:
 ### Bölge ortaları ve kale boyu (v6.20, kullanıcı istedi: "kaleler bölgede tam ortalansın", "kaleleri biraz büyüt")
 - `LP` = bölgenin göz ortası, `LR` = kale çarpanı (1 = 52x49,5 birim). İkisini `tools/harita/orta.py` hesaplar ve `js/oyun.js` içindeki `LPC` ile `data/map22.js` içindeki `LP`/`LR`'ye yazar. Elle değiştirme. İl sınırları dikkate alınmaz.
 - Kale ile altındaki puan yazısı birlikte ortalanır: kale `KY` (10 birim) yukarı kayar. Kaleyi çizen ya da hedefleyen her yer (`drawCas`, `smkDraw`, `labY`, `hdP`, `castleFall`) bunu hesaba katar.
-- `LR` 0 olan bölgeye başkent verilmez (`basOK`): İstanbul, D.Marmara ve 2v2 haritasında O.Karadeniz 1. Kale orada küçük ya da taşmış görünüyordu (kullanıcı istedi).
+- `LR` 0 olan bölgeye başkent verilmez (`basOK`): klasik haritada İstanbul ve D.Marmara, 2v2 haritasında yalnızca İstanbul. Kale orada küçük ya da taşmış görünüyordu (kullanıcı istedi).
+- **2v2 haritası (v6.24, kullanıcı tam yetki verdi):** 22 bölge `tools/harita/bol22.py` içindeki `BOLGE` listesinden kurulur; araç `data/map22.js`'i (sınır parçaları, komşuluk) yazar, ardından `orta.py` kale yerlerini hesaplar. Kurallar: bölge sayısı 22 kalır, bölgeler derli toplu ve birbirine yakın büyüklükte olur (alan 6.900-13.900), haritanın ortasında üst üste küçük parça olmaz, kale her bölgenin ortasında tam boy durur. Bölge adları ekranda görünmez.
+- İstanbul ve Çanakkale `P` içinde boğazın iki yakasına ayrıdır (`İstanbul` / `İstanbul Anadolu`, `Çanakkale` / `Gelibolu`), bu yüzden `P` 83 parçadır. Boğaz komşulukları `BOGAZ` listesinde elle verilir.
 - `MAP18` sınır çizgisini `RBS.BD`'den alır, `BRD`'nin `d` değerinden değil: `draw0` onu her çizimde boşaltır (v6.19'a kadar 2v2 maçından sonra 3 kişilik haritada sınırlar kayboluyordu).
 
 ## Savaş sahnesi (v5.98)

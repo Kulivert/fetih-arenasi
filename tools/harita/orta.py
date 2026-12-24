@@ -12,7 +12,7 @@ PORT = "8947"
 EN_BUYUK, EN_KUCUK = 1.0, 0.85  # kale çarpanı aralığı (1 = 52x49,5 harita birimi)
 BASKENT_YOK = {"İstanbul", "D.Marmara"}  # kale küçük ya da taşmış görünür (kullanıcı isteği)
 MASKE = """n=>{setMap(n);const S=2,c=document.createElement('canvas');c.width=1000*S;c.height=422*S;const x=c.getContext('2d',{willReadFrequently:true}),o=new Uint8Array(c.width*c.height);
- RG.forEach((r,k)=>{x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.setTransform(S,0,0,S,0,0);P.filter(p=>p.rg==k).forEach(p=>x.fill(new Path2D(p.g.getAttribute('d'))));const a=x.getImageData(0,0,c.width,c.height).data;for(let i=0;i<o.length;i++)if(a[i*4+3]>110)o[i]=k+1});
+ RG.forEach((r,k)=>{x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.setTransform(S,0,0,S,0,0);P.filter(p=>p.rg==k).forEach(p=>x.fill(new Path2D(p.d)));const a=x.getImageData(0,0,c.width,c.height).data;for(let i=0;i<o.length;i++)if(a[i*4+3]>110)o[i]=k+1});
  const d=x.createImageData(c.width,c.height);for(let i=0;i<o.length;i++){d.data[i*4]=o[i];d.data[i*4+3]=255}x.setTransform(1,0,0,1,0,0);x.putImageData(d,0,0);return[c.toDataURL('image/png').split(',')[1],RG.map(r=>r.n)]}"""
 
 
@@ -74,7 +74,7 @@ if __name__ == "__main__":
     js = lambda v: json.dumps([float(x) if x % 1 else int(x) for x in v], separators=(",", ":"))
     p = os.path.join(KOK, "js", "oyun.js")
     t = open(p, encoding="utf-8").read()
-    t, a = re.subn(r"const LPC=\{n:81,c:\[\[.*?\]\]\};", "const LPC={n:81,c:[" + ",".join(js(r[:3]) for r in S[18]) + "]};", t)
+    t, a = re.subn(r"const LPC=\{n:83,c:\[\[.*?\]\]\};", "const LPC={n:83,c:[" + ",".join(js(r[:3]) for r in S[18]) + "]};", t)
     assert a == 1, "LPC bulunamadı"
     open(p, "w", encoding="utf-8").write(t)
     p = os.path.join(KOK, "data", "map22.js")

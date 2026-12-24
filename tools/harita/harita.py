@@ -108,7 +108,7 @@ def indir():
         if not os.path.exists(f'font/{f}.ttf'):L.append(f'url="https://raw.githubusercontent.com/google/fonts/main/ofl/{u}%5Bwght%5D.ttf"\noutput="font/{f}.ttf"')
     if L:open('l.txt','w').write('\n'.join(L));subprocess.run(['curl','-sSL','--globoff','--parallel','--parallel-max','16','-K','l.txt'],check=True)
 def maske():
-    s=open(KOK+'/js/oyun.js',encoding='utf-8').read();i=s.index('const P=[');ps=re.findall(r'\{n:"([^"]+)",d:"([^"]+)"',s[i:])[:81];y=json.load(open(KOK+'/tools/harita/komsu.json'));SP=''.join(d for _,d in ps);ND=y['ND']
+    s=open(KOK+'/js/oyun.js',encoding='utf-8').read();i=s.index('const P=[');ps=re.findall(r'\{n:"([^"]+)",d:"([^"]+)"',s[i:])[:83];y=json.load(open(KOK+'/tools/harita/komsu.json'));SP=''.join(d for _,d in ps);ND=y['ND']
     json.dump({'NBB':y['NBB'],'ND':ND},open('yol.json','w'))
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
