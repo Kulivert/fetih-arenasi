@@ -1,0 +1,4 @@
+# titremesiz film: anahtar kareler yalnız başta ve bulutların tam örttüğü yerde (kare 62), son bölümde yok (netlik atlaması olmaz)
+S=/tmp/claude-0/s/974029130000/scratchpad; cd $S/akici
+K(){ ffmpeg -y -v error -r 60 -f concat -safe 0 -i l63.txt -r 60 -vf 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p' -c:v libx264 -profile:v high -level 4.0 -preset slower -tune film -crf $1 -g 400 -sc_threshold 0 -force_key_frames 'expr:eq(n,62)' -bf 2 -threads 1 -x264-params "zones=0,30,crf=$(($1-1))/125,167,crf=$(($1-3))" -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart -an n$1.mp4; echo "crf $1 $(($(stat -c %s n$1.mp4)/1024)) KB $(ffprobe -v error -select_streams v -count_frames -show_entries stream=nb_read_frames -of csv=p=0 n$1.mp4) kare"; }
+for c in $*;do K $c & done;wait
