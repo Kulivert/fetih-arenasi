@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Ekran uyumluluk testi: destek matrisindeki her boyutta ana ekranları açar,
 taşan / kesilen / üst üste binen öğeleri arar, ekran görüntüsü kaydeder.
-Kullanım: python3 -I tests/ekran-testi.py [çıktı_klasörü] [--hızlı]
+Kullanım: python3 -I tests/ekran-testi.py [çıktı_klasörü] [--hızlı] [--sahne=ad]
 """
 import sys,os,json
 from playwright.sync_api import sync_playwright
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TEK=next((a[8:] for a in sys.argv[1:] if a.startswith("--sahne=")),None)
 OUT=next((a for a in sys.argv[1:] if not a.startswith("--")),"/tmp/matrix")
 FAST="--hızlı" in sys.argv
 CHROME=os.environ.get("CHROME","/usr/bin/google-chrome")
@@ -17,6 +18,8 @@ if FAST:SIZES=[SIZES[0],SIZES[4],SIZES[7],SIZES[9],SIZES[12]]
 BASLA="()=>{document.getElementById('menu').style.display='none';start();setTimeout(()=>{const r=document.getElementById('jrnd');r&&r.click();setTimeout(()=>{const g=document.getElementById('jgo');g&&g.click()},300)},700)}"
 SCENES=[
  ("menu","()=>{}"),
+ # Güncelleme ve oturuma devam düğmeleri dahil menüdeki her düğme dokunmayı kendisi almalı (v6.28-6.38 hatası)
+ ("menu-dugmeler","()=>{localStorage.setItem('fa_sess',JSON.stringify({c:'abcd',pw:'',t:Date.now()}));localStorage.setItem('fa_shopnews2','1');document.querySelectorAll('.ovl,.cfm').forEach(e=>e.remove());window.__tik=1;UPV='9.99';showMenu()}"),
  ("ayarlar","()=>showSettings()"),
  ("joker-katalog","()=>jkCat()"),
  ("istatistik","()=>{localStorage.setItem('fa_gst',JSON.stringify({b:{g:1204,w:903,ok:15570,q:20530,rg:4140,dw:3150,best:16900},o:{g:18,w:13,ok:239,q:351,rg:44,dw:86,best:7500},c:{}}));OLH.stats()}"),
@@ -27,6 +30,7 @@ SCENES=[
  ("soru-sikli",BASLA[:-1]+";setTimeout(()=>askMC('Soru: <span class=\"qq\">Türkiye’nin başkenti neresidir?</span>',['Türkiye’nin başkenti neresidir?','Ankara','İstanbul','İzmir','Bursa'],()=>{},null,()=>{},false,{av:[1,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0],def:false,send:()=>{}}),5400)}"),
  ("soru-tahmin",BASLA[:-1]+";setTimeout(()=>askNum('Soru: <span class=\"qq\">Kızılay kaç yılında kuruldu?</span>',()=>{},{av:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],a:1868,send:()=>{}}),5400)}"),
 ]
+if TEK:SCENES=[x for x in SCENES if x[0]==TEK]
 CHECK=r"""()=>{
  const vw=innerWidth,vh=innerHeight,res=[];
  const vis=e=>{const s=getComputedStyle(e);if(s.display==='none'||s.visibility==='hidden'||+s.opacity===0)return false;const r=e.getBoundingClientRect();return r.width>1&&r.height>1};
@@ -36,6 +40,8 @@ CHECK=r"""()=>{
  const clip=e=>{let r=e.getBoundingClientRect(),L=r.left,T=r.top,R=r.right,B=r.bottom;for(let p=e.parentElement;p&&p!==document.documentElement;p=p.parentElement){const o=getComputedStyle(p);if(o.overflowX!=='visible'||o.overflowY!=='visible'){const q=p.getBoundingClientRect();if(o.overflowX!=='visible'){L=Math.max(L,q.left);R=Math.min(R,q.right)}if(o.overflowY!=='visible'){T=Math.max(T,q.top);B=Math.min(B,q.bottom)}}}return {left:L,top:T,right:R,bottom:B,width:R-L,height:B-T}};
  const top=e=>{const r=clip(e);const l=Math.max(0,r.left),t=Math.max(0,r.top),rr=Math.min(vw,r.right),bb=Math.min(vh,r.bottom);if(rr-l<1||bb-t<1)return 'disarida';const x=Math.min(vw-1,(l+rr)/2),y=Math.min(vh-1,(t+bb)/2);const h=document.elementFromPoint(x,y);return h&&(e===h||e.contains(h)||h.contains(e))};
  const mn=document.getElementById('menu');
+ const rot=document.getElementById('rot'); /* dikeyde menünün üstünü "Telefonu yatay çevir" uyarısı bilerek örter */
+ if(window.__tik&&!(rot&&vis(rot))){for(const e of mn.querySelectorAll('button')){if(!e.offsetParent||e.disabled)continue;const r=e.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(!h||!e.contains(h))res.push(['tiklanmiyor',nm(e),tx(e),''])}if(!document.getElementById('updb')||!mn.querySelector('[data-k="res"]'))res.push(['dugme-yok','#menu','',''])}
  if(window.__ky&&window.__ky.some(Boolean))res.push(['sayfa-kayik-acildi','#menu',window.__ky.join(','),'']);
  if(mn.classList.contains('mm')&&(mn.scrollTop||mn.scrollLeft))res.push(['menu-kaymis','#menu.mm',mn.scrollTop+','+mn.scrollLeft,'']);
  for(const e of [document.documentElement,document.body])if(e.scrollTop||e.scrollLeft)res.push(['sayfa-kaymis',e.tagName,e.scrollTop+','+e.scrollLeft,'']);

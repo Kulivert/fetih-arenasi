@@ -801,6 +801,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  639:["Düzeltme|Ana menüdeki Yeni sürüm var ve Oturuma Devam Et düğmelerinin dokunmaya yanıt vermemesi giderildi."],
   638:["Düzeltme|Online maçta diğer oyunculardan gelen verilerin denetimi sıkılaştırıldı."],
   637:["Düzeltme|Online maçta oda sahibi elenince oyunun beklemesi, sahibi ayrılınca da aynı oyuncuya ikinci kez sıra gelmesi giderildi.","Düzeltme|2v2'de oda sahibi ayrıldığında turların yanlış sayılması giderildi.","İyileştirme|Son hamlede elenen oyuncuya doğrudan maç sonucu gösteriliyor.","Düzeltme|Aşağı kaydırılmış bir sayfadan (örneğin Mağaza) dönünce ana menünün yukarı kaymış açılması giderildi.","Düzeltme|Online maçta bağlantısı kopan oyuncunun nadiren maça geri dönememesi giderildi."],
   636:["İyileştirme|Online düğmesindeki dünya simgesi yeniden çizildi."],
