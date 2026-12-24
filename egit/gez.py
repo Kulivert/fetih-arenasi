@@ -14,7 +14,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     cx=b.new_context(viewport={'width':W,'height':Hh},has_touch=True,is_mobile=True,service_workers='block');cx.set_default_timeout(8000);pg=cx.new_page()
     pg.on('pageerror',lambda e:print('SAYFA HATASI',str(e)[:300],flush=True))
-    pg.route('https://**',lambda q:q.abort())
+    pg.route('https://**/*',lambda q:q.abort())
     pg.add_init_script("localStorage.setItem('fa_rn','9999');localStorage.setItem('fa_tut','1');localStorage.setItem('fa_shopnews2','1');localStorage.setItem('fa_gqs','1');localStorage.setItem('fa_nick','Semih');localStorage.setItem('sb-test-auth-token',JSON.stringify({access_token:'x.y.z'}))")
     pg.route('**/version.json*',lambda q:q.fulfill(body=__import__('json').dumps({'v':__import__('re').search(r'v(\d+\.\d+)',open(KOK+'/index.html',encoding='utf-8').read())[1],'apk':6,'google':1}),content_type='application/json'))
     pg.goto('http://127.0.0.1:%s/index.html'%PORT);pg.wait_for_function("()=>typeof start=='function'&&typeof RG!='undefined'&&window.FA_D&&FA_D.img");pg.wait_for_timeout(900);n=0

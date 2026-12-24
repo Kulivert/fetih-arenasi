@@ -35,7 +35,7 @@ c.deg('${gst?\'<div class="pvn">Misafir hesabında e-posta olmadığı için şi
 c.deg('${gst?"":btn("✉","Şifremi Unuttum","E-postana kod gönderilir")}','${btn("✉","Şifremi Unuttum","E-postana kod gönderilir")}')
 c.deg('...(gst?[]:[()=>forgot(em)]),()=>api.account()])},','()=>forgot(em),()=>api.account()])},')
 c.deg(' login(m){supaLogin(m).then(',' login0(m){supaLogin(m).then(')
-i=c.s.index(' login0(m){');j=c.s.index('\n',i);c.s=c.s[:i]+' login(){girAc()},'+c.s[j:]
+i=c.s.index(' login0(m){');j=c.s.index('\n',i);c.s=c.s[:i]+' login(){needLogin0()},/* oturum anahtarı duruyor ama okunamadıysa (ağ yok) giriş ekranı değil uyarı */'+c.s[j:]
 c.deg('ACN[u.id]=1;try{localStorage.setItem("fa_nick",v)}catch(x){__ce(x)}ME.nick=v;SB.metaSet','ACN[u.id]=1;egtIste(1);try{localStorage.setItem("fa_nick",v)}catch(x){__ce(x)}ME.nick=v;SB.metaSet')
 c.kes('function gNickOv(u,msg){gOv(','$("gok").onclick','function gNickOv(u,msg){if(!GR.e)girAc();grAdim("yuk");GR.e.classList.add("adk");gOv("ad",`<div class="gr-f"><b>Kullanıcı Adını Seç</b><div class="gr-r"><input class="in" id="gnk" data-na="1" maxlength="14" autocomplete="off" placeholder="3-14 karakter" aria-label="Kullanıcı adı"><button class="gr-o" id="gok" type="button"><span>Başla</span></button></div><div class="err" id="gerr" role="alert">${esc(msg||"")}</div><p>Diğer oyuncular seni bu adla görür.</p><button class="gr-y" id="glo" type="button">Çıkış Yap</button></div>`);\n ')
 c.deg('if(!need){if(cur)gOff();acDone(true);if(om)toast(om);if(G)gPhoto(u);return true}','if(!need){if(cur)gOff();acDone(true);if(om)toast(om);if(G)gPhoto(u);girTamam();return true}')

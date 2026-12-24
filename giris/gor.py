@@ -19,7 +19,7 @@ with sync_playwright() as p:
         pg.route('**/vendor/supabase/supabase.js*',lambda q:q.fulfill(body=open(D+'sahte.js',encoding='utf-8').read(),content_type='application/javascript'))
         pg.route('**/js/sunucu.js*',lambda q:q.fulfill(body=SUN,content_type='application/javascript'))
         pg.route('**/version.json*',lambda q:q.fulfill(body=json.dumps({'v':re.search(r'v(\d+\.\d+)',open(KOK+'/index.html',encoding='utf-8').read())[1],'apk':6,'google':1}),content_type='application/json'))
-        pg.route('https://**',lambda q:q.abort());n=0
+        pg.route('https://**/*',lambda q:q.abort());n=0
         pg.goto('http://127.0.0.1:%s/index.html'%PORT,wait_until='commit')
         for a in ST:
             k,_,v=a.partition(':')

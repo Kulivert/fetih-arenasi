@@ -23,7 +23,7 @@ def cek(g,ad):
 try:
     with sync_playwright() as p:
         b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);c=b.new_context(viewport={'width':W,'height':H},has_touch=True,service_workers='block',device_scale_factor=OL);g=c.new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)[:300]))
-        g.route('https://**',lambda r:r.abort());g.route('**/version.json*',lambda r:r.fulfill(json={'v':VER,'apk':6}))
+        g.route('https://**/*',lambda r:r.abort());g.route('**/version.json*',lambda r:r.fulfill(json={'v':VER,'apk':6}))
         ls={'fa_nick':'Semih','fa_gqs':'1','fa_rn':'9.99','fa_shopnews2':'1','sb-test-auth-token':json.dumps({'access_token':'x.y.z'})}
         ls['fa_egt' if MOD=='zor' else 'fa_tut']='0' if MOD=='zor' else '1'
         g.add_init_script("window.__K=1;{const s=window.setTimeout;window.setTimeout=(f,m,...a)=>s(f,(m||0)*window.__K,...a)}if(!sessionStorage.__k){sessionStorage.__k=1;for(const[k,v]of Object.entries(%s))try{localStorage.setItem(k,v)}catch(e){}}"%json.dumps(ls))

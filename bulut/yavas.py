@@ -6,7 +6,7 @@ s=subprocess.Popen(['python3','-m','http.server',PO,'--directory',K],stdout=subp
 try:
     with sync_playwright() as p:
         b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);c=b.new_context(viewport={'width':W,'height':H},has_touch=True,service_workers='block');g=c.new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)[:200]))
-        g.route('https://**',lambda r:r.abort());g.route('**/version.json*',lambda r:r.fulfill(json={'v':open(K+'/version.json').read().split('"v":"')[1].split('"')[0],'apk':6}))
+        g.route('https://**/*',lambda r:r.abort());g.route('**/version.json*',lambda r:r.fulfill(json={'v':open(K+'/version.json').read().split('"v":"')[1].split('"')[0],'apk':6}))
         g.add_init_script("window.__K=1;const _s=window.setTimeout;window.setTimeout=(f,m,...a)=>_s(f,(m||0)*window.__K,...a);for(const[k,v]of Object.entries({fa_tut:'1',fa_nick:'Semih',fa_gqs:'1',fa_rn:'9.99',fa_shopnews2:'1','sb-test-auth-token':JSON.stringify({access_token:'x.y.z'})}))try{localStorage.setItem(k,v)}catch(e){}")
         g.goto(f'http://127.0.0.1:{PO}/index.html');g.wait_for_timeout(2600);g.evaluate("()=>document.querySelectorAll('.cfm,.ovl,#gacv').forEach(e=>e.remove())")
         cd=c.new_cdp_session(g);cd.send('Animation.enable');cd.send('Animation.setPlaybackRate',{'playbackRate':1/KAT});g.evaluate("k=>{window.__K=k}",KAT)

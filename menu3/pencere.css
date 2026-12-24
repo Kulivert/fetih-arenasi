@@ -1,7 +1,7 @@
 /* ---- Onay ve bilgi pencereleri (.cfm > .cfb): lacivert plaka, altın çerçeve; .nx asıl düğme, .sk ikinci düğme, .go ve .kir geri alınamayan işlem ---- */
 .cfm{background:#030c18bf}
 .cfb{background:radial-gradient(130% 95% at 50% 0,#24508a 0,#0000 60%),linear-gradient(180deg,#12305a,#081a33);border:0;box-shadow:0 0 0 1.5px #e3b75c,0 0 0 3px #2c1a06,0 18px 50px #000c,inset 0 1px 0 #ffffff26;color:#eaf1fa}
-.cfb>b{font:800 21px/1.2 FCz,Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:.02em;color:#ffdf94;background:linear-gradient(180deg,#fff6d8 12%,#ffd679 52%,#e2a02f 88%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1.5px 1px #0009)}
+.cfb>b{font:800 21px/1.2 FCz,Georgia,serif;text-wrap:balance;font-variant-numeric:lining-nums;letter-spacing:.02em;color:#ffdf94;background:linear-gradient(180deg,#fff6d8 12%,#ffd679 52%,#e2a02f 88%) 0 0/100% 1.2em;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1.5px 1px #0009)}
 .cfb>b :is(svg,img){-webkit-text-fill-color:initial}
 .cfb .tbn button,.rfc .tbn button{position:relative;border:0;border-radius:13px;color:#eaf1fa;font-weight:800;background:linear-gradient(180deg,#1d4170,#0c2342);box-shadow:0 0 0 1.3px #d9a94a99,inset 0 1px 0 #ffffff24,0 4px 12px #0007;transition:transform .1s}
 .cfb .tbn button:active,.rfc .tbn button:active{transform:scale(.96)}

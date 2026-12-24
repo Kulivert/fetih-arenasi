@@ -26,13 +26,14 @@ try:
     pg.evaluate(TEM);print(pg.evaluate(DOLU));n=0
     for j in ST_:
         if j.startswith("dosya:"):j="-js:"+open(j[6:],encoding="utf-8").read()
+        TK=not j.startswith('+');j=j.lstrip('+')   # '+' ile başlayan adımda açık pencereler kapatılmaz
         g=not j.startswith('-');j=j.lstrip('-')
         try:
             if j.startswith('js:'):x=pg.evaluate(j[3:])
             else:
                 c,_,t=j[4:].partition('|');x=pg.evaluate("([c,t])=>{const e=[...document.querySelectorAll(c)].filter(e=>e.offsetParent!==null&&(!t||e.textContent.includes(t)))[0];if(!e)return 'BULUNAMADI '+c+' '+t;e.click()}",[c,t])
         except Exception as e:x=str(e)[:200]
-        pg.wait_for_timeout(1500 if g else 700);pg.evaluate(TEM)
+        pg.wait_for_timeout(1500 if g else 700);TK and pg.evaluate(TEM)
         if x is not None:print(r,j[:60],json.dumps(x,ensure_ascii=False)[:400])
         if g:pg.wait_for_timeout(200);pg.screenshot(path=f'/tmp/claude-0/s/974029130000/scratchpad/uygula/g/{AD}{n}_{W}.png');n+=1
     if errs:print('HATA',errs[:4])

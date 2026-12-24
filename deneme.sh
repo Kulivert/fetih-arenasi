@@ -1,10 +1,10 @@
-# tasarım kopyasında tüm testler: bash deneme.sh AD   (kopya dondurulur, bakım bayrağı çıkarılır)
-S=/tmp/claude-0/s/974029130000/scratchpad; V=${1:-d1}; D=$S/deneme; rm -rf $D; cp -r $S/kopya $D; rm -rf $D/android/.gradle
+# tüm testler dondurulmuş kopyada: bash deneme.sh AD [KAYNAK]   (kaynak verilmezse tasarım kopyası; depo verilirse testleri zaten uyarlanmış sayılır; bakım bayrağı çıkarılır)
+S=/tmp/claude-0/s/974029130000/scratchpad; V=${1:-d1}; D=$S/deneme; K=${2:-$S/kopya}; rm -rf $D; mkdir $D; (cd $K && tar --exclude=./.git --exclude=./node_modules --exclude=./android/.gradle -cf - .) | tar -xf - -C $D
 python3 -I - $D <<'P'
 import sys,json
 p=sys.argv[1]+'/version.json';d=json.load(open(p));d.pop('bakim',None);d.pop('bitis',None);open(p,'w').write(json.dumps(d,separators=(',',':')))
 P
-python3 -I $S/testyama.py $D || exit 1
+[ -n "$2" ] || python3 -I $S/testyama.py $D || exit 1
 sed "s#/home/user/fetih-arenasi#$D#g" $S/on1.py > $S/on1d.py
 python3 -I $S/gtest/gwyama.py $D 8779 $S/gtest/gwd.py || exit 1; for i in 1 2 3; do sed "s/PORT=8779/PORT=878$i/" $S/gtest/gwd.py > $S/gtest/gwd$i.py; done
 rm -f $S/o${V}_* $S/ot$V.log $S/ekran$V.log $S/gtest/gw$V.log

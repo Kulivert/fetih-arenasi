@@ -83,9 +83,9 @@
 body.gruc #menu{z-index:41;background:none!important}body.gruc #menu,body.gruc #menu *{pointer-events:none!important}
 body.gruc #menu.mm :is(.mh,.anm-z,.acc,.mi,.anm-a,.anm-o,.mpl,.anm-s,.mver){animation:none!important}
 body.gruc #menu.mm :is(.anm-s,.anm-b,.anm-k,.mtt){opacity:0}
-body.gruc #menu.mm :is(.anm-z,.acc,.mi[data-k="set"],.anm-o,.mi[data-k="new"],.mver){opacity:0;transition:opacity .4s ease,translate .55s cubic-bezier(.2,.9,.3,1)}
-body.gruc #menu.mm .anm-a{translate:0 130%;transition:translate .6s cubic-bezier(.2,.9,.3,1)}body.gruc #menu.mm :is(.acc,.mi[data-k="set"]){translate:0 -26px}body.gruc #menu.mm .anm-z{translate:0 -12px}body.gruc #menu.mm .anm-o{translate:0 22px}body.gruc #menu.mm .mi[data-k="new"]{translate:0 56px}
-body.gru2 #menu.mm :is(.anm-z,.acc,.mi[data-k="set"],.anm-o,.mi[data-k="new"],.mver,.anm-a){opacity:1!important;translate:none!important}body.gru2 #menu.mm .mver{opacity:.6!important}
+body.gruc #menu.mm :is(.anm-z,.acc,.mi[data-k="set"],.anm-o,.mi[data-k="new"],.mver){opacity:0}
+body.gruc #menu.mm .anm-a{translate:0 130%}body.gruc #menu.mm :is(.acc,.mi[data-k="set"]){translate:0 -26px}body.gruc #menu.mm .anm-z{translate:0 -12px}body.gruc #menu.mm .anm-o{translate:0 22px}body.gruc #menu.mm .mi[data-k="new"]{translate:0 56px}
+body.gru2 #menu.mm :is(.anm-z,.acc,.mi[data-k="set"],.anm-o,.mi[data-k="new"],.mver,.anm-a){opacity:1!important;translate:none!important;transition:opacity .4s ease,translate .55s cubic-bezier(.2,.9,.3,1)}/* geçiş yalnız inişte: kalkışta yazılırsa düğmeler giriş ekranının üstünde solarak görünür */body.gru2 #menu.mm .mver{opacity:.6!important}
 body.gru2 #menu.mm .anm-z{transition-delay:.12s}body.gru2 #menu.mm .anm-o{transition-delay:.2s}body.gru2 #menu.mm .mi[data-k="new"]{transition-delay:.28s}
 body.gru3 #menu.mm :is(.anm-s,.anm-b,.anm-k){opacity:1;transition:opacity .42s linear}body.gru3 #menu.mm .mtt{opacity:1}
 body:is(.gruc,.gruw) :is(.cfm,.ovl){visibility:hidden}

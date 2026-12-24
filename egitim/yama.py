@@ -20,6 +20,8 @@ i=o.index('function offGo(){');j=o.index('\n',i);o=o[:i]+'function offGo(){bulKa
 # eski yardım düğmesinden kalan ölü kod
 o=deg(o,"const HLP='',hlpW=()=>{const h=$(\"abh\");if(h)h.onclick=()=>{sfx(\"tikla\");showTut(()=>{})}};\n","");o=deg(o,'{a.innerHTML=HLP;hlpW();return}','{a.innerHTML="";return}')
 o=deg(o,'a.innerHTML=HLP+(n?','a.innerHTML=(n?');o=deg(o,'"</div>");hlpW();','"</div>");')
+# Android geri tuşu: menüden açılan eğitimde Atla, girişin ad adımında geri; zorunlu eğitimde bir şey kapatmaz
+o=deg(o,'[".cfm",".sk"],','[".cfm",".sk"],["#eg",".eg-a"],["#gir",".gr-a:not(.mes) .gr-x"],')
 # tutRestore menüde sınıfı kaldırır; eğitim menü sahnesini kendisi açıyorsa kalmalı
 yaz(K+'js/oyun.js',o)
 c=A(K+'js/cevrimici.js')

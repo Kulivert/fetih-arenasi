@@ -1,0 +1,2 @@
+()=>{const o={x:1,m:Math.max(...OWN().map(SC)),w:0};showEnd(o.w,o.m,o.el);const en=document.querySelector('.ovl.end .enb'),eb=en.querySelector('.eb'),ek=h=>eb.insertAdjacentHTML('beforebegin',h);
+ek('<div class="xpn"><span class="plb">7</span><div class="plr"><small><b>+46 TP</b><em>120 / 400</em></small><div class="plt"><i style="width:30%"></i></div></div></div>');ek('<div class="gnp"><span class="gni">'+GC(18)+'</span><b>+24</b><small>altın kazandın</small></div>');return o.m}
