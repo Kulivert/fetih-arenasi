@@ -124,4 +124,4 @@ sonically_sound (`mus.game`) için cevap hâlâ yok; karar yukarıdaki gibi (ür
 - Yazı tipleri: Cinzel (Copyright 2020 The Cinzel Project Authors) ve Alegreya (Copyright 2011 The Alegreya Project Authors), SIL Open Font License 1.1. Ayrılmış yazı tipi adı yok, küçültülmüş dosyaları dağıtmak serbest. Lisanslar sayfasında anılır. **Uygun**
 
 ## Maç müziği değişti (23 Aralık 2026, v6.18)
-`mus.game` artık "Epic Orchestra - LOOP.wav", joshuaempyre, freesound.org/s/250856, CC BY 4.0 (kullanıcı beş adaydan seçti). **Uygun**, adı Lisanslar sayfasında. sonically_sound parçası oyundan çıktı, izin beklemeye gerek kalmadı. Ticari olmayan (NC) lisanslı tek parça Tomentum+ menü müziği, sahibinin yazılı izni var.
+`mus.game` artık "Epic Orchestra - LOOP.wav", joshuaempyre, freesound.org/s/250856, CC BY 4.0 (kullanıcı beş adaydan seçti). **Uygun**, adı Lisanslar sayfasında. sonically_sound parçası oyundan çıktı, izin beklemeye gerek kalmadı. v6.23'te aynı parçanın boru vuruşları azaltıldı; CC BY değişikliğe izin verir, değişiklik Lisanslar sayfasında yazılıdır. Ticari olmayan (NC) lisanslı tek parça Tomentum+ menü müziği, sahibinin yazılı izni var.

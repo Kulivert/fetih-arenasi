@@ -768,6 +768,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  623:["İyileştirme|Maç müziğindeki kalın boru sesi kaldırıldı, müzik daha yumuşak."],
   622:["Düzeltme|Oyun haritasındaki şehir çizgileri kaldırıldı, yalnızca bölge sınırları görünüyor."],
   621:["İyileştirme|Çifte Saldırı jokerinde soru artık beklemeden açılıyor, açıklama kartı kaldırıldı.","İyileştirme|Kalkanı kırılan bölgede ikinci soru çok daha çabuk geliyor.","Düzeltme|Bölge seçerken kendi toprağın kararmıyor, sınırları kendi renginde net görünüyor."],
   620:["İyileştirme|Kaleler büyütüldü ve bölgelerin tam ortasına yerleştirildi.","İyileştirme|Başkentler artık İstanbul gibi küçük bölgelere kurulmaz.","Yeni|Varsayılan zafer sesi de mağazada dinlenebilir.","Düzeltme|Takım Savaşı'ndan sonra oynanan maçta bölge sınırlarının kaybolması giderildi."],
