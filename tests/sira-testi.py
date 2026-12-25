@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Online sıra testi: başkenti düşen ya da odadan ayrılan ev sahibinden sonra sıra doğru geçiyor mu (v6.37).
 
-Kullanım: python3 -I tests/sira-testi.py [senaryo numaraları, boşsa hepsi: 1-7]
+Kullanım: python3 -I tests/sira-testi.py [senaryo numaraları, boşsa hepsi: 1-9]
 Oda ve sunucu sahtedir (tests/online-testi.py içindeki MOCK).
 """
 import os,sys,threading,functools,json,re
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
-K=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));SEC=sys.argv[1:] or list('1234567');HATA=[]
+K=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));SEC=sys.argv[1:] or list('123456789');HATA=[]
 T=open(K+'/tests/online-testi.py',encoding='utf-8').read();MOCK=re.search(r'MOCK = r"""(.*?)"""',T,re.S)[1]
 class H(SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
@@ -38,16 +38,35 @@ def goster(ad,P,n):
 def cik(P,js):
     e=P[0].evaluate('()=>__me');P[0].evaluate(js)
     for p in P[1:]:p.evaluate("e=>{__iz.push(['--- ev sahibi çıktı']);setTimeout(()=>{const o=window.__seen;window.__seen=new Set([e]);__left();window.__seen=o},400)}",e)
+def S8(b,n):
+    # v6.43: 8 = misafirin başkenti düşünce fetih işareti yalnızca kalede, 9 = misafir sırasında kalesini onarır
+    x,P=ac(b,False,['Ali','Berk','Cem']);h=P[0];g=P[1]
+    for p in P:p.evaluate("()=>{window.__f=[];const o=fetihAn;fetihAn=function(k){__f.push(k);return o(k)}}")
+    if n=='8':
+        h.evaluate(KUR,[3,2,1]);h.wait_for_timeout(500);h.evaluate('()=>__go(1)');h.wait_for_timeout(9500)
+        D=[p.evaluate("()=>({f:__f,b:RG.filter(r=>r.o==turn).length,el:!!document.querySelector('.ovl.el')})") for p in P];print('== 8 misafirin başkenti düşüyor',D)
+        for d,a in zip(D,('Ali','Berk','Cem')):
+            if d['f']!=[1]:HATA.append('8: %s ekranında fetih işareti yalnızca kalede olmalı: %s'%(a,d['f']))
+        if not D[1]['el'] or D[0]['el'] or D[2]['el']:HATA.append('8: ELENDİN ekranı yalnızca elenende açılmalı')
+    else:
+        h.evaluate(KUR,[3,2,0]);h.evaluate("()=>{oi=1;ord=[0,1,2];turn=1;RG[1].hp=1;RG[0].hp=RG[2].hp=3;renderOrd();draw();step()}");h.wait_for_timeout(1500)
+        g.evaluate("()=>{$('onb').click();return new Promise(r=>setTimeout(()=>{RG[onK(0)].g.onclick();r()},500))}")
+        g.wait_for_function("()=>$('q').style.display=='flex'&&$('qa')",timeout=9000)
+        g.evaluate("()=>{const t=$('q').querySelector('.sq-t').textContent.trim(),q=Q.find(z=>z[0]===t);[...$('qa').children].find(b=>b.dataset.a===String(q[1])).click()}");h.wait_for_timeout(8500)
+        D=[p.evaluate("()=>({hp:RG[1].hp,oi,round})") for p in P];print('== 9 misafir kalesini onarıyor',D)
+        if any(d['hp']!=2 or d['oi']!=2 for d in D):HATA.append('9: kale bir kat yükselmeli ve sıra geçmeli: %s'%D)
+    x.close()
 def S(b,n):
+    if n in '89':return S8(b,n)
     A=['Ali','Berk','Cem','Deniz']
     if n in('1','2','3','4','5','6'):
         x,P=ac(b,False,A[:3]);h=P[0]
-        if n=='1':ad='son tur, ev sahibi eleniyor, Menüye Dön';h.evaluate(KUR,[6,2,0]);[p.evaluate('()=>{__t0=performance.now()}') for p in P];h.wait_for_timeout(300);h.evaluate('()=>__go(0)');h.wait_for_timeout(6500);cik(P,"()=>{const e=document.querySelector('.ovl.el .b2');e?e.click():showMenu()}");h.wait_for_timeout(9000)
-        if n=='2':ad='son tur, ev sahibi eleniyor, hiçbir şeye basmıyor';h.evaluate(KUR,[6,2,0]);h.wait_for_timeout(300);h.evaluate('()=>__go(0)');h.wait_for_timeout(13000)
-        if n=='3':ad='3. tur, ev sahibi eleniyor, hiçbir şeye basmıyor (sıra Berk)';h.evaluate(KUR,[3,2,0]);h.wait_for_timeout(300);h.evaluate('()=>__go(0)');h.wait_for_timeout(12000)
-        if n=='4':ad='son tur, misafir Berk eleniyor';h.evaluate(KUR,[6,2,1]);h.wait_for_timeout(300);h.evaluate('()=>__go(1)');h.wait_for_timeout(11000)
+        if n=='1':ad='son tur, ev sahibi eleniyor, Menüye Dön';h.evaluate(KUR,[6,2,0]);[p.evaluate('()=>{__t0=performance.now()}') for p in P];h.wait_for_timeout(300);h.evaluate('()=>__go(0)');h.wait_for_timeout(9000);cik(P,"()=>{const e=document.querySelector('.ovl.el .b2');e?e.click():showMenu()}");h.wait_for_timeout(9000)
+        if n=='2':ad='son tur, ev sahibi eleniyor, hiçbir şeye basmıyor';h.evaluate(KUR,[6,2,0]);h.wait_for_timeout(300);h.evaluate('()=>__go(0)');h.wait_for_timeout(15500)
+        if n=='3':ad='3. tur, ev sahibi eleniyor, hiçbir şeye basmıyor (sıra Berk)';h.evaluate(KUR,[3,2,0]);h.wait_for_timeout(300);h.evaluate('()=>__go(0)');h.wait_for_timeout(14500)
+        if n=='4':ad='son tur, misafir Berk eleniyor';h.evaluate(KUR,[6,2,1]);h.wait_for_timeout(300);h.evaluate('()=>__go(1)');h.wait_for_timeout(13500)
         if n=='5':ad='3. tur, Cem bölge aldıktan hemen sonra ev sahibi çıkıyor (sıra Ali botu ya da Berk, Cem DEĞİL)';h.evaluate(KUR,[3,2,0]);h.wait_for_timeout(300);h.evaluate('()=>__go(3)');h.wait_for_timeout(500);cik(P,'()=>showMenu()');h.wait_for_timeout(9000)
-        if n=='6':ad='son tur, kale yıkılırken ev sahibi çıkıyor (maç bitmeli, kale Cemin)';h.evaluate(KUR,[6,2,0]);h.wait_for_timeout(300);h.evaluate('()=>__go(0)');h.wait_for_timeout(500);cik(P,'()=>showMenu()');h.wait_for_timeout(14000)
+        if n=='6':ad='son tur, kale yıkılırken ev sahibi çıkıyor (maç bitmeli, kale Cemin)';h.evaluate(KUR,[6,2,0]);h.wait_for_timeout(300);h.evaluate('()=>__go(0)');h.wait_for_timeout(500);cik(P,'()=>showMenu()');h.wait_for_timeout(16500)
     else:
         x,P=ac(b,True,A);h=P[0];ad='2v2 son tur, Cem oynarken ev sahibi çıkıyor (sonra yalnız Deniz oynamalı)'
         h.evaluate("""()=>{GID++;stopSel();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());ph='war';round=6;oi=2;turn=ord[2];RG.forEach((r,i)=>{r.o=i%2;r.cap=i<2;r.v=200;r.hz=0;r.hp=0});renderOrd();draw();OLH.snap();gt(step,300)}""");h.wait_for_timeout(1500);cik(P,'()=>showMenu()');h.wait_for_timeout(5000)
