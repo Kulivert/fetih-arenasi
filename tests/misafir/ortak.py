@@ -1,5 +1,6 @@
 # misafir-kayit yerel testleri: ortak araçlar. Yalnızca bu bilgisayardaki sunucularla çalışır, canlıya bağlanmaz.
 # Ortam: MISAFIR_ORTAM klasöründe "auth" (Supabase Auth çalıştırılabilir dosyası) ve "fn/node_modules" (@supabase/supabase-js) bulunur.
+# EK_SQL (isteğe bağlı): sayaçtan sonra çalıştırılacak dosyalar, iki nokta ile ayrılır.
 # PGSOKET ve PGPORT yerel Postgres'i, DENO deno yolunu gösterir. Şablon veritabanı "gt0" sablon.py ile kurulur.
 import json,subprocess,os,time,threading,urllib.parse as up,http.client,sys,shutil,hmac,hashlib,base64,random,queue
 from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
@@ -25,10 +26,12 @@ def bos_kapi(o):
         o.kf=f;return 12000+i*10
 class O:
     N=0
-    def __init__(o,ad,index=None,sql=None,N=3,env={},degis=(),genv2={}):
-        o.esk=bool(sql);o.db='g4_'+ad.lower();y=psycopg2.connect(dbname='postgres',**A);y.autocommit=True;o.yb=y.cursor();o.yb.execute('drop database if exists %s with (force)'%o.db);o.yb.execute('create database %s template gt0'%o.db)
+    def __init__(o,ad,index=None,sql=None,N=3,env={},degis=(),genv2={},ek=None):
+        o.GEC=0;o.db='g4_'+ad.lower();y=psycopg2.connect(dbname='postgres',**A);y.autocommit=True;o.yb=y.cursor();o.yb.execute('drop database if exists %s with (force)'%o.db);o.yb.execute('create database %s template gt0'%o.db)
         o.hav=queue.Queue();[o.hav.put(None) for _ in range(15)];o.AU=None;o.RPC=None;o.NICK=None;o.IST=0;o.kl=threading.Lock();o.n=0;o.IZ=[];o.BOT=None;o.BOTG=set();o.BOTN=0
         psql(o.db,dosya=sql or SQL)
+        for f in (os.environ.get('EK_SQL','').split(':') if ek is None else ek):
+            if f:psql(o.db,dosya=f)
         B=bos_kapi(o);o.GP=B
         o.D=M+o.db+'/';shutil.rmtree(o.D,ignore_errors=True);shutil.copytree(M+'fn/',o.D)
         t=open(index or KOK+'supabase/functions/misafir-kayit/index.ts',encoding='utf-8').read()
@@ -44,6 +47,7 @@ class O:
             def is_(s):
                 n=int(s.headers.get('content-length') or 0);g=s.rfile.read(n) if n else None;u=up.urlparse(s.path);Q=dict(up.parse_qsl(u.query));p=u.path
                 try:
+                    if o.GEC:time.sleep(o.GEC)
                     if p.startswith('/auth/v1'):
                         q=s.path[8:];kay=p.endswith('/admin/users') and s.command=='POST';m=None
                         if kay:
@@ -68,8 +72,8 @@ class O:
                         f=p.split('/')[-1];z=(o.NICK if f=='nick_free' else o.RPC);z=z(f) if callable(z) else z
                         if z=='500':return s.yan(500,{'code':'XX000','message':'gecici'})
                         if z=='kop0':return s.kop()
-                        q,a={'nick_free':('public.nick_free(%s)',('n',)),'misafir_izin':('public.misafir_izin(%s,%s,%s)',('k','ag','genel')),'misafir_bitir':('public.misafir_bitir(%s)',('b',))}[f]
-                        r=o.q('select '+q,tuple(json.dumps(b[x]) if isinstance(b[x],list) else b[x] for x in a),1)[0][0]
+                        assert f in('nick_free','misafir_izin','misafir_bitir')
+                        r=o.q('select public.%s(%s)'%(f,','.join('"%s" => %%s'%x for x in b)),tuple(json.dumps(x) if isinstance(x,list) else x for x in b.values()),1)[0][0]
                         if z=='yaz-kop':return s.kop()
                         return s.yan(200,r)
                     if p=='/rest/v1/guest_signup_log':
@@ -129,7 +133,7 @@ class O:
         return r[0]
     def hes(o):return o.q("select count(*) from auth.users where email like '%%@misafir.fetiharenasi.app'")[0][0]
     def yer(o):return o.q("select count(*) from public.guest_signup_log")[0][0]
-    def dur(o):return {'kayıt':o.yer()} if o.esk else dict(o.q("select durum,count(*) from public.guest_signup_log group by 1 order by 1"))
+    def dur(o):return dict(o.q("select durum,count(*) from public.guest_signup_log group by 1 order by 1"))
     def temiz(o):o.q('delete from public.guest_signup_log')
     def dalga(o,f,n=80):
         with T(n) as t:return list(t.map(f,range(n)))

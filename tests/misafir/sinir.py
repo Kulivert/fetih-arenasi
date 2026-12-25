@@ -1,7 +1,10 @@
-# Sınır ve arıza senaryoları: python3 sinir.py W1|W2|W3|W4|F|V|R|N|G|S|E|X|T|C|L29|L31|L40 [tohum]
+# Sınır ve arıza senaryoları: python3 sinir.py W1|W2|W3|W4|F|V|R|N|G|S|E|X|T|C|P1|P2|P3|H|L29|L31|L40 [tohum]
+# P1 ve P2 önceki sürümde de koşar (karşılaştırma): python3 sinir.py P2 onceki
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from ortak import *
-B=sys.argv[1];random.seed(int(sys.argv[2]) if len(sys.argv)>2 else 3)
+B=sys.argv[1];ESKI=sys.argv[2:]==['onceki'];random.seed(int(sys.argv[2]) if len(sys.argv)>2 and not ESKI else 3)
+def onceki(f):p=M+'onceki-%d-%s'%(os.getpid(),os.path.basename(f));open(p,'w').write(subprocess.run(['git','show','b75b4c0:'+f],cwd=KOK,capture_output=True,text=True,check=True).stdout);return p
+KW=dict(index=onceki('supabase/functions/misafir-kayit/index.ts'),sql=onceki('supabase/sql/misafir-sayac.sql')) if ESKI else {}
 KISA=[('const DK10 = 600, GUN = 86400;','const DK10 = 12, GUN = 86400;')]
 AY=lambda i:o.ist();FR=lambda i:o.ist('198.51.%d.%d'%(100+i//200,i%200+1))
 o=None
@@ -66,11 +69,11 @@ try:
         o.temiz();o.q('delete from auth.users');dalgalar(FR,5,3,150);time.sleep(12.5);w=o.pencere(12);bak('E her şey rastgele bozuluyor, 750 istek, 150 adres',w<=100,'→ toplam %d, 12 sn içinde en çok %d | %s'%(o.hes(),w,o.ozet()))
     if B=='X':
         o=O('x',N=2)
-        for ad,a,b in(('sayaç fonksiyonu yok','alter function public.misafir_izin(text,jsonb,jsonb) rename to q1','alter function public.q1(text,jsonb,jsonb) rename to misafir_izin'),('bilet denetimi kapatılmış','alter table auth.users disable trigger misafir_bilet','alter table auth.users enable trigger misafir_bilet'),('sayaç tablosu yok','alter table public.guest_signup_log rename to q2','alter table public.q2 rename to guest_signup_log'),('kesinleştirme fonksiyonu yok (normal kayıt)','alter function public.misafir_bitir(uuid) rename to q3','alter function public.q3(uuid) rename to misafir_bitir')):
+        for ad,a,b in(('sayaç fonksiyonu yok','alter function public.misafir_izin(text,jsonb,jsonb,text) rename to q1','alter function public.q1(text,jsonb,jsonb,text) rename to misafir_izin'),('bilet denetimi kapatılmış','alter table auth.users disable trigger misafir_bilet','alter table auth.users enable trigger misafir_bilet'),('sayaç tablosu yok','alter table public.guest_signup_log rename to q2','alter table public.q2 rename to guest_signup_log'),('kesinleştirme fonksiyonu yok (normal kayıt)','alter function public.misafir_bitir(uuid) rename to q3','alter function public.q3(uuid) rename to misafir_bitir')):
             h=o.hes();o.q(a);o.dalga(AY);d=o.hes()-h;o.q(b);bak('X '+ad,d==(10 if 'kesin' in ad else 0),'→ %d hesap | %s'%(d,o.ozet()));o.temiz()
         L=psycopg2.connect(dbname=o.db,**A);L.cursor().execute("select pg_advisory_xact_lock(hashtext('misafir_izin'))");h=o.hes();o.dalga(AY);bak('X kilit hiç açılmıyor',o.hes()==h,'→ %d hesap | %s'%(o.hes()-h,o.ozet()));L.rollback();time.sleep(1.5);o.temiz()
         o.RPC=lambda f:'500' if f=='misafir_bitir' else None;o.AU=('kop',0);h=o.hes();o.dalga(AY);bak('X hesap açıldı, yanıt koptu, sonuç da sorulamıyor',o.hes()-h==10 and o.dur().get('acildi')==10,'→ %d hesap, %s | %s'%(o.hes()-h,o.dur(),o.ozet()));o.RPC=None;o.AU=None
-        o.temiz();o.NICK='500';h=o.hes();o.dalga(AY);d=o.dur();bak('X ad sorgusu hatalı',o.hes()==h and set(d)=={'iptal'},'→ 0 hesap, %s | %s'%(d,o.ozet()));o.NICK=None;o.dalga(AY);bak('X ad sorgusu düzelince',o.hes()-h==10,'→ %d hesap | %s'%(o.hes()-h,o.ozet()))
+        o.temiz();o.q('alter function public.nick_free(text) rename to q4');h=o.hes();o.dalga(AY);d=o.dur();bak('X ad sorgusu hatalı',o.hes()==h and not d,'→ 0 hesap, %s | %s'%(d,o.ozet()));o.q('alter function public.q4(text) rename to nick_free');o.dalga(AY);bak('X ad sorgusu düzelince',o.hes()-h==10,'→ %d hesap | %s'%(o.hes()-h,o.ozet()))
         o.temiz();o.AU=('kimliksiz',0);h=o.hes();o.dalga(AY);bak('X hesap servisi bilet kimliğini yok sayarsa',o.hes()==h,'→ kalan %d hesap | %s'%(o.hes()-h,o.ozet()));o.AU=None
     if B=='C':
         o=O('c',N=2,index=KOK+'supabase/functions/misafir-kayit/geri-alma-index.ts',degis=[]);R=[]
@@ -94,6 +97,43 @@ try:
         for ad,f,h,k in(('jeton yok',lambda i:o.ist(ip(i)),0,403),('uydurma jeton',lambda i:o.ist(ip(i),ek={'dogrulama':'uydurma%d'%i}),0,403),('jeton metin değil',lambda i:o.ist(ip(i),ek={'dogrulama':[1]}),0,403),('doğrulama servisi bozuk',lambda i:o.ist(ip(i),ek={'dogrulama':'ariza%d'%i}),0,503),('gizli anahtar yanlış',lambda i:o.ist(ip(i),ek={'dogrulama':'yanlisgizli%d'%i}),0,503),('başka amaçla alınmış jeton',lambda i:o.ist(ip(i),ek={'dogrulama':'iyi-eylem%d'%i}),0,403),('aynı geçerli jeton 80 kez',lambda i:o.ist(ip(i),ek={'dogrulama':'iyi-tek'}),1,200),('80 farklı geçerli jeton',lambda i:o.ist(ip(i),ek={'dogrulama':'iyi-%d'%i}),80,200),('geçerli jeton, doğrulama yanıtı bir kez kopuyor',lambda i:o.ist(ip(i),ek={'dogrulama':'iyi-kopar%d'%i}),80,200),('en uzun jeton (2.048 karakter)',lambda i:o.ist(ip(i),ek={'dogrulama':('iyi-uzun%03d'%i).ljust(2048,'x')}),80,200)):
             o.temiz();a=o.hes();o.dalga(f);d=o.dur();bak('T '+ad,o.hes()-a==h and (h or not d),'→ %d hesap, harcanan yer %d | %s'%(o.hes()-a,d.get('acildi',0),o.ozet()))
         o.temiz();a=o.hes();R=o.dalga(lambda i:o.ist('8.%d.%d.1'%(i%200+1,i//200),ek={'dogrulama':'iyi-gercek%d'%i if i%10==0 else 'uydurma%d'%i}),400);bak('T 360 bot + 40 gerçek oyuncu aynı anda',o.hes()-a==40 and all(R[i]==200 for i in range(0,400,10)),'→ %d hesap | %s'%(o.hes()-a,o.ozet()))
+    if B=='P1':
+        # hesap açmayan istekler kayıt bırakmaz
+        o=O('p1',N=2,**KW);o.ist(nick='AlinmisAd');o.temiz();o.IZ.clear()
+        def cok(f,n):
+            t=time.time()
+            with T(8) as h:list(h.map(f,range(n)))
+            return time.time()-t
+        s=cok(lambda i:o.ist(nick='AlinmisAd'),1500);bak('P alınmış ad, tek adres, 1.500 istek',o.yer()==0,'→ %.0f sn, %d kayıt | %s'%(s,o.yer(),o.ozet()));o.temiz()
+        cok(lambda i:o.ist(ek={'password':'ş'*72}),300);bak('P 72 karakter ama 144 bayt şifre, 300 istek',o.yer()==0,'→ %d kayıt | %s'%(o.yer(),o.ozet()));o.temiz()
+        r=o.ist(ek={'password':'ş'*36});bak('P 72 bayt şifre geçerli',r==200,r)
+        # harf çeşitleri: geçerli sayılan her ad ya hesap açar ya kayıt bırakmadan döner
+        H='abcçğıiİIöşüÇĞÖŞÜ019 _.-éßæøžłωЖяאبअ中日あ한ǅªº𐐀𝒜𝟘²½Ⅷ';o.IZ.clear();R=[]
+        for i in range(260):
+            ad=''.join(random.choice(H) for _ in range(random.randint(3,14))) if i>=len(H) else H[i]*14
+            a=o.dur().get('iptal',0);r=o.ist('198.51.%d.%d'%(100+i//250,i%250+1),ad);b=o.dur().get('iptal',0)
+            if b>a:R.append((ad,o.IZ[-1]))
+            if i%90==89:o.q("delete from public.guest_signup_log where durum='acildi'")
+        bak('P 260 çeşitli ad',not R,'→ iptal kaydı bırakan %d %s | %s'%(len(R),R[:3],o.ozet()))
+        # ad değişikliğinden sonra eski ad
+        o.temiz();o.ist(nick='IlkAdim');o.q("update public.profiles set nick='YeniAdim' where nick='IlkAdim'");o.temiz();s=cok(lambda i:o.ist(nick='IlkAdim'),600);n=o.yer();print('BİLGİ  P değiştirilmiş ad, 600 istek: %.0f sn, %d kayıt (10 dakika sonra silinir) | %s'%(s,n,o.ozet()))
+        o.q("update public.guest_signup_log set at=at-interval '11 minutes'");k=o.yer();o.ist('198.51.100.9');bak('P 10 dakikayı geçen iptal kayıtları siliniyor',o.yer()==1+max(0,k-100),'→ %d kayıttan geriye %d'%(k,o.yer()))
+    if B=='P2':
+        for N_ in(0,400000,1000000):
+            o=O('p2_%d'%(N_//1000),N=2,**KW);psql(o.db,"insert into public.guest_signup_log(ip,at,bilet,durum) select md5((i%%50)::text),clock_timestamp()-random()*interval '9 minutes',gen_random_uuid(),'iptal' from generate_series(1,%d) i"%N_);psql(o.db,'analyze public.guest_signup_log')
+            t=time.time();o.q("select public.misafir_izin(repeat('a',32),'[[600,10]]','[[600,100]]'%s)"%('' if ESKI else ",'Olcum'"));t=(time.time()-t)*1000;o.q("delete from public.guest_signup_log where ip=repeat('a',32)")
+            o.dalga(FR,60);bak('P %d iptal kaydı varken 60 gerçek oyuncu'%N_,o.hes()==60,'→ %d hesap, tek çağrı %.0f ms | %s'%(o.hes(),t,o.ozet()));o.kapat();o=None
+    if B=='P3':
+        o=O('p3',N=2);psql(o.db,"insert into public.guest_signup_log(ip,at,bilet,durum) select md5((i%50)::text),clock_timestamp()-interval '11 minutes'-random()*interval '9 minutes',gen_random_uuid(),'iptal' from generate_series(1,400000) i")
+        t=time.time();o.dalga(FR,60);bak('P süresi geçmiş 400.000 iptal kaydı birikmişken 60 gerçek oyuncu',o.hes()==60 and o.yer()==400000-60*100+60,'→ %d hesap, %.1f sn, kalan kayıt %d | %s'%(o.hes(),time.time()-t,o.yer(),o.ozet()))
+        o.temiz();b=o.q("select public.misafir_izin(repeat('a',32),'[[600,10]]','[[600,100]]','GecBilet')")[0][0]['bilet'];o.q('select public.misafir_bitir(%s)',(b,));o.q("update public.guest_signup_log set at=at-interval '9 minutes 50 seconds'");o.ist();h=o.hes();c=http.client.HTTPConnection('127.0.0.1',o.GP,timeout=20);c.request('POST','/admin/users',json.dumps({'id':b,'email':'m-6162@misafir.fetiharenasi.app','password':'parola-123'}),{'content-type':'application/json','authorization':'Bearer '+jwt()});r=c.getresponse();r.read();bak('P iptal edilen biletin isteği 9 dk 50 sn sonra gelirse',r.status!=200 and o.hes()==h,r.status)
+    if B=='H':
+        # yanıt süresi: veritabanı ve hesap servisine her gidiş 60 ms uzatılmış
+        YE='const sayac = await cagir(admin, "misafir_izin", { k, ag: AG[a.tur], genel: GENEL, ad: nick });';AYRI='const bos = await cagir(admin, "nick_free", { n: nick }); if (bos.veri === false) return hata(ALINMIS, 409);\n'
+        for ad,dg,kw in(('yeni, ad ve sınır tek çağrıda',(),{}),('ad için ayrı çağrı, sonra sınır',((YE,AYRI+YE),),{}),('önceki, iki çağrı aynı anda',(),dict(index=onceki('supabase/functions/misafir-kayit/index.ts'),sql=onceki('supabase/sql/misafir-sayac.sql')))):
+            o=O('h',N=1,degis=dg,**kw);o.GEC=.06;o.ist('198.51.99.1','Dolu Ad');X=[];Z=[]
+            for i in range(40):t=time.time();o.ist('198.51.100.%d'%(i+1));X.append(time.time()-t);t=time.time();o.ist('198.51.100.%d'%(i+1),'Dolu Ad');Z.append(time.time()-t)
+            X.sort();Z.sort();print('ÖLÇÜM  H %s: hesap açma ortanca %.0f ms, alınmış ad ortanca %.0f ms | %s'%(ad,X[20]*1000,Z[20]*1000,o.ozet()),flush=True);o.kapat();o=None
     if B[0]=='L':
         d=int(B[1:]);o=O('l%d'%d,N=2);o.AU=('once',d);o.RPC=lambda f:'kop0' if f=='misafir_bitir' else None;t0=time.time();R=o.dalga(lambda i:o.ist());z=o.ozet();s0=o.dur();y=o.q('select extract(epoch from clock_timestamp()-min(at)) from public.guest_signup_log')[0][0];o.AU=None;o.RPC=None
         print('BİLGİ  L%d ilk yanıtlar %.1f sn sonra: %s; biletler %s (iptal isteği veritabanına hiç ulaşmadı)'%(d,time.time()-t0,z,s0),flush=True)

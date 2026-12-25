@@ -11,10 +11,15 @@ begin;
 alter table public.guest_signup_log add column if not exists bilet uuid;
 alter table public.guest_signup_log add column if not exists durum text not null default 'acildi';
 create unique index if not exists guest_signup_log_bilet on public.guest_signup_log(bilet);
+-- Sayım yalnızca sınıra giren kayıtlara, temizlik yalnızca iptal kayıtlarına bakar.
+create index if not exists guest_signup_log_sayim_ag on public.guest_signup_log(ip, at) where durum <> 'iptal';
+create index if not exists guest_signup_log_sayim on public.guest_signup_log(at) where durum <> 'iptal';
+create index if not exists guest_signup_log_iptal on public.guest_signup_log(at) where durum = 'iptal';
 
--- 1) Yer ayırır. k: adresin özeti. ag, genel: [[süre sn, en çok], ...]
--- Yer varsa {"bilet": uuid}, yoksa {"dolu": "ag" | "genel", "sn": dolan süre} döner.
-create or replace function public.misafir_izin(k text, ag jsonb, genel jsonb)
+-- 1) Yer ayırır. k: adresin özeti. ag, genel: [[süre sn, en çok], ...]. ad: istenen kullanıcı adı
+-- Yer varsa {"bilet": uuid}, yoksa {"dolu": "ag" | "genel", "sn": dolan süre}, ad alınmışsa {"alinmis": true} döner.
+drop function if exists public.misafir_izin(text, jsonb, jsonb);
+create or replace function public.misafir_izin(k text, ag jsonb, genel jsonb, ad text)
 returns json
 language plpgsql
 set search_path to 'public'
@@ -41,10 +46,21 @@ begin
       where a.nspname = 'auth' and c.relname = 'users' and g.tgname = 'misafir_bilet' and g.tgenabled in ('O', 'A')) then
     raise exception 'Bilet denetimi kurulu değil';
   end if;
+  -- Ad kilitten önce sorulur: alınmış ad kimseyi bekletmez ve kayıt bırakmaz.
+  if char_length(coalesce(trim(ad), '')) not between 3 and 14 then raise exception 'Geçersiz ad'; end if;
+  if public.nick_free(ad) is not true then return json_build_object('alinmis', true); end if;
+
+  -- İptal kaydı, o biletin geç gelen isteği tanınsın diye 10 dakika tutulur (fonksiyon hesap isteğini 10 saniyede bırakır).
+  -- Temizlik kilitten önce ve parça parça yapılır: her çağrı en çok 1 kayıt ekler, 100 kayıt siler, kimseyi bekletmez.
+  t := clock_timestamp(); -- değişkene alınır: sorguya doğrudan yazılırsa indeks kullanılamaz
+  delete from public.guest_signup_log g where g.ctid = any (array(
+    select x.ctid from public.guest_signup_log x
+      where x.durum = 'iptal' and x.at < t - interval '10 minutes'
+      order by x.at limit 100 for update skip locked));
 
   perform pg_advisory_xact_lock(hashtext('misafir_izin'));
   t := clock_timestamp();
-  delete from public.guest_signup_log g where g.at < t - interval '24 hours';
+  delete from public.guest_signup_log g where g.durum <> 'iptal' and g.at < t - interval '24 hours';
   -- Süresi geçen bilet: tetikleyici artık kabul etmez. Hesap tam o anda açılıyorsa bu satır onun bitmesini bekler ve sonucunu görür.
   update public.guest_signup_log g set durum = 'iptal' where g.durum = 'bekliyor' and g.at < t - interval '30 seconds';
   for s in select * from jsonb_array_elements(ag) loop
@@ -107,21 +123,21 @@ begin
 end
 $function$;
 
-revoke all on function public.misafir_izin(text, jsonb, jsonb) from public, anon, authenticated;
+revoke all on function public.misafir_izin(text, jsonb, jsonb, text) from public, anon, authenticated;
 revoke all on function public.misafir_bitir(uuid) from public, anon, authenticated;
 revoke all on function public.misafir_bilet() from public, anon, authenticated;
-grant execute on function public.misafir_izin(text, jsonb, jsonb) to service_role;
+grant execute on function public.misafir_izin(text, jsonb, jsonb, text) to service_role;
 grant execute on function public.misafir_bitir(uuid) to service_role;
 
 notify pgrst, 'reload schema';
 commit;
 
 -- Kontrol: true, true, false, true olmalı.
-select to_regprocedure('public.misafir_izin(text,jsonb,jsonb)') is not null and to_regprocedure('public.misafir_bitir(uuid)') is not null as kuruldu,
+select to_regprocedure('public.misafir_izin(text,jsonb,jsonb,text)') is not null and to_regprocedure('public.misafir_bitir(uuid)') is not null as kuruldu,
        exists (select 1 from pg_trigger where tgrelid = 'auth.users'::regclass and tgname = 'misafir_bilet' and tgenabled in ('O', 'A')) as denetim_acik,
-       has_function_privilege('anon', 'public.misafir_izin(text,jsonb,jsonb)', 'execute')
-         or has_function_privilege('authenticated', 'public.misafir_izin(text,jsonb,jsonb)', 'execute')
+       has_function_privilege('anon', 'public.misafir_izin(text,jsonb,jsonb,text)', 'execute')
+         or has_function_privilege('authenticated', 'public.misafir_izin(text,jsonb,jsonb,text)', 'execute')
          or has_function_privilege('anon', 'public.misafir_bitir(uuid)', 'execute')
          or has_function_privilege('authenticated', 'public.misafir_bitir(uuid)', 'execute') as oyuncu_cagirabilir,
-       has_function_privilege('service_role', 'public.misafir_izin(text,jsonb,jsonb)', 'execute')
+       has_function_privilege('service_role', 'public.misafir_izin(text,jsonb,jsonb,text)', 'execute')
          and has_function_privilege('service_role', 'public.misafir_bitir(uuid)', 'execute') as sunucu_cagirabilir;

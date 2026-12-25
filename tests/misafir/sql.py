@@ -17,7 +17,7 @@ def cag(q,a=(),iso=None,rol='service_role',c=None,bitir=1):
     except psycopg2.Error as e:c.rollback();return 'HATA '+str(e).split('\n')[0][:70]
     finally:
         if bitir:c.close()
-izin=lambda k=K,ag=AG,gn=GN,**z:cag('select public.misafir_izin(%s,%s,%s)',(k,ag,gn),**z);bitir=lambda b:cag('select public.misafir_bitir(%s)',(b,))
+izin=lambda k=K,ag=AG,gn=GN,ad='Ornek',**z:cag('select public.misafir_izin(%s,%s,%s,%s)',(k,ag,gn,ad),**z);bitir=lambda b:cag('select public.misafir_bitir(%s)',(b,))
 def hesap(b,c=None,**z):return cag("insert into auth.users(id,email,raw_user_meta_data,raw_app_meta_data,created_at) values(%s,%s,'{\"nick\":\"N\"}','{}',now())",(b,'m-'+uuid.uuid4().hex+'@misafir.fetiharenasi.app'),rol=None,c=c,**z)
 su=lambda q,a=():cag(q,a,rol=None);temiz=lambda:su('delete from public.guest_signup_log');say=lambda L:sum(1 for x in L if isinstance(x,dict) and 'bilet' in x)
 dur=lambda b:cag('select durum from public.guest_signup_log where bilet=%s',(b,),rol=None)
@@ -45,6 +45,6 @@ temiz();B=izin()['bilet'];c=bag();hesap(B,c=c,bitir=0)
 r=bitir(B);c.commit();bak('Q9 hesap işlemi takılı kalmışken iptal',str(r).startswith('HATA') and dur(B)=='acildi','→ %s; sonra bilet: %s'%(r,dur(B)));c.close()
 bak('Q10 geri alma dosyasıyla uyum',hesap(str(uuid.uuid4()))==1);bak('Q11 iptal edilen bilet',bitir(izin('b'*32)['bilet'])=='iptal');bak('Q12 olmayan bilet',bitir(str(uuid.uuid4()))=='yok')
 for r in('anon','authenticated'):
-    for q in("select public.misafir_izin('a','[]','[]')","select public.misafir_bitir('11111111-1111-4111-8111-111111111111')","select count(*) from public.guest_signup_log"):x=cag(q,rol=r);bak('Q13 %s çağıramaz'%r,'permission denied' in str(x),x)
+    for q in("select public.misafir_izin('a','[]','[]','Ornek')","select public.misafir_bitir('11111111-1111-4111-8111-111111111111')","select count(*) from public.guest_signup_log"):x=cag(q,rol=r);bak('Q13 %s çağıramaz'%r,'permission denied' in str(x),x)
 print(psql('g4_sql',dosya=SQL),'(ikinci çalıştırma)')
 psql('postgres','drop database if exists g4_sql with (force)');print('SONUÇ sql: %d tamam, %d hata'%tuple(SY))

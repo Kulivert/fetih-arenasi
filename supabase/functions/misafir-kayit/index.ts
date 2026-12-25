@@ -131,7 +131,9 @@ Deno.serve(async (req) => {
     const nick = typeof body.nick === "string" ? body.nick.trim() : "";
     const password = typeof body.password === "string" ? body.password : "";
     if (!/^[\p{L}\p{N} _.\-]{3,14}$/u.test(nick)) return hata("Kullanıcı adı 3-14 harf/rakam olmalı.", 400);
-    if (password.length < 6 || password.length > 72) return hata("Şifre en az 6 karakter olmalı.", 400);
+    if (password.length < 6) return hata("Şifre en az 6 karakter olmalı.", 400);
+    // Hesap servisi karakteri değil baytı sayar.
+    if (new TextEncoder().encode(password).length > 72) return hata("Şifre çok uzun.", 400);
 
     const url = Deno.env.get("SUPABASE_URL")!;
     // Eski tür anahtar kaldırılırsa yeni tür gizli anahtara geçer.
@@ -155,13 +157,11 @@ Deno.serve(async (req) => {
     const oz = new Uint8Array(await crypto.subtle.sign("HMAC", hk, new TextEncoder().encode(a.ad)));
     const k = [...oz.slice(0, 16)].map((b) => b.toString(16).padStart(2, "0")).join("");
 
-    // Sınır ve kullanıcı adı aynı anda sorulur (hız için).
-    // misafir_izin kontrolü ve kaydı tek kilit altında yapar, yer varsa bilet verir. Yedek sayaç yoktur: bilet gelmeden hesap açılmaz.
-    const [sayac, ad] = await Promise.all([
-      cagir(admin, "misafir_izin", { k, ag: AG[a.tur], genel: GENEL }),
-      cagir(admin, "nick_free", { n: nick }),
-    ]);
+    // misafir_izin önce adı sorar, sonra sınır kontrolünü ve kaydı tek kilit altında yapar, yer varsa bilet verir.
+    // Yedek sayaç yoktur: bilet gelmeden hesap açılmaz.
+    const sayac = await cagir(admin, "misafir_izin", { k, ag: AG[a.tur], genel: GENEL, ad: nick });
     const izin = sayac.veri;
+    if (izin?.alinmis === true && izin.bilet === undefined) return hata(ALINMIS, 409);
     const yer = typeof izin?.bilet === "string" && /^[0-9a-f-]{36}$/.test(izin.bilet) && izin.dolu === undefined;
     const dolu = (izin?.dolu === "ag" || izin?.dolu === "genel") && izin.bilet === undefined;
     if (sayac.ariza || (!yer && !dolu)) {
@@ -177,14 +177,6 @@ Deno.serve(async (req) => {
     // Sonucu veritabanına sorar. "iptal": hesap açılmadı, yer geri verildi, bu biletle artık açılamaz. "acildi": hesap açılmış.
     // Yanıt gelmezse bilet 30 saniye dolu sayılır, sonra kendiliğinden düşer.
     const bitir = () => cagir(admin, "misafir_bitir", { b: izin.bilet });
-
-    // Buraya kadar hesap servisi çağrılmadı: ad sorgusu sonuçsuzsa hesap kesin açılmadı.
-    if (ad.ariza || typeof ad.veri !== "boolean") {
-      if (!ad.ariza) console.error("nick_free beklenmeyen yanıt");
-      await bitir();
-      return hata(KAPALI, 503, 120, "ad-" + (ad.ariza ?? "beklenmeyen"));
-    }
-    if (!ad.veri) { await bitir(); return hata(ALINMIS, 409); }
 
     const hex = [...new TextEncoder().encode(nick.toLocaleLowerCase("tr"))]
       .map((b) => b.toString(16).padStart(2, "0")).join("");
