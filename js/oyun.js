@@ -673,7 +673,7 @@ function act(p,k){
  if(!targets(p).includes(k))return;if(BRG[p]){const adj=targets0(p).includes(k);BRG[p]=0;if(!adj&&JK[p]&&JK[p][17]){JK[p][17]=0;jkNote(p,17)}if(p==0)JMODE=null}{const k2=DBL2[p],ku=KUMA[p];DBL2[p]=null;KUMA[p]=0;DBX=null;KUM=null;if(k2!=null&&JK[p][11]&&k2!==k&&targets(p).includes(k2)&&!RG[k].cap&&!RG[k2].cap&&RG[k2].o===RG[k].o){JK[p][11]=0;jkNote(p,11);DBX={p,k2}}if(ku&&JK[p][12]&&!RG[k].cap&&!(RG[k].v>=1000)&&RG.some(r=>r.o===p&&!r.cap)){JK[p][12]=0;jkNote(p,12);KUM={p,k}}}busy=true;stopSel();battle(k,p,RG[k].o,fin(k))}
 const AL={ok:"dogru",no:"yanlis",take:"bolge_alindi",elim:"elenme",win:"zafer",lose:"yenilgi"},GN={gir_altin:.85,gir_kutup:.85,gir_firtina:.85,gir_deniz:.85,gir_gece:.85,gir_col:.85,gir_demir:.85,gir_ejder:.85,gir_fetih:.85,gir_anka:.85,gir_kilic:.95,tik_tak:.5,soru_ac:.7,sira:.6,tus:.6,isaret:.6,tikla:.7,zafer:.9,yenilgi:.9},SB={};let TS=null;
 function ac(){return AC=AC||new(window.AudioContext||window.webkitAudioContext)()}
-/* Sesler gerektiğinde çözülür: çözülmüş ses bellekte çok yer tutar (iki müzik 27 MB, efektler 6 MB, set giriş sesleri 5 MB), sıkıştırılmış hali toplam 1,4 MB'tır.
+/* Sesler gerektiğinde çözülür: çözülmüş ses bellekte çok yer tutar (iki müzik 27 MB, efektler 6 MB, set giriş sesleri 5 MB, bir zafer müziği 2,7 MB), sıkıştırılmış hali toplam 1,4 MB'tır.
    SHB: sıkıştırılmış ham bayt, SB: çözülmüş ses, SYK: süren indirme ve çözme, SCZ: art arda çözülemeyen (bir daha denenmez).
    Kısa efektler açılışta, uzun maç sesleri (SML, 1) maç başlarken çözülür ve ana menüde bırakılır; 0 olan şu an hiçbir yerde çalmıyor, istenirse çözülür. Kapalı olan ses ne iner ne çözülür. */
 const SHB={},SYK={},SCZ={},SML={tik_tak:1,zafer:1,yenilgi:1,elenme:1,baskent:1,kazandi_duello:0,ok_isabet:0},sesIzin=()=>!document.hidden&&!window.__paused();
@@ -681,9 +681,9 @@ function sesYuk(ad){return SYK[ad]||(SYK[ad]=new Promise(r=>FA_get(ad,j=>{const 
 function sesCoz(ad,k){if(SB[k])return Promise.resolve(SB[k]);if(SCZ[k])return Promise.resolve(null);const y="c_"+k;return SYK[y]||(SYK[y]=sesYuk(ad).then(()=>SHB[k]?new Promise(r=>{const d=n=>{const p=ac().decodeAudioData(SHB[k].slice(0).buffer,b=>{SB[k]=b;r(b)},()=>{if(n<2)window.setTimeout(()=>d(n+1),500);else{SCZ[k]=1;r(null)}});p&&p.catch&&p.catch(()=>{})};d(0)}):null).catch(e=>{__ce(e);return null}).then(b=>{delete SYK[y];return b}))}
 const sesHaz=f=>{if(!mute)sesYuk("snd").then(L=>{if(!mute)L.filter(f).forEach(k=>sesCoz("snd",k))})};
 function loadSnd(){sesHaz(k=>!(k in SML))}
-function sesMac(){sesHaz(k=>SML[k]);if(!mute&&(OL.on||window.girHas&&window.girHas()))sesYuk("gir")}
-function sesBirak(){Object.keys(SB).forEach(k=>{if(k in SML||/^gir_/.test(k)||mute&&k!="menu"&&k!="game")delete SB[k]})}
-function play(n){const b=SB[n];if(!b&&!mute&&SHB[n])sesCoz("snd",n);if(!b||mute)return null;try{const c=ac();c.state=="suspended"&&sesIzin()&&c.resume();const o=c.createBufferSource(),g=c.createGain();o.buffer=b;g.gain.value=(GN[n]||1)*SV;o.connect(g);g.connect(c.destination);o.start();o.g=g;return o}catch(e){return null}}
+function sesMac(){sesHaz(k=>SML[k]);if(!mute&&(OL.on||window.girHas&&window.girHas()))sesYuk("gir");window.muHaz&&window.muHaz()}
+function sesBirak(){Object.keys(SB).forEach(k=>{if(k in SML||/^(gir|mu)_/.test(k)||mute&&k!="menu"&&k!="game")delete SB[k]})}
+function play(n){const b=SB[n];if(!b&&!mute&&SHB[n])sesCoz("snd",n);if(!b||mute)return null;try{const c=ac();c.state=="suspended"&&sesIzin()&&c.resume();const o=c.createBufferSource(),g=c.createGain();o.buffer=b;g.gain.value=(GN[n]||(/^mu_/.test(n)?.9:1))*SV;o.connect(g);g.connect(c.destination);o.start();o.g=g;return o}catch(e){return null}}
 const HAPM={tikla:8,ok_isabet:16,no:[40,40,40],kilic:28,elim:[60,40,60],savunma:[30,30,30],sure_doldu:60,take:20,baskent:30,win:[40,50,40,50,90],lose:80,isaret:12};let HV=1;try{HV=localStorage.getItem("fa_hv")==="0"?0:1}catch(e){__ce(e)}
 const hap=t=>{if(!HV||!navigator.vibrate)return;const v=HAPM[t];if(v)try{navigator.vibrate(v)}catch(e){__ce(e)}};
 function sfx(t){if(t!="tikla"&&t!="win"&&t!="lose"&&document.querySelector(".ovl.el"))return;hap(t);if(t=="win"&&window.vicPlay&&window.vicPlay())return;const n=AL[t]||t;if(!play(n))sfx0(t)}
@@ -848,6 +848,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  646:["Yeni|Zafer müziklerinin tamamı gerçek enstrüman kayıtlarıyla yenilendi.","Yeni|Standart zafer müziği değişti."],
   645:["İyileştirme|Hesaptan Çıkış Yap seçeneği Ayarlar ekranına taşındı.","Düzeltme|Rakip saldıracağı bölgeyi seçerken çıkan halkalar artık haritada kaymıyor, tam işaretlerin üstünde görünüyor."],
   644:["Yeni|Oda sahibi de yarıda bıraktığı online oyuna Oturuma Devam Et düğmesiyle dönebilir.","İyileştirme|Eşleşmeden ya da odadan çıkan oyuncu diğer oyuncuların ekranından hemen silinir.","Düzeltme|Eşleşme ekranındaki süre bazı telefonlarda azalmıyordu.","Düzeltme|Kısa süreli sunucu yoğunluğunda oyuncu giriş ekranına atılabiliyordu."],
   643:["Yeni|Sırası gelen oyuncu, saldırmak yerine hasar gören kalesini onarabilir. Soru doğru cevaplanırsa kale bir kat onarılır.","İyileştirme|Başkent tamamen düştüğünde harita uzaklaşır ve kaybedilen bölgelerin el değiştirmesi sırayla gösterilir.","Düzeltme|Başkent ele geçirildiğinde fetih efekti yalnızca kalenin bulunduğu bölgede gösterilir.","Düzeltme|Elenme ekranı açıkken seçim yapılmadan arka planda maçın izlenmesi engellendi."],

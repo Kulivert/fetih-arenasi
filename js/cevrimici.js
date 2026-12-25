@@ -1004,16 +1004,16 @@ const SHOP=[
  ["bay_boga","bay","Boğa Bayrağı","Başkentin üzerinde boğa amblemi",200],
  ["bay_ejder","bay","Ejderha Bayrağı","Başkentin üzerinde ejderha amblemi",250],
  ["mu_klasik","mu","Klasik Fanfar","Varsayılan zafer sesi",0],
- ["mu_mehter","mu","Mehter Marşı","Davul ve zurnalı fetih marşı",300],
- ["mu_epik","mu","Epik Fanfar","Trompet ve timpani ile görkemli zafer",300],
+ ["mu_mehter","mu","Mehter Marşı","Nefesli çalgılarla fetih marşı",300],
+ ["mu_epik","mu","Epik Fanfar","Orkestrayla görkemli zafer",300],
  ["mu_nese","mu","Neşeli Kutlama","Parlak ve şen bir zafer melodisi",200],
- ["mu_canlar","mu","Zafer Çanları","Çan sesleriyle zafer",250],
- ["mu_ejder","mu","Ejder Kükreyişi","Kükreme, ağır davullar ve koro",0],
- ["mu_firtina","mu","Fırtına Marşı","Gök gürültüsüyle başlayan hızlı marş",0],
- ["mu_deniz","mu","Kaptanın Zaferi","Dalga sesleri ve coşkulu denizci ezgisi",0],
- ["mu_golge","mu","Gölge Adımları","Sessiz adımlarla başlayan gizemli ezgi",0],
- ["mu_col","mu","Çöl Rüzgârı","Darbuka eşliğinde doğu ezgisi",0],
- ["mu_savas","mu","Savaş Davulları","Arenayı titreten davullar ve korno",0],
+ ["mu_canlar","mu","Zafer Çanları","Fanfar ve çan sesleriyle zafer",250],
+ ["mu_ejder","mu","Ejder Kükreyişi","Karanlık ve görkemli orkestra",0],
+ ["mu_firtina","mu","Fırtına Marşı","Gök gürültüsüyle başlayan orkestra marşı",0],
+ ["mu_deniz","mu","Kaptanın Zaferi","Dalga sesi, gemi çanı ve trompet",0],
+ ["mu_golge","mu","Gölge Adımları","Koto ve bambu flütle gizemli ezgi",0],
+ ["mu_col","mu","Çöl Rüzgârı","Gizemli doğu ezgisi",0],
+ ["mu_savas","mu","Savaş Davulları","Arenayı titreten davullar ve fanfar",0],
  ["mu_anka","mu","Küllerden Doğuş","Sezon 1 koleksiyon zafer müziği",0]
 ];
 window.CHPK={sp:[
@@ -1199,7 +1199,7 @@ const shopPrev=it=>{const[id,ty,,,,ix]=it;if(ty=="jk"&&id.startsWith("jks")){con
 const muSrc=id=>{const D=FA_D.plak;if(D)return"data:image/webp;base64,"+(D[id]||D.mu_klasik);window.FA_get("plak",()=>document.querySelectorAll(".plk img:not([src])").forEach(e=>{e.src=muSrc(e.dataset.m)}));return""},
  muIc=id=>{const s=muSrc(id);return`<span class="spv plk"><img alt="" data-m="${id}"${s?` src="${s}"`:""}></span>`},
  // çalarken plak nabız gibi atar
- muCal=id=>{document.querySelectorAll(".plk.cal").forEach(e=>e.classList.remove("cal"));clearTimeout(muCal.t);document.querySelectorAll(`.sit[data-id="${id}"] .plk`).forEach(e=>e.classList.add("cal"));muCal.t=setTimeout(()=>document.querySelectorAll(".plk.cal").forEach(e=>e.classList.remove("cal")),5200)};
+ muCal=(id,sn)=>{document.querySelectorAll(".plk.cal").forEach(e=>e.classList.remove("cal"));clearTimeout(muCal.t);document.querySelectorAll(`.sit[data-id="${id}"] .plk`).forEach(e=>e.classList.add("cal"));muCal.t=setTimeout(()=>document.querySelectorAll(".plk.cal").forEach(e=>e.classList.remove("cal")),sn*1000)};
 const FXI={fx_dalga:"<path d=\"M2.500 20C5 19 6 15 7.500 11.500C9.500 7 13 4.500 17 5.500C20.500 6.500 21.500 9.500 20.500 12C19.500 10 17.500 9.500 16 10.500C13.500 12 14.500 17 21.500 20Z\" fill=\"#26a9d8\" stroke=\"#c9f6ff\"/><path d=\"M9 17c.6-3.500 2-6 4.500-7.500\" stroke=\"#c9f6ff\" stroke-width=\"1.200\"/>",fx_pence:"<path d=\"M5.500 3.500C9 8 9 14.500 5 20.500C6 14.500 6.500 9 5.500 3.500ZM11 2.500C15 8 15 15.500 10.500 21.500C11.800 15 12 8.500 11 2.500ZM16.800 3.500C20.500 8.500 20.300 15 16.300 20.500C17.500 14.500 17.800 9 16.800 3.500Z\" fill=\"#9a5bff\" stroke=\"#e3cdff\" stroke-width=\"1\"/>",fx_kum:"<path d=\"M4 5.500C8 3.500 16 3.500 20 5.500C16 7.500 8 7.500 4 5.500ZM6 10C9 8.600 15 8.600 18.500 10C15 11.500 9 11.500 6 10ZM8.500 14.200C10.500 13.200 14 13.200 16.500 14.200C14 15.500 10.500 15.500 8.500 14.200ZM10.500 18C11.500 17.400 13 17.400 14 18L12 21.500Z\" fill=\"#e0a23c\" stroke=\"#ffe6ae\" stroke-width=\"1.100\"/>",fx_sarsinti:"<path d=\"M7 3.500H17V9H7Z\" fill=\"#8b99ab\" stroke=\"#eef3f8\"/><path d=\"M12 9V15\" stroke=\"#c98a4a\" stroke-width=\"2.400\"/><path d=\"M2.500 17.500L7 16.500L9.500 19L12 16L14.500 19.500L17.500 16.800L21.500 17.500M9.500 19L8.500 21.500M14.500 19.500L16 21.500\" stroke=\"#ff7a3c\"/>","fx_anka": "<path d=\"M18.2 6.5Q18.31 3.53 19.86 1.57Q20.31 4.18 18.8 6.7ZM17.47 7.44Q19.31 4.2 21.93 2.57Q20.86 5.63 17.93 7.86ZM16.76 8.38Q19.8 5.96 22.95 5.32Q20.73 7.85 17.04 8.94ZM16.07 9.31Q19.54 8.12 22.53 8.64Q19.75 10.21 16.13 9.93ZM15.38 10.21Q18.72 10.19 21.1 11.64Q18.22 12.23 15.22 10.83ZM14.67 11.08Q17.51 11.95 19.01 13.95Q16.37 13.72 14.33 11.61ZM13.95 11.88Q16.15 13.36 16.74 15.54Q14.5 14.67 13.45 12.27ZM13.2 12.49Q14.7 14.29 14.46 16.29Q12.72 15.01 12.6 12.71ZM5.2 6.7Q3.69 4.18 4.14 1.57Q5.69 3.53 5.8 6.5ZM6.07 7.86Q3.14 5.63 2.07 2.57Q4.69 4.2 6.53 7.44ZM6.96 8.94Q3.27 7.85 1.05 5.32Q4.2 5.96 7.24 8.38ZM7.87 9.93Q4.25 10.21 1.47 8.64Q4.46 8.12 7.93 9.31ZM8.78 10.83Q5.78 12.23 2.9 11.64Q5.28 10.19 8.62 10.21ZM9.67 11.61Q7.63 13.72 4.99 13.95Q6.49 11.95 9.33 11.08ZM10.55 12.27Q9.5 14.67 7.26 15.54Q7.85 13.36 10.05 11.88ZM11.4 12.71Q11.28 15.01 9.54 16.29Q9.3 14.29 10.8 12.49ZM12 17.2C10.3 15.4 10.4 12.7 11.3 11.2 11 9.8 11 8.4 12 7.6c.8-.5 1.7-.1 1.9.6l1.5.8-1.5.3c-.5.6-.6 1.2-.4 1.9C14.2 12.7 13.7 15.4 12 17.2ZM12.26 16.51Q11.73 19.61 9.9 21.59Q9.97 18.9 11.74 16.29ZM12.29 16.4Q12.95 20.14 12 23.2Q11.05 20.14 11.71 16.4ZM12.26 16.29Q14.03 18.9 14.1 21.59Q12.27 19.61 11.74 16.51Z\" fill=\"#ff7a1a\" stroke=\"#ffd257\" stroke-width=\".35\"/>", "fx_yok": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M6.3 17.7L17.7 6.3\"/>", "fx_alev": "<path d=\"M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2-4 .2 1.6 1 2.4 2 2.6C10.6 8.6 11 5.6 12 3z\" fill=\"#ff8a2a\" stroke=\"#ffd08a\"/>", "fx_yildiz": "<path d=\"M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17.1 6.4 20.2l1.2-6.3L3 9.6l6.3-.8z\" fill=\"#ffd54a\" stroke=\"#fff3b0\"/>", "fx_simsek": "<path d=\"M13.5 2.5L5.5 13h5.2l-1.2 8.5L18.5 10h-5.4z\" fill=\"#7fd4ff\" stroke=\"#e6f6ff\"/>", "fx_konfeti": "<rect x=\"4\" y=\"6\" width=\"3.2\" height=\"6\" rx=\".8\" fill=\"#ff4d6d\" stroke=\"none\" transform=\"rotate(-25 5 9)\"/><rect x=\"11\" y=\"3.5\" width=\"3.2\" height=\"6\" rx=\".8\" fill=\"#4cc9f0\" stroke=\"none\" transform=\"rotate(20 12 6)\"/><rect x=\"16\" y=\"11\" width=\"3.2\" height=\"6\" rx=\".8\" fill=\"#ffd54a\" stroke=\"none\" transform=\"rotate(-15 17 14)\"/><rect x=\"7\" y=\"14\" width=\"3.2\" height=\"6\" rx=\".8\" fill=\"#7bd88f\" stroke=\"none\" transform=\"rotate(35 8 17)\"/>", "fx_altin": "<circle cx=\"12\" cy=\"12\" r=\"8\" fill=\"#ffc933\" stroke=\"#8a5a05\"/><circle cx=\"12\" cy=\"12\" r=\"5.2\" stroke=\"#fff2a8\"/><path d=\"M12 8.5v7\" stroke=\"#8a5a05\"/>", "fx_kilic": "<path d=\"M5 19L18 6M14 6h4v4\" stroke=\"#e8eef6\"/><path d=\"M19 19L6 6M6 10V6h4\" stroke=\"#ffd08a\"/><path d=\"M4 20l2.4-2.4M20 20l-2.4-2.4\" stroke=\"#b8860b\"/>", "fx_buz": "<path d=\"M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9\" stroke=\"#bfe9ff\"/><path d=\"M12 3l-2 2.2M12 3l2 2.2M12 21l-2-2.2M12 21l2-2.2\" stroke=\"#bfe9ff\"/>"};const FXV={"fx_kilic": "<svg viewBox=\"0 0 48 48\" style=\"width:46px!important;height:46px!important\" aria-hidden=\"true\"><defs><linearGradient id=\"swb\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#7b879b\"/><stop offset=\".48\" stop-color=\"#f7fbff\"/><stop offset=\".56\" stop-color=\"#c8d3e2\"/><stop offset=\"1\" stop-color=\"#7f8ba0\"/></linearGradient><linearGradient id=\"swg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff1a8\"/><stop offset=\".55\" stop-color=\"#e0a826\"/><stop offset=\"1\" stop-color=\"#8a5a05\"/></linearGradient><radialGradient id=\"swf\"><stop offset=\"0\" stop-color=\"#fff\" stop-opacity=\".95\"/><stop offset=\"1\" stop-color=\"#ffd08a\" stop-opacity=\"0\"/></radialGradient></defs><g transform=\"translate(24 22) scale(.92) translate(-24 -24) rotate(36 24 30)\"><path d=\"M24 2.5l3 6.2v21.3h-6V8.7z\" fill=\"url(#swb)\" stroke=\"#4d586a\" stroke-width=\".7\" stroke-linejoin=\"round\"/><path d=\"M24 7v21\" stroke=\"#5b6678\" stroke-width=\".9\"/><path d=\"M22.6 8v20\" stroke=\"#fff\" stroke-opacity=\".8\" stroke-width=\".5\"/><path d=\"M16.5 30.2q.6-2.3 3-2.2h9q2.4-.1 3 2.2-.6 2.4-3 2.2h-9q-2.4.2-3-2.2z\" fill=\"url(#swg)\" stroke=\"#6b4304\" stroke-width=\".7\"/><rect x=\"22.6\" y=\"32.2\" width=\"2.8\" height=\"7\" rx=\".8\" fill=\"#5a3218\" stroke=\"#2e170a\" stroke-width=\".5\"/><circle cx=\"24\" cy=\"41.6\" r=\"2.4\" fill=\"url(#swg)\" stroke=\"#6b4304\" stroke-width=\".6\"/><circle cx=\"24\" cy=\"41.6\" r=\".9\" fill=\"#d7263d\"/></g><g transform=\"translate(24 22) scale(.92) translate(-24 -24) rotate(-36 24 30)\"><path d=\"M24 2.5l3 6.2v21.3h-6V8.7z\" fill=\"url(#swb)\" stroke=\"#4d586a\" stroke-width=\".7\" stroke-linejoin=\"round\"/><path d=\"M24 7v21\" stroke=\"#5b6678\" stroke-width=\".9\"/><path d=\"M22.6 8v20\" stroke=\"#fff\" stroke-opacity=\".8\" stroke-width=\".5\"/><path d=\"M16.5 30.2q.6-2.3 3-2.2h9q2.4-.1 3 2.2-.6 2.4-3 2.2h-9q-2.4.2-3-2.2z\" fill=\"url(#swg)\" stroke=\"#6b4304\" stroke-width=\".7\"/><rect x=\"22.6\" y=\"32.2\" width=\"2.8\" height=\"7\" rx=\".8\" fill=\"#5a3218\" stroke=\"#2e170a\" stroke-width=\".5\"/><circle cx=\"24\" cy=\"41.6\" r=\"2.4\" fill=\"url(#swg)\" stroke=\"#6b4304\" stroke-width=\".6\"/><circle cx=\"24\" cy=\"41.6\" r=\".9\" fill=\"#d7263d\"/></g><circle cx=\"24\" cy=\"15\" r=\"7\" fill=\"url(#swf)\"/><path d=\"M24 9.5v11M18.5 15h11\" stroke=\"#fff\" stroke-width=\".9\" stroke-linecap=\"round\" opacity=\".9\"/></svg>", "fx_buz": "<svg viewBox=\"0 0 48 48\" style=\"width:46px!important;height:46px!important\" aria-hidden=\"true\"><defs><linearGradient id=\"icl\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#6fb4ee\"/><stop offset=\"1\" stop-color=\"#2c6fc0\"/></linearGradient><linearGradient id=\"icr\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f2fbff\"/><stop offset=\"1\" stop-color=\"#8fcdf5\"/></linearGradient><radialGradient id=\"icg\"><stop offset=\"0\" stop-color=\"#bfe9ff\" stop-opacity=\".9\"/><stop offset=\"1\" stop-color=\"#bfe9ff\" stop-opacity=\"0\"/></radialGradient></defs><ellipse cx=\"24\" cy=\"41\" rx=\"20\" ry=\"5\" fill=\"url(#icg)\"/><g stroke=\"#fff\" stroke-width=\".8\" stroke-linejoin=\"round\"><g transform=\"rotate(-24 14 40)\"><path d=\"M9.5 40V22l4.5-8v26z\" fill=\"url(#icl)\"/><path d=\"M14 14l4.5 8v18H14z\" fill=\"url(#icr)\"/><path d=\"M9.5 22L14 14l4.5 8z\" fill=\"#fff\" fill-opacity=\".55\"/></g><g transform=\"rotate(24 34 40)\"><path d=\"M29.5 40V24l4.5-7v23z\" fill=\"url(#icl)\"/><path d=\"M34 17l4.5 7v16H34z\" fill=\"url(#icr)\"/><path d=\"M29.5 24L34 17l4.5 7z\" fill=\"#fff\" fill-opacity=\".55\"/></g><path d=\"M17.5 41V15L24 3.5V41z\" fill=\"url(#icl)\"/><path d=\"M24 3.5L30.5 15v26H24z\" fill=\"url(#icr)\"/><path d=\"M17.5 15L24 3.5 30.5 15z\" fill=\"#fff\" fill-opacity=\".6\"/></g><path d=\"M20.4 18v16\" stroke=\"#fff\" stroke-opacity=\".65\" stroke-width=\".8\" stroke-linecap=\"round\"/><path d=\"M40 8l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1zM7 11l.7 1.6 1.6.7-1.6.7L7 15.6l-.7-1.6-1.6-.7 1.6-.7z\" fill=\"#fff\"/></svg>"};const fxIc=id=>/^mu_/.test(id)?muIc(id):FXV[id]?`<span class="spv">${FXV[id]}</span>`:id=="fx_altin"?`<span class="spv">${GC(44)}</span>`:`<span class="spv"><svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="#e8eef6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${FXI[id]||FXI.fx_yok}</svg></span>`;
 const JLV={fr_gumus:2,sp1:3,sp6:3,rc_mor:3,rc_turuncu:3,rc_turkuaz:3,rc_pembe:3,fr_altin:5,fx_konfeti:5,fx_altin:7,fx_kilic:9,fx_buz:12,rc_altin:5,rc_gece:5,bay_kartal:5,bay_aslan:5,bay_kurt:5,bay_kaplan:5,bay_boga:5,mu_nese:5,sp2:5,sp3:5,av_kurt:7,av_kaplan:7,av_boga:7,fx_alev:7,fx_yildiz:7,bay_ejder:7,mu_canlar:7,sp4:7,sp5:7,fr_ates:9,fx_simsek:9,mu_mehter:9,mu_epik:9,em1:9,em2:9,fr_gok:12,av_ejder:12,fr_elmas:15,jk9:2,jk7:3,jk13:4,jk17:6,jk8:8,jk18:10,jk16:12,jk11:14,jk4:16,jk5:18},myLv=()=>{try{if(xpOk())return lvOf(XP.x).l}catch(e){__ce(e)}return(window.LVL&&WAL&&WAL.u&&window.LVL[WAL.u])||1},lvLock=id=>!WAL.adm&&JLV[id]&&myLv()<JLV[id]?JLV[id]:0;
 function lvLockPop(id){try{const need=JLV[id],it=SHOP.find(x=>x[0]==id)||[id,"",""],isj=/^jk\d/.test(id),k=+String(id).slice(2),D=isj&&JKD[k]?JKD[k]:{n:it[2],c:"#2f6fb0"},my=myLv();document.querySelectorAll(".lkp").forEach(e=>e.remove());const e=document.createElement("div");e.className="lkp";const f=Math.max(0,Math.min(1,(my-1)/Math.max(1,need-1)));
@@ -1300,7 +1300,8 @@ async function shopScreen(tab,fid){let au=!tab;tab=tab||(CAT?"on":"jk");const SB
  const ort=()=>{const o=menu().querySelector(".stb.on");if(o&&o.scrollIntoView)o.scrollIntoView({block:"nearest",inline:"center"})};
  draw();ort();await Promise.all([walLoad(true),catLoad().catch(e=>__ce(e))]);try{if(CAT)localStorage.setItem("fa_shs",String(CAT.de))}catch(e){__ce(e)}if(!menu().querySelector(".sgr"))return;if(au&&CAT&&tab=="jk")tab="on";draw(true);if(!au)ort();
  if(fid&&!WAL.own.includes(fid)){const r=menu().querySelector(`.sit[data-id="${fid}"]`);if(r)r.scrollIntoView({block:"center"});shopAsk(fid,()=>draw(true),()=>{tab="info";draw(true)})}}
-const shPlay=id=>{if(/^mu_/.test(id)){vicStop();const kl=id=="mu_klasik",f=()=>{if(kl?!vicRec("zafer"):!vicPlay(id))toast(mute?"Ses kapalı":"Ses henüz hazır değil");else muCal(id)};if(kl&&!mute)sesCoz("snd","zafer").then(f);else f()}else{const c=PT()?[innerHeight/2,innerWidth/2]:[innerWidth/2,innerHeight/2];fxPlay(id,c[0],c[1])}};
+const shPlay=id=>{if(!mute&&VCAL===id)return;vicStop();if(/^mu_/.test(id)){if(mute)return toast("Ses kapalı");VCAL=id;const n=VNO,k=id=="mu_klasik"?"zafer":id;let b=0;Object.keys(SB).forEach(x=>{if(/^mu_/.test(x)&&x!==k)delete SB[x]});const f=()=>{if(b++||n!==VNO)return;if(vicRec(k))muCal(id,SB[k].duration);else{VCAL=null;toast("Ses henüz hazır değil")}};
+ try{const c=ac();c.state=="suspended"&&c.resume()}catch(e){__ce(e)}sesCoz(k=="zafer"?"snd":k,k).then(f);window.setTimeout(f,8000)}else{const c=PT()?[innerHeight/2,innerWidth/2]:[innerWidth/2,innerHeight/2];fxPlay(id,c[0],c[1])}};
 // geri sayımlar yalnızca mağaza açıkken işler; süre dolunca katalog yeniden okunur
 LOOP(()=>{const L=document.querySelectorAll("#menu .sgr [data-cd]");if(!L.length||!CAT)return;let z=0;L.forEach(e=>{const k=+e.dataset.cd-catNow();if(k<=0)z=1;setTxt(e,cdT(k))});if(z&&Date.now()-(CAT.t||0)>15e3){CAT.t=Date.now();catLoad().then(()=>{if(document.querySelector("#menu .sgr")&&window.__shd)window.__shd()}).catch(e=>__ce(e))}},1000);
 // satın alma penceresindeki büyük önizleme
@@ -1378,17 +1379,22 @@ const BAYI={bay_kartal:10,bay_aslan:6,bay_kurt:11,bay_kaplan:12,bay_boga:13,bay_
 const CKH={b:215,r:5,g:125};
 window.rcApply=()=>{if(typeof RC_SOON!="undefined"&&RC_SOON)return;const d=RCS[WAL.eq&&WAL.eq.rc];if(!d||typeof COL=="undefined")return;document.documentElement.style.setProperty("--rc",d[0]);COL[0]="--rc"};
 window.rcFilter=()=>{if(typeof RC_SOON!="undefined"&&RC_SOON)return"";const d=RCS[WAL.eq&&WAL.eq.rc];if(!d)return"";if(d[1]==null)return"filter:grayscale(.9) brightness(.6);";return"filter:hue-rotate("+(((d[1]-(CKH[CK[0]]||215))%360+360)%360)+"deg);"};
-// ===== ZAFER MÜZİĞİ: SB içinde aynı adlı kayıt varsa o çalar (şu an yalnızca varsayılan "zafer"), yoksa WebAudio ile üretilir =====
-let VDUR=null;function vicStop(){if(VDUR){try{VDUR()}catch(e){__ce(e)}VDUR=null}}
-function vicRec(n){const o=play(n);if(!o)return false;VDUR=()=>{const t=ac().currentTime;o.g.gain.setTargetAtTime(0,t,.05);o.stop(t+.3)};return true}
-function vicPlay(id){if(mute)return false;id=id||(WAL.eq&&WAL.eq.mu);if(!id||!/^mu_/.test(id))return false;let c;try{c=ac();c.state=="suspended"&&c.resume()}catch(e){return false}
- if(id=="mu_klasik"||id!="mu_gir"&&!SHOP.some(x=>x[0]==id))return false;
- if(vicRec(id))return true;
+// ===== ZAFER MÜZİĞİ: her müzik ayrı dosyada (data/mu_<ad>.js), yalnızca takılı olan maç başında iner ve çözülür; varsayılan "zafer" snd içindedir =====
+// VCAL: dinletilen (ya da dinletilmek üzere inen) müzik; aynısına yeniden dokunulunca baştan başlamaz
+let VDUR=null,VNO=0,VCAL=null;function vicStop(){VNO++;VCAL=null;if(VDUR){try{VDUR()}catch(e){__ce(e)}VDUR=null}}
+function vicRec(n){const o=play(n),v=VNO;if(!o)return false;o.onended=()=>{if(v===VNO)VDUR=VCAL=null};VDUR=()=>{const t=ac().currentTime;o.g.gain.setTargetAtTime(0,t,.05);o.stop(t+.3)};return true}
+const muVar=id=>!!id&&id!="mu_klasik"&&/^mu_/.test(id)&&SHOP.some(x=>x[0]==id);
+window.muHaz=()=>{const m=WAL.eq&&WAL.eq.mu;if(!mute&&muVar(m))sesCoz(m,m)};
+// takılı müzik henüz hazır değilse 1,5 sn beklenir, gelmezse varsayılan çalar
+function vicPlay(id){if(mute)return false;
+ if(id!="mu_gir"){id=id||(WAL.eq&&WAL.eq.mu);if(!muVar(id))return false;if(vicRec(id))return true;
+  vicStop();const n=VNO;let b=0;const f=x=>{if(b++||n!==VNO||mute)return;if(!x||!vicRec(id))vicRec("zafer")};sesCoz(id,id).then(f);window.setTimeout(f,1500);return true}
+ let c;try{c=ac();c.state=="suspended"&&c.resume()}catch(e){return false}
  const T=c.currentTime+.06,out=c.createGain(),comp=c.createDynamicsCompressor();out.gain.value=.55*Math.max(.25,typeof SV=="number"?SV:1);
  comp.threshold.value=-14;comp.knee.value=14;comp.ratio.value=5;comp.attack.value=.004;comp.release.value=.2;
  if(!c.__rb){const len=c.sampleRate*2.2|0,b=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const a=b.getChannelData(ch);for(let i=0;i<len;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}c.__rb=b}
- const cvb=c.createConvolver();cvb.buffer=c.__rb;const wet=c.createGain();wet.gain.value={mu_canlar:.5,mu_epik:.42,mu_anka:.5,mu_ejder:.42,mu_golge:.45,mu_firtina:.34}[id]||.26;
- out.connect(comp);out.connect(cvb);cvb.connect(wet);wet.connect(comp);comp.connect(c.destination);if(id!="mu_gir")VDUR=()=>comp.disconnect();
+ const cvb=c.createConvolver();cvb.buffer=c.__rb;const wet=c.createGain();wet.gain.value=.26;
+ out.connect(comp);out.connect(cvb);cvb.connect(wet);wet.connect(comp);comp.connect(c.destination);
  const nz=(d)=>{const n=Math.max(64,c.sampleRate*d|0),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;return b};
  const NB=nz(2.5);
  const env=(g,t,a,d,v,h)=>{g.gain.setValueAtTime(0,T+t);g.gain.linearRampToValueAtTime(v,T+t+a);g.gain.setValueAtTime(v,T+t+Math.max(a,d*(h||0)));g.gain.exponentialRampToValueAtTime(.0008,T+t+d)};
@@ -1399,112 +1405,9 @@ function vicPlay(id){if(mute)return false;id=id||(WAL.eq&&WAL.eq.mu);if(!id||!/^
  const kick=(t,v,f0,f1)=>{const os=c.createOscillator(),g=c.createGain();os.frequency.setValueAtTime(f0||150,T+t);os.frequency.exponentialRampToValueAtTime(f1||42,T+t+.22);g.gain.setValueAtTime(v||.6,T+t);g.gain.exponentialRampToValueAtTime(.001,T+t+.34);os.connect(g);g.connect(out);os.start(T+t);os.stop(T+t+.38);noise(t,.04,{v:(v||.6)*.35,fq:2500,ty:"lowpass"})};
  const timp=(f,t,v)=>{const os=c.createOscillator(),g=c.createGain();os.frequency.setValueAtTime(f*1.35,T+t);os.frequency.exponentialRampToValueAtTime(f,T+t+.09);g.gain.setValueAtTime(v||.5,T+t);g.gain.exponentialRampToValueAtTime(.001,T+t+1.1);os.connect(g);g.connect(out);os.start(T+t);os.stop(T+t+1.2);tone(f*2.01,t,.4,{v:(v||.5)*.25,a:.002});noise(t,.05,{v:(v||.5)*.4,fq:900,ty:"lowpass"})};
  const brass=(f,t,d,v)=>{v=v||.12;[-10,0,10].forEach(dt=>{const os=c.createOscillator(),bq=c.createBiquadFilter(),g=c.createGain();os.type="sawtooth";os.frequency.value=f;os.detune.value=dt;bq.type="lowpass";bq.Q.value=1.2;bq.frequency.setValueAtTime(f*1.2,T+t);bq.frequency.linearRampToValueAtTime(Math.min(5200,f*7),T+t+.09);bq.frequency.linearRampToValueAtTime(f*4,T+t+d);env(g,t,.035,d,v/3,.7);os.connect(bq);bq.connect(g);g.connect(out);os.start(T+t);os.stop(T+t+d+.05)})};
- const pad=(f,t,d,v)=>{[-7,0,7].forEach(dt=>tone(f,t,d,{w:"triangle",v:(v||.06),a:Math.min(.7,d*.4),dt,f:1800,h:.6}))};
- const choir=(f,t,d,v)=>{[0,5,-5].forEach(dt=>{const os=c.createOscillator(),bq=c.createBiquadFilter(),bq2=c.createBiquadFilter(),g=c.createGain();os.type="sawtooth";os.frequency.value=f;os.detune.value=dt;bq.type="bandpass";bq.frequency.value=700;bq.Q.value=3;bq2.type="bandpass";bq2.frequency.value=1150;bq2.Q.value=4;env(g,t,Math.min(.8,d*.35),d,(v||.05)/3,.6);os.connect(bq);os.connect(bq2);bq.connect(g);bq2.connect(g);g.connect(out);os.start(T+t);os.stop(T+t+d+.05)})};
- const crash=(t,v)=>{noise(t,2.4,{v:v||.22,fq:3500,fq2:9000,a:.004,h:.02});noise(t,1.2,{v:(v||.22)*.6,fq:7000,a:.004})};
  const bell=(f,t,d,v)=>{[[1,1,1],[2.0,.55,.8],[2.76,.5,.7],[4.07,.3,.5],[5.4,.22,.4],[6.8,.12,.3]].forEach(([m,a,l])=>tone(f*m,t,d*l,{v:(v||.14)*a,a:.002}))};
- const mallet=(f,t,d,v)=>{tone(f,t,d,{w:"triangle",v:v||.2,a:.002});tone(f*4,t,d*.25,{v:(v||.2)*.35,a:.001});noise(t,.02,{v:(v||.2)*.25,fq:3000,ty:"bandpass",q:2})};
- const zurna=(f,t,d,v,orn)=>{v=v||.14;const os=c.createOscillator(),os2=c.createOscillator(),bq=c.createBiquadFilter(),bp=c.createBiquadFilter(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain();os.type="sawtooth";os2.type="square";os.frequency.setValueAtTime(orn?f*1.059:f,T+t);if(orn)os.frequency.setValueAtTime(f,T+t+.05);os2.frequency.setValueAtTime(orn?f*1.059:f,T+t);if(orn)os2.frequency.setValueAtTime(f,T+t+.05);os2.detune.value=7;bq.type="lowpass";bq.frequency.value=3600;bp.type="peaking";bp.frequency.value=1500;bp.gain.value=9;bp.Q.value=1.4;l.frequency.value=5.6;lg.gain.setValueAtTime(0,T+t);lg.gain.linearRampToValueAtTime(f*.014,T+t+.3);l.connect(lg);lg.connect(os.frequency);lg.connect(os2.frequency);env(g,t,.018,d,v,.7);os.connect(bq);os2.connect(bq);bq.connect(bp);bp.connect(g);g.connect(out);os.start(T+t);os2.start(T+t);l.start(T+t);os.stop(T+t+d+.05);os2.stop(T+t+d+.05);l.stop(T+t+d+.05)};
- const davul=(t,v)=>kick(t,v||.6,120,48);
- const tek=(t,v)=>noise(t,.08,{v:v||.28,fq:2200,ty:"bandpass",q:1.2,a:.001});
- const zil=(t,v)=>{noise(t,.22,{v:v||.12,fq:7500,a:.001});noise(t,.12,{v:(v||.12)*.7,fq:11000,a:.001})};
  const F=s=>{const m=/^([A-G])([#b]?)(\d)$/.exec(s),b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]=="#"?1:m[2]=="b"?-1:0);return 440*Math.pow(2,(b+12*(+m[3]+1)-69)/12)};
- const bass=(f,t,d,v)=>{tone(f,t,d,{w:"sawtooth",v:v||.13,f:420,a:.015,h:.5});tone(f/2,t,d,{v:(v||.13)*.9,a:.01})};
- if(id=="mu_epik"){const bt=.5,S=(a,fn)=>a.forEach(([n,b,d])=>fn(F(n),b*bt,d*bt));
-  for(let i=0;i<14;i++)timp(98,i*.07,.1+i*.03);
-  noise(0,1,{v:.14,fq:1500,fq2:8000,a:.9,h:.9});
-  const mel=[["C5",2,.5],["E5",2.5,.5],["G5",3,1.5],["F5",4.5,.5],["E5",5,.5],["D5",5.5,.5],["E5",6,.5],["G5",6.5,.5],["C6",7,3.2]];
-  S(mel,(f,t,d)=>{brass(f,t,d*.96,.2);brass(f/2,t,d*.96,.12)});
-  [[2,2,["C4","E4","G4"]],[4,2,["F4","A4","C5"]],[6,1,["G4","B4","D5"]],[7,3.4,["C4","E4","G4","C5","E5"]]].forEach(([b,d,ns])=>ns.forEach(n=>{brass(F(n),b*bt,d*bt,.09);pad(F(n),b*bt,d*bt+.3,.04)}));
-  [["C2",2,2],["F2",4,2],["G2",6,1],["C2",7,3.4]].forEach(([n,b,d])=>{bass(F(n),b*bt,d*bt,.17);timp(F(n)*1.5,b*bt,.7)});
-  [2,3,4,5,6,6.5].forEach(b=>timp(98,b*bt,.4));
-  choir(F("C4"),7*bt,1.8,.12);choir(F("G4"),7*bt,1.8,.1);choir(F("E5"),7*bt,1.8,.08);
-  crash(7*bt,.34);kick(7*bt,.8,90,36);timp(65.4,7*bt,.9);timp(98,7.5*bt,.6);
-  for(let i=0;i<6;i++)tone(F("C7")*(1+i*.12),7*bt+.05+i*.06,.4,{v:.04,a:.002})}
- else if(id=="mu_mehter"){const e=.2,S=(a,fn)=>a.forEach(([n,b,d])=>fn(F(n),b*e,d*e));
-  tone(F("D2"),0,8.4,{w:"sawtooth",v:.07,f:420,a:.3});tone(F("D3"),0,8.4,{w:"sawtooth",v:.04,f:520,a:.3});
-  for(let i=0;i<40;i++){const t=i*e;if(i%4==0)davul(t,.66);else if(i%4==2)davul(t,.4);if(i%2==1)tek(t,.26);else tek(t+e/2,.12);zil(t+e/2,i%2?.1:.06)}
-  const mel=[["A4",0,2],["A4",2,1],["Bb4",3,1],["A4",4,2],["G4",6,2],["F#4",8,1],["G4",9,1],["A4",10,2],["D5",12,4],
-   ["D5",16,2],["D5",18,1],["Eb5",19,1],["D5",20,2],["C5",22,2],["Bb4",24,1],["C5",25,1],["D5",26,2],["A4",28,2],["D5",30,2],["F#5",32,2],["A5",34,1],["G5",35,1],["F#5",36,1],["E5",37,1],["D5",38,2]];
-  S(mel,(f,t,d)=>{zurna(f,t,d*.94,.15,0);brass(f/2,t,d*.9,.06)});
-  S([["D5",40,0]],()=>{});
-  [["D4","F#4","A4","D5"]].forEach(ns=>ns.forEach(n=>{brass(F(n),8,2.1,.1);brass(F(n),8,2.1,.0)}));
-  crash(8,.36);davul(8,.9);davul(8+.16,.6);davul(8+.32,.7);zil(8,.2);
-  ["D4","F#4","A4","D5","A5"].forEach(n=>{zurna(F(n),8,1.8,.12);brass(F(n),8,1.8,.1)});
-  bass(F("D2"),8,1.8,.2);choir(F("D4"),8,1.8,.08);choir(F("A4"),8,1.8,.07)}
- else if(id=="mu_nese"){const e=.17,S=(a,fn)=>a.forEach(([n,b,d])=>fn(F(n),b*e,d*e));
-  const mel=[["G4",0,1],["C5",1,1],["E5",2,1],["G5",3,2],["E5",5,1],["G5",6,1],["C6",7,3],["A5",11,1],["G5",12,1],["F5",13,1],["E5",14,1],["D5",15,1],["G5",16,1],["C6",17,2],["E6",19,1],["G6",20,1],["C7",21,6]];
-  S(mel,(f,t,d)=>{mallet(f,t,Math.max(.3,d*.9),.2);tone(f,t,d*.9,{w:"triangle",v:.05,a:.01})});
-  for(let i=0;i<14;i++){const b=i*2*e*1.0;if(b>21*e)break;kick(b,.4,130);noise(b+e,.08,{v:.2,fq:1800,ty:"bandpass",q:1})}
-  [["C3",0,2],["G3",2,2],["C3",4,2],["G3",6,2],["F3",8,2],["G3",10,2],["C3",12,2],["G3",14,2],["F3",16,2],["G3",18,2],["C3",20,6]].forEach(([n,b,d])=>tone(F(n),b*e,d*e*.95,{w:"triangle",v:.2,a:.008,f:700}));
-  const last=21*e;crash(last,.26);kick(last,.7,130);[["C5"],["E5"],["G5"],["C6"]].forEach(([n])=>pad(F(n),last,1.2,.07));
-  for(let i=0;i<14;i++)tone(F("C7")*(1+i*.09),last+.02+i*.05,.3,{v:.05,a:.002});
-  noise(last,.4,{v:.2,fq:2500,ty:"bandpass",q:.8,a:.002});noise(last+.2,.3,{v:.15,fq:2500,ty:"bandpass",q:.8})}
- else if(id=="mu_canlar"){const bt=.46;
-  [["C5",0],["E5",1],["G5",2],["C6",3],["A5",4.5],["G5",5.5],["E5",6.5],["G5",7.5],["C6",8.5]].forEach(([n,b])=>{bell(F(n),b*bt,2.8,.15);bell(F(n)/2,b*bt,2.8,.07)});
-  [["C",0,["C4","E4","G4"]],["F",4.5,["F4","A4","C5"]],["G",6.5,["G4","B4","D5"]],["C",8.5,["C4","E4","G4","C5"]]].forEach(([_,b,ns],i)=>ns.forEach(n=>{choir(F(n),b*bt,i==3?3.4:2,.08);pad(F(n),b*bt,i==3?3.6:2.2,.045)}));
-  [0,2,4.5,6.5,8.5].forEach((b,i)=>bell(F(["C3","C3","F3","G3","C3"][i]),b*bt,4,.26));
-  const L=8.5*bt;[["C6",0],["E6",.08],["G6",.16],["C7",.24]].forEach(([n,d])=>bell(F(n),L+d,2.4,.1));
-  timp(65.4,L,.6);crash(L,.18);
-  for(let i=0;i<10;i++)tone(F("C7")*(1+i*.08),L+.1+i*.07,.35,{v:.04,a:.002})}
- else if(id=="mu_firtina"){const e=.15,S=(a,fn)=>a.forEach(([n,b,d])=>fn(F(n),b*e,d*e));
-  // gök gürültüsü ve rüzgâr
-  noise(0,1.7,{v:.5,fq:380,fq2:70,ty:"lowpass",a:.01,h:.12});kick(0,.8,80,28);noise(.05,.5,{v:.16,fq:1800,fq2:300,ty:"bandpass",q:.7});noise(0,5.6,{v:.05,fq:500,fq2:1500,ty:"bandpass",q:2,a:1.2,h:.7});
-  const o=5,ar=[["D3","A3","D4","A3","F3","A3","D4","A3"],["Bb2","F3","Bb3","F3","D3","F3","Bb3","F3"],["C3","G3","C4","G3","E3","G3","C4","G3"],["D3","A3","D4","A3","F#3","A3","D4","A3"]];
-  for(let b=0;b<4;b++)for(let i=0;i<8;i++){const t=(o+b*8+i)*e;tone(F(ar[b][i]),t,e*1.15,{w:"sawtooth",v:.1,f:1700,a:.006});if(i%2==0)tone(F(ar[b][i])*2,t,e*.8,{w:"triangle",v:.05,a:.004});if(i%4==0)timp(F(ar[b][0])/2,t,.5);else if(i%4==3)timp(F(ar[b][0])/2,t,.28);if(i%2)noise(t,.06,{v:.07,fq:6500})}
-  S([["D5",o,3],["F5",o+3,1],["A5",o+4,3],["G5",o+7,1],["F5",o+8,3],["G5",o+11,1],["D5",o+12,4],["E5",o+16,3],["F5",o+19,1],["G5",o+20,2],["A5",o+22,2],["Bb5",o+24,2],["A5",o+26,2],["C6",o+28,4]],(f,t,d)=>{brass(f,t,d*.95,.17);brass(f/2,t,d*.95,.11)});
-  const L=(o+32)*e;["D3","A3","D4","F#4","A4","D5"].forEach(n=>brass(F(n),L,1.7,.11));brass(F("D6"),L,1.7,.12);choir(F("A4"),L,1.7,.08);bass(F("D2"),L,1.6,.2);timp(73.4,L,.9);timp(73.4,L+.3,.6);crash(L,.34);noise(L+.1,1.6,{v:.4,fq:300,fq2:60,ty:"lowpass",a:.02,h:.15})}
- else if(id=="mu_deniz"){const e=.155,S=(a,fn)=>a.forEach(([n,b,d])=>fn(F(n),b*e,d*e));
-  [0,2.6,5.2].forEach(t=>noise(t,2.4,{v:.09,fq:500,fq2:1900,ty:"bandpass",q:.6,a:.9,h:.45}));
-  const ch=[["D2",["D4","F4","A4"]],["C2",["C4","E4","G4"]],["Bb1",["Bb3","D4","F4"]],["A1",["A3","C#4","E4"]],["D2",["D4","F4","A4"]],["F2",["F4","A4","C5"]],["G2",["G4","Bb4","D5"]],["A1",["A3","C#4","E4"]]];
-  ch.forEach(([r,ns],b)=>{const t=b*6*e;bass(F(r),t,e*2.6,.19);bass(F(r)*1.5,t+3*e,e*2.2,.14);kick(t,.55,120,44);kick(t+3*e,.35,120,50);[2,5].forEach(k=>{ns.forEach(n=>tone(F(n),t+k*e,e*.85,{w:"sawtooth",v:.045,f:2200,a:.008,h:.5}));tek(t+k*e,.16)});for(let i=0;i<6;i++)noise(t+i*e,.05,{v:i%3?.035:.07,fq:7000})});
-  S([["A4",0,2],["D5",2,1],["F5",3,2],["E5",5,1],["E5",6,2],["C5",8,1],["G5",9,3],["F5",12,2],["D5",14,1],["Bb5",15,2],["A5",17,1],["A5",18,3],["E5",21,3],["F5",24,1],["E5",25,1],["D5",26,1],["A5",27,2],["F5",29,1],["C6",30,2],["A5",32,1],["F5",33,3],["G5",36,2],["Bb5",38,1],["D6",39,2],["Bb5",41,1],["A5",42,2],["G5",44,1],["E5",45,3]],(f,t,d)=>{tone(f,t,d*.96,{w:"sawtooth",v:.1,f:3000,a:.02,h:.75,vib:5.5});tone(f,t,d*.96,{w:"square",v:.035,f:2400,a:.015,h:.7,dt:9});if(t>24*e-.01)brass(f/2,t,d*.95,.13)});
-  const L=48*e;["D4","F#4","A4","D5","F#5"].forEach(n=>{brass(F(n),L,1.8,.12);tone(F(n),L,1.8,{w:"sawtooth",v:.04,f:2600,a:.02,h:.6})});bass(F("D2"),L,1.7,.22);kick(L,.8,110,38);timp(73.4,L,.8);crash(L,.32);[0,.5].forEach(k=>bell(F("A5"),L+k,1.6,.12));noise(L+.3,2,{v:.14,fq:600,fq2:2600,ty:"bandpass",q:.6,a:.5,h:.4})}
- else if(id=="mu_golge"){const e=.2,S=(a,fn)=>a.forEach(([n,b,d])=>fn(F(n),b*e,d*e));
-  tone(F("C2"),0,5.2,{w:"sawtooth",v:.09,f:260,a:.8,h:.7});noise(0,5,{v:.035,fq:900,fq2:2600,ty:"bandpass",q:3,a:2,h:.7});
-  // parmak ucunda adımlar
-  [["C3",0],["G3",2],["Eb3",3],["C3",4],["Ab3",6],["G3",7],["C3",8],["G3",10],["Eb3",11],["D3",12],["F3",14],["B2",15],["C3",16],["G3",18],["Eb3",19],["Ab2",20],["C3",22],["G2",23]].forEach(([n,b])=>{tone(F(n),b*e,.24,{w:"triangle",v:.24,a:.003,f:1500});tone(F(n)*2,b*e,.09,{v:.07,a:.002})});
-  for(let b=1;b<24;b+=2)noise(b*e,.05,{v:.09,fq:4200,ty:"bandpass",q:2});[4,12,20].forEach(b=>noise(b*e,.1,{v:.17,fq:1500,ty:"bandpass",q:4}));
-  S([["G4",4,1],["C5",5,1],["Eb5",6,2],["D5",8,1],["C5",9,1],["Ab4",10,2],["B4",12,1],["D5",13,1],["F5",14,2],["Eb5",16,1],["D5",17,1],["C5",18,1],["G5",19,1],["Ab5",20,2],["G5",22,1],["B5",23,1]],(f,t,d)=>{mallet(f,t,Math.max(.35,d),.17);tone(f*2,t+.01,d*.8,{v:.035,a:.01})});
-  noise(21*e,3*e,{v:.17,fq:700,fq2:7000,a:.5,h:.92});for(let i=0;i<8;i++)timp(65.4,(22+i*.25)*e,.1+i*.05);
-  const L=24*e;["C3","G3","C4","Eb4","G4","C5"].forEach(n=>brass(F(n),L,2,.12));choir(F("C4"),L,2.2,.12);choir(F("Eb5"),L,2.2,.08);bass(F("C2"),L,2,.22);kick(L,.9,90,32);timp(65.4,L,.9);crash(L,.3);
-  // pençe
-  [0,.13].forEach(k=>noise(L+.55+k,.24,{v:.24,fq:7500,fq2:1300,ty:"bandpass",q:1.4,a:.004}));bell(F("C6"),L+.9,2,.07);bell(F("G5"),L+1.05,2,.06)}
- else if(id=="mu_col"){const e=.165,S=(a,fn)=>a.forEach(([n,b,d])=>fn(F(n),b*e,d*e));
-  noise(0,2.4,{v:.07,fq:700,fq2:1700,ty:"bandpass",q:1.6,a:1,h:.6});tone(F("D3"),0,8.4,{w:"sawtooth",v:.055,f:620,a:.5,h:.85});tone(F("A3"),0,8.4,{w:"sawtooth",v:.032,f:800,a:.5,h:.85});
-  const dum=(t,v)=>{kick(t,v,165,72)},ka=(t,v)=>{noise(t,.07,{v,fq:3100,ty:"bandpass",q:1.5,a:.001});tone(620,t,.05,{v:v*.35,a:.001})};
-  for(let b=0;b<6;b++){const o=b*8;dum(o*e,.6);ka((o+1)*e,.2);dum((o+3)*e,.35);ka((o+3.5)*e,.12);dum((o+4)*e,.6);ka((o+6)*e,.3);ka((o+7)*e,.15);if(b>1){ka((o+2)*e,.1);ka((o+5)*e,.12);zil((o+2)*e,.05);zil((o+6)*e,.09)}if(b%2)for(let i=0;i<4;i++)ka((o+7+i*.25)*e,.13)}
-  const ney=(f,t,d)=>{tone(f,t,d*.97,{w:"triangle",v:.2,a:.035,h:.7,vib:5.2});tone(f*2,t,d*.9,{v:.035,a:.05,h:.6});noise(t,d*.8,{v:.03,fq:f*2,ty:"bandpass",q:5,a:.02,h:.5})};
-  S([["D5",0,3],["Eb5",3,1],["F#5",4,2],["G5",6,1],["F#5",7,1],["Eb5",8,2],["D5",10,1],["Eb5",11,1],["D5",12,4]],ney);
-  S([["A5",16,2],["Bb5",18,1],["A5",19,1],["G5",20,1],["F#5",21,1],["G5",22,2],["F#5",24,1],["Eb5",25,1],["F#5",26,1],["G5",27,1],["A5",28,4],["D6",32,2],["C6",34,1],["Bb5",35,1],["A5",36,2],["Bb5",38,1],["A5",39,1],["G5",40,1],["F#5",41,1],["G5",42,1],["F#5",43,1],["Eb5",44,1],["F#5",45,1],["Eb5",46,1],["C#5",47,1]],(f,t,d)=>{ney(f,t,d);zurna(f/2,t,d*.95,.07,d>1)});
-  const L=48*e;["D4","A4","D5","F#5","A5"].forEach(n=>{zurna(F(n),L,1.6,.07);brass(F(n)/2,L,1.6,.1)});ney(F("D6"),L,1.7);bass(F("D2"),L,1.6,.2);dum(L,.85);dum(L+.18,.5);ka(L+.36,.3);zil(L,.2);crash(L,.24)}
- else if(id=="mu_savas"){const e=.17,big=(t,v)=>{kick(t,v,95,34);noise(t,.16,{v:v*.3,fq:420,ty:"lowpass"});tone(74,t,.4,{v:v*.35,a:.003})},rim=(t,v)=>noise(t,.05,{v,fq:1900,ty:"bandpass",q:3,a:.001});
-  const hey=(t,v)=>{[["D3",1],["A3",.8],["D4",.7]].forEach(([n,k])=>choir(F(n),t,.34,v*k));noise(t,.2,{v:v*.55,fq:1100,ty:"bandpass",q:1,a:.012})};
-  const pt=[1,0,.45,.45,.9,0,.5,0,1,.4,.45,.45,.9,.5,.6,.7];
-  for(let b=0;b<3;b++)for(let i=0;i<16;i++){const t=(b*16+i)*e,v=pt[i];if(v)big(t,v*(.6+b*.1));if(b>0)rim(t,i%2?.1:.18);if(b>1&&i%4==2)noise(t,.09,{v:.16,fq:2600,ty:"bandpass",q:.8})}
-  [12,14,28,30,44,46].forEach(b=>hey(b*e,.26));
-  // savaş kornosu
-  [["D3",16,6],["A3",22,2],["D4",24,7],["C4",32,4],["Bb3",36,3],["C4",39,1],["D4",40,3],["F4",43,1],["E4",44,2],["C4",46,2]].forEach(([n,b,d])=>{brass(F(n),b*e,d*e*.97,.2);brass(F(n)/2,b*e,d*e*.97,.15)});bass(F("D2"),16*e,16*e,.11);bass(F("Bb1"),32*e,8*e,.14);bass(F("C2"),40*e,8*e,.14);
-  const L=48*e;for(let i=0;i<8;i++)big(L-e*2+i*e*.25,.2+i*.05);["D2","D3","A3","D4","A4"].forEach(n=>brass(F(n),L,1.9,.15));hey(L,.34);big(L,1);big(L+.24,.7);big(L+.48,1);crash(L,.34);timp(73.4,L,.9);bass(F("D2"),L,1.8,.2)}
- else if(id=="mu_ejder"){const roar=(t,d,v)=>{noise(t,d,{v,fq:950,fq2:170,ty:"lowpass",q:4,a:.18,h:.45});[52,55,78.5].forEach((f,i)=>tone(f,t,d,{w:"sawtooth",v:v*.42,f:560-i*60,a:.2,h:.45,vib:19+i*4}))};
-  const e=.21,S=(a,fn)=>a.forEach(([n,b,d])=>fn(F(n),b*e,d*e)),big=(t,v)=>{kick(t,v,100,32);noise(t,.14,{v:v*.28,fq:500,ty:"lowpass"})};
-  roar(0,1.7,.5);noise(.9,1.1,{v:.1,fq:1200,fq2:5200,ty:"bandpass",q:.7,a:.5,h:.6});
-  const o=7;for(let b=0;b<3;b++){const t=(o+b*8)*e;big(t,.85);big(t+3*e,.45);big(t+4*e,.75);big(t+6*e,.5);big(t+7*e,.55);for(let i=0;i<8;i++)rimE(t+i*e,i%2?.07:.13)}
-  function rimE(t,v){noise(t,.06,{v,fq:2400,ty:"bandpass",q:1.6,a:.001})}
-  [["E2",o,8],["C2",o+8,8],["D2",o+16,4],["B1",o+20,4]].forEach(([n,b,d])=>{bass(F(n),b*e,d*e,.19);brass(F(n)*2,b*e,d*e,.1)});
-  [["E4","G4","B4"],["C4","E4","G4"],["D4","F#4","A4"]].forEach((ns,i)=>ns.forEach(n=>choir(F(n),(o+i*8)*e,8.4*e,.075)));
-  S([["E4",o,3],["F4",o+3,1],["E4",o+4,2],["B4",o+6,2],["G4",o+8,3],["F#4",o+11,1],["E4",o+12,2],["C5",o+14,2],["A4",o+16,2],["B4",o+18,1],["C5",o+19,1],["B4",o+20,2],["D#5",o+22,2]],(f,t,d)=>{brass(f,t,d*.96,.18);brass(f*2,t,d*.96,.08)});
-  const L=(o+24)*e;["E2","B2","E3","G#3","B3","E4","E5"].forEach(n=>brass(F(n),L,2.1,.11));["E4","G#4","B4"].forEach(n=>choir(F(n),L,2.2,.09));bass(F("E2"),L,2,.2);big(L,1);timp(82.4,L,.9);crash(L,.36);roar(L+.35,1.7,.36)}
- else if(id=="mu_anka"){const e=.19,S=(a,fn)=>a.forEach(([n,b,d])=>fn(F(n),b*e,d*e));
-  // közler: sessiz başlangıç, arp yükselir
-  for(let i=0;i<26;i++)noise(Math.random()*3.4,.02,{v:.05+Math.random()*.06,fq:4500,ty:"bandpass",q:3});
-  const ar=[["A2",["A3","C4","E4","A4","C5","E5","A5","E5"]],["F2",["F3","A3","C4","F4","A4","C5","F5","C5"]],["C3",["C4","E4","G4","C5","E5","G5","C6","G5"]],["G2",["G3","B3","D4","G4","B4","D5","G5","D5"]],["F2",["F3","A3","C4","F4","A4","C5","F5","A5"]],["G2",["G3","B3","D4","G4","B4","D5","G5","B5"]]];
-  ar.forEach(([r,ns],b)=>{const t=b*8*e;ns.forEach((n,i)=>{tone(F(n),t+i*e,.9,{w:"triangle",v:.09+b*.006,a:.003});tone(F(n)*2,t+i*e,.35,{v:.03,a:.002})});pad(F(r)*2,t,8.6*e,.05+b*.008);[ns[1],ns[2],ns[3]].forEach(n=>pad(F(n),t,8.6*e,.022+b*.007));if(b>1){bass(F(r),t,7.8*e,.09+b*.014);choir(F(ns[3]),t,8.6*e,.03+b*.012);choir(F(ns[4]),t,8.6*e,.02+b*.01)}if(b>2){timp(F(r),t,.32+b*.05);timp(F(r),t+4*e,.22+b*.05);timp(F(r),t+6*e,.16+b*.05)}});
-  S([["E5",8,4],["C5",12,2],["A4",14,2],["G5",16,5],["E5",21,3]],(f,t,d)=>tone(f,t,d*.98,{w:"triangle",v:.15,a:.05,h:.7,vib:5}));
-  S([["D5",24,3],["E5",27,1],["G5",28,4],["A5",32,3],["G5",35,1],["F5",36,2],["A5",38,2],["B5",40,4],["D6",44,4]],(f,t,d)=>{brass(f,t,d*.97,.17);brass(f/2,t,d*.97,.12)});
-  noise(40*e,8*e,{v:.18,fq:900,fq2:8500,a:1.2,h:.95});for(let i=0;i<16;i++)timp(98,(44+i*.25)*e,.1+i*.03);
-  const L=48*e;["C4","E4","G4","C5","E5","G5"].forEach(n=>{brass(F(n),L,2.5,.1);pad(F(n),L,3,.05)});brass(F("C6"),L,2.5,.15);["C4","G4","C5","E5"].forEach(n=>choir(F(n),L,2.9,.1));bass(F("C2"),L,2.6,.22);kick(L,.9,90,32);timp(65.4,L,1);timp(98,L+.38,.5);timp(65.4,L+.76,.7);crash(L,.36);["C6","E6","G6","C7"].forEach((n,i)=>bell(F(n),L+.1+i*.11,2.4,.07));for(let i=0;i<12;i++)tone(F("C7")*(1+i*.09),L+.2+i*.06,.4,{v:.035,a:.002})}
- else if(id=="mu_gir"){noise(0,.5,{v:.2,fq:400,fq2:5200,ty:"bandpass",q:.8,a:.4,h:.9});tone(F("D2"),0,.45,{w:"sawtooth",v:.05,f:300,a:.4,h:.9});const L=.42;kick(L,.95,120,34);timp(73.4,L,.8);noise(L,.9,{v:.13,fq:4200,fq2:8000,a:.003});["D3","A3","D4","F#4","A4"].forEach(n=>brass(F(n),L,1.05,.12));brass(F("D5"),L+.16,.9,.13);["A5","D6"].forEach((n,i)=>bell(F(n),L+.3+i*.1,1.2,.05))}
+ {noise(0,.5,{v:.2,fq:400,fq2:5200,ty:"bandpass",q:.8,a:.4,h:.9});tone(F("D2"),0,.45,{w:"sawtooth",v:.05,f:300,a:.4,h:.9});const L=.42;kick(L,.95,120,34);timp(73.4,L,.8);noise(L,.9,{v:.13,fq:4200,fq2:8000,a:.003});["D3","A3","D4","F#4","A4"].forEach(n=>brass(F(n),L,1.05,.12));brass(F("D5"),L+.16,.9,.13);["A5","D6"].forEach((n,i)=>bell(F(n),L+.3+i*.1,1.2,.05))}
  return true}
 window.vicPlay=vicPlay;window.vicStop=vicStop;
 // ===== FETİH EFEKTLERİ =====
