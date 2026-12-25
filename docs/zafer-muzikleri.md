@@ -16,8 +16,9 @@ Kullanıcının ölçütü: yaklaşık 5 saniye, 10 saniye olmayacak. Başı ve 
 | Küllerden Doğuş (`mu_anka`) | "Success Resolution Video Game Fanfare Sound Effect.mp3", FunWithSound, freesound.org/s/456968 | Tamamı (7,1 sn). 25 Aralık'ta seçildi | CC BY 4.0, uygun |
 | Mehter Marşı (`mu_mehter`) | "Short Brass Fanfare 2.wav", _MC5_, freesound.org/s/524848 | Tamamı (4,0 sn). 25 Aralık'ta seçildi, bando kaydının (653810) yerine geçer | Lisans sayfadan okunacak |
 | Zafer Çanları (`mu_canlar`) | `canlar-7` düzenlemesi (fanfar 524849 + üretilen çanlar) | Tamamı. 25 Aralık'ta seçildi, `tools/zafer-duzen.py` üretir | Kayıtların lisansı sayfadan okunacak |
-| Fırtına Marşı (`mu_firtina`) | `firtina-7` düzenlemesi (orkestra 470083 + gök gürültüsü 534023 + timpani 369394) | Tamamı. 25 Aralık'ta seçildi, `tools/zafer-duzen.py` üretir | Kayıtların lisansı sayfadan okunacak |
 | Savaş Davulları (`mu_savas`) | `savas-7` düzenlemesi (fanfar 400163 + taiko 584131 + davul 84337) | Tamamı. 25 Aralık'ta seçildi, `tools/zafer-duzen.py` üretir | Kayıtların lisansı sayfadan okunacak |
+| Kaptanın Zaferi (`mu_deniz`) | `kaptan-10` düzenlemesi (trompet fanfarı 423455 + dalga 384359 + timpani 369394 + davul 84337 + üretilen gemi çanı) | Tamamı. 25 Aralık'ta seçildi, `tools/zafer-duzen.py` üretir | Kayıtların lisansı sayfadan okunacak |
+| Gölge Adımları (`mu_golge`) | `golge-9` düzenlemesi (koto 223958 + flüt 500700 + taiko 584131 + davul 84337 + üretilen çan) | Tamamı. 25 Aralık'ta seçildi, `tools/zafer-duzen.py` üretir | Kayıtların lisansı sayfadan okunacak |
 
 **Beğenilmeyenler (25 Aralık, yeniden önerilmez):** aşağıdaki listedeki Çanlar, Fırtına, Kaptan, Gölge, Savaş Davulları ve Mehter adaylarının hepsi. Bu altısı için yeni aday aranıyor.
 
@@ -90,7 +91,7 @@ Kullanıcıya dinletildi, yalnızca `mehter-5` beğenildi; diğerleri yeniden ö
 
 ## Üçüncü tur: temalı düzenlemeler (25 Aralık 2026)
 
-Kullanıcı `canlar-7`, `firtina-7` ve `savas-7`yi seçti; diğer yedisi yeniden önerilmez. Freesound kayıtları tema sesleriyle birleştirildi (`tools/zafer-duzen.py`). Çan sesleri kodla üretildi. Freesound müzik kayıtlarının **lisansı henüz sayfadan okunmadı**, seçilenler eklenmeden önce okunmalı. Gök gürültüsü (534023) ve dalga (384359) oyunda zaten var, CC0.
+Kullanıcı `canlar-7`, `firtina-7` ve `savas-7`yi seçti. `firtina-7` sonradan düştü: içindeki 470083, oyunun standart zafer müziğiyle (`snd.js` `zafer`) aynı kayıt, bunu kullanıcı fark etti. Yeni aday önermeden önce oyundaki seslerle karşılaştır; diğer yedisi yeniden önerilmez. Freesound kayıtları tema sesleriyle birleştirildi (`tools/zafer-duzen.py`). Çan sesleri kodla üretildi. Freesound müzik kayıtlarının **lisansı henüz sayfadan okunmadı**, seçilenler eklenmeden önce okunmalı. Gök gürültüsü (534023) ve dalga (384359) oyunda zaten var, CC0.
 
 | Dosya | İçindeki kayıtlar (freesound.org/s/…) |
 |---|---|
@@ -106,7 +107,7 @@ Kullanıcı `canlar-7`, `firtina-7` ve `savas-7`yi seçti; diğer yedisi yeniden
 
 ## Dördüncü tur: Kaptanın Zaferi ve Gölge Adımları (25 Aralık 2026)
 
-Kullanıcıya gönderildi, seçim bekleniyor. `tools/zafer-duzen.py` üretir. Yeni kayıtların **lisansı henüz sayfadan okunmadı**.
+Kullanıcı `kaptan-10` ve `golge-9`u seçti, diğer dördü yeniden önerilmez. `tools/zafer-duzen.py` üretir. Yeni kayıtların **lisansı henüz sayfadan okunmadı**.
 
 | Dosya | İçindeki kayıtlar (freesound.org/s/…) |
 |---|---|
@@ -116,6 +117,16 @@ Kullanıcıya gönderildi, seçim bekleniyor. `tools/zafer-duzen.py` üretir. Ye
 | golge-9 | koto 223958 (silinmiş kullanıcı) + bambu flüt 500700 (PhonosUPF) + taiko 584131 + davul 84337 + üretilen çan |
 | golge-10 | kontrbas 373056, viyola 374383, keman 374509 (sgossner) + orkestra vuruşu 864052 (CAT-FOX_ALEX) + timpani 369394 + taiko 584131 + davul 84337 |
 | golge-11 | çello 609221 (combustibleplatypus) + orkestra vuruşu 864052 + taiko 584131 + davul 84337 + üretilen çan |
+
+## Beşinci tur: Fırtına Marşı (25 Aralık 2026)
+
+Kullanıcıya gönderildi, seçim bekleniyor. Üçü de gök gürültüsü 534023 + timpani 369394 + davul 84337 üstüne kurulu, oyundaki seslerin hiçbiriyle aynı değil (dalga biçimi benzerliği en çok 0,34).
+
+| Dosya | Fanfar (freesound.org/s/…) |
+|---|---|
+| firtina-9 | 878597 "Level Up Epic Brass" (Qvantor) |
+| firtina-10 | 321656 "triumph.aif" (gvgmedia) |
+| firtina-11 | 878608 "Victory Fanfare" (Qvantor) |
 
 ## Oyuna ekleme adımları
 1. Seçilen parça `tools/zafer.py` içindeki `SES` sözlüğüne eklenir, `python3 -I tools/zafer.py` çalıştırılır (`data/zafer.js` oluşur).

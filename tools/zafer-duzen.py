@@ -1,4 +1,4 @@
-# Zafer müziği düzenlemeleri (docs/zafer-muzikleri.md, üçüncü ve dördüncü tur). S klasöründe indirilmiş kayıtlar gerekir:
+# Zafer müziği düzenlemeleri (docs/zafer-muzikleri.md, üçüncü, dördüncü ve beşinci tur). S klasöründe indirilmiş kayıtlar gerekir:
 #   zafer/tur3/on/<freesound no>.mp3, ses/firtina.wav (534023), ses/deniz.wav (384359). Çıktı: dinle/*.mp3
 import subprocess,numpy as np,os
 SR=44100;import sys
@@ -155,6 +155,18 @@ z=par('golge-11',8.);x=oku(O+'609221.mp3')[:N(5.)];i=np.argmax(np.abs(x).max(1)>
 ekle(z,x,.03,1.6)
 for t in v[:-1]:ekle(z,hiz(tai,1.)[:N(.7)],.03+t,.26)
 T=.03+t9+.12;ekle(z,hiz(oh,2**(-1/12)),T,.7);ekle(z,tai,T,.6);ekle(z,bas,T,.45);ekle(z,can(nota(38),4),T,.4);P['golge-11']=yanki(z,2.2,.2)
+# FIRTINA, beşinci tur
+def firt(ad,k,g):
+    y=f(k);n=len(y)//4410;e=np.sqrt((y[:n*4410].reshape(n,4410,2)**2).mean((1,2)));son=np.where(20*np.log10(e/e.max())>-8)[0][-1]*.1+.1
+    v=[t for t,q in vurus(y) if q>.6];kok=akor(y,max(0,son-.7),son)[0][0];m=36+kok if kok<5 else 24+kok
+    L=1.2;z=par(ad,L+len(y)/SR+2.6);b=L+v[0];ekle(z,zarf(gok[:N(4.5)],.01,2.5),0,1.5);rulo(z,m,.5,b,.05,.34);ekle(z,y,L,g)
+    s=[v[0]]
+    for t in v[1:]:
+        if t-s[-1]>.38:s.append(t)
+    for t in s:ekle(z,timp(m),L+t,.35)
+    ekle(z,timp(m),L+s[-1],.3);ekle(z,bas,L+s[-1],.35);ekle(z,zarf(gok[:N(3.4)],.01,2.4),L+s[-1],.9);P[ad]=yanki(z,1.6,.13);print(ad,k,'kök',kok,'vuruş',[float(x) for x in s])
+f=fan
+firt('firtina-9','878597',1.5);firt('firtina-10','321656',1.5);firt('firtina-11','878608',1.5)
 R=[]
 for ad,z in P.items():
     z=suz(z,55);z=np.tanh(z*1.1)/1.1;n=len(z)//441;e=np.sqrt((z[:n*441].reshape(n,441,2)**2).mean((1,2)))+1e-9;db=20*np.log10(e/e.max());b=np.where(db>-42)[0][-1]*441+4410;z=z[:b];m=N(.7);z[-m:]*=np.linspace(1,0,m)[:,None]**1.5
