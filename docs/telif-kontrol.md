@@ -25,14 +25,16 @@ Lisanslar Freesound hesabındaki "Attribution" (atıf) listesinden doğrulanacak
 | savunma | "Shield Bash Impact", Hybrid_V, freesound.org/s/319590, benzerlik 1,00 | **Uygun** (CC BY 4.0), Lisanslar sayfasında adı var |
 | sira | "Water_Drip_UI-03", SignatureSoundsOrg, freesound.org/s/873025, benzerlik 0,99 | **Uygun** (CC0) |
 | bayrak | "hits_bathroomStomp5.wav", jasinski, freesound.org/s/113155, benzerlik 1,00 | **Uygun** (CC0) |
-| zafer | "Music: Orchestral Victory Fanfare", Sheyvan, freesound.org/s/470083, benzerlik 1,00 | **Uygun** (CC BY 4.0), Lisanslar sayfasında adı var |
+| zafer | v6.46'dan beri "Fanfare", bone666138, freesound.org/s/198874 (CC BY 4.0) + timpani 369394 (CC0) + davul 84337 (CC BY 4.0) | **Uygun**, Lisanslar sayfasında adları var |
 | kazandi_duello | "Item Get", Qvantor, freesound.org/s/878616, benzerlik 0,99 | **Uygun** (CC0) |
 | baskent | Doğrudan eşleştirilemedi. Listedeki diğer sesler elendi, geriye "result-7.mp3" (DZeDeNZ) ve "Woosh" (1bob) kalıyor; ikisi de listede CC0 | **Uygun görünüyor** (eleme yoluyla), aranınca iki kayıt da bulunamadı |
 | mus: menu, game | Bilgi yok | Lisans doğrulanacak |
 
 Benzerlik: 22 Aralık 2026'da oyundaki dosyalar Freesound'daki kayıtlarla dalga biçimi üzerinden karşılaştırıldı (1,00 aynı ses). Lisanslar kayıtların kendi sayfalarından okundu.
 
-Kodla üretilen sesler (zafer müzikleri, fetih efektleri): sorun yok.
+Kodla üretilen sesler (fetih efektleri): sorun yok.
+
+Zafer müzikleri (`data/mu_*.js`, v6.46): kaynaklar ve lisanslar `docs/zafer-muzikleri.md`'de, hepsi CC BY 4.0, CC BY 3.0 ya da CC0, adları iki Lisanslar sayfasında. **Uygun**
 
 ### Set giriş sesleri (`data/gir.js`, v5.88)
 Lisanslar 22 Aralık 2026'da Freesound sayfalarından okundu. Sesler kesildi, süreleri (2,8 sn) ve seviyeleri eşitlendi.
