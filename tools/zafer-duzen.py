@@ -167,6 +167,19 @@ def firt(ad,k,g):
     ekle(z,timp(m),L+s[-1],.3);ekle(z,bas,L+s[-1],.35);ekle(z,zarf(gok[:N(3.4)],.01,2.4),L+s[-1],.9);P[ad]=yanki(z,1.6,.13);print(ad,k,'kök',kok,'vuruş',[float(x) for x in s])
 f=fan
 firt('firtina-9','878597',1.5);firt('firtina-10','321656',1.5);firt('firtina-11','878608',1.5)
+# STANDART
+def std(ad,k,g=1.4,dv=1,yn=.14):
+    y=f(k);n=len(y)//4410;e=np.sqrt((y[:n*4410].reshape(n,4410,2)**2).mean((1,2)));son=np.where(20*np.log10(e/e.max())>-8)[0][-1]*.1+.1
+    v=vurus(y);kok=akor(y,max(0,son-.7),son)[0][0];m=36+kok if kok<5 else 24+kok;L=.03 if not dv else .03;z=par(ad,L+len(y)/SR+(2. if dv else 1.));ekle(z,y,L,g);s=[]
+    if dv:
+        for t,q in v:
+            if q>.55 and(not s or t-s[-1]>.38):s.append(t)
+        for t in s:ekle(z,timp(m),L+t,.4)
+        ekle(z,timp(m),L+s[-1],.35);ekle(z,bas,L+s[-1],.4);ekle(z,bas,L+s[0],.25)
+        if s[-1]>1:rulo(z,m,L+s[-1]-.55,L+s[-1],.05,.22)
+    P[ad]=yanki(z,1.5,yn);print(ad,k,round(len(y)/SR,2),'kök',kok,'davul',[float(x) for x in s])
+std('standart-1','198874');std('standart-2','878608');std('standart-3','49477')
+std('standart-4','518750',dv=0,yn=.05);std('standart-5','817922',dv=0,yn=.05)
 R=[]
 for ad,z in P.items():
     z=suz(z,55);z=np.tanh(z*1.1)/1.1;n=len(z)//441;e=np.sqrt((z[:n*441].reshape(n,441,2)**2).mean((1,2)))+1e-9;db=20*np.log10(e/e.max());b=np.where(db>-42)[0][-1]*441+4410;z=z[:b];m=N(.7);z[-m:]*=np.linspace(1,0,m)[:,None]**1.5

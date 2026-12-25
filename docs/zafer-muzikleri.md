@@ -14,15 +14,18 @@ Kullanıcının ölçütü: yaklaşık 5 saniye, 10 saniye olmayacak. Başı ve 
 | Ejder Kükreyişi (`mu_ejder`) | "Evil Orchestral Stinger - Dramatic Dark Fantasy Villain Reveal", TommasoMotteran, freesound.org/s/883076 | Tamamı (5,1 sn). 25 Aralık'ta seçildi | CC BY 4.0, uygun |
 | Çöl Rüzgârı (`mu_col`) | "Egypt mystery by BioHeroGame.mp3", BioHeroGame, freesound.org/s/638362 | Tamamı (7,5 sn). 25 Aralık'ta seçildi | CC0, uygun |
 | Küllerden Doğuş (`mu_anka`) | "Success Resolution Video Game Fanfare Sound Effect.mp3", FunWithSound, freesound.org/s/456968 | Tamamı (7,1 sn). 25 Aralık'ta seçildi | CC BY 4.0, uygun |
-| Mehter Marşı (`mu_mehter`) | "Short Brass Fanfare 2.wav", _MC5_, freesound.org/s/524848 | Tamamı (4,0 sn). 25 Aralık'ta seçildi, bando kaydının (653810) yerine geçer | Lisans sayfadan okunacak |
-| Zafer Çanları (`mu_canlar`) | `canlar-7` düzenlemesi (fanfar 524849 + üretilen çanlar) | Tamamı. 25 Aralık'ta seçildi, `tools/zafer-duzen.py` üretir | Kayıtların lisansı sayfadan okunacak |
-| Savaş Davulları (`mu_savas`) | `savas-7` düzenlemesi (fanfar 400163 + taiko 584131 + davul 84337) | Tamamı. 25 Aralık'ta seçildi, `tools/zafer-duzen.py` üretir | Kayıtların lisansı sayfadan okunacak |
-| Kaptanın Zaferi (`mu_deniz`) | `kaptan-10` düzenlemesi (trompet fanfarı 423455 + dalga 384359 + timpani 369394 + davul 84337 + üretilen gemi çanı) | Tamamı. 25 Aralık'ta seçildi, `tools/zafer-duzen.py` üretir | Kayıtların lisansı sayfadan okunacak |
-| Gölge Adımları (`mu_golge`) | `golge-9` düzenlemesi (koto 223958 + flüt 500700 + taiko 584131 + davul 84337 + üretilen çan) | Tamamı. 25 Aralık'ta seçildi, `tools/zafer-duzen.py` üretir | Kayıtların lisansı sayfadan okunacak |
+| Mehter Marşı (`mu_mehter`) | "Short Brass Fanfare 2.wav", _MC5_, freesound.org/s/524848 | Tamamı (4,0 sn). 25 Aralık'ta seçildi, bando kaydının (653810) yerine geçer | Uygun, aşağıdaki lisans notuna bak |
+| Zafer Çanları (`mu_canlar`) | `canlar-7` düzenlemesi (fanfar 524849 + üretilen çanlar) | Tamamı. 25 Aralık'ta seçildi, `tools/zafer-duzen.py` üretir | Uygun, aşağıdaki lisans notuna bak |
+| Savaş Davulları (`mu_savas`) | `savas-7` düzenlemesi (fanfar 400163 + taiko 584131 + davul 84337) | Tamamı. 25 Aralık'ta seçildi, `tools/zafer-duzen.py` üretir | Uygun, aşağıdaki lisans notuna bak |
+| Kaptanın Zaferi (`mu_deniz`) | `kaptan-10` düzenlemesi (trompet fanfarı 423455 + dalga 384359 + timpani 369394 + davul 84337 + üretilen gemi çanı) | Tamamı. 25 Aralık'ta seçildi, `tools/zafer-duzen.py` üretir | Uygun, aşağıdaki lisans notuna bak |
+| Gölge Adımları (`mu_golge`) | `golge-9` düzenlemesi (koto 223958 + flüt 500700 + taiko 584131 + davul 84337 + üretilen çan) | Tamamı. 25 Aralık'ta seçildi, `tools/zafer-duzen.py` üretir | Uygun, aşağıdaki lisans notuna bak |
+| Fırtına Marşı (`mu_firtina`) | `firtina-7` düzenlemesi (orkestra 470083 + gök gürültüsü 534023 + timpani 369394) | Tamamı. Kullanıcı 25 Aralık'ta kesinleştirdi: eski standart müziğin orkestrası Fırtına'nın olur, standart müzik (`snd.js` `zafer`) yenisiyle değişir | 470083 CC BY 4.0, 534023 CC0, 369394 aşağıda |
 
 **Beğenilmeyenler (25 Aralık, yeniden önerilmez):** aşağıdaki listedeki Çanlar, Fırtına, Kaptan, Gölge, Savaş Davulları ve Mehter adaylarının hepsi. Bu altısı için yeni aday aranıyor.
 
 **Mehter kaydının lisans riski (kullanıcıya anlatıldı, kararı bekleniyor):** Kayıt, Fransa'nın resmî bandosu Garde républicaine'in konserinden bir seyirci kaydıdır. Yükleyen kişi yalnızca kendi kaydına izin verebilir, bandonun icra hakkına veremez. Ayrıca bir Fransız marşıdır, mehter değildir. Öneri: hakları temiz, benzer bir parça.
+
+**Lisans notu (25 Aralık 2026):** 524848, 524849, 369394, 400163, 584131, 84337, 423455, 223958 ve 500700 numaralı kayıtların sayfalarına kullanıcı baktı: yaklaşık altısı CC BY 4.0, bir ikisi CC BY 3.0, bir ikisi CC0. Hiçbiri NonCommercial değil. Hangisinin hangisi olduğu tek tek yazılmadı, bu yüzden dokuzunun da sahibi ve sayfası Lisanslar sayfasına yazılır.
 
 ## Kullanıcıya dinletilen örnekler
 
@@ -120,13 +123,25 @@ Kullanıcı `kaptan-10` ve `golge-9`u seçti, diğer dördü yeniden önerilmez.
 
 ## Beşinci tur: Fırtına Marşı (25 Aralık 2026)
 
-Kullanıcıya gönderildi, seçim bekleniyor. Üçü de gök gürültüsü 534023 + timpani 369394 + davul 84337 üstüne kurulu, oyundaki seslerin hiçbiriyle aynı değil (dalga biçimi benzerliği en çok 0,34).
+Seçilmedi: kullanıcı `firtina-7`de karar kıldı. Üçü de gök gürültüsü 534023 + timpani 369394 + davul 84337 üstüne kurulu, oyundaki seslerin hiçbiriyle aynı değil (dalga biçimi benzerliği en çok 0,34).
 
 | Dosya | Fanfar (freesound.org/s/…) |
 |---|---|
 | firtina-9 | 878597 "Level Up Epic Brass" (Qvantor) |
 | firtina-10 | 321656 "triumph.aif" (gvgmedia) |
 | firtina-11 | 878608 "Victory Fanfare" (Qvantor) |
+
+## Standart zafer müziği adayları (25 Aralık 2026)
+
+Eski standart müzik Fırtına Marşı oldu. Kullanıcı yeni bir standart müzik istedi, adaylar gönderildi, seçim bekleniyor. Oyundaki seslerin hiçbiriyle aynı değiller. Aramada CC0 / CC BY süzgeci açıktı, seçilenin sayfası ayrıca teyit edilir.
+
+| Dosya | Kaynak (freesound.org/s/…) |
+|---|---|
+| standart-1 | 198874 "Fanfare" (bone666138) + timpani 369394 + davul 84337 |
+| standart-2 | 878608 "Victory Fanfare" (Qvantor) + timpani 369394 + davul 84337 |
+| standart-3 | 49477 "fanfare1.flac" (n2p5) + timpani 369394 + davul 84337 |
+| standart-4 | 518750 "Triumph (jingle)" (lightbulbafagd) |
+| standart-5 | 817922 "Orchestra level up" (TheSoundLibrary) |
 
 ## Oyuna ekleme adımları
 1. Seçilen parça `tools/zafer.py` içindeki `SES` sözlüğüne eklenir, `python3 -I tools/zafer.py` çalıştırılır (`data/zafer.js` oluşur).
