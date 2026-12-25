@@ -12,7 +12,7 @@ Kullanıcının ölçütü: yaklaşık 5 saniye, 10 saniye olmayacak. Başı ve 
 | Neşeli Kutlama (`mu_nese`) | "Success Resolution Video Game Fanfare Sound Effect with Drum Roll", FunWithSound, freesound.org/s/456969 | Kullanıcı 4-9 sn istedi. 4,0-10,35 alınır: son nota 9,0'da, sönmesi bırakıldı (6,35 sn) | CC BY 4.0, uygun. İçindeki drumroll.wav: adriann, freesound.org/s/191718, CC0 |
 | Ejder Kükreyişi (`mu_ejder`) | "Evil Orchestral Stinger - Dramatic Dark Fantasy Villain Reveal", TommasoMotteran, freesound.org/s/883076 | Tamamı (5,1 sn). 25 Aralık'ta seçildi | CC BY 4.0, uygun |
 | Çöl Rüzgârı (`mu_col`) | "Egypt mystery by BioHeroGame.mp3", BioHeroGame, freesound.org/s/638362 | Tamamı (7,5 sn). 25 Aralık'ta seçildi | CC0, uygun |
-| Küllerden Doğuş (`mu_anka`) | "Success Resolution Video Game Fanfare Sound Effect.mp3", FunWithSound, freesound.org/s/456968 | Tamamı (7,1 sn). 25 Aralık'ta seçildi | CC BY 4.0, uygun |
+| Küllerden Doğuş (`mu_anka`) | "Success Resolution Video Game Fanfare Sound Effect.mp3", FunWithSound, freesound.org/s/456968 | Tamamı, sonunda tek Anka ötüşü (kullanıcı istedi, `gir_anka` ile aynı kayıt, `tools/anka-otus.py`). 7,4 sn | CC BY 4.0, uygun |
 | Mehter Marşı (`mu_mehter`) | "Short Brass Fanfare 2.wav", _MC5_, freesound.org/s/524848 | Tamamı (4,0 sn). 25 Aralık'ta seçildi, bando kaydının (653810) yerine geçer | Uygun |
 | Zafer Çanları (`mu_canlar`) | `canlar-7` düzenlemesi (fanfar 524849 + üretilen çanlar) | Tamamı. 25 Aralık'ta seçildi, `tools/zafer-duzen.py` üretir | Uygun |
 | Savaş Davulları (`mu_savas`) | `savas-7` düzenlemesi (fanfar 400163 + taiko 584131 + davul 84337) | Tamamı. 25 Aralık'ta seçildi, `tools/zafer-duzen.py` üretir | Uygun |

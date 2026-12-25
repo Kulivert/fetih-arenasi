@@ -16,7 +16,7 @@ SES = {
     "mu_nese": ("456969", (4.0, 10.35)),  # son nota 9,0'da, sönmesi bırakıldı
     "mu_ejder": ("883076", None),
     "mu_col": ("638362", None),
-    "mu_anka": ("456968", None),
+    "mu_anka": ("anka-otus", None),  # 456968 + sonda tek Anka ötüşü (gir_anka ile aynı kayıt)
     "mu_mehter": ("524848", None),
     "mu_canlar": ("canlar-7", None),
     "mu_firtina": ("firtina-7", None),

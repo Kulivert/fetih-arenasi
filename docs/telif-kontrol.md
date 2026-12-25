@@ -28,7 +28,7 @@ Lisanslar Freesound hesabındaki "Attribution" (atıf) listesinden doğrulanacak
 | zafer | v6.46'dan beri "Fanfare", bone666138, freesound.org/s/198874 (CC BY 4.0) + timpani 369394 (CC0) + davul 84337 (CC BY 4.0) | **Uygun**, Lisanslar sayfasında adları var |
 | kazandi_duello | "Item Get", Qvantor, freesound.org/s/878616, benzerlik 0,99 | **Uygun** (CC0) |
 | baskent | Doğrudan eşleştirilemedi. Listedeki diğer sesler elendi, geriye "result-7.mp3" (DZeDeNZ) ve "Woosh" (1bob) kalıyor; ikisi de listede CC0 | **Uygun görünüyor** (eleme yoluyla), aranınca iki kayıt da bulunamadı |
-| mus: menu, game | Bilgi yok | Lisans doğrulanacak |
+| mus: menu | Bilgi yok | Lisans doğrulanacak |
 
 Benzerlik: 22 Aralık 2026'da oyundaki dosyalar Freesound'daki kayıtlarla dalga biçimi üzerinden karşılaştırıldı (1,00 aynı ses). Lisanslar kayıtların kendi sayfalarından okundu.
 
@@ -126,7 +126,9 @@ sonically_sound (`mus.game`) için cevap hâlâ yok; karar yukarıdaki gibi (ür
 - Yazı tipleri: Cinzel (Copyright 2020 The Cinzel Project Authors) ve Alegreya (Copyright 2011 The Alegreya Project Authors), SIL Open Font License 1.1. Ayrılmış yazı tipi adı yok, küçültülmüş dosyaları dağıtmak serbest. Lisanslar sayfasında anılır. **Uygun**
 
 ## Maç müziği değişti (23 Aralık 2026, v6.18)
-`mus.game` artık "Epic Orchestra - LOOP.wav", joshuaempyre, freesound.org/s/250856, CC BY 4.0 (kullanıcı beş adaydan seçti). **Uygun**, adı Lisanslar sayfasında. sonically_sound parçası oyundan çıktı, izin beklemeye gerek kalmadı. v6.23'te aynı parçanın boru vuruşları azaltıldı; CC BY değişikliğe izin verir, değişiklik Lisanslar sayfasında yazılıdır. Ticari olmayan (NC) lisanslı tek parça Tomentum+ menü müziği, sahibinin yazılı izni var.
+**v6.47:** `mus.game` oyundan çıktı. Yeni maç müzikleri `data/mac_*.js`: genişleme 689177 (humanoide9000, CC BY 4.0), fetih 559485 ve izleme 521374 (code_box, CC0), son tur 641750 (Migfus20, CC BY 4.0). **Uygun**, adları iki Lisanslar sayfasında. Küllerden Doğuş müziğinin sonunda `gir_anka` kaydından (Pixabay 519421) kesilen ötüş var.
+
+Önceki müzik: `mus.game` artık "Epic Orchestra - LOOP.wav", joshuaempyre, freesound.org/s/250856, CC BY 4.0 (kullanıcı beş adaydan seçti). **Uygun**, adı Lisanslar sayfasında. sonically_sound parçası oyundan çıktı, izin beklemeye gerek kalmadı. v6.23'te aynı parçanın boru vuruşları azaltıldı; CC BY değişikliğe izin verir, değişiklik Lisanslar sayfasında yazılıdır. Ticari olmayan (NC) lisanslı tek parça Tomentum+ menü müziği, sahibinin yazılı izni var.
 
 ## Zafer müziği resimleri (`data/plak.js`, v6.28)
 - Plaklar bu proje için kodla üretildi. Üzerlerindeki on simgenin ana hattı game-icons.net'ten (Delapouite: trumpet, drum, trumpet-flag, party-popper, spiked-dragon-head, ship-wheel, djembe; Lorc: ringing-bell, hood, eagle-emblem), CC BY 3.0. Ticari kullanım ve değiştirme serbest, ad anma zorunlu: Lisanslar sayfasında var. **Uygun**
