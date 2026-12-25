@@ -11,6 +11,11 @@ Kullanıcının ölçütü: yaklaşık 5 saniye, 10 saniye olmayacak. Başı ve 
 | Epik Fanfar (`mu_epik`) | "Victory Music Cue.wav", joshuaempyre, freesound.org/s/404025 | Tamamı (7,8 sn, yalnızca sondaki duyulmayan kuyruk gider) | CC BY 4.0, uygun |
 | Neşeli Kutlama (`mu_nese`) | "Success Resolution Video Game Fanfare Sound Effect with Drum Roll", FunWithSound, freesound.org/s/456969 | Kullanıcı 4-9 sn istedi. 4,0-10,35 alınır: son nota 9,0'da, sönmesi bırakıldı (6,35 sn) | CC BY 4.0, uygun. İçindeki drumroll.wav: adriann, freesound.org/s/191718, CC0 |
 | Mehter (`mu_mehter`) | "VOC_220925-2127-2_FR_OfficialMarchingBand.wav", kevp888, freesound.org/s/653810 | Kullanıcı 14-22 sn istedi, bitiş ve kapanış güzel olacak. Uzun kesim 14,66'dan, kısa kesim 17,99'dan başlar. İkisi de 22,28'deki son vuruşta biter, o vuruşun yerine 23,38'deki davullu tam akor konur, 1,25 sn salon yankısıyla söner (9,3 ve 6,0 sn) | CC BY 4.0 ama **riskli**, aşağıya bak |
+| Ejder Kükreyişi (`mu_ejder`) | "Evil Orchestral Stinger - Dramatic Dark Fantasy Villain Reveal", TommasoMotteran, freesound.org/s/883076 | Tamamı (5,1 sn). 25 Aralık'ta seçildi | CC BY 4.0, uygun |
+| Çöl Rüzgârı (`mu_col`) | "Egypt mystery by BioHeroGame.mp3", BioHeroGame, freesound.org/s/638362 | Tamamı (7,5 sn). 25 Aralık'ta seçildi | CC0, uygun |
+| Küllerden Doğuş (`mu_anka`) | "Success Resolution Video Game Fanfare Sound Effect.mp3", FunWithSound, freesound.org/s/456968 | Tamamı (7,1 sn). 25 Aralık'ta seçildi | CC BY 4.0, uygun |
+
+**Beğenilmeyenler (25 Aralık, yeniden önerilmez):** aşağıdaki listedeki Çanlar, Fırtına, Kaptan, Gölge, Savaş Davulları ve Mehter adaylarının hepsi. Bu altısı için yeni aday aranıyor.
 
 **Mehter kaydının lisans riski (kullanıcıya anlatıldı, kararı bekleniyor):** Kayıt, Fransa'nın resmî bandosu Garde républicaine'in konserinden bir seyirci kaydıdır. Yükleyen kişi yalnızca kendi kaydına izin verebilir, bandonun icra hakkına veremez. Ayrıca bir Fransız marşıdır, mehter değildir. Öneri: hakları temiz, benzer bir parça.
 
@@ -50,6 +55,34 @@ Kullanıcı "canlar 2" gibi yalnızca dosya adını söyleyebilir. Lisanslar 23 
 | 11-kullerden-dogus-1.mp3 | Küllerden Doğuş (`mu_anka`) | "RPG Victory Fanfare (Skyhound) short", SilverIllusionist, freesound.org/s/668888 | CC BY 4.0 | 4,5 sn |
 | 11-kullerden-dogus-2.mp3 | Küllerden Doğuş (`mu_anka`) | "Angelic Fanfare 2", qubodup, freesound.org/s/812468 | CC0 | 5,0 sn |
 | 11-kullerden-dogus-3.mp3 | Küllerden Doğuş (`mu_anka`) | "Success Resolution Video Game Fanfare Sound Effect.mp3", FunWithSound, freesound.org/s/456968 | CC BY 4.0 | 7,1 sn |
+
+## İkinci tur adayları (25 Aralık 2026)
+
+Kullanıcıya dinletildi, seçim bekleniyor. Aramada yalnızca CC0 ve CC BY süzüldü, ama **kesin lisans tek tek okunmadı** (site otomatik istekleri reddetti). Seçilen parçanın lisansı oyuna eklenmeden önce sayfasından okunmalı. `kaptan-4` ve `kaptan-7` aynı marşın 12-16. ve 8-16. saniyeleri, ardına ilk vuruş ve kısa yankı eklendi.
+
+| Dosya | Kaynak | Süre |
+|---|---|---|
+| canlar-4.mp3 | "Level Complete Victory", zenosounds, freesound.org/s/878450 | 4,9 sn |
+| canlar-5.mp3 | "Fantasy UI Stinger - Magical Level Up 03", TommasoMotteran, freesound.org/s/854025 | 2,5 sn |
+| canlar-6.mp3 | "Angelic Fanfare 3", qubodup, freesound.org/s/812469 | 3,5 sn |
+| firtina-4.mp3 | "Music Dramatic Orchestral Ending 2.mp3", FunWithSound, freesound.org/s/588392 | 6,0 sn |
+| firtina-5.mp3 | "Music Dramatic Orchestral Ending.mp3", FunWithSound, freesound.org/s/588390 | 8,2 sn |
+| firtina-6.mp3 | "Victory sting 5", Victor_Natas, freesound.org/s/741977 | 4,8 sn |
+| golge-4.mp3 | "Quirky Cartoon Orchestral Transition - Sneaky Comedy Scene Change Stinger", TommasoMotteran, freesound.org/s/885366 | 6,2 sn |
+| golge-5.mp3 | "Anime Sci-Fi Game Stinger - Japanese Arcade Sound", TommasoMotteran, freesound.org/s/877423 | 4,3 sn |
+| golge-6.mp3 | "Sneaking Around.wav", bewareofkites20, freesound.org/s/148003 | 7,7 sn |
+| savas-4.mp3 | "Success! Quest Complete! (RPG Sound)", qubodup, freesound.org/s/166540 | 8,2 sn |
+| savas-5.mp3 | "Dramatic Reveal Rising Brass", Qvantor, freesound.org/s/879278 | 5,0 sn |
+| savas-6.mp3 | "Epic Horn", kendog88, freesound.org/s/215748 | 3,5 sn |
+| mehter-4.mp3 | "Royal Fanfare (With A Synth)", SoundsExciting, freesound.org/s/213091 | 5,6 sn |
+| mehter-5.mp3 | "Short Brass Fanfare 2.wav", _MC5_, freesound.org/s/524848 | 4,0 sn |
+| mehter-6.mp3 | "Real Trumpet Fanfare 2", qubodup, freesound.org/s/855458 | 8,8 sn |
+| kaptan-4.mp3 | "Treasure Island Sailors March", ExpiredSoda, freesound.org/s/828431 | 6,1 sn |
+| kaptan-5.mp3 | "Irish Jig.wav", barrypirro, freesound.org/s/513976 | 8,2 sn |
+| kaptan-6.mp3 | "Solo fiddle playing part of a hornpipe", TheFlyFishingFilmmaker, freesound.org/s/641690 | 10,2 sn |
+| kaptan-7.mp3 | "Treasure Island Sailors March", ExpiredSoda, freesound.org/s/828431 | 10,1 sn |
+| serbest-1.mp3 | "Success Triumph Resolution Sound Effect.wav", FunWithSound, freesound.org/s/396174 | 7,5 sn |
+| serbest-2.mp3 | "Mission Successful", rocketpancake, freesound.org/s/582970 | 6,9 sn |
 
 ## Oyuna ekleme adımları
 1. Seçilen parça `tools/zafer.py` içindeki `SES` sözlüğüne eklenir, `python3 -I tools/zafer.py` çalıştırılır (`data/zafer.js` oluşur).
