@@ -194,7 +194,11 @@ async function gstChk(why){const SB=gSB();if(!SB)return false;let s=null;try{s=a
 function gstOv(why){document.querySelectorAll(".cfm.gst").forEach(x=>x.remove());const e=document.createElement("div");e.className="cfm gst";e.innerHTML=`<div class="cfb"><b>Google Hesabı Gerekli</b><p>${esc(why)} Hesabını Google'a bağla, ilerlemen korunsun.</p>${GBB()}${gBtn("gwb","Google'a Bağla")}<div class="tbn"><button class="sk" type="button">Kapat</button></div></div>`;
  document.body.appendChild(e);e.querySelector(".sk").onclick=()=>{sfx("tikla");e.remove()};e.querySelector("#gwb").onclick=async()=>{sfx("tikla");e.remove();await gLinkVol();api.account()}}
 function gOutWarn(){const e=document.createElement("div");e.className="cfm";e.innerHTML=`<div class="cfb"><b>Misafir Hesabından Çık</b><p>Çıkış yaparsan bu misafir hesabına bir daha giremezsin. Hesabını Google'a bağlarsan her cihazdan girebilirsin.</p>${gBtn("gwb","Google'a Bağla")}<div class="tbn"><button class="sk" type="button">Vazgeç</button><button class="go" type="button">Çıkış Yap</button></div></div>`;
- document.body.appendChild(e);e.querySelector(".sk").onclick=()=>{sfx("tikla");e.remove()};e.querySelector(".go").onclick=()=>{sfx("tikla");e.remove();api.logout()};e.querySelector("#gwb").onclick=async()=>{sfx("tikla");e.remove();await gLinkVol();api.account()}}
+ document.body.appendChild(e);e.querySelector(".sk").onclick=()=>{sfx("tikla");e.remove()};e.querySelector(".go").onclick=()=>cikYap(e);e.querySelector("#gwb").onclick=async()=>{sfx("tikla");e.remove();await gLinkVol();api.account()}}
+// çıkıştan önce kaydedilmemiş ilerleme sunucuya yazılır (en çok 3 sn)
+async function cikYap(e){const b=e.querySelector(".go");if(b.disabled)return;sfx("tikla");e.querySelectorAll("button").forEach(x=>x.disabled=true);b.textContent="Çıkış Yapılıyor";try{clearTimeout(FAT);FAB=0;await Promise.race([faSync(),new Promise(r=>setTimeout(r,3000))])}catch(x){__ce(x)}e.remove();api.logout()}
+function cikSor(n){const e=document.createElement("div");e.className="cfm";e.innerHTML=`<div class="cfb"><b>Hesaptan Çıkış Yap</b><p>${n?`Misafir hesabına yalnızca bu cihazdan dönebilirsin. Giriş ekranında "${esc(n)} ile Devam Et" düğmesine dokunman yeterli.`:"Bu cihazdaki oturumun kapanır. İlerlemen hesabında kalır, yeniden giriş yaparak devam edebilirsin."}</p><div class="tbn"><button class="sk" type="button">Vazgeç</button><button class="go" type="button">Çıkış Yap</button></div></div>`;
+ document.body.appendChild(e);e.querySelector(".sk").onclick=()=>{sfx("tikla");e.remove()};e.querySelector(".go").onclick=()=>cikYap(e)}
 async function gAsk(n){n=n||0;const m=$("menu");if(document.body.matches(".egm,.tutm")||!m||!m.classList.contains("mm")||document.body.classList.contains("ing")||$("gask")||!gOn()||gOld())return;
  const busy=()=>{if(!document.querySelector(".cfm,#gacv,#bk")&&!avAsk.p)return false;if(n<4)setTimeout(()=>gAsk(n+1),3500);return true};if(busy())return;
  const SB=gSB();let s=null;try{s=await SB.session()}catch(e){__ce(e)}if(!s||!s.user||!SB.isGuestEmail(s.user.email)||SB.gHas(s.user))return;
@@ -1808,7 +1812,6 @@ const api={
   add(btn("✎","Kullanıcı Adını Değiştir",esc(nk)+(gu||WAL.adm?"":" · "+nkPr()+" altın")),()=>{if(gu){$("er").textContent="Misafir hesabında kullanıcı adı değiştirilemez. Google'a bağlarsan değiştirebilirsin.";return}api.changeNick(s.user.id,nk)});
   if(!G&&!gu)add(btn("🔑","Şifre Değiştir","Mevcut şifrenle yenisini belirle"),()=>api.changePw(em));
   if(!G&&gOn())add(btn(GLOGO,"Google Hesabına Bağla","100 altın kazan"),async()=>{await gLinkVol();api.account()});
-  add(btn("🚪","Çıkış Yap"),()=>gu&&gOn()&&!SB.guestOwn(s.user)?gOutWarn():api.logout());
   add(btn("🗑","Hesabı Sil","Kalıcı olarak silinir"),()=>api.delAcc(em,"",G,gu));
   add(btn("‹","Geri"),()=>profileScreen());
   const b=shell("Hesabım",nk,`<div class="sr" style="text-align:center">${G?"Google hesabı · "+esc(SB.gEmail(s.user)||em):gu?"Misafir hesabı · bu cihaza bağlı":esc(em)}</div><div class="err" id="er"></div>${B.join("")}`);
@@ -1835,6 +1838,8 @@ const api={
   wire(b,[async()=>{const o=$("op").value,a=$("np1").value,c=$("np2").value,er=$("er");er.style.color="";if(!o)return er.textContent="Mevcut şifreni yaz.";if(a.length<6)return er.textContent="Yeni şifre en az 6 karakter olmalı.";if(a!==c)return er.textContent="Yeni şifreler aynı değil.";if(a===o)return er.textContent="Yeni şifre eskisinden farklı olmalı.";er.textContent="Kontrol ediliyor…";
    try{await SB.signIn(em,o)}catch(e){return er.textContent="Mevcut şifre yanlış."}
    try{await SB.setPassword(a);api.account()}catch(e){er.textContent=String(e&&e.message||e)}},()=>forgot(em),()=>api.account()])},
+ // Ayarlar > Hesaptan Çıkış Yap (v6.45): misafire hesabına dönemeyeceği söylenir
+ async cikis(){const SB=window.FA_SRV&&window.FA_SRV.__supa;if(!SB||!SB.session)return fbToast("Bağlantı kurulamadı. Biraz sonra yeniden dene.");let s=null;try{s=await SB.session()}catch(e){__ce(e);return fbToast("Bağlantı kurulamadı. Biraz sonra yeniden dene.")}if(!s)return api.login(0);if(document.querySelector(".cfm"))return;const gu=!!(SB.isGuestEmail&&SB.isGuestEmail(s.user.email||""))&&!(SB.gHas&&SB.gHas(s.user));gu&&!SB.guestOwn(s.user)?gOutWarn():cikSor(gu?SB.guestSaved():"")},
  async logout(){qStop();LKU=null;invStop();FR={list:[],t:0};WAL={g:null,own:[],eq:{},u:null,t:0};try{localStorage.removeItem("fa_wal")}catch(e){__ce(e)}try{await window.FA_SRV.__supa.signOut()}catch(e){__ce(e)}ME.id=null;ME.admin=false;try{localStorage.setItem("fa_adm","");localStorage.removeItem("fa_sess");localStorage.removeItem("fa_nick")}catch(e){__ce(e)}showMenu()},
  sqb(p,t,q,vs){if(!OL.on||OL.g||!H||!H.started)return null;const ex=[p].concat(api.sqx||[]);RS().forEach(s=>OL.rem[s]&&!ex.includes(s)&&rseen(s,q[0]));
   api.sqE=ex;api.sqL={t,p,vs};if(!ex.includes(0))specQ(t,q,p,vs);RS().forEach(s=>OL.rem[s]&&!ex.includes(s)&&send(s,{t:"sq",a:[t,q,pm(p,s),vsMap(vs,s)]}));
