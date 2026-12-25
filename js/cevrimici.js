@@ -76,7 +76,7 @@ function grAdim(s,msg){const a=grHe();if(!a)return;const SB=window.FA_SRV.__supa
  const on=(id,f)=>{const b=$(id);if(b)b.onclick=ev=>{ev.preventDefault();sfx("tikla");f()}},mes=v=>{a.classList.toggle("mes",!!v)};
  on("grx",()=>grAdim("sec"));
  on("gsb",async()=>{if(offNow())return grEr(NETMSG);const er=$("er");mes(1);try{sessionStorage.setItem("fa_gd",String(Date.now()))}catch(x){__ce(x)}try{await gGo(er,ok=>{if(ok)girTamam()})}finally{mes(0)}});
- on("grp",()=>{e.classList.add("gizli");supaLogin0(0).then(ok=>{e.classList.remove("gizli");if(ok)girTamam();else $("menu").style.display="none"})});
+ on("grp",()=>{e.classList.add("gizli");supaLogin0(0).then(ok=>{if(ok==="unut"){GR.e=null;e.remove();return}e.classList.remove("gizli");if(ok)girTamam();else $("menu").style.display="none"})});
  on("grm",async()=>{if(offNow())return grEr(NETMSG);if(!SB.guestSaved())return grAdim("ad");mes(1);grEr("Bağlanıyor…");try{window.faSetRem(true);if(await SB.guestResume())return girTamam();grAdim("ad")}catch(x){__ce(x);grAdim(SB.guestSaved()?"sec":"ad",String(x&&x.message||x))}finally{mes(0)}});
  const f=a.querySelector("form");if(f)f.onsubmit=async ev=>{ev.preventDefault();if(a.classList.contains("mes"))return;const v=$("nk").value.trim();if(nkMsg(v))return grEr(nkMsg(v));if(window.nkBad(v))return grEr("Bu kullanıcı adı kullanılamaz.");
   if(offNow())return grEr(NETMSG);sfx("tikla");mes(1);try{document.activeElement.blur()}catch(x){__ce(x)}grEr("Hesabın hazırlanıyor…");window.faSetRem(true);
@@ -118,22 +118,18 @@ function girUc(e,v){const B=document.body.classList,m=$("menu"),s=m.querySelecto
 // eski çağrılar: giriş isteyen her yer aynı ekranı açar
 function supaLogin(){return new Promise(r=>{GR.r.push(r);girAc()})}
 function needLogin0(){if(window.girVar()){tstShow(NETMSG,2600);return Promise.resolve(false)}return supaLogin()}
-// E-postayla giriş yalnızca Google girişi uzaktan kapatılırsa (version.json google:0) sunulur. Misafir girişi giriş ekranındadır, burada yoktur.
+// E-postayla giriş yalnızca Google girişi uzaktan kapatılırsa (version.json google:0) sunulur. Yeni hesap burada açılmaz: misafir girişi giriş ekranındadır.
 function supaLogin0(){return new Promise(async res=>{
  const SB=window.FA_SRV.__supa;let s=null;try{s=await SB.session()}catch(e){__ce(e)}
  if(s)return res(true);
- let mode=0,em="",nk="";
- const draw=msg=>{
-  const b=shell(mode?"Kayıt Ol":"Giriş Yap","Hesabınla online oyna",`<div class="seg"><button data-m="0" class="${mode?"":"on"}">Giriş Yap</button><button data-m="1" class="${mode?"on":""}">Kayıt Ol</button></div><input class="in" id="em" data-paste="1" data-sym="1" data-na="1" maxlength="60" placeholder="E-posta" value="${esc(em)}"><input class="in" id="pw1" data-paste="1" type="password" data-sym="1" data-na="1" maxlength="40" placeholder="Şifre (en az 6 karakter)">${mode?`<input class="in" id="nk" maxlength="14" placeholder="Kullanıcı adı (3-14 karakter)" value="${esc(nk)}"><div class="pvn">Devam ederek <a href="${PRIVU}" target="_blank" rel="noopener">Gizlilik Politikası</a>’nı okuduğunu kabul edersin.</div>`:""}<label class="rem"><input type="checkbox" id="rem" checked><span>Bu cihazda hatırla</span></label><div class="err" id="er">${esc(msg||"")}</div>${btn("✔",mode?"Hesap Oluştur":"Giriş Yap","","main")}${mode?"":btn("✉","Şifremi unuttum")}${btn("‹","Geri")}`);
-  b.classList.add("ath");b.querySelectorAll(".seg button").forEach(x=>x.onclick=()=>{if(+x.dataset.m===mode)return;sfx("tikla");em=($("em")||{}).value||em;nk=($("nk")||{}).value||nk;mode=+x.dataset.m;draw()});
-  wire(b,[async()=>{em=$("em").value.trim().toLowerCase();const pw=$("pw1").value;nk=mode?$("nk").value.trim():"";const er=$("er");
+ const b=shell("Giriş Yap","Hesabınla online oyna",`<input class="in" id="em" data-paste="1" data-sym="1" data-na="1" maxlength="60" placeholder="E-posta"><input class="in" id="pw1" data-paste="1" type="password" data-sym="1" data-na="1" maxlength="40" placeholder="Şifre"><label class="rem"><input type="checkbox" id="rem" checked><span>Bu cihazda hatırla</span></label><div class="err" id="er"></div>${btn("✔","Giriş Yap","","main")}${btn("✉","Şifremi unuttum")}${btn("‹","Geri")}`);
+ b.classList.add("ath");
+ wire(b,[async()=>{const em=$("em").value.trim().toLowerCase(),pw=$("pw1").value,er=$("er");
    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return er.textContent="Geçerli bir e-posta yaz.";
    if(pw.length<6)return er.textContent="Şifre en az 6 karakter olmalı.";
-   if(mode&&nkMsg(nk))return er.textContent=nkMsg(nk);if(mode&&window.nkBad(nk))return er.textContent="Bu kullanıcı adı kullanılamaz.";
    window.faSetRem(($("rem")||{}).checked!==false);er.textContent="Bağlanıyor…";
-   try{if(mode){const has=await SB.signUp(em,pw,nk);if(!has){mode=0;return draw("Kayıt alındı. E-postana gelen doğrulama bağlantısına tıkla, sonra giriş yap.")}}else await SB.signIn(em,pw);res(true)}catch(e){er.textContent=String(e&&e.message||e)}},
-   ...(mode?[]:[()=>{const e0=$("em").value.trim().toLowerCase();res(false);forgot(e0)}]),()=>{res(false);lback()}])};
- draw()})}
+   try{await SB.signIn(em,pw);res(true)}catch(e){er.textContent=String(e&&e.message||e)}},
+   ()=>{const e0=$("em").value.trim().toLowerCase();res("unut");forgot(e0)},()=>{res(false);lback()}])})}
 function forgot(e0,msg){const SB=window.FA_SRV.__supa;
  if(SB.isGuestEmail&&SB.isGuestEmail(e0))e0="";
  const b=shell("Şifremi Unuttum","E-postana bir kod gönderilecek",`<input class="in" id="em" data-paste="1" data-sym="1" data-na="1" maxlength="60" placeholder="E-posta" value="${esc(e0||"")}"><div class="err" id="er">${esc(msg||"")}</div>${btn("✉","Kod Gönder","","main")}${btn("‹","Geri")}`);

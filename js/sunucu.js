@@ -109,7 +109,6 @@ const SB={
  // ad değiştirme ücretlidir; ad ve altın sunucuda birlikte yazılır
  async nickChange(n,expect){const r=await cli().rpc("change_nick",{n:String(n||""),expect});if(r.error){if(/schema cache|could not find/i.test(r.error.message||""))throw new Error("Kullanıcı adı değiştirme kısa süreliğine kapalı. Biraz sonra tekrar dene.");throw fe(r.error)}return r.data},
  async nickFree(n){try{const r=await cli().rpc("nick_free",{n:String(n||"")});if(r.error)return true;return r.data!==false}catch(e){return true}},
- async signUp(e,p,nick){if(!(await SB.nickFree(nick)))throw new Error(FE.nick_alinmis);const r=await cli().auth.signUp({email:e,password:p,options:{data:{nick},emailRedirectTo:location.origin+location.pathname}});if(r.error)throw new Error(tr(r.error.message));return !!(r.data&&r.data.session)},
  async reset(e){const r=await cli().auth.resetPasswordForEmail(e);if(r.error)throw new Error(tr(r.error.message));return true},
  async verifyCode(e,t){const r=await cli().auth.verifyOtp({email:e,token:String(t).trim(),type:"recovery"});if(r.error)throw new Error(tr(r.error.message));return true},
  async setPassword(pw){const r=await cli().auth.updateUser({password:pw});if(r.error)throw new Error(tr(r.error.message));return true},
