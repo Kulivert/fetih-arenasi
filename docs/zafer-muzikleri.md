@@ -14,6 +14,7 @@ Kullanıcının ölçütü: yaklaşık 5 saniye, 10 saniye olmayacak. Başı ve 
 | Ejder Kükreyişi (`mu_ejder`) | "Evil Orchestral Stinger - Dramatic Dark Fantasy Villain Reveal", TommasoMotteran, freesound.org/s/883076 | Tamamı (5,1 sn). 25 Aralık'ta seçildi | CC BY 4.0, uygun |
 | Çöl Rüzgârı (`mu_col`) | "Egypt mystery by BioHeroGame.mp3", BioHeroGame, freesound.org/s/638362 | Tamamı (7,5 sn). 25 Aralık'ta seçildi | CC0, uygun |
 | Küllerden Doğuş (`mu_anka`) | "Success Resolution Video Game Fanfare Sound Effect.mp3", FunWithSound, freesound.org/s/456968 | Tamamı (7,1 sn). 25 Aralık'ta seçildi | CC BY 4.0, uygun |
+| Mehter Marşı (`mu_mehter`) | "Short Brass Fanfare 2.wav", _MC5_, freesound.org/s/524848 | Tamamı (4,0 sn). 25 Aralık'ta seçildi, bando kaydının (653810) yerine geçer | Lisans sayfadan okunacak |
 
 **Beğenilmeyenler (25 Aralık, yeniden önerilmez):** aşağıdaki listedeki Çanlar, Fırtına, Kaptan, Gölge, Savaş Davulları ve Mehter adaylarının hepsi. Bu altısı için yeni aday aranıyor.
 
@@ -58,7 +59,7 @@ Kullanıcı "canlar 2" gibi yalnızca dosya adını söyleyebilir. Lisanslar 23 
 
 ## İkinci tur adayları (25 Aralık 2026)
 
-Kullanıcıya dinletildi, seçim bekleniyor. Aramada yalnızca CC0 ve CC BY süzüldü, ama **kesin lisans tek tek okunmadı** (site otomatik istekleri reddetti). Seçilen parçanın lisansı oyuna eklenmeden önce sayfasından okunmalı. `kaptan-4` ve `kaptan-7` aynı marşın 12-16. ve 8-16. saniyeleri, ardına ilk vuruş ve kısa yankı eklendi.
+Kullanıcıya dinletildi, yalnızca `mehter-5` beğenildi; diğerleri yeniden önerilmez. Kullanıcı gerçek bakır nefesli ve orkestra tınısını seviyor, oyun jingle'ı tınısını sevmiyor. Aramada yalnızca CC0 ve CC BY süzüldü, ama **kesin lisans tek tek okunmadı** (site otomatik istekleri reddetti). Seçilen parçanın lisansı oyuna eklenmeden önce sayfasından okunmalı. `kaptan-4` ve `kaptan-7` aynı marşın 12-16. ve 8-16. saniyeleri, ardına ilk vuruş ve kısa yankı eklendi.
 
 | Dosya | Kaynak | Süre |
 |---|---|---|
@@ -83,6 +84,22 @@ Kullanıcıya dinletildi, seçim bekleniyor. Aramada yalnızca CC0 ve CC BY süz
 | kaptan-7.mp3 | "Treasure Island Sailors March", ExpiredSoda, freesound.org/s/828431 | 10,1 sn |
 | serbest-1.mp3 | "Success Triumph Resolution Sound Effect.wav", FunWithSound, freesound.org/s/396174 | 7,5 sn |
 | serbest-2.mp3 | "Mission Successful", rocketpancake, freesound.org/s/582970 | 6,9 sn |
+
+## Üçüncü tur: temalı düzenlemeler (25 Aralık 2026)
+
+Kullanıcıya gönderildi, seçim bekleniyor. Freesound kayıtları tema sesleriyle birleştirildi (`tools/zafer-duzen.py`). Çan sesleri kodla üretildi. Freesound müzik kayıtlarının **lisansı henüz sayfadan okunmadı**, seçilenler eklenmeden önce okunmalı. Gök gürültüsü (534023) ve dalga (384359) oyunda zaten var, CC0.
+
+| Dosya | İçindeki kayıtlar (freesound.org/s/…) |
+|---|---|
+| canlar-7, canlar-8 | fanfar 524849 (_MC5_, seçilen Mehter kaydının eşi) + üretilen çanlar |
+| firtina-7 | orkestra 470083 (Sheyvan) + gök gürültüsü 534023 + timpani 369394 (Terry93D) |
+| firtina-8 | fanfar 26197 (tobyk) + gök gürültüsü 534023 + davul 84337 (sandyrb) |
+| kaptan-8 | trompet ve korno 690264 (DatBloxyBirb) + dalga 384359 + timpani 369394 + davul 84337 + üretilen gemi çanı |
+| kaptan-9 | bakır nefesliler 623287 (-CASK-) + dalga 384359 + davul 84337 + üretilen gemi çanı |
+| golge-7 | çello 879275 (Qvantor) + taiko 584131 (tarane468) + davul 84337 + üretilen çan |
+| golge-8 | gerilim 117133 (juskiddink) + taiko 584131 + davul 84337 + üretilen çan |
+| savas-7 | fanfar 400163 (vitovsky1) + taiko 584131 + davul 84337 |
+| savas-8 | trompet ve korno 690264 + taiko 584131 + timpani 369394 + davul 84337 |
 
 ## Oyuna ekleme adımları
 1. Seçilen parça `tools/zafer.py` içindeki `SES` sözlüğüne eklenir, `python3 -I tools/zafer.py` çalıştırılır (`data/zafer.js` oluşur).
