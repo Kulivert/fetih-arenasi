@@ -830,6 +830,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  642:["Düzeltme|E-posta ile giriş ekranındaki “Şifremi unuttum” düğmesinin çalışmaması sorunu giderildi.","İyileştirme|Misafir hesabı açma işleminin güvenliği ve hızı artırıldı."],
   641:["Düzeltme|Arkadaşlar sayfası açıldıktan sonra Profil, Mağaza ve diğer sayfaların büyümüş açılması giderildi."],
   640:["İyileştirme|Güncellemeler artık yalnızca değişen dosyaları indiriyor, çok daha kısa sürüyor.","İyileştirme|Sesler ve maç görselleri gerektiğinde yükleniyor. Oyun daha az bellek kullanıyor.","İyileştirme|Botlarla oynarken uygulamadan çıkınca maç duruyor, dönünce kaldığı yerden sürüyor.","Düzeltme|Online maçlarda oda sahibi olmayan oyuncuların maç sonu sayıları ve TP kazancı eksiksiz gösteriliyor.","İyileştirme|Güvenlik ve bağlantı altyapısı güçlendirildi."],
   639:["Düzeltme|Ana menüdeki Yeni sürüm var ve Oturuma Devam Et düğmelerinin dokunmaya yanıt vermemesi giderildi."],
