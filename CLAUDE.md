@@ -256,6 +256,7 @@ Nasıl çalışır:
 
 ## Harita zemini (v5.97)
 - `#map` iki eş kutulu SVG tutar: `#ter` (deniz, komşular, Türkiye'nin rengi, adlar; oyun boyunca yeniden çizilmez) ve üstünde `#svg` (iller, kabartma, sınırlar, sayılar, kaleler). İkisinin `transform`u aynı olmalı.
+- Rakip bölge seçerken çıkan halkalar (`#spl`, v6.45) `#map`'in içindedir ve yerlerini `hlkKoy()` haritanın yakınlaşmamış hâline göre yazar. Haritanın üstüne konan ve ekranda kalan yeni öğeler de `#map` içine eklenir; `getBoundingClientRect` ile bir kez ölçülüp `body`'ye konan öğe, harita saldırı yakınlaşmasından dönerken kayar.
 - Görüntüler `data/ter.js` içindedir, elle düzenlenmez: `python3 -I tools/harita/harita.py KLASÖR` ile üretilir (10 sn). İl çizgileri değişirse dosyadaki `HIZA` yeniden hesaplanır.
 - **Oyun haritasında il sınırı gösterilmez, yalnızca bölge sınırları görünür (kullanıcı kuralı, 24 Aralık 2026).** `.pr` ve `.pk` bu yüzden bölge başına tek parçadır (`rgYap()`, `RG[k].g` ve `RG[k].k`). İlleri ayrı ayrı boyama: yan yana parçaların arasında ince çizgi kalır.
 - `#svg` katman sırası: `.pr` (bölge rengi), `.pk` (seçimde karartma), seçim parıltısı `.rim/.rf`, `KAB` (kabartma), sınırlar, sayılar. Kabartmanın altında kalması gereken bir şey `KAB.before(...)` ile eklenir. Seçimde oyuncunun kendi toprağı karartılmaz, dış sınırı (kıyı dahil) `benim(l)` ile kendi renginde çizilir. Tuzak ve kalkan seçiminde çizilmez, çünkü orada seçilenler zaten kendi bölgeleridir.
