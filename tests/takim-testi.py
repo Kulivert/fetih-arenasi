@@ -3,7 +3,7 @@
 
 Kullanım: python3 -I tests/takim-testi.py [bölümler, boşsa hepsi] [--resim KLASÖR]
 Bölümler (her biri ayrı ayrı ve yan yana çalıştırılabilir):
-  0 1 2 3   saldıran koltuk: seçim, sıra göstergesi, şıklı ve tahmin sorusu, müzik
+  0 1 2 3   saldıran koltuk: seçim, sıra göstergesi, şıklı ve tahmin sorusu, müzik, kategori ustalığı
   üç        üç oyunculu maçta seçim ve sıra göstergesi
   bitiş     fetih efekti ve maç sonu müziği (görünüm bilgisi geç gelse de)
   joker     takım savaşında joker seçimi, Sabotaj, Kalkan ve joker rozetleri
@@ -31,7 +31,7 @@ def bak(ad,ok,ek=''):
     print('TAMAM' if ok else 'HATA ',ad,'' if ok else json.dumps(ek,ensure_ascii=False),flush=True)
     if not ok:HATA.append(ad)
 def hazirla(P):
-    for p in P:p.evaluate("()=>{MV=1;mute=false;document.querySelectorAll('#gir,#egt').forEach(e=>e.remove())}")
+    for p in P:p.evaluate("()=>{MV=1;mute=false;document.querySelectorAll('#gir,#egt').forEach(e=>e.remove());if(!window.__ust){window.__ust=[];const o=mstAdd;mstAdd=ok=>{__ust.push(!!ok);return o(ok)}}}")
 FX=['fx_anka','fx_buz',None,'fx_dalga'];MU=['mu_ejder','mu_canlar','mu_mehter','mu_epik']
 class Takili:
     # her sayfa açılırken kendi takılı müziğini ve efektini kayıtlı cüzdanından okur
@@ -98,7 +98,11 @@ def dene(b,o):
     for i in(o,d):S[i].wait_for_function("()=>$('q').style.display=='flex'&&$('np')",timeout=12000)
     h.wait_for_timeout(900);ekran('tahmin')
     for i in(o,d):S[i].evaluate("()=>{const e=new KeyboardEvent('keydown',{key:'5'});document.dispatchEvent(e);document.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}))}")
-    h.wait_for_function("()=>window.__son",timeout=20000);x.close()
+    h.wait_for_function("()=>window.__son",timeout=20000);h.wait_for_timeout(300)
+    # kategori ustalığı: soruyu cevaplayan herkes için kendi ekranında bir kez sayılır, izleyende sayılmaz
+    for i,p in enumerate(S):
+        u=p.evaluate("()=>__ust");bak('ustalık: %s %s'%(ad[i],'cevapladı, bir kez sayıldı' if i in(o,d) else 'izledi, sayılmadı'),u==([True] if i in(o,d) else []),u)
+    x.close()
 KURJ="""o=>{GID++;stopSel();clearInterval(window.QI);stopTick();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());$('q').style.display='none';exqDraw({});
  ph='war';round=2;elim=[false,false,false];const n=M4?2:3;if(!M4)ord=[0,1,2];RG.forEach((r,i)=>{r.o=i%n;r.cap=i<n;r.v=200;r.hz=0;r.hp=i<n?3:0;r.sh=0;r.km=0});oi=o;turn=ord[o];JK.forEach(a=>a.fill(1));busy=true;renderOrd();draw();glow();OLH.snap();if(M4)M4H=m4h(turn,1-turn)}"""
 ROZ="()=>{window.__rz=[];const o=window.jkPop;window.jkPop=function(p,k){const z=o.apply(this,arguments),e=document.querySelector('.jkps');__rz.push([k,e?e.lastChild.innerText.replace(/\\s+/g,' ').trim():'']);return z}}"
