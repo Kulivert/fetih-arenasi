@@ -139,4 +139,4 @@ sonically_sound (`mus.game`) için cevap hâlâ yok; karar yukarıdaki gibi (ür
 
 ## Maç içi tepki yüzleri (`data/yuz.js`, v6.53)
 - 16 yüz Microsoft'un Fluent Emoji setinden (github.com/microsoft/fluentui-emoji, "3D" klasörü), MIT lisansı. Ticari kullanım ve değiştirme serbest, telif ve lisans metni bulunmalı. **Uygun**, adı ve lisans metni iki Lisanslar sayfasında.
-- Kral (yüz + taç) ve beğeni (yüz + başparmak) aynı setin parçalarından birleştirildi. Üretim: `tools/yuz.py`.
+- Kral (yüz + taç) ve beğeni (yüz + başparmak) aynı setin parçalarından birleştirildi. Ağlama ve gülmekten ağlama yüzlerindeki gözyaşları kendi çizimimiz. Üretim: `tools/yuz.py`.
