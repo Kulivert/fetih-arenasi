@@ -15,7 +15,7 @@ SIZES=[(568,320,"kucuk-telefon-yatay"),(640,360,"telefon-yatay"),(667,375,"iphon
  (844,390,"iphone-14-yatay"),(915,412,"android-buyuk-yatay"),(932,430,"iphone-pro-max-yatay"),(1024,768,"tablet-yatay"),(1280,800,"tablet-buyuk-yatay"),
  (320,568,"kucuk-telefon-dikey"),(360,640,"telefon-dikey"),(375,667,"iphone-8-dikey"),(390,844,"iphone-14-dikey"),(412,915,"android-buyuk-dikey"),(768,1024,"tablet-dikey")]
 if FAST:SIZES=[SIZES[0],SIZES[4],SIZES[7],SIZES[9],SIZES[12]]
-BASLA="()=>{document.getElementById('menu').style.display='none';start();setTimeout(()=>{const r=document.getElementById('jrnd');r&&r.click();setTimeout(()=>{const g=document.getElementById('jgo');g&&g.click()},300)},700)}"
+BASLA="()=>{document.getElementById('menu').style.display='none';start();setTimeout(()=>{const a=document.querySelector('.arp button:not(.al)');a&&a.click();const r=document.getElementById('jrnd');r&&r.click();setTimeout(()=>{const g=document.getElementById('jgo');g&&g.click()},300)},700)}"
 SCENES=[
  ("menu","()=>{}"),
  # Güncelleme ve oturuma devam düğmeleri dahil menüdeki her düğme dokunmayı kendisi almalı (v6.28-6.38 hatası)

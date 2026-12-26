@@ -128,6 +128,8 @@ const SB={
  // maç bileti (supabase-v306.sql). Açma: false = sunucuda henüz yok. Kapatma: null = bağlantı yok, sonra yeniden denenir
  async matchOpen(mid){const r=await cli().rpc("match_open",{mid:mid||null});if(r.error){if(/function|schema cache|not find|404/i.test(r.error.message||""))return false;throw fe(r.error)}return r.data||null},
  async matchClose(t,o){const r=await cli().rpc("match_close",{t,r:o});if(r.error){if(netErr(r.error))return null;throw fe(r.error)}return r.data},
+ // Takım Savaşı'nda kalesi düşüp çıkan oyuncunun ödülü (supabase-v308.sql). null = bağlantı yok, {wait:true} = maç sürüyor
+ async matchLate(t,o){const r=await cli().rpc("match_late",{t,r:o});if(r.error){if(netErr(r.error)||/function|schema cache|not find|404/i.test(r.error.message||""))return null;throw fe(r.error)}return r.data},
  async myStats(){const r=await cli().rpc("my_stats");if(r.error)throw fe(r.error);return r.data},
  async playerCard(u){const r=await cli().rpc("player_card",{u});if(r.error)throw fe(r.error);return r.data},
  async seasonBoard(){const r=await cli().rpc("season_board");if(r.error)throw fe(r.error);return r.data},

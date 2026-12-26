@@ -8,6 +8,7 @@ Bölümler (her biri ayrı ayrı ve yan yana çalıştırılabilir):
   bitiş     fetih efekti ve maç sonu müziği (görünüm bilgisi geç gelse de)
   joker     takım savaşında joker seçimi, Sabotaj, Kalkan ve joker rozetleri
   arma      takım savaşında arma seçimi, renk tonları ve hedef önerisi
+  ödül      kalesi düşüp çıkan oyuncu ceza almaz, ödülünü maç sonuçlanınca ana menüde görür
   görünüm   her jokerin rozeti yalnızca görmesi gerekenlere, doğru anda çıkar ("görünüm 3", "görünüm 2v2" ya da "görünüm bot": tek parça)
   sohbet    mesajlar her ekranda doğru oyuncuda
   altın     altın soruyu herkes cevaplar
@@ -19,7 +20,7 @@ Oda ve sunucu sahtedir (tests/online-testi.py içindeki MOCK).
 import os,re,sys,json
 K=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));A=sys.argv[1:];RES=None
 if '--resim' in A:i=A.index('--resim');RES=A[i+1];del A[i:i+2]
-BOL=['0','1','2','3','üç','bitiş','joker','arma','görünüm','sohbet','altın','bot','devir','yer'];TEK=A[1] if len(A)==2 and A[0] in('yer','görünüm') and A[1] in('3','2v2','bot') else None;HAR=[TEK=='2v2'] if TEK else [False,True];A=A[:1] if TEK else A;SEC=A or BOL;assert all(x in BOL for x in SEC),BOL;sys.argv=[sys.argv[0],'0']
+BOL=['0','1','2','3','üç','bitiş','joker','arma','ödül','görünüm','sohbet','altın','bot','devir','yer'];TEK=A[1] if len(A)==2 and A[0] in('yer','görünüm') and A[1] in('3','2v2','bot') else None;HAR=[TEK=='2v2'] if TEK else [False,True];A=A[:1] if TEK else A;SEC=A or BOL;assert all(x in BOL for x in SEC),BOL;sys.argv=[sys.argv[0],'0']
 T=open(K+'/tests/sira-testi.py',encoding='utf-8').read();G={'__file__':K+'/tests/sira-testi.py'};exec(T[:T.index('def S8(')],G);HATA=G['HATA']
 AD=['Ali','Berk','Cem','Deniz']
 KUR="""o=>{GID++;stopSel();clearInterval(window.QI);stopTick();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());$('q').style.display='none';exqDraw({});
@@ -138,6 +139,24 @@ def arma(b):
     ad=h.evaluate("()=>NM.map((n,i)=>i?n:'Ali')");S=[P[AD.index(n)] for n in ad]
     h.evaluate("()=>{elim=[false,false,false,false];RG.forEach((r,i)=>{r.o=i%4;r.cap=i<4;r.hp=i<4?3:0});ord=[0,1,2,3];oi=1;turn=1;busy=false;draw();step()}");S[1].wait_for_function("()=>/Sıra Sende/.test($('st').innerText)",timeout=9000);h.wait_for_timeout(500)
     n=[p.evaluate("()=>svg.querySelectorAll('.hdt').length") for p in S];S[3].evaluate("()=>svg.querySelector('.hdt').dispatchEvent(new MouseEvent('click',{bubbles:true}))");h.wait_for_timeout(400);E=[p.evaluate("()=>svg.querySelectorAll('.hdo').length") for p in S];bak('hedef önerisi: yalnızca takım arkadaşı önerebiliyor ve iki ekranda parlıyor',n[3]>0 and n[0]==n[1]==n[2]==0 and E==[0,1,0,1],[n,E]);x.close()
+def odul(b):
+    # kalesi düşen oyuncu çıkınca altın kaybetmez, yerine bot geçmez, kupada ayrılmış sayılmaz; ödülü maç bitince ana menüde açılır
+    M0=G['MOCK'];G['MOCK']=M0.rstrip()[:-1]+""";const L=[];window.__cag=L;S.matchOpen=async m=>"t-"+UID;S.matchClose=async(t,o)=>{L.push(["kapat",t,o]);return null};S.goldPenalty=async a=>{L.push(["ceza",a]);return null};
+     S.matchLate=async(t,o)=>{L.push(["gec",t,o]);return window.__bitti?{place:1,added:60,xadd:87,gold:500,xp:400,xm:400,nd:0}:{wait:true}};S.matchResult=async()=>window.__bitti?{delta:20,cups:1020,before:1000,tier:"bronz",tier0:"bronz",badges:[]}:null}"""
+    x,P=G['ac'](b,True,AD);G['MOCK']=M0;h=P[0];h.wait_for_timeout(1500);ad=h.evaluate("()=>NM.map((n,i)=>i?n:'Ali')");S=[P[AD.index(n)] for n in ad];uid=['u%d'%AD.index(n) for n in ad]
+    h.evaluate("()=>{GID++;stopSel();document.querySelectorAll('.ovl').forEach(e=>e.remove());ph='war';round=3;ord=[0,1,2,3];elim=[false,false,false,false];RG.forEach((r,i)=>{r.o=i%4;r.cap=i<4;r.v=i<4?1000:200;r.hp=i<4?3:0;r.sh=0;r.km=0;r.hz=0});RG[2].hp=1;STS[2]={ok:7,q:9,rg:2,dw:3,fast:0};oi=1;turn=1;busy=true;renderOrd();draw();glow();OLH.snap();adv=()=>{};fin0(2)(1)}")
+    S[2].wait_for_selector('.ovl.el',timeout=15000);e=[p.evaluate("()=>!!document.querySelector('.ovl.el')") for p in S];bak('ödül: elendin ekranı yalnızca kalesi düşende',e==[False,False,True,False],e)
+    S[2].evaluate("()=>document.querySelector('.ovl.el .b1').click()");S[2].wait_for_timeout(300);S[2].evaluate("()=>askExit()");y=S[2].evaluate("()=>document.querySelector('.cfm p').textContent");bak('ödül: çıkış sorusu altın kaybı söylemiyor, ödülün sonra verileceğini söylüyor','altın kaybetmezsin' in y and 'ödülün' in y,y)
+    S[2].evaluate("()=>document.querySelector('.cfm .nx').click()");S[2].wait_for_timeout(3500);c=S[2].evaluate("()=>__cag");g=[k for k in c if k[0]=='gec'];bak('ödül: ceza yok, sayılar sunucuya bildirildi',not [k for k in c if k[0]=='ceza'] and g and g[0][1]=='t-'+uid[2] and g[0][2]['ok']==7 and g[0][2]['fe']==2 and g[0][2]['dw']==3,c)
+    e=h.evaluate("()=>({bot:BOT.slice(),gone:Object.values(H0().gone).map(g=>[g.s,g.el])})") if h.evaluate("()=>typeof H0=='function'") else h.evaluate("()=>({bot:BOT.slice()})");bak('ödül: çıkanın yerine bot geçmedi',not e['bot'][2],e)
+    # hemen yeni maça girerse kart maçın içinde açılmaz
+    S[2].evaluate("()=>{window.__bitti=1;M4REQ=false;start()}");S[2].wait_for_timeout(2500);S[2].evaluate("()=>gecBak()");S[2].wait_for_timeout(1500);bak('ödül: yeni maçta kart açılmıyor',not S[2].evaluate("()=>!!document.querySelector('.cfb.mso')"),'')
+    h.evaluate("()=>{round=ROUNDS+1;GOLD=0;bonus=[9000,0,0,0];oi=0;step()}");h.wait_for_timeout(2500)
+    K=[[k[2]['es'],k[2]['place'],k[2]['el']] for i in(0,1,3) for k in S[i].evaluate("()=>__cag") if k[0]=='kapat'];bak('ödül: bitirenler takım arkadaşını ve sonucu bildirdi',K==[[uid[2],1,False],[uid[3],2,False],[uid[1],2,False]],K)
+    r=h.evaluate("()=>__rp");bak('ödül: kupa bildiriminde kalesi düşüp çıkan ayrılmış sayılmıyor',r and r[0][2]==[] and sorted(r[0][1][:2])==sorted([uid[0],uid[2]]),r)
+    S[2].evaluate("()=>{const g=document.querySelector('.jsel .jbk');g?g.click():showMenu()}");S[2].wait_for_selector('.cfb.mso',timeout=8000);S[2].wait_for_timeout(500);y=S[2].evaluate("()=>document.querySelector('.cfb.mso').innerText.replace(/\\s+/g,' ')");bak('ödül: ana menüde sonuç kartı','kazandı' in y and '+60' in y and '+87' in y and '+20' in y,y)
+    if RES:S[2].screenshot(path=RES+'/odul.png')
+    S[2].evaluate("()=>document.querySelector('.cfb.mso .nx').click()");S[2].wait_for_timeout(600);e=S[2].evaluate("()=>[localStorage.getItem('fa_gec'),!!document.querySelector('.cfb.mso')]");bak('ödül: kart bir kez çıkıyor',e==[None,False],e);x.close()
 def joker(b):
     # 2v2: seçim ekranı dört oyuncuya da açılır, hazır olan herkeste görünür, herkesin jokeri kendisinindir
     JR="()=>{const e=document.querySelector('.jsel');return e?[...e.querySelectorAll('#jrd .jrp')].map(x=>x.innerText.replace(/\\s+/g,' ').trim()+(x.classList.contains('on')?'+':'')):null}"
@@ -325,6 +344,6 @@ with G['sync_playwright']() as pw:
     for q in SEC:
         if q in '0123':secim(b,int(q));dene(b,int(q))
         elif q=='üç':[secim(b,o,False) for o in(0,1,2)]
-        else:{'bitiş':bitis,'joker':joker,'arma':arma,'görünüm':gorunum,'sohbet':sohbet,'altın':altin,'bot':bot,'devir':devir,'yer':yer}[q](b)
+        else:{'bitiş':bitis,'joker':joker,'arma':arma,'ödül':odul,'görünüm':gorunum,'sohbet':sohbet,'altın':altin,'bot':bot,'devir':devir,'yer':yer}[q](b)
     b.close()
 print('SONUÇ:',('%d HATA'%len(HATA)) if HATA else 'TAMAM');[print('  ',h) for h in HATA if 'sayfa hatası' in h];G['s'].shutdown();sys.exit(1 if HATA else 0)

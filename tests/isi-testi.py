@@ -19,7 +19,7 @@ class H(SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 s=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=KOK));threading.Thread(target=s.serve_forever,daemon=True).start();U='http://127.0.0.1:%d/index.html'%s.server_address[1]
 INIT="localStorage.setItem('sb-test-auth-token','0123456789');localStorage.setItem('fa_rn','9999');localStorage.setItem('fa_tut','1');localStorage.setItem('fa_shopnews2','1');localStorage.setItem('fa_gqs','1');Object.defineProperty(window,'devicePixelRatio',{get:()=>3});" # sayaç adım sıklığını piksel yoğunluğuna göre seçer (tbRun): telefonunki
-BASLA="m4=>{document.querySelectorAll('.ovl,.coach,#tut,.updo').forEach(e=>e.remove());M4REQ=m4;document.getElementById('menu').style.display='none';start();setTimeout(()=>{const r=document.getElementById('jrnd');r&&r.click();setTimeout(()=>{const g=document.getElementById('jgo');g&&g.click()},300)},900)}"
+BASLA="m4=>{document.querySelectorAll('.ovl,.coach,#tut,.updo').forEach(e=>e.remove());M4REQ=m4;document.getElementById('menu').style.display='none';start();setTimeout(()=>{const a=document.querySelector('.arp button:not(.al)');a&&a.click();const r=document.getElementById('jrnd');r&&r.click();setTimeout(()=>{const g=document.getElementById('jgo');g&&g.click()},300)},900)}"
 # maçı istenen ana getirir: kalelerin canı, tur, sıra
 KUR="""([hp,tur,sira])=>{GID++;try{stopSel()}catch(e){}clearInterval(window.QI);try{stopTick()}catch(e){}document.querySelectorAll('.ovl,.jsel,.cfm,.atm,.atr,.fta').forEach(e=>e.remove());$('q').style.display='none';odakSil();
  const P=M4?2:3,f=M4?[9,4]:[9,4,11];RG.forEach((r,i)=>{r.o=i%P;r.cap=false;r.v=200;r.hz=0});f.forEach((k,p)=>{RG[k].o=p;RG[k].cap=true;RG[k].v=1000;RG[k].hp=hp});
