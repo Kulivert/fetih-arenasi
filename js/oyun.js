@@ -1018,6 +1018,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  700:["Yeni|Takım Savaşı: dört oyuncunun her birinin kendi kalesi ve toprağı var. Kalesi üç kez vurulan oyuncu elenir, toprakları saldırana geçer.","Yeni|Takım Savaşı'nda maçtan önce kalenin üstünde duracak armanı seçiyorsun.","Yeni|Takım Savaşı'nda saldırı sırasını savaş başlamadan önce sorulan sıralama sorusu belirliyor.","Yeni|3 kişilik maçın haritası daha düzenli ve birbirine yakın büyüklükte 18 bölgeyle yeniden çizildi.","İyileştirme|Takım Savaşı'nda kalesi düşen oyuncu maçtan ayrılsa da ödülünü maç sonuçlanınca ana menüde alıyor.","İyileştirme|Saldırı sırasını gösteren şerit yenilendi.","Düzeltme|Unvanlar oyuncu kartının içine sığıyor, artık kesilmiyor.","Düzeltme|Jokerler seçildikten sonra maç başlarken duyulan süre bitti sesi kaldırıldı."],
   654:["Düzeltme|Tahmin sorusunda cevap verildikten sonra süre artık durmaz, diğer oyuncular cevaplayana kadar akar."],
   653:["Yeni|Maçtaki tepki yüzleri yeniden çizildi.","İyileştirme|Tepki yüzü artık gönderen oyuncunun panelinde belirir, haritayı kapatmaz."],
   652:["Düzeltme|Online maçlara katılan oyuncuların kategori ustalığı da ilerliyor."],
