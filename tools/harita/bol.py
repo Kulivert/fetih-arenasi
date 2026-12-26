@@ -1,5 +1,5 @@
-# Takım Savaşı (2v2) haritasının 22 bölgesini illerden kurar ve data/map22.js dosyasını yazar
-#   python3 -I tools/harita/bol22.py      (sonra tools/harita/orta.py: kale yerleri; en son tools/surum.py)
+# İki haritayı illerden kurar: Takım Savaşı (2v2, 22 bölge) → data/map22.js, 3 kişilik (18 bölge) → js/oyun.js (RG, BRD, RBS, RN)
+#   python3 -I tools/harita/bol.py      (sonra tools/harita/orta.py: kale yerleri; en son tools/surum.py)
 # Bölünme burada değiştirilir: her bölge derli toplu olsun, büyüklükler birbirine yakın kalsın, haritanın ortasında üst üste küçük parça olmasın (kullanıcı isteği, 24 Aralık 2026).
 import collections, json, math, os, re
 
@@ -27,6 +27,27 @@ BOLGE = {
     "Mardin": "Şırnak,Mardin,Batman,Siirt,Bitlis,Muş",
     "Kars": "Ardahan,Kars,Iğdır,Ağrı",
     "Van": "Van,Hakkari",
+}
+# 3 kişilik (klasik) harita, 18 bölge (v7.00, kullanıcı istedi). Sıra önemli: eğitim maçı 11, 16 ve 2 numaralı bölgelere başkent kurar, hazineyi 5'e koyar.
+BOLGE18 = {
+    "Trakya": "Edirne,Kırklareli,Tekirdağ,İstanbul,Gelibolu",
+    "B.Karadeniz": "İstanbul Anadolu,Kocaeli,Sakarya,Düzce,Zonguldak,Bartın,Karabük,Kastamonu,Çankırı",
+    "G.Marmara": "Çanakkale,Balıkesir,Bursa,Yalova",
+    "Eskişehir": "Bilecik,Eskişehir,Afyonkarahisar,Isparta",
+    "Sivas": "Ordu,Tokat,Sivas",
+    "O.Karadeniz": "Samsun,Sinop,Çorum,Amasya,Yozgat",
+    "D.Karadeniz": "Trabzon,Giresun,Gümüşhane,Bayburt,Erzincan,Tunceli",
+    "K.Ege": "İzmir,Manisa,Uşak,Kütahya",
+    "G.Ege": "Aydın,Muğla,Denizli,Burdur",
+    "Akdeniz": "Antalya,Karaman,Mersin",
+    "Çukurova": "Adana,Hatay,Niğde,Nevşehir,Kayseri",
+    "Ankara": "Ankara,Bolu,Kırıkkale,Kırşehir",
+    "Konya": "Konya,Aksaray",
+    "Elazığ": "Malatya,Elazığ,Bingöl,Diyarbakır",
+    "Şanlıurfa": "Şanlıurfa,Gaziantep,Kilis,Kahramanmaraş,Osmaniye,Adıyaman",
+    "Mardin": "Şırnak,Mardin,Batman,Siirt,Bitlis,Muş",
+    "Van": "Kars,Iğdır,Ağrı,Van,Hakkari",
+    "Erzurum": "Ardahan,Artvin,Rize,Erzurum",
 }
 BOGAZ = [("Trakya", "İstanbul"), ("Trakya", "G.Marmara")]  # boğazların iki yakası komşudur
 EN_KISA = 10  # bundan kısa ortak sınır (harita birimi) komşuluk sayılmaz: haritada görünmez
@@ -58,10 +79,10 @@ def iller():
     return re.findall(r'n:"([^"]+)",d:"([^"]+)"', s[i : s.index("\n", i)])
 
 
-if __name__ == "__main__":
+def kur(BOLGE, NB, BOGAZ):
     P, ad = iller(), list(BOLGE)
     B = {x: k for k, v in enumerate(BOLGE.values()) for x in v.split(",")}
-    assert len(ad) == 22 and sorted(B) == sorted(n for n, _ in P), sorted(set(B) ^ {n for n, _ in P})
+    assert len(ad) == NB and sorted(B) == sorted(n for n, _ in P), sorted(set(B) ^ {n for n, _ in P})
     K = collections.OrderedDict()  # kenar -> [(bölge, yönlü kenar)], yön: bölge çizginin sağında (y aşağı)
     for n, d in P:
         for c in halkalar(d):
@@ -92,15 +113,31 @@ if __name__ == "__main__":
             orta.append((round((p[0] + q[0]) / 2, 1), round((p[1] + q[1]) / 2, 1)))
     for p, q in zip(orta, orta[1:]):
         brd.append("M%s %sL%s %s" % tuple(say(v) for v in p + q))
-        sd.append(B36[ad.index("Trakya") + 1] + B36[ad.index("İstanbul") + 1])
+        sd.append(B36[ad.index("Trakya") + 1] + B36[B["İstanbul Anadolu"] + 1])
     print("boğaz çizgisi:", orta)
     for a, b in BOGAZ:
         sinir[tuple(sorted((ad.index(a), ad.index(b))))] += 1000
-    RN = [sorted({b if a == q else a for (a, b), u in sinir.items() if q in (a, b) and u >= EN_KISA}) for q in range(22)]
+    RN = [sorted({b if a == q else a for (a, b), u in sinir.items() if q in (a, b) and u >= EN_KISA}) for q in range(NB)]
     print("çok kısa olduğu için komşuluk sayılmayan:", [(ad[a], ad[b], round(u, 1)) for (a, b), u in sinir.items() if u < EN_KISA])
     for q, r in enumerate(RN):
         print("  ", ad[q], "→", ", ".join(ad[j] for j in r))
+    return ad, RN, "".join(brd), "".join(sd)
+
+
+if __name__ == "__main__":
+    ad, RN, BRD, SD = kur(BOLGE, 22, BOGAZ)
     p = os.path.join(KOK, "data", "map22.js")
-    V = {"names": ad, "lists": list(BOLGE.values()), "RN": RN, "LP": [[0, 0]] * 22, "LR": [0] * 22, "BRD": "".join(brd), "SD": "".join(sd)}
+    V = {"names": ad, "lists": list(BOLGE.values()), "RN": RN, "LP": [[0, 0]] * 22, "LR": [0] * 22, "BRD": BRD, "SD": SD}
     open(p, "w", encoding="utf-8").write("(self.FA_D=self.FA_D||{}).map22=" + json.dumps(V, ensure_ascii=False) + ";\n")
-    print(len(brd), "sınır parçası,", os.path.getsize(p), "bayt")
+    ad, RN, BRD, SD = kur(BOLGE18, 18, [("Trakya", "B.Karadeniz"), ("Trakya", "G.Marmara")])
+    p = os.path.join(KOK, "js", "oyun.js")
+    s = open(p, encoding="utf-8").read()
+    for kalip, yaz in (
+        (r"const RG=\[\[.*?\]\]\.map", "const RG=" + json.dumps(list(BOLGE18.items()), ensure_ascii=False, separators=(",", ":")) + ".map"),
+        (r'const BRD=mk\("path",\{d:"[^"]*"', 'const BRD=mk("path",{d:"' + BRD + '"'),
+        (r'return E\}\)\("[0-9a-z]*"', 'return E})("' + SD + '"'),
+        (r"const RN=\[\[.*?\]\]\.map", "const RN=" + json.dumps(RN) + ".map"),
+    ):
+        s, a = re.subn(kalip, lambda _: yaz, s)
+        assert a == 1, kalip
+    open(p, "w", encoding="utf-8").write(s)
