@@ -25,7 +25,7 @@ KAYIT=r"""uyu=>{window.__uyu=uyu;const L=window.__log=[];document.querySelectorA
  const w=(n,f)=>{const o=window[n];if(typeof o!='function'){say('YOK',n);return}window[n]=function(...a){say(...f(a));return o.apply(this,a)}};
  ['atkAnim','atkMark','fetihAn','savunAn','castleFall','kayipAn','showEnd'].forEach(n=>w(n,()=>['olay',n]));
  w('note',a=>['olay','bildirim '+a[1]]);w('gcAc',a=>['kart',duz(a[1])]);w('mstAdd',a=>['ustalık',!!a[0]]);w('dlRecord',a=>['maç sonu',a[0]?{q:a[0].q,ok:a[0].ok}:null,a[0]?null:STS.map(t=>({q:t.q,ok:t.ok}))]);
- {const o=play;play=function(n,...a){say('ses',n);return o.call(this,n,...a)}}
+ {const o=play;play=function(n,...a){say('ses',n==='soru_ac'&&document.querySelector('.cpk')?'kategori_penceresi':n);return o.call(this,n,...a)}}
  const gor=e=>e&&e.checkVisibility({opacityProperty:true,visibilityProperty:true});window.__boz=new Set();
  new MutationObserver(()=>{const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){if(!/undefined|\bnull\b|\bNaN\b|\u0001|\u0002/.test(n.nodeValue))continue;const e=n.parentElement;if(e&&!/SCRIPT|STYLE/.test(e.tagName)&&gor(e))__boz.add((e.className||e.id||e.tagName)+': '+n.nodeValue.slice(0,120))}}).observe(document.body,{subtree:true,childList:true,characterData:true});
  // kendiliğinden oynayan: joker ekranında rastgele seçer, soruların üçte ikisini bilir, seçilebilen bölgelerden birine dokunur
@@ -61,6 +61,8 @@ with G['sync_playwright']() as pw:
             elif e[0]=='ses' and e[1] in ORTAK_SES:C['ses '+e[1]][i]+=1
     bak('izlenen işlevlerin hepsi oyunda var',not yok,sorted(yok));bak('maçta en az on saldırı oynandı',C['atkAnim'][0]>=(3 if ESIT else 10),C['atkAnim'])
     for a,v in sorted(C.items()):bak('%s: herkeste aynı sayıda (%d)'%(a,v[0]),len(set(v))==1,dict(zip(ad,v)))
+    kp=[sum(e[0]=='ses' and e[1]=='kategori_penceresi' for e in l) for l in L]
+    if any(kp):print('BİLGİ  Kategori jokeri penceresi (yalnızca kullanana açılır):',dict(zip(ad,kp)))
     if ESIT:bak('altın soru bütün ekranlarda duyuruldu',C['bildirim ALTIN SORU']==[1]*len(S),C['bildirim ALTIN SORU'])
     for i,p in enumerate(S):
         z=p.evaluate('()=>[...__boz]');bak('%s: ekranda bozuk yazı yok'%ad[i],not z,z)
