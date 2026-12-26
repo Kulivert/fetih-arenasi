@@ -237,7 +237,7 @@ async function gAsk(n){n=n||0;const m=$("menu");if(document.body.matches(".egm,.
 window.gAsk=gAsk;
 if(window.__girB)setTimeout(()=>{if(!window.girVar())girAc();else showMenu()},0);
 async function open(){
- shell(GOADM?"Yönetici Paneli":"Online Oyna","Bağlanıyor…","");
+ shell(GOADM?"Yönetim Paneli":"Online Oyna","Bağlanıyor…","");
  try{API.room=await FA_SRV.use("room");API.db=await FA_SRV.use("db");API.user=await FA_SRV.use("user")}catch(e){__ce(e)}
  if(!API.room||!API.db||!API.user){const eksik=[["oda",API.room],["veritabanı",API.db],["kimlik",API.user]].filter(x=>!x[1]).map(x=>x[0]).join(", ");__ce(new Error("online eksik: "+eksik));return unavailable(netErr(null)?NETMSG:"Online mod şu an kullanılamıyor. Lütfen biraz sonra tekrar dene.")}
  if(window.FA_SRV.__supa){const t=++LTK;const okl=await((await window.FA_SRV.__supa.session().catch(()=>null))?true:needLogin());if(!okl||t!==LTK)return}
@@ -622,7 +622,7 @@ let DMS=0;
  function hubPaint(){const N=ADMN+ERRN,bd=(b,n)=>{if(!b)return;const o=b.querySelector(".bdg");if(!n){if(o)o.remove();return}if(o)o.textContent=n;else{const i=document.createElement("i");i.className="bdg";i.textContent=n;b.appendChild(i)}};bd([...document.querySelectorAll("#menu button.mi")].find(x=>{const t=x.querySelector("b");return t&&t.textContent=="Bildirimler"}),N);document.querySelectorAll("#menu .ntb button").forEach(x=>{if(x.dataset.t=="e")bd(x,ERRN);else if(x.dataset.t=="r")bd(x,ADMN)})}
  function admPaint(){hubPaint();const b=document.querySelector('#menu button[data-adm="1"]');if(!b)return;const o=b.querySelector(".bdg"),N=ADMN+ERRN;if(!N){if(o)o.remove();return}if(o)o.textContent=N;else{const i=document.createElement("i");i.className="bdg";i.textContent=N;b.appendChild(i)}}
  async function admBadge(){try{if(localStorage.getItem("fa_adm")!=="1")return}catch(e){return}admPaint();if(ADMS)return;try{API.db=API.db||await FA_SRV.use("db");if(!API.db)return;ADMS=API.db.collection("reports").onSnapshot(sn=>{ADMN=new Set(sn.docs.map(d=>d.data().i)).size;admPaint()});API.db.collection("feedback").onSnapshot(sn=>{let sv=0;try{sv=+localStorage.getItem("fa_errseen")||0}catch(e){__ce(e)}ERRN=sn.docs.map(d=>d.data()).filter(d=>String(d.t||"").startsWith("[Otomatik]")&&(+new Date(d.ts)||d.ts||0)>sv).length;admPaint()})}catch(e){__ce(e)}}
- async function frBadge(){try{admBadge()}catch(e){__ce(e)}try{devMsgs()}catch(e){__ce(e)}const sb=SBX();if(!sb)return;let s=null;try{s=await sb.session()}catch(e){__ce(e)}if(!s)return;try{dlgLogin()}catch(e){__ce(e)}const l=await frLoad(true);if(Date.now()-KOT>3e5){KOT=Date.now();kupaOvertake();kupaSeason()}const n=l.filter(f=>f.rel=="in").length;const b=document.querySelector('#menu button[data-fr="1"]');if(b&&n&&!b.querySelector(".bdg")){const i=document.createElement("i");i.className="bdg";i.textContent=n;b.appendChild(i)}}
+ async function frBadge(){try{admBadge()}catch(e){__ce(e)}try{devMsgs()}catch(e){__ce(e)}const sb=SBX();if(!sb)return;let s=null;try{s=await sb.session()}catch(e){__ce(e)}if(!s)return;try{dlgLogin()}catch(e){__ce(e)}rozBak(s.user.id);const l=await frLoad(true);if(Date.now()-KOT>3e5){KOT=Date.now();kupaOvertake();kupaSeason()}const n=l.filter(f=>f.rel=="in").length;const b=document.querySelector('#menu button[data-fr="1"]');if(b&&n&&!b.querySelector(".bdg")){const i=document.createElement("i");i.className="bdg";i.textContent=n;b.appendChild(i)}}
 
 let FBR={};
 // ---- KUPA SİSTEMİ ----
@@ -724,7 +724,7 @@ async function vitrinScreen(u,ctx,t0){
  async function claim(k,n,el){if(busy)return;busy=true;sfx("tikla");if(el)el.disabled=true;
   try{const r=await SBX().claimBadges(k,n);
    if(r&&r.frozen)toast("Yönetici modunda ödül alınamaz");
-   else{const box=el&&el.getBoundingClientRect();(k?[[k,n]]:pend()).forEach(x=>taken.add(x[0]+":"+x[1]));
+   else{const box=el&&el.getBoundingClientRect();(k?[[k,n]]:pend()).forEach(x=>taken.add(x[0]+":"+x[1]));ROS++;pfSet(ME_ID(),{k:rozSay(c,{prizes:PZ,claimed:[...taken]})});
     if(r.gold!=null){WAL.g=+r.gold;WAL.t=Date.now();walSave();walMenu()}if(r.xp!=null)xpSet(r.xp);
     if(r.n>0){if(box&&!calm)vBurst(box);NTF({ic:"ok",t:`+${num(r.added)} altın · +${num(r.xp_added)} TP`,s:k?BD[k][0]:"Rozet ödülleri hesabına eklendi",snd:"badge"});if(r.up)setTimeout(()=>lvUp(r.level,r.reward),1500)}
     if(b.isConnected){head();open(tab,tab=="roz"?sel:undefined)}}
@@ -1175,7 +1175,7 @@ function mbAc(mid){if(MBE||(typeof TUT!=="undefined"&&TUT.on))return;const b=MBL
 window.mbAc=mbAc;
 const mbSakla=o=>{try{if(o)localStorage.setItem("fa_bt",JSON.stringify(o));else localStorage.removeItem("fa_bt")}catch(e){__ce(e)}};
 async function mbKapat(u,t,o){const sb=SBX();mbSakla({u,t,o,z:Date.now()});
- for(const w of[0,3000,9000]){if(w)await new Promise(z=>window.setTimeout(z,w));try{const r=await sb.matchClose(t,o);if(r){mbSakla(null);return r}}catch(e){mbSakla(null);__ce(e);return null}}return null}
+ for(const w of[0,3000,9000]){if(w)await new Promise(z=>window.setTimeout(z,w));try{const r=await sb.matchClose(t,o);if(r){mbSakla(null);ROZ=0;return r}}catch(e){mbSakla(null);__ce(e);return null}}return null}
 let MBS=0;
 async function mbSon(){if(MBS||navigator.onLine===false)return;let o=null;try{o=JSON.parse(localStorage.getItem("fa_bt")||"null")}catch(e){__ce(e)}if(!o||!o.t||Date.now()-o.z<15000)return;if(Date.now()-o.z>5*36e5)return mbSakla(null);
  MBS=1;try{const sb=SBX(),s=sb&&sb.matchClose&&await sb.session();if(s&&s.user.id===o.u){const r=await sb.matchClose(o.t,o.o);if(r){mbSakla(null);mbGoster(r,0)}}}catch(e){mbSakla(null);__ce(e)}finally{MBS=0}}
@@ -1715,6 +1715,12 @@ const pfGet=u=>{try{return JSON.parse(localStorage.getItem("fa_pf_"+u)||"null")|
 // set kartlı profil panelinde lig satırı ikiye bölünür: üstte lig, altta kupa ve sıra
 const pcT=(l,u)=>l&&ktOf(u)?l.replace(" · ","\n"):l;
 const pfLine=c=>tierName(c.tier)+" Lig · "+c.cups+" kupa"+(c.rank?" · Sıra #"+c.rank:"");
+// Kariyer'de alınmayı bekleyen ödül sayısı (kullanıcı isteği): Profil'deki Kariyerim düğmesi ile ana menüdeki profil aynı sayıyı gösterir.
+// Sayı fa_pf_<hesap>.k'de durur; ana menüde en çok 5 dakikada bir ve her maçtan sonra yenilenir. ROS: bu arada ödül alındıysa eski yanıt yazılmaz.
+let ROZ=0,ROS=0;
+const rozSay=(c,rw)=>(c.badges||[]).filter(x=>rw.prizes[x.code]&&!(rw.claimed||[]).includes(x.code+":"+(x.season||0))).length;
+window.rozCiz=()=>{const p=document.querySelector("#menu.mm #ab3");if(!p)return;const k=WAL.u?+pfGet(WAL.u).k||0:0;let i=p.querySelector(".bdg");if(!k){if(i)i.remove();return}if(!i){i=document.createElement("i");i.className="bdg";p.appendChild(i)}i.textContent=k};
+async function rozBak(uid){if(Date.now()-ROZ<3e5)return;const sb=SBX();if(!sb||!sb.badgeRewards)return;ROZ=Date.now();const n=ROS;try{const[c,rw]=await Promise.all([sb.myStats(),sb.badgeRewards()]);if(!c||!rw||!rw.prizes||n!==ROS)return;pfSet(uid,{k:rozSay(c,rw)});window.rozCiz()}catch(e){ROZ=0;__ce(e)}}
 // Envanterim (Profil): alınan ve kazanılan her şey burada durur, mağazaya girmeden takılır
 const KIC='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9.500A4.500 4.500 0 0 1 8.500 5h7A4.500 4.500 0 0 1 20 9.500V18a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 18z"/><path d="M4 12h5.500m5 0H20"/><rect x="9.500" y="10" width="5" height="4.500" rx="1" fill="#f5c542" stroke="#f5c542"/></svg>';
 // profil arka planları (set ödülü, kt_*): önce kazanılanlar, sonra seti tamamlanınca gelecekler. Envanter ve profil resmi ekranı ortak kullanır
@@ -1758,7 +1764,7 @@ async function profileScreen(){
  bdg(pc.k);
  {const e=$("pfg");if(e)e.onclick=()=>{sfx("tikla");api.account()}}
  ktSee(b);{const pe=$("pfe");if(pe)pe.onclick=()=>{sfx("tikla");avatarScreen()};looksLoad([s.user.id]).then(()=>{const e=$("pfe");if(!e)return;const l=LOOK[s.user.id];const c=l&&(l.a!=null||l.p)?l:lkSelf();const n=e.querySelector(".pfa");if(n)n.outerHTML=avH(c,64,nk)})}
- try{const c=await SB.myStats();kCache(c);const l=pfLine(c);pfSet(uid,{l,t:c.tier});const e=$("pcs"),m=$("pem");if(!e||!e.isConnected)return;setTxt(e,pcT(l,uid));if(m)m.innerHTML=badgeSvg(c.tier,40);const rw=SB.badgeRewards?await SB.badgeRewards():null;if(!rw||!rw.prizes)return;const k=(c.badges||[]).filter(x=>rw.prizes[x.code]&&!(rw.claimed||[]).includes(x.code+":"+(x.season||0))).length;pfSet(uid,{k});if(e.isConnected)bdg(k)}catch(e2){const e=$("pcs");if(e&&!pc.l)e.textContent="Kupa bilgisi alınamadı"}}
+ try{const c=await SB.myStats();kCache(c);const l=pfLine(c);pfSet(uid,{l,t:c.tier});const e=$("pcs"),m=$("pem");if(!e||!e.isConnected)return;setTxt(e,pcT(l,uid));if(m)m.innerHTML=badgeSvg(c.tier,40);const rw=SB.badgeRewards?await SB.badgeRewards():null;if(!rw||!rw.prizes)return;const k=rozSay(c,rw);pfSet(uid,{k});if(e.isConnected)bdg(k)}catch(e2){const e=$("pcs");if(e&&!pc.l)e.textContent="Kupa bilgisi alınamadı"}}
 async function kupaOvertake(){const sb=SBX();if(!sb||!sb.friendBoard)return;let s=null;try{s=await sb.session()}catch(e){__ce(e)}if(!s)return;let D;try{D=await sb.friendBoard()}catch(e){return}
  const rows=D.rows||[],i=rows.findIndex(x=>x.id===s.user.id);if(i<0)return;const above=rows.slice(0,i).map(x=>x.id),key="fa_kb_"+s.user.id;let old=null;try{old=JSON.parse(localStorage.getItem(key)||"null")}catch(e){__ce(e)}
  try{localStorage.setItem(key,JSON.stringify({a:above,s:D.season}))}catch(e){__ce(e)}if(!old||old.s!==D.season)return;
