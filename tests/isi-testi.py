@@ -6,14 +6,14 @@ Kullanım: python3 -I tests/isi-testi.py [parça numaraları, boşsa hepsi: 1-5]
 5: maç dışı: ana menü, Seri Modu, eğitim, rakip arama; online maçtaki "bekleniyor" yazısı (v6.49)
 Her an oturduktan sonra iki şeye bakar:
  - çalışan animasyonlar: 2 sn'den uzun sürecek olan hepsi steps() ile adımlı olmalı (akıcı animasyon ekranı saniyede 60-120 kez çizdirir),
- - saniyede çizilen kare: en çok 40 (v6.47'de her anda 60'tı).
+ - saniyede çizilen kare: en çok 40 (v6.47'de her anda 60'tı), soru beklerken en çok 15 (süre halkası saniyede 10 adım).
 Parçalar birbirinden bağımsızdır, ayrı ayrı ve aynı anda çalışabilir.
 """
 import os,sys,threading,functools,time
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 KOK=next((a[6:] for a in sys.argv[1:] if a.startswith('--kok=')),os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PAR=[a for a in sys.argv[1:] if a.isdigit()] or list('12345');HATA=[];KARE=40
+PAR=[a for a in sys.argv[1:] if a.isdigit()] or list('12345');HATA=[];KARE=40;SORU=15
 class H(SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 s=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=KOK));threading.Thread(target=s.serve_forever,daemon=True).start();U='http://127.0.0.1:%d/index.html'%s.server_address[1]
@@ -29,6 +29,7 @@ AKICI="""()=>{const R={};for(const a of document.getAnimations()){if(a.playState
  const F=a.effect.getKeyframes(),ad=x=>/^steps?\\b|^step-/.test(x||'');if(ad(t.easing)||F.length<2||F.slice(0,-1).every(x=>ad(x.easing)||x.easing==='step-end'))continue;
  const e=a.effect.target,r=e.getBoundingClientRect();if(r.right<=0||r.left>=innerWidth||r.bottom<=0||r.top>=innerHeight)continue;
  const n=(a.animationName||a.transitionProperty||'animate')+' '+(e.id?'#'+e.id:String(e.className&&e.className.baseVal!==undefined?e.className.baseVal:e.className||e.tagName).slice(0,40))+(a.effect.pseudoElement||'');R[n]=(R[n]||0)+1}return R}"""
+DURUK="()=>document.querySelectorAll('#q .pfa').length>0&&!document.getAnimations().some(a=>a.playState=='running'&&a.effect&&a.effect.target&&a.effect.target.matches('#q .pfa,#ord .pfa'))"
 def bak(ok,ad,ek=''):
     print('%s  %s%s'%('TAMAM' if ok else 'HATA ',ad,'  '+str(ek) if ek!='' else ''),flush=True)
     if not ok:HATA.append(ad)
@@ -36,7 +37,8 @@ class Mac:
     def __init__(o,b,m4=False,w=932,h=430):
         o.b=b;o.m4=m4;c=b.new_context(viewport={'width':w,'height':h},device_scale_factor=1,has_touch=True,service_workers='block');o.g=g=c.new_page();o.c=c;o.er=[]
         g.on('pageerror',lambda e:o.er.append(str(e)[:200]));c.route('**/*',lambda r:r.continue_() if '127.0.0.1' in r.request.url else r.abort());g.add_init_script(INIT);g.goto(U);g.wait_for_timeout(2500)
-        g.evaluate(BASLA,m4);o.bek("()=>!!document.querySelector('.jsel')",12000);g.wait_for_timeout(1500)
+        # en ağır hâl: bütün rakiplerin çerçevesi hareketli (soru ekranında ve sıra şeridinde durmalı, v6.50)
+        g.evaluate("()=>RK.forEach((r,i)=>r.fr=i%2?'gok':'anka')");g.evaluate(BASLA,m4);o.bek("()=>!!document.querySelector('.jsel')",12000);g.wait_for_timeout(1500)
         o.cd=b.new_browser_cdp_session();o.ev=[];o.bit=[];o.cd.on('Tracing.dataCollected',lambda e:o.ev.extend(e['value']));o.cd.on('Tracing.tracingComplete',lambda e:o.bit.append(1))
     def bek(o,js,ms=20000):
         t=time.time()
@@ -54,18 +56,20 @@ class Mac:
             if o.bit:break
             o.g.wait_for_timeout(50)
         return sum(e['name']=='DirectRenderer::DrawFrame' for e in o.ev)/sn
+    # soru ve bekleme anlarında iki ölçümün küçüğü: araya giren kısa bir olay (cevap işareti, kare sayan bekçi) sonucu bozmasın
+    def durgun(o):return min(o.kare(),o.kare())
     def olc(o,ad,geldi,bekle,en=KARE):
         if not geldi:return bak(False,ad,'bu ana gelinemedi')
-        o.g.wait_for_timeout(bekle);a=o.g.evaluate(AKICI);k=o.kare();a={**a,**o.g.evaluate(AKICI)};bak(not a and k<=en,ad,'%.0f kare/sn%s'%(k,' | sürekli akıcı: '+', '.join(list(a)[:8]) if a else ''))
+        o.g.wait_for_timeout(bekle);a=o.g.evaluate(AKICI);k=o.kare() if en==KARE or en>=30 else o.durgun();a={**a,**o.g.evaluate(AKICI)};bak(not a and k<=en,ad,'%.0f kare/sn%s'%(k,' | sürekli akıcı: '+', '.join(list(a)[:8]) if a else ''))
     def son(o,ad):bak(not o.er,ad+': sayfa hatası yok',o.er[:2] or '');o.c.close()
 def p1(b):
-    m=Mac(b);m.kur(3,2);m.olc('bölge seçimi',m.secim(),6500);m.olc('soru',m.saldir(),4500);m.kur(1,2);m.olc('yaralı kaleyle seçim',m.secim(),6500);m.son('1')
+    m=Mac(b);m.kur(3,2);m.olc('bölge seçimi',m.secim(),6500);ok=m.saldir();m.g.wait_for_timeout(900);bak(ok and m.g.evaluate(DURUK),'soruda ve sıra şeridinde küçük resimlerin çerçevesi durur');m.olc('soru',ok,3600,SORU);m.olc('sorunun son saniyeleri',m.bek("()=>!!document.querySelector('#q .tm.lo')",15000),400,30);m.kur(1,2);m.olc('yaralı kaleyle seçim',m.secim(),6500,20);m.olc('seçimin son saniyeleri',m.bek("()=>!!document.querySelector('#st.lo')",12000),400,30);m.son('1')
 def p2(b):
     m=Mac(b);m.kur(1,6);m.olc('son tur seçimi',m.secim(),6500);m.kur(3,2,True);m.olc('rakibin sorusu',m.bek("()=>getComputedStyle($('q')).display!='none'&&!!document.querySelector('#q .sq-cs')"),1700)
     m.g.evaluate("()=>{GID++;try{stopSel()}catch(e){}clearInterval(window.QI);$('q').style.display='none';document.querySelectorAll('.ovl').forEach(e=>e.remove());ph='over';showEnd(0,SC(0))}")
     m.olc('maç sonu, 15 sn sonra',m.bek("()=>!!document.querySelector('.ovl.end,.ovl .msn,.msnk')",6000),15000,5);m.son('2')
 def p3(b):
-    m=Mac(b,True);m.kur(2,2);m.olc('2v2 bölge seçimi',m.secim(),6500);m.olc('2v2 soru',m.saldir(),4500);m.kur(1,6);m.olc('2v2 son tur seçimi',m.secim(),6500);m.son('3')
+    m=Mac(b,True);m.kur(2,2);m.olc('2v2 bölge seçimi',m.secim(),6500);m.olc('2v2 soru',m.saldir(),4500,SORU);m.kur(1,6);m.olc('2v2 son tur seçimi',m.secim(),6500);m.son('3')
 KT={"altin":("a-nef pr","sultan"),"kutup":("a-nef dn","kutup"),"firtina":("a-sim dn","firtina"),"deniz":("d2 dr","okyanus"),"gece":("a-par dr","ay"),"col":("a-nef dr","firavun"),"demir":("a-ate up","demir"),"ejder":("a-ate up","ejder"),"fetih":("fl up","fatih"),"anka":("a-nef up","anka"),"":("","gok"),"-":("","ates")}
 def p4(b):
     m=Mac(b);g=m.g;m.kur(3,2);m.secim();g.wait_for_timeout(2500);g.evaluate("()=>{GID++;try{stopSel()}catch(e){}document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove())}");L=list(KT.items())
@@ -89,7 +93,9 @@ def p5(b):
     g.evaluate("()=>document.querySelector('.srl .sg2').click()");g.wait_for_timeout(600);bak(g.evaluate("()=>{const m=$('menu');return !document.querySelector('.srl')&&getComputedStyle(m).visibility=='visible'&&m.getAnimations({subtree:true}).some(a=>a.playState=='running')}"),'Seri kapanınca menü geri gelir ve canlanır')
     g.wait_for_timeout(1500);g.evaluate("()=>[...document.querySelectorAll('#menu .mi')].find(x=>/^\\s*Eğitim/.test(x.innerText)).click()");m.olc('eğitim, komutan beklerken',m.bek("()=>!!document.querySelector('.eg-p.on')",15000),17000,35);g.evaluate("()=>document.querySelector('.eg-a').click()");m.bek("()=>!document.body.matches('.egm,.tutm')&&$('menu').style.display=='flex'",9000)
     F=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'online-testi.py'),encoding='utf-8').read();g.evaluate(F.split('MOCK = r"""')[1].split('"""')[0],['u-ev','Ali',{'u-ev':'Ali'}]);g.evaluate("()=>OLH.open()")
-    ok=m.bek("()=>!!document.querySelector('#menu [data-a=\"q3\"]')",9000);g.evaluate("()=>document.querySelector('#menu [data-a=\"q3\"]').click()");m.olc('rakip arama',ok and m.bek("()=>!!document.querySelector('.san-b i')",9000),2500,30);m.son('5')
+    ok=m.bek("()=>!!document.querySelector('#menu [data-a=\"q3\"]')",9000);g.evaluate("()=>document.querySelector('#menu [data-a=\"q3\"]').click()");ok=ok and m.bek("()=>!!document.querySelector('.san-b i')",9000)
+    # satın alınan hareketli çerçeveyle beklerken
+    n=g.evaluate("()=>{const L=[...document.querySelectorAll('.san .pfa')];L.forEach(e=>e.className='pfa fr-anka');return L.length}");m.olc('rakip arama, hareketli çerçeveyle',ok and n>0,2500,35);m.son('5')
     m=Mac(b);m.kur(3,2);ok=m.secim();m.g.wait_for_timeout(3500);m.g.evaluate("()=>document.body.appendChild(Object.assign(document.createElement('div'),{className:'wtb',textContent:'⏳ Emre soruyu yanıtlıyor'}))");m.olc('online maçta bekleme yazısı',ok,2500)
     ok=m.saldir();m.g.wait_for_timeout(1200);bak(ok and m.g.evaluate("()=>{const c=getComputedStyle(document.querySelector('.wtb'));return !document.querySelector('#q.qth')||c.opacity=='0'&&c.animationName=='none'}"),'soru açıkken bekleme yazısı gizli ve durgun');m.son('5, online yazısı')
 with sync_playwright() as pw:
