@@ -730,7 +730,9 @@ smkCiz=()=>{const L=document.getElementById("smkI"),R=[smkSprite(false),smkSprit
    if(o.t==2){a=p<.15?p/.15:1-(p-.15)/.85;r*=1-.7*e}else{a=p<.08?E(.4,1,0,.08):p<.45?E(1,.75,.08,.45):E(.75,0,.45,1);r*=.5+(o.z-.5)*e}
    if(a<.02)continue;x+=o.dx*e;y+=o.dy*e;g.globalAlpha=a;const I=smkBoy(o.t,R[o.t],2*r*S.q);if(o.a){g.save();g.translate(x,y);g.rotate(o.a*e);g.drawImage(I,-r,-r,2*r,2*r);g.restore()}else g.drawImage(I,x-r,y-r,2*r,2*r)}
   g.globalAlpha=1}return n},
-smkTik=()=>{if(SMKT)return;const f=()=>{SMKT=0;if(!document.body.classList.contains("ing")||ph=="over")return;const v=smkOl();try{if(v&&!smkCiz())return}catch(e){__ce(e);return}SMKT=setTimeout(f,v?83:200)};SMKT=setTimeout(f,83)};
+// süre çubuğu da saniyede 10 adım atar: duman onun adımına denk getirilir, ikisi tek karede çizilir (v6.50; ayrı ayrı çizilince kare sayısı ikiye katlanıyordu)
+smkAra=()=>{try{const e=document.querySelector("#st .trk i.tr"),a=e&&e.getAnimations()[0];if(a&&a.playState=="running"){const k=100-(a.currentTime-a.effect.getTiming().delay)%100;return(k<45?k+100:k)+1}}catch(e){__ce(e)}return 100},
+smkTik=()=>{if(SMKT)return;const f=()=>{SMKT=0;if(!document.body.classList.contains("ing")||ph=="over")return;const v=smkOl();try{if(v&&!smkCiz())return}catch(e){__ce(e);return}SMKT=setTimeout(f,v?smkAra():200)};SMKT=setTimeout(f,smkAra())};
 function smkDraw(){try{const L=smkLay(),sc=+L.dataset.sc||1;if(Math.abs(sc-(+L.dataset.sc0||0))>.001){L.innerHTML="";L.dataset.sc0=sc;L.parentNode.dataset.sc0=sc}
  const want={};RG.forEach((r,k)=>{const I=casI(k);if(!I||I.s<1)return;const sv=M4?[0,1,1,2,3][I.s]:I.s;const o=casD(k,I);want[k+":"+sv]={k,sv,o}});
  L.querySelectorAll(".smk").forEach(e=>{if(!want[e.dataset.key])e.remove();else delete want[e.dataset.key]});
@@ -904,6 +906,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  650:["İyileştirme|Hareketli çerçeveler, kale dumanı ve son saniye sayacı telefonu daha az yoracak şekilde düzenlendi."],
   649:["İyileştirme|Seri Modu, eğitim, eşleşme bekleme ekranı ve online maçlar telefonu daha az yoracak şekilde düzenlendi."],
   648:["İyileştirme|Maçlarda telefonu daha az yoran ekran çizimine geçildi."],
   647:["Yeni|Maç müzikleri yenilendi: genişleme, savaş, diğer oyuncuların savaşı ve son tur için ayrı müzikler.","Yeni|Küllerden Doğuş zafer müziği Anka'nın ötüşüyle bitiyor.","İyileştirme|Mağazada müzik dinlerken ana müzik kısılıyor."],
