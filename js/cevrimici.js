@@ -411,7 +411,7 @@ async function admit(m,d){
   const nick=(o?H.slots[o].nick:g.nick)||"Oyuncu";if(H.gone)delete H.gone[m.by];const sn=seenDec(d.sn);H.slots[s0]={peer:m.peer,by:m.by,nick,sn};OL.rem[s0]={peer:m.peer,by:m.by,nick,sn};BOT[s0]=false;NM[s0]=nick;barNm();
   Object.keys(PEND).forEach(id=>{const p=PEND[id];if(p.slot===s0){clearTimeout(p.tm);delete PEND[id];p.cb(undefined)}});
   hostSess();rep({t:"welcome",slot:s0,mode:H.mode,resume:1,v:VER});
-  window.setTimeout(()=>{if(!H||!OL.rem[s0])return;{const pl=initM(s0);pl.a[0].jk=JK[s0]?JK[s0].slice():null;pl.a[0].trp=Object.keys(TRP).filter(k=>TRP[k]===s0).map(Number);send(s0,pl)}RS().forEach(x=>OL.rem[x]&&x!=s0&&send(x,nmM(x)));note("📡",nick.toLocaleUpperCase("tr")+" GERİ DÖNDÜ","Oyuna devam ediyor","#3fb950",2400);dirty=true;flush()},400);return}
+  window.setTimeout(()=>{if(!H||!OL.rem[s0])return;{const pl=initM(s0);pl.a[0].jk=JK[s0]?JK[s0].slice():null;pl.a[0].trp=Object.keys(TRP).filter(k=>TRP[k]===s0).map(Number);send(s0,pl)}RS().forEach(x=>OL.rem[x]&&x!=s0&&send(x,nmM(x)));note("📡",nick.toLocaleUpperCase("tr")+" GERİ DÖNDÜ","Oyuna devam ediyor","#3fb950",2400);dirty=true;flush();window.JSJOIN&&JSJOIN(s0)},400);return}
  if(!m.by)return deny("Kimlik doğrulanamadı.");
  if(H.pw&&d.pw!==netSafe(H.pw))return deny("Oda şifresi yanlış.");
  const H0=H;let s=RS().slice(0,H.need).find(x=>!H.slots[x]);if(M4ON&&H.qord){const qi=H.qord.indexOf(m.by);if(qi<0)return deny("Oda dolu.");s=qi+1;if(H.slots[s])return deny("Oda dolu.")}if(!s)return deny("Oda dolu.");
@@ -1830,7 +1830,7 @@ const api={
  s2(){if(room)room.emit("m",{t:"s2",id:SELID,s:++seq}).catch(()=>{})},
  mc(p,t,q,cb,opp,onpk,dfr,vs){rseen(p,q[0]);const own=!BNON&&!(vs&&vs.r=="g"&&vs.l.length>1);if(own)bn([p],"\u0002"+p+"\u0002 soruyu yanıtlıyor");
   const id=AID+1;ask(p,{k:"mc",tt:t,q,dfr:dfr?1:0,jk:jkAv(p),df:t.includes("🛡")?1:0,vs:vsMap(vs,p),opp:opp?{c:pm(opp.c,p),ok:opp.ok,pk:opp.pk}:null},26000,v=>{if(own)bn(null);cb(v===true)});if(PEND[id])PEND[id].onpk=onpk},
- sab(s){send(s,{t:"sab"})},mjSend(k,v,x){if(room)room.emit("m",{t:"mj",k,v:v?1:0,x:x==null?null:x,s:++seq}).catch(()=>{})},arma(){RS().forEach(x=>OL.rem[x]&&send(x,{t:"arma",a:[don(ARMA,x)]}))},armSec(i){if(room)room.emit("m",{t:"arm",i,s:++seq}).catch(()=>{})},hdSec(k){if(room)room.emit("m",{t:"hd",k,s:++seq}).catch(()=>{})},hdYol(s,k){const e=(s+2)%4;if(!M4ON||elim[s]||turn!=e||ph!="war"||!targets(e).includes(k))return;if(e==0)hdGos(k);else if(OL.rem[e])send(e,{t:"hd",a:[k]})},jlSend(jl){if(room)room.emit("m",{t:"jl",jl,s:++seq}).catch(()=>{})},jsOpen(T){RS().forEach(x=>OL.rem[x]&&send(x,{t:"jsel",a:[T]}))},jsRd(rd){RS().forEach(x=>{if(!OL.rem[x])return;const a=rd.map(()=>0);rd.forEach((v,p)=>a[pq(p,x)]=v);send(x,{t:"jrd",a:[a]})})},jsGo(){RS().forEach(x=>OL.rem[x]&&send(x,{t:"jgo"}))},cjSend(v){if(room)room.emit("m",{t:"cj",v:v?1:0,s:++seq}).catch(()=>{})},chatSend(k,i){if(!room||!/^[peqf]$/.test(k))return;if(H&&!OL.g){RS().forEach(x=>{if(OL.rem[x])send(x,{t:"chat",a:[pq(0,x),k,i|0]})})}else room.emit("m",{t:"chat",k,i:i|0,s:++seq}).catch(()=>{})},
+ sab(s){send(s,{t:"sab"})},mjSend(k,v,x){if(room)room.emit("m",{t:"mj",k,v:v?1:0,x:x==null?null:x,s:++seq}).catch(()=>{})},arma(){RS().forEach(x=>OL.rem[x]&&send(x,{t:"arma",a:[don(ARMA,x)]}))},armSec(i){if(room)room.emit("m",{t:"arm",i,s:++seq}).catch(()=>{})},hdSec(k){if(room)room.emit("m",{t:"hd",k,s:++seq}).catch(()=>{})},hdYol(s,k){const e=(s+2)%4;if(!M4ON||elim[s]||turn!=e||ph!="war"||!targets(e).includes(k))return;if(e==0)hdGos(k);else if(OL.rem[e])send(e,{t:"hd",a:[k]})},jlSend(jl){if(room)room.emit("m",{t:"jl",jl,s:++seq}).catch(()=>{})},jsOpen(T,s){RS().forEach(x=>(s==null||x===s)&&OL.rem[x]&&send(x,{t:"jsel",a:[T]}))},jsRd(rd){RS().forEach(x=>{if(!OL.rem[x])return;const a=rd.map(()=>0);rd.forEach((v,p)=>a[pq(p,x)]=v);send(x,{t:"jrd",a:[a]})})},jsGo(){RS().forEach(x=>OL.rem[x]&&send(x,{t:"jgo"}))},cjSend(v){if(room)room.emit("m",{t:"cj",v:v?1:0,s:++seq}).catch(()=>{})},chatSend(k,i){if(!room||!/^[peqf]$/.test(k))return;if(H&&!OL.g){RS().forEach(x=>{if(OL.rem[x])send(x,{t:"chat",a:[pq(0,x),k,i|0]})})}else room.emit("m",{t:"chat",k,i:i|0,s:++seq}).catch(()=>{})},
  catAsk(p,cb){ask(p,{k:"cat"},13000,v=>cb(typeof v=="string"&&CE[v]?v:null))},
  // harita bilgisi önce gider (flush): sonra gelirse konuğun seçim göstergesini siliyordu (v6.51)
  selw(p,T,l,m){OLH.selwEnd();flush();const sl=RS().filter(x=>x!=p&&OL.rem[x]);sl.forEach(x=>send(x,{t:"selw",a:[pm(p,x),T,l||null,m||""]}));SWS=sl},
@@ -2035,7 +2035,7 @@ function migrate(){
 // devralan kişi maç sayılarını son durum bilgisinden alır
 function stGeri(){stR();try{const g=window.STG;if(Array.isArray(g)&&g.length==STS.length)STS=STS.map((x,i)=>Object.assign(x,g[i]))}catch(e){__ce(e)}}
 function becomeHost(){
- if(!room||!OL.g||hostPeer)return;clearInterval(hello);
+ if(!room||!OL.g||hostPeer)return;clearInterval(hello);JSD=document.querySelector(".jsel")?1:0;jsClose();
  if(M4ON){const G=OL.G,o0=(4-G)%4;subs.forEach(u=>{try{u()}catch(e){__ce(e)}});
   OL.g=false;OL.G=0;OL.on=true;OL.st=false;OL.rem=[null,null,null,null];MIG=false;
   H={code:SESS?SESS.c:"",mode:4,pw:SESS?SESS.pw:"",need:3,slots:{1:null,2:null,3:null},started:true,auto:OL.auto,gone:{},ep:HEP+1,pm:GPM?GPM.slice():[0,1,2]};

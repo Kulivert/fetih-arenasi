@@ -13,7 +13,7 @@ Bölümler (her biri ayrı ayrı ve yan yana çalıştırılabilir):
   sohbet    mesajlar her ekranda doğru oyuncuda
   altın     altın soruyu herkes cevaplar
   bot       botlu maçta sıra göstergesi
-  devir     jokerler maçtan maça karışmaz, oda sahibi ayrılınca kaybolmaz
+  devir     jokerler maçtan maça karışmaz, oda sahibi ayrılınca kaybolmaz; joker ekranı açıkken kopma, dönüş ve devir
   yer       sıra şeridi, duyurusu ve bekleme rozeti hiçbir telefonda bölgeleri ve hedef etiketlerini örtmez ("yer 3" ya da "yer 2v2": tek harita)
 Oda ve sunucu sahtedir (tests/online-testi.py içindeki MOCK).
 """
@@ -339,6 +339,31 @@ def devir(b):
         D={a:q.evaluate("()=>({ev:OL.on&&!OL.g,ad:NM.slice(),jk:JK.map(a=>a.map((v,k)=>v?k:-1).filter(k=>k>=0)),har:[...Object.keys(GMJ).filter(k=>GMJ[k]).map(Number),...(GCJ?[7]:[])].sort((a,b)=>a-b)})") for a,q in zip(ads[1:],P[1:])};ev=[a for a in D if D[a]['ev']]
         d={n:sorted(D[ev[0]]['jk'][0 if n==ev[0] else D[ev[0]]['ad'].index(n)]) for n in D} if ev else {};har={n:D[n]['har'] for n in D if n not in ev};bek={n:sorted(J[n]) for n in D};bh={n:[k for k in sorted(J[n]) if k in(7,11,16,17)] for n in har}
         bak('%s: oda sahibi ayrıldı, %s devraldı, herkesin jokeri kendinde'%(t,ev),len(ev)==1 and d==bek and har==bh,[d,bek,har,bh]);x.close()
+    # joker ekranı açıkken: konuk kopup dönerse seçimine kalan sürede devam eder; oda sahibi çıkarsa seçim yeni oda sahibinde baştan yapılır, alınmış armalar kalır
+    SD="()=>({jsel:!!document.querySelector('.jsel'),sure:+($('jtm')||{}).textContent||0,ev:!!(OL.on&&!OL.g),ph,round,bot:BOT.filter(Boolean).length,arma:Object.fromEntries(NM.map((n,i)=>[n,ARMA[i]])),kale:RG.filter(r=>r.cap).length})"
+    AYR="e=>{const o=window.__seen;window.__seen=new Set([e]);__left();window.__seen=o}"
+    class Dur(Exception):pass
+    for m4 in(False,True):
+        ads=AD if m4 else AD[:3];t='2v2' if m4 else '3 kişi'
+        def sec(P):
+            for p in P[1:]:p.wait_for_function("()=>document.querySelector('.jsel')",timeout=6000)
+            tik=lambda i,k:m4 and P[i].evaluate("k=>document.querySelectorAll('.arp button')[k].click()",k)
+            tik(1,2);tik(2,5);P[0].wait_for_timeout(500)
+            e=P[1].evaluate("()=>{const e=window.__me;window.__cut=true;return e}");P[0].evaluate(AYR,e);P[0].wait_for_timeout(2500);P[1].evaluate("()=>{window.__cut=false}")
+            P[1].wait_for_timeout(9000);E=[p.evaluate(SD) for p in P];bak('%s: seçim sürerken kopan konuk döndü, seçim ekranı kalan süreyle açık'%t,all(z['jsel'] and 20<z['sure']<56 and not z['bot'] for z in E),E)
+            e=P[0].evaluate("()=>window.__me");P[0].goto('about:blank');P[1].wait_for_timeout(800);[p.evaluate(AYR,e) for p in P[1:]];P[1].wait_for_timeout(9000);K3=P[1:]
+            E=[p.evaluate(SD) for p in K3];bak('%s: seçim sürerken oda sahibi çıktı, kalanların seçim ekranı yeniden açıldı'%t,all(z['jsel'] and z['sure']>40 and z['bot']==1 for z in E) and sum(z['ev'] for z in E)==1,E)
+            if m4:tik(3,7);K3[0].wait_for_timeout(400)
+            for p in K3:p.evaluate("()=>{$('jrnd').click();$('jgo').click()}")
+            K3[0].wait_for_timeout(16000);E=[p.evaluate(SD) for p in K3];A=[[z['arma'].get('Sen') for z in E]]
+            bak('%s: seçim bitti, maç yeni oda sahibinde kuruldu%s'%(t,', armalar yerinde' if m4 else ''),all(not z['jsel'] and z['ph']=='setup' and z['round']==1 and z['kale']==len(ads) for z in E) and (not m4 or A[0]==[2,5,7] and all(len(set(z['arma'].values()))==4 and min(z['arma'].values())>=0 for z in E)),E)
+            raise Dur
+        X=[]
+        class Iz:
+            def new_context(s,**k):c=b.new_context(**k);X.append(c);return c
+        try:G['ac'](Iz(),m4,ads,sec)
+        except Dur:pass
+        X[0].close()
 with G['sync_playwright']() as pw:
     b=pw.chromium.launch(executable_path='/opt/pw-browsers/chromium',args=['--autoplay-policy=no-user-gesture-required','--mute-audio'])
     for q in SEC:
