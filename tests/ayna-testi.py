@@ -59,7 +59,8 @@ with G['sync_playwright']() as pw:
             elif e[0]=='olay':C[e[1]][i]+=1
             elif e[0]=='kart' and 'Süre doldu' not in e[1]:C['kart'][i]+=1
             elif e[0]=='ses' and e[1] in ORTAK_SES:C['ses '+e[1]][i]+=1
-    bak('izlenen işlevlerin hepsi oyunda var',not yok,sorted(yok));bak('maçta en az on saldırı oynandı',C['atkAnim'][0]>=(3 if ESIT else 10),C['atkAnim'])
+    bak('izlenen işlevlerin hepsi oyunda var',not yok,sorted(yok));erken=M4 and C['bildirim BAŞKENT ELE GEÇİRİLDİ'][0]>=2  # iki rakip kale düşünce maç hemen biter
+    bak('maçta en az on saldırı oynandı (ya da iki kale düşüp maç erken bitti)',erken or C['atkAnim'][0]>=(3 if ESIT else 10),C['atkAnim'])
     for a,v in sorted(C.items()):bak('%s: herkeste aynı sayıda (%d)'%(a,v[0]),len(set(v))==1,dict(zip(ad,v)))
     kp=[sum(e[0]=='ses' and e[1]=='kategori_penceresi' for e in l) for l in L]
     if any(kp):print('BİLGİ  Kategori jokeri penceresi (yalnızca kullanana açılır):',dict(zip(ad,kp)))
