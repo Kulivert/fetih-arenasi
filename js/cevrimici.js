@@ -1195,12 +1195,12 @@ window.elCik=function(){if(!M4||!elim[0]||ph=="over"||typeof TUT!=="undefined"&&
  (async()=>{const sb=SBX();let s=null;try{s=sb&&sb.matchClose&&await sb.session()}catch(e){__ce(e)}if(!s||!b||!b.id)return;
   const r=await mbKapat(s.user.id,b.id,Object.assign(o,{place:won?1:2,es:null}));if(r&&!r.why&&!r.dup)macKart(r,won,null)})()};
 const anaMenu=()=>{const m=$("menu");return m&&m.style.display!="none"&&m.classList.contains("mm")&&!document.body.classList.contains("ing")&&!document.querySelector(".cfm,.ovl,.jsel")};
-async function gecBak(){if(GCB||navigator.onLine===false||!anaMenu())return;const l=gecOku();if(!l.length)return;GCB=1;
- try{const sb=SBX(),s=sb&&sb.matchLate&&await sb.session();if(!s)return;const x=l.find(y=>y.u===s.user.id);if(!x)return;
+async function gecBak(){if(GCB||navigator.onLine===false||!anaMenu())return;const l=gecOku();if(!l.length)return;GCB=1;let x=null;
+ try{const sb=SBX(),s=sb&&sb.matchLate&&await sb.session();if(!s)return;x=l.find(y=>y.u===s.user.id);if(!x)return;
   const r=await sb.matchLate(x.t,x.o);if(!r||r.wait)return;gecYaz(gecOku().filter(y=>y.t!==x.t));if(r.why||r.dup)return;
   const won=r.place===1;try{window.__dlG=0;dlRecord(sySay(x.s),won);dlToast()}catch(e){__ce(e)}
   let k=null;for(let i=0;i<3&&!k;i++){if(i)await new Promise(z=>window.setTimeout(z,1500));try{k=x.mid?await sb.matchResult(x.mid):null}catch(e){break}}
-  macKart(r,won,k)}catch(e){gecYaz(gecOku().slice(1));__ce(e)}finally{GCB=0}}
+  macKart(r,won,k)}catch(e){if(x)gecYaz(gecOku().filter(y=>y.t!==x.t));__ce(e)}finally{GCB=0}}
 function macKart(r,won,k){let n=0;const ac=()=>{if(!anaMenu()){if(n++<400)window.setTimeout(ac,1500);return}
   const e=document.createElement("div");e.className="cfm";
   e.innerHTML=`<div class="cfb mso"><b>Maç Sonuçlandı</b><p>Kalen düştükten sonra takımın savaşı ${won?"kazandı":"kaybetti"}.</p><div class="msr"><span>${GC(20)}<b>+${+r.added||0}</b><small>altın</small></span><span><b>+${+r.xadd||0}</b><small>TP</small></span>${k?`<span><b>${k.delta>=0?"+":""}${+k.delta||0}</b><small>kupa</small></span>`:""}</div><div class="tbn"><button class="nx">Tamam</button></div></div>`;

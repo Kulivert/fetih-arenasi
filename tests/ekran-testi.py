@@ -48,6 +48,8 @@ CHECK=r"""()=>{
  if(window.__ky&&window.__ky.some(Boolean))res.push(['sayfa-kayik-acildi','#menu',window.__ky.join(','),'']);
  if(mn.classList.contains('mm')&&(mn.scrollTop||mn.scrollLeft))res.push(['menu-kaymis','#menu.mm',mn.scrollTop+','+mn.scrollLeft,'']);
  for(const e of [document.documentElement,document.body])if(e.scrollTop||e.scrollLeft)res.push(['sayfa-kaymis',e.tagName,e.scrollTop+','+e.scrollLeft,'']);
+ /* soru açıkken üst satır ve sıra şeridi gizli olmalı, yoksa sorunun başlığına ve şıklarına karışır */
+ if(document.body.classList.contains('ing')&&document.querySelector('#q.qth')&&vis(document.getElementById('q')))for(const i of ['top','ord'])if(getComputedStyle(document.getElementById(i)).opacity!=='0')res.push(['soru-ustunde-gorunuyor','#'+i,'','']);
  const all=[...document.querySelectorAll('body *')].filter(e=>!e.closest('svg')&&vis(e)&&top(e));
  const bt=all.filter(e=>e.matches('button,.mi,.btn,input,a,.jtab,.jcd'));
  for(const e of bt){const r=e.getBoundingClientRect();
