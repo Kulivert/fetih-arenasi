@@ -947,6 +947,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  651:["Yeni|Online 2v2 maçlarında dört oyuncu da maçtan önce kendi jokerlerini seçiyor.","Yeni|Sıranın kimde olduğu ve kimin kime saldırdığı bütün ekranlarda açıkça gösteriliyor.","Yeni|Fetih efektleri bütün oyuncuların ekranında görünüyor.","İyileştirme|Kullanılan jokerlerin hangi oyuncuya, ne zaman gösterileceği yeniden düzenlendi.","İyileştirme|Sıra bilgisi haritanın üzerini kapatmıyor. Maç içi rozetler ve küçük pencereler yenilendi.","İyileştirme|Geri sayım ve kale dumanı daha akıcı ilerliyor.","Düzeltme|2v2 maçlarında müzik, sohbet, altın soru ve maç sonu sayılarının oyuncular arasında karışması giderildi.","Düzeltme|Zafer müziği her oyuncuda kendi seçtiği müzik olarak çalıyor.","Düzeltme|Kalkan jokerinden sonra seçim süresinin kaybolması ve Sabotaj jokerinin tahmin düellosunda etkisiz kalması giderildi.","İyileştirme|Uygunsuz kullanıcı adları alınamıyor."],
   650:["İyileştirme|Hareketli çerçeveler, kale dumanı ve son saniye sayacı telefonu daha az yoracak şekilde düzenlendi."],
   649:["İyileştirme|Seri Modu, eğitim, eşleşme bekleme ekranı ve online maçlar telefonu daha az yoracak şekilde düzenlendi."],
   648:["İyileştirme|Maçlarda telefonu daha az yoran ekran çizimine geçildi."],
