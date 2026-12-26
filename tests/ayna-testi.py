@@ -45,7 +45,7 @@ class Hizli:
         x=s.b.new_context(**k);x.add_init_script(HIZLI);return x
 with G['sync_playwright']() as pw:
     b=pw.chromium.launch(executable_path='/opt/pw-browsers/chromium',args=['--autoplay-policy=no-user-gesture-required','--mute-audio'])
-    x,P=G['ac'](Hizli(b),M4,AD);h=P[0];ad=h.evaluate("a=>(M4?M4P:NM).map((n,i)=>i?n:a)",AD[0]);S=[P[AD.index(a)] for a in ad]
+    x,P=G['ac'](Hizli(b),M4,AD);h=P[0];ad=h.evaluate("a=>NM.map((n,i)=>i?n:a)",AD[0]);S=[P[AD.index(a)] for a in ad]
     for i,p in enumerate(S):p.evaluate(KAYIT,UYKU and i==len(S)-1)
     if ESIT:h.evaluate(ESITLE)
     t0=time.time();bitti=False

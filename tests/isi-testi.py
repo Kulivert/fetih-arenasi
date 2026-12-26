@@ -23,7 +23,7 @@ BASLA="m4=>{document.querySelectorAll('.ovl,.coach,#tut,.updo').forEach(e=>e.rem
 # maçı istenen ana getirir: kalelerin canı, tur, sıra
 KUR="""([hp,tur,sira])=>{GID++;try{stopSel()}catch(e){}clearInterval(window.QI);try{stopTick()}catch(e){}document.querySelectorAll('.ovl,.jsel,.cfm,.atm,.atr,.fta').forEach(e=>e.remove());$('q').style.display='none';odakSil();
  const P=M4?2:3,f=M4?[9,4]:[9,4,11];RG.forEach((r,i)=>{r.o=i%P;r.cap=false;r.v=200;r.hz=0});f.forEach((k,p)=>{RG[k].o=p;RG[k].cap=true;RG[k].v=1000;RG[k].hp=hp});
- ph='war';round=tur;ord=sira;oi=0;busy=false;elim=[false,false,false];renderOrd();draw();clr();step()}"""
+ ph='war';round=tur;ord=sira;oi=0;busy=false;elim=OWN().map(()=>false);renderOrd();draw();clr();step()}"""
 SOR="()=>getComputedStyle($('q')).display!='none'&&!!document.querySelector('#q .sq-c,#q .sq-k')"
 # 2 sn'den uzun sürecek, adımlı olmayan, görünen animasyonlar
 AKICI="""()=>{const R={};for(const a of document.getAnimations()){if(a.playState!='running'||!a.effect||!a.effect.target)continue;const t=a.effect.getComputedTiming(),k=t.endTime-(a.currentTime||0);if(!(k>2000))continue;
