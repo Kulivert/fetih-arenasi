@@ -18,7 +18,7 @@ KUR="""([tur,oyn,hed])=>{// oyn: hamleyi yapan yuva, hed: başkenti düşen yuva
  GID++;stopSel();clearInterval(window.QI);stopTick();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());$('q').style.display='none';
  ph='war';round=tur;ord=[3-oyn-hed,oyn,hed];oi=1;turn=oyn;elim=[false,false,false];RG.forEach((r,i)=>{r.o=i%3;r.cap=false;r.v=200;r.hz=0;r.hp=0});RG[0].cap=RG[1].cap=RG[2].cap=true;renderOrd();busy=true;draw();OLH.snap();
  window.__go=k=>{turn=ord[oi];fin(k)(1)}}"""
-def ac(b,m4,ads):
+def ac(b,m4,ads,sec=None):# sec: joker ekranı açıkken çağrılır (sayfalar)
     x=b.new_context(viewport={'width':932,'height':430});US={'u%d'%i:a for i,a in enumerate(ads)};P=[]
     for u,a in US.items():
         p=x.new_page();p.on('pageerror',lambda e,a=a:HATA.append('%s sayfa hatası: %s'%(a,str(e)[:200])));p.goto(U);p.wait_for_timeout(1300);p.evaluate("()=>document.querySelectorAll('.ovl,.coach,#tut,.updo').forEach(e=>e.remove())");p.evaluate(MOCK,[u,a,US]);p.evaluate('()=>OLH.open()');P.append(p)
@@ -29,6 +29,11 @@ def ac(b,m4,ads):
     k=h.evaluate("()=>document.querySelector('#menu .code').textContent.trim().toLowerCase()")
     for p in P[1:]:p.evaluate("c=>OLH.join(c,'')",k);p.wait_for_timeout(1300)
     h.evaluate("()=>{const x=[...document.querySelectorAll('#menu button')].find(x=>x.offsetParent&&x.innerText.toLocaleUpperCase('tr').includes('OYUNU BAŞLAT'));x&&x.click()}");h.wait_for_timeout(700);h.evaluate("()=>{const b=document.querySelector('#tmbq button');b&&b.click()}");h.wait_for_timeout(2600)
+    # joker seçim ekranı: herkes hazır olunca maç başlar
+    h.wait_for_function("()=>document.querySelector('.jsel')",timeout=6000)
+    if sec:sec(P)
+    for p in P:p.evaluate("()=>window.jsForce&&jsForce()")
+    h.wait_for_function("()=>!document.querySelector('.jsel')",timeout=6000);h.wait_for_timeout(700)
     for p in P:p.evaluate(IZ)
     return x,P
 def goster(ad,P,n):
