@@ -7,7 +7,7 @@ TUR=sys.argv[1] if len(sys.argv)>1 else '3';M4=TUR=='4';D=sys.argv[2].rstrip('/'
 def ok(k,m):print(("TAMAM " if k else "HATA ")+m);k or HATA.append(m)
 def cek(p,ad):
     if D:p.screenshot(path=D+ad.replace('_',TUR+'_',1))
-DUR="()=>{const e=document.querySelector('.ovl.end');return{end:!!e,b:e?e.querySelector('.b1').textContent:'',dis:e?e.querySelector('.b1').disabled:null,ist:e?e.querySelector('.b1').classList.contains('ist'):null,yok:e?e.querySelector('.b1').classList.contains('yok'):null,pil:e?[...e.querySelectorAll('.mskv')].filter(v=>v.querySelector('.rvp')).map(v=>((M4?M4P:NM)[+v.dataset.p])+':'+v.querySelector('.rvp').textContent).sort():[],ntf:[...document.querySelectorAll('#ntfs .ntf:not(.out) .nx')].map(x=>x.innerText.replace(/\\n/g,' | ')),ph,mid:OL.mid,ad:(M4?M4P:NM).map(String),bot:(M4?B4:BOT).slice(),on:OL.on,g:OL.g}}"
+DUR="()=>{const e=document.querySelector('.ovl.end');return{end:!!e,b:e?e.querySelector('.b1').textContent:'',dis:e?e.querySelector('.b1').disabled:null,ist:e?e.querySelector('.b1').classList.contains('ist'):null,yok:e?e.querySelector('.b1').classList.contains('yok'):null,pil:e?[...e.querySelectorAll('.mskv')].filter(v=>v.querySelector('.rvp')).map(v=>(NM[+v.dataset.p])+':'+v.querySelector('.rvp').textContent).sort():[],ntf:[...document.querySelectorAll('#ntfs .ntf:not(.out) .nx')].map(x=>x.innerText.replace(/\\n/g,' | ')),ph,mid:OL.mid,ad:(NM).map(String),bot:(BOT).slice(),on:OL.on,g:OL.g}}"
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path="/usr/bin/google-chrome") if os.path.exists("/usr/bin/google-chrome") else pw.chromium.launch();ctx=b.new_context(viewport={"width":932,"height":430});U={"u-ev":"Ali","u-e":"Emre","u-c":"Can"};P={}
     for uid,nick in U.items():

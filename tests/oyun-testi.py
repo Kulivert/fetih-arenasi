@@ -87,7 +87,7 @@ CLICKER = r"""()=>{window.__fr=[];let n=0,t0=performance.now();(function L(t){n+
 def start_js(m4):
     return ("()=>{document.querySelectorAll('.ovl,.coach,#tut,.updo').forEach(e=>e.remove());"
             "M4REQ=%s;document.getElementById('menu').style.display='none';start();"
-            "setTimeout(()=>{const r=document.getElementById('jrnd');r&&r.click();"
+            "setTimeout(()=>{const a=document.querySelector('.arp button:not(.al)');a&&a.click();const r=document.getElementById('jrnd');r&&r.click();"
             "setTimeout(()=>{const g=document.getElementById('jgo');g&&g.click()},300)},700)}") % ("true" if m4 else "false")
 
 

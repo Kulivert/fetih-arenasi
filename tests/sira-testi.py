@@ -73,8 +73,8 @@ def S(b,n):
         if n=='5':ad='3. tur, Cem bölge aldıktan hemen sonra ev sahibi çıkıyor (sıra Ali botu ya da Berk, Cem DEĞİL)';h.evaluate(KUR,[3,2,0]);h.wait_for_timeout(300);h.evaluate('()=>__go(3)');h.wait_for_timeout(500);cik(P,'()=>showMenu()');h.wait_for_timeout(9000)
         if n=='6':ad='son tur, kale yıkılırken ev sahibi çıkıyor (maç bitmeli, kale Cemin)';h.evaluate(KUR,[6,2,0]);h.wait_for_timeout(300);h.evaluate('()=>__go(0)');h.wait_for_timeout(500);cik(P,'()=>showMenu()');h.wait_for_timeout(16500)
     else:
-        x,P=ac(b,True,A);h=P[0];ad='2v2 son tur, Cem oynarken ev sahibi çıkıyor (sonra yalnız Deniz oynamalı)'
-        h.evaluate("""()=>{GID++;stopSel();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());ph='war';round=6;oi=2;turn=ord[2];RG.forEach((r,i)=>{r.o=i%2;r.cap=i<2;r.v=200;r.hz=0;r.hp=0});renderOrd();draw();OLH.snap();gt(step,300)}""");h.wait_for_timeout(1500);cik(P,'()=>showMenu()');h.wait_for_timeout(5000)
+        x,P=ac(b,True,A);h=P[0];ad='2v2 son tur, Cem oynarken ev sahibi çıkıyor (sonra yalnız sıradaki son oyuncu oynamalı)'
+        h.evaluate("""()=>{GID++;stopSel();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());ph='war';round=6;oi=2;turn=ord[2];RG.forEach((r,i)=>{r.o=i%4;r.cap=i<4;r.v=200;r.hz=0;r.hp=i<4?3:0});renderOrd();draw();OLH.snap();gt(step,300)}""");h.wait_for_timeout(1500);BKL=P[1].evaluate("()=>[NM[ord[2]],NM[ord[3]]]");cik(P,'()=>showMenu()');h.wait_for_timeout(5000)
         # yeni ev sahibinde turu hızla ilerlet
         for i in range(5):
             for p in P[1:]:p.evaluate("()=>{if(OL.on&&!OL.g&&ph=='war'){stopSel();GID++;document.querySelectorAll('.ovl').forEach(e=>e.remove());adv()}}")
@@ -88,7 +88,7 @@ def S(b,n):
     if n=='5' and (not st or st[0][3]=='Cem' or st[0][2]!=3):HATA.append('5: hamlesi biten oyuncuya yeniden sıra geldi: %s'%st)
     if n=='7':
         q=[z[3].split('/ad ')[1] for z in D[1]['iz'] if len(z)>1 and z[1]=='step0' and z[2]==6]
-        if q!=['Cem','Deniz']:HATA.append('7: devirden sonra son turun sırası yanlış: %s'%q)
+        if q!=BKL:HATA.append('7: devirden sonra son turun sırası yanlış: %s, beklenen %s'%(q,BKL))
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     for n in SEC:
