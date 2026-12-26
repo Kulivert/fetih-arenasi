@@ -2147,7 +2147,7 @@ function guestMsg(m){
 function onAsk(d){
  if(d.k=="sel"){turn=0;busy=false;SELID=d.id;SELM=d.mode||"";CJQ=d.mode!="exp"?1:0;CURSEL=d.list;GBR=d.br||[];if(d.mode=="atk")GMJ[17]=GBR.length?1:0;hl(d.list);selTimer()}
  else if(d.k=="cat"){busy=true;CURSEL=null;GCJ=0;CJ=0;cjHide();catPick(c=>ans(d.id,c),10000)}
- else if(d.k=="mc"){busy=true;CURSEL=null;askMC(d.tt,d.q,ok=>ans(d.id,ok),d.opp||null,(ok,c)=>{if(room)room.emit("m",{t:"pk",id:d.id,ok,c,s:++seq}).catch(()=>{})},!!d.dfr,{av:d.jk||[0,0,0,0,0,0,0],def:!!d.df,send:(k,x)=>{if(room)room.emit("m",{t:"jk",id:d.id,k,x,s:++seq}).catch(()=>{})}},d.vs||null)}
+ else if(d.k=="mc"){busy=true;CURSEL=null;askMC(d.tt,d.q,ok=>{mstAdd(!!ok)/* kategori ustalığı: oda sahibi yalnızca kendi cevabını sayar, konuk kendininkini burada sayar */;ans(d.id,ok)},d.opp||null,(ok,c)=>{if(room)room.emit("m",{t:"pk",id:d.id,ok,c,s:++seq}).catch(()=>{})},!!d.dfr,{av:d.jk||[0,0,0,0,0,0,0],def:!!d.df,send:(k,x)=>{if(room)room.emit("m",{t:"jk",id:d.id,k,x,s:++seq}).catch(()=>{})}},d.vs||null)}
  else if(d.k=="num"){busy=true;CURSEL=null;askNum(d.tt,(v,ms)=>ans(d.id,v,ms),{av:d.jk||[0,0,0,0,0,0,0],a:d.a,send:k=>{if(room)room.emit("m",{t:"jk",id:d.id,k,s:++seq}).catch(()=>{})}},d.vs||null)}}
 // konuk: menü ya da maç sonu ekranı bulutların altında kapanır (d.jk: süren maça dönüş)
 function bulMenu(d){const m=$("menu");if(m.style.display=="none"&&"jk" in d)return;bulKap(()=>{m.style.display="none"})}
