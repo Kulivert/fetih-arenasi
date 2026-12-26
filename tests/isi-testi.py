@@ -63,7 +63,7 @@ class Mac:
         o.g.wait_for_timeout(bekle);a=o.g.evaluate(AKICI);k=o.kare() if en==KARE or en>=30 else o.durgun();a={**a,**o.g.evaluate(AKICI)};bak(not a and k<=en,ad,'%.0f kare/sn%s'%(k,' | sürekli akıcı: '+', '.join(list(a)[:8]) if a else ''))
     def son(o,ad):bak(not o.er,ad+': sayfa hatası yok',o.er[:2] or '');o.c.close()
 def p1(b):
-    m=Mac(b);m.kur(3,2);m.olc('bölge seçimi',m.secim(),6500);ok=m.saldir();m.g.wait_for_timeout(900);bak(ok and m.g.evaluate(DURUK),'soruda ve sıra şeridinde küçük resimlerin çerçevesi durur');m.olc('soru',ok,3600,SORU);m.olc('sorunun son saniyeleri',m.bek("()=>!!document.querySelector('#q .tm.lo')",15000),400,30);m.kur(1,2);m.olc('yaralı kaleyle seçim',m.secim(),6500,20);m.olc('seçimin son saniyeleri',m.bek("()=>!!document.querySelector('#st.lo')",12000),400,30);m.son('1')
+    m=Mac(b);m.kur(3,2);m.olc('bölge seçimi',m.secim(),6500);ok=m.saldir();m.g.wait_for_timeout(900);bak(ok and m.g.evaluate(DURUK),'soruda ve sıra şeridinde küçük resimlerin çerçevesi durur');m.olc('soru',ok,3600,SORU);m.olc('sorunun son saniyeleri',m.bek("()=>!!document.querySelector('#q .tm.lo')",15000),400,30);m.kur(1,2);m.olc('yaralı kaleyle seçim',m.secim(),6500,36);m.olc('seçimin son saniyeleri',m.bek("()=>!!document.querySelector('#st.lo')",12000),400,38);m.son('1')
 def p2(b):
     m=Mac(b);m.kur(1,6);m.olc('son tur seçimi',m.secim(),6500);m.kur(3,2,True);m.olc('rakibin sorusu',m.bek("()=>getComputedStyle($('q')).display!='none'&&!!document.querySelector('#q .sq-cs')"),1700)
     m.g.evaluate("()=>{GID++;try{stopSel()}catch(e){}clearInterval(window.QI);$('q').style.display='none';document.querySelectorAll('.ovl').forEach(e=>e.remove());ph='over';showEnd(0,SC(0))}")

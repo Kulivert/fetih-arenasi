@@ -469,14 +469,14 @@ function psShow(l){const b=sqPs(l||null);let e=$("pst");if(bnEl)bnEl.style.displ
 function psSend(){psShow(PSS);RS().forEach(s=>OL.rem[s]&&send(s,{t:"ps",a:[PSS?PSS.map(x=>[pq(x[0],s),x[1]]):null]}))}
 function dreveal(){const D=DFR;if(!D)return;SPYW=null;clearTimeout(D.tm);DFR=null;OLH.psEnd();const a=D.q[1],picks=D.ps.map(x=>[x,D.pk[x]==null?null:D.pk[x]]).filter(x=>x[1]!=null);
  D.ps.forEach(p=>{if(p==0)window.RVL&&window.RVL({a,picks});else if(OL.rem[p])send(p,{t:"rv",a:[{a,picks:picks.map(x=>[pq(x[0],p),x[1]])}]})});
- [0,1,2].forEach(s=>{if(D.ps.includes(s))return;if(s==0)specE(a,picks);else if(OL.rem[s])send(s,{t:"sqe",a:[a,picks.map(x=>[pq(x[0],s),x[1]])]})})}
+ [0].concat(RS()).forEach(s=>{if(D.ps.includes(s))return;if(s==0)specE(a,picks);else if(OL.rem[s])send(s,{t:"sqe",a:[a,picks.map(x=>[pq(x[0],s),x[1]])]})})}
 function specQ(tt,q,who,vs){seenAdd(q[0]);const d=$("q"),o=q.slice(1).sort(()=>Math.random()-.5),i=tt.indexOf('<span class="qq">'),tok=++SPQ,w=vs||{r:"w",l:[who]},qa=sqMC(d,w,sqFz(w,i<0?"":tt.slice(0,i)),q,i<0?tt:tt.slice(i),o);
  tbRun($("tf"),20000);specTap(d,qa,vsNm(vs,who));
  window.__spk=tok;specTimer(d);{const nw=Date.now(),qq=SJQ.filter(z=>nw-z[2]<4000);SJQ=[];qq.forEach(z=>specJ(z[0],z[1],1))}}
 let SJQ=[];function specJ(k,x,q){const d=$('q'),qa=$('qa');if(!window.__spk||!d||!qa||d.style.display=='none'){if(!q)SJQ.push([k,x,Date.now()]);return}if(k==0&&Array.isArray(x))[...qa.children].forEach(b=>{if(x.includes(b.dataset.a)){b.disabled=true;b.classList.add('el')}});}
 function specExt(){const tf=$("tf");if(!window.__spk||!tf)return;const el=performance.now()-SPT0;SPX+=10000;tbRun(tf,20000+SPX,el);stopTick();const q=$("q");sqHn(q,"sure",JSV(1)+"<span>Ek süre kullanıldı · +10 sn</span>");setTimeout(()=>sqHn(q,"sure",null),2600)}
 function specTimer(d){clearInterval(SPI);stopTick();SPX=0;const tm=d.querySelector(".tm"),t0=SPT0=performance.now();if(tm)tm.textContent="20";SPI=setInterval(()=>{const r=Math.max(0,20000+SPX-(performance.now()-t0));if(tm){setTxt(tm,Math.ceil(r/1000));if(r<=5000)tm.classList.add("lo")}if(r<=5960&&r>0)startTick();if(r<=0){clearInterval(SPI);stopTick()}},100)}
-function specN(tt,who){const d=$("q"),tok=++SPQ;sqAc(d);d.innerHTML=sqH({r:"g",l:who})+`<div class="sq-m">${sqR(tt,"İzliyorsun")}<h2 class="sq-t">${tt}</h2><div class="sq-en"><small>En yakın cevabı veren kazanır</small></div></div>`;
+function specN(tt,who,vs){const d=$("q"),tok=++SPQ;sqAc(d);d.innerHTML=sqH(vs||{r:"g",l:who})+`<div class="sq-m">${sqR(tt,"İzliyorsun")}<h2 class="sq-t">${tt}</h2><div class="sq-en"><small>En yakın cevabı veren kazanır</small></div></div>`;
  sqFit(d);sqPs();tbRun($("tf"),20000);window.__spk=tok;specTimer(d)}
 function specE(ok,picks){const tok=window.__spk;if(!tok||tok!==SPQ)return;{const q0=$("qa");q0&&q0.classList.add("rv")}clearInterval(SPI);stopTick();{const hs=(picks||[]).filter(x=>!BOT[x[0]]),g=hs.some(x=>x[1]===ok);sfx(g?"ok":hs.length?"no":"sure_doldu")}const d=$("q"),bs=[...d.querySelectorAll("#qa button")];bs.forEach(x=>{const cs=(picks||[]).filter(p=>p[1]==x.dataset.a).map(p=>p[0]);x.classList.add(x.dataset.a==ok?"good":cs.length?"bad":"dim");if(cs.length)x.insertAdjacentHTML("beforeend",sqPk(cs))});{const r={};(picks||[]).forEach(([w,c])=>r[w]=c===ok);vsMark(r)}const tf=$("tf");if(tf)tf.style.animationPlayState="paused";window.setTimeout(()=>{if(SPQ===tok){d.style.display="none";window.__spk=0}},1500)}
 function rseen(s,t){const r=OL.rem[s],i=QIDS.get(t);if(r&&r.sn&&i!=null)r.sn.add(i)}
@@ -1638,7 +1638,7 @@ function fxPlay(id,x,y){const d=FXS[id];if(!d)return;const low=document.body.cla
  if(id=="fx_simsek"){const f=document.createElement("div");f.className="cfxs";document.body.appendChild(f);window.setTimeout(()=>f.remove(),400)}
  requestAnimationFrame(t=>{last=t;frame(t)});window.setTimeout(()=>{try{cv.remove()}catch(e){__ce(e)}},3200)}
 window.fxPlay=fxPlay;
-function fxTake(k,po,pw){if(pw!="war"||po==null||po<0||typeof RG=="undefined"||!RG[k])return;const o=RG[k].o;if(o<0||o===po)return;fetihAn(k);if(o===0)macFet();else if(po===0)MAC.y++;window.setTimeout(()=>{try{rkFetih(o,po)}catch(e){__ce(e)}},700);let id=null;if(o===0)id=WAL&&WAL.eq&&WAL.eq.fx;else if(!M4&&!BOT[o]){const u=typeof seatUid=="function"?seatUid(o):null,l=u&&LOOK[u];id=l&&l.x;if(u&&!l)looksLoad([u])}if(!id||!FXS[id])return;const p=scr(k);fxPlay(id,p[0],p[1])}
+function fxTake(k,po,pw){if(pw!="war"||po==null||po<0||typeof RG=="undefined"||!RG[k])return;const o=RG[k].o;if(o<0||o===po)return;fetihAn(k);if(o===0)macFet();else if(po===0)MAC.y++;window.setTimeout(()=>{try{rkFetih(o,po)}catch(e){__ce(e)}},700);let id=null;const kl=!M4?o:ord[oi]===o?oi:-1;if(kl===0)id=WAL&&WAL.eq&&WAL.eq.fx;else if(kl>0&&!(M4?B4:BOT)[kl]){const u=typeof seatUid=="function"?seatUid(kl):null,l=u&&LOOK[u];id=l&&l.x;if(u&&!l)looksLoad([u])}if(!id||!FXS[id])return;const p=scr(k);fxPlay(id,p[0],p[1])}
 {const _t=take;take=function(k){const po=RG[k]?RG[k].o:-1,pw=ph;const r=_t.apply(this,arguments);try{fxTake(k,po,pw)}catch(e){__ce(e)}return r}}
 async function walEquip(slot,id){const sb=SBX();const v=/_(klasik|yok)$/.test(id)?"":id;if(sb&&sb.setEquipped)await sb.setEquipped(slot,v);WAL.eq=Object.assign({},WAL.eq);if(v)WAL.eq[slot]=v;else delete WAL.eq[slot];walSave()}
 
@@ -1767,14 +1767,15 @@ const api={
   const id=AID+1;ask(p,{k:"mc",tt:t,q,dfr:dfr?1:0,jk:JK[p].slice(),df:t.includes("🛡")?1:0,vs:vsMap(vs,p),opp:opp?{c:pm(opp.c,p),ok:opp.ok,pk:opp.pk}:null},26000,v=>{if(own)bn(null);cb(v===true)});if(PEND[id])PEND[id].onpk=onpk},
  sab(s){send(s,{t:"sab"})},mjSend(k,v,x){if(room)room.emit("m",{t:"mj",k,v:v?1:0,x:x==null?null:x,s:++seq}).catch(()=>{})},jlSend(jl){if(room)room.emit("m",{t:"jl",jl,s:++seq}).catch(()=>{})},jsOpen(T){RS().forEach(x=>OL.rem[x]&&send(x,{t:"jsel",a:[T]}))},jsRd(rd){RS().forEach(x=>{if(!OL.rem[x])return;const a=[0,0,0];[0,1,2].forEach(p=>a[pm(p,x)]=rd[p]);send(x,{t:"jrd",a:[a]})})},jsGo(){RS().forEach(x=>OL.rem[x]&&send(x,{t:"jgo"}))},cjSend(v){if(room)room.emit("m",{t:"cj",v:v?1:0,s:++seq}).catch(()=>{})},chatSend(k,i){if(!room||!/^[peqf]$/.test(k))return;if(H&&!OL.g){RS().forEach(x=>{if(OL.rem[x])send(x,{t:"chat",a:[pm(0,x),k,i|0]})})}else room.emit("m",{t:"chat",k,i:i|0,s:++seq}).catch(()=>{})},
  catAsk(p,cb){ask(p,{k:"cat"},13000,v=>cb(typeof v=="string"&&CE[v]?v:null))},
- selw(p,T,l,m){OLH.selwEnd();const sd=M4ON?oi:p,sl=RS().filter(x=>x!=sd&&OL.rem[x]);sl.forEach(x=>send(x,{t:"selw",a:[pm(p,x),T,l||null,m||"",pq(sd,x)]}));SWS=sl},
- spl(p,l,m){const sd=M4ON?oi:p;RS().forEach(x=>{if(x!=sd&&OL.rem[x])send(x,{t:"spl",a:[pm(p,x),l,m]})})},
+ // harita bilgisi önce gider (flush): sonra gelirse konuğun seçim göstergesini siliyordu (v6.51)
+ selw(p,T,l,m){OLH.selwEnd();flush();const sd=M4ON?oi:p,sl=RS().filter(x=>x!=sd&&OL.rem[x]);sl.forEach(x=>send(x,{t:"selw",a:[pm(p,x),T,l||null,m||"",pq(sd,x)]}));SWS=sl},
+ spl(p,l,m){flush();const sd=M4ON?oi:p;RS().forEach(x=>{if(x!=sd&&OL.rem[x])send(x,{t:"spl",a:[pm(p,x),l,m]})})},
  selwEnd(){const sl=SWS;SWS=[];sl.forEach(x=>OL.rem[x]&&send(x,{t:"selw",a:[null]}))},
- sqn(L,t){(M4ON?[0,1,2,3]:[0,1,2]).forEach(x=>{if(L.includes(x))return;if(x==0)specN(t,L);else if(OL.rem[x])send(x,{t:"sqn",a:[t,L.map(y=>pq(y,x))]})})},
+ sqn(L,t,vs){(M4ON?[0,1,2,3]:[0,1,2]).forEach(x=>{if(L.includes(x))return;if(x==0)specN(t,L,vs);else if(OL.rem[x])send(x,{t:"sqn",a:[t,L.map(y=>pq(y,x)),vsMap(vs,x)]})})},
  exq(o){RS().forEach(G=>{if(OL.rem[G]){const m={};Object.keys(o).forEach(p=>m[pm(+p,G)]=o[p]);send(G,{t:"exq",a:[m]})}})},
  rank(a,rows){RS().forEach(G=>{if(OL.rem[G])send(G,{t:"rank",a:[a,rows.map(r=>[pq(r[0],G),r[1],r[2],r[3]])]})})},
  psBegin(l){PSS=l.map(w=>[w,false]);psSend()},
- ps(w){if(!PSS)return;const e=PSS.find(x=>x[0]==w);if(e&&!e[1]){e[1]=true;psSend()}OLH.spyChk()},qswap(p){const D=DFR;if(!D||!D.ps.includes(p))return;const q=D.q,nq=d1(Q,asked,CATM.get(q[0]))||d1(Q,asked),hu=x=>x==0||isRem(x),pk={};D.q=nq;D.ps.forEach(x=>{if(!hu(x)){const o=D.pk[x];pk[x]=o===q[1]?nq[1]:rnd(nq.slice(2))[0]}});D.pk=pk;clearTimeout(D.tm);D.t0=performance.now();D.T=22000;D.tm=window.setTimeout(dreveal,22000);SPYW=null;PSS=D.ps.map(w=>[w,false]);psSend();Object.keys(PEND).forEach(id=>{const pe=PEND[id];if(pe&&pe.to&&D.ps.includes(pe.slot)){clearTimeout(pe.tm);pe.T=performance.now()-pe.t0+26000;pe.tm=window.setTimeout(pe.to,26000)}});D.ps.forEach(x=>{if(!hu(x))gt(()=>OLH.ps(x),botTime(x)+600)});D.ps.forEach(x=>{if(x==0)window.QSWAP&&QSWAP(nq);else if(OL.rem[x])send(x,{t:"qsw",a:[nq]})});const L=api.sqL;if(L){const ii=L.t.indexOf('<span class="qq">'),nt=(ii<0?"":L.t.slice(0,ii))+'<span class="qq">'+nq[0]+'</span>';api.sqL.t=nt;[0,1,2].forEach(s=>{if(D.ps.includes(s))return;if(s==0)specQ(nt,nq,L.p,L.vs);else if(OL.rem[s])send(s,{t:"sq",a:[nt,nq,pm(L.p,s),vsMap(L.vs,s)]})})}},spyArm(p){if(!DFR||!DFR.ps.includes(p))return;SPYW={p,sn:new Set()};OLH.spyChk()},spyChk(){const W=SPYW;if(!W||!DFR||!PSS){return}PSS.filter(x=>x[1]&&x[0]!==W.p&&DFR.pk[x[0]]!=null&&!W.sn.has(x[0])).forEach(e=>{W.sn.add(e[0]);const w=e[0],pk=DFR.pk[w];if(W.p===0)window.SPYF&&SPYF(w,pk);else if(OL.rem[W.p])send(W.p,{t:"spy",a:[pq(w,W.p),pk]})});if(W.sn.size>=DFR.ps.filter(x=>x!==W.p).length)SPYW=null},
+ ps(w){if(!PSS)return;const e=PSS.find(x=>x[0]==w);if(e&&!e[1]){e[1]=true;psSend()}OLH.spyChk()},qswap(p){const D=DFR;if(!D||!D.ps.includes(p))return;const q=D.q,nq=d1(Q,asked,CATM.get(q[0]))||d1(Q,asked),hu=x=>x==0||isRem(x),pk={};D.q=nq;D.ps.forEach(x=>{if(!hu(x)){const o=D.pk[x];pk[x]=o===q[1]?nq[1]:rnd(nq.slice(2))[0]}});D.pk=pk;clearTimeout(D.tm);D.t0=performance.now();D.T=22000;D.tm=window.setTimeout(dreveal,22000);SPYW=null;PSS=D.ps.map(w=>[w,false]);psSend();Object.keys(PEND).forEach(id=>{const pe=PEND[id];if(pe&&pe.to&&D.ps.includes(pe.slot)){clearTimeout(pe.tm);pe.T=performance.now()-pe.t0+26000;pe.tm=window.setTimeout(pe.to,26000)}});D.ps.forEach(x=>{if(!hu(x))gt(()=>OLH.ps(x),botTime(x)+600)});D.ps.forEach(x=>{if(x==0)window.QSWAP&&QSWAP(nq);else if(OL.rem[x])send(x,{t:"qsw",a:[nq]})});const L=api.sqL;if(L){const ii=L.t.indexOf('<span class="qq">'),nt=(ii<0?"":L.t.slice(0,ii))+'<span class="qq">'+nq[0]+'</span>';api.sqL.t=nt;[0].concat(RS()).forEach(s=>{if(D.ps.includes(s))return;if(s==0)specQ(nt,nq,L.p,L.vs);else if(OL.rem[s])send(s,{t:"sq",a:[nt,nq,pm(L.p,s),vsMap(L.vs,s)]})})}},spyArm(p){if(!DFR||!DFR.ps.includes(p))return;SPYW={p,sn:new Set()};OLH.spyChk()},spyChk(){const W=SPYW;if(!W||!DFR||!PSS){return}PSS.filter(x=>x[1]&&x[0]!==W.p&&DFR.pk[x[0]]!=null&&!W.sn.has(x[0])).forEach(e=>{W.sn.add(e[0]);const w=e[0],pk=DFR.pk[w];if(W.p===0)window.SPYF&&SPYF(w,pk);else if(OL.rem[W.p])send(W.p,{t:"spy",a:[pq(w,W.p),pk]})});if(W.sn.size>=DFR.ps.filter(x=>x!==W.p).length)SPYW=null},
  psEnd(){if(PSS){PSS=null;psSend()}},
  dfrBegin(L,q,pre){SPYW=null;if(DFR)clearTimeout(DFR.tm);DFR={ps:L,q,pk:Object.assign({},pre||{}),t0:performance.now(),T:22000,tm:window.setTimeout(dreveal,22000)};OLH.psBegin(L)},
  dpick(p,c){if(!DFR)return;DFR.pk[p]=c===undefined?null:c;OLH.ps(p);if(DFR.ps.every(x=>DFR.pk[x]!==undefined))dreveal()},
@@ -1783,7 +1784,7 @@ const api={
  sjk(k,x){const ex=api.sqE;if(!ex)return;if(!ex.includes(0))specJ(k,x);RS().forEach(s=>OL.rem[s]&&!ex.includes(s)&&send(s,{t:"sj",a:[k,x||null]}))},
  jkx(p,id){const pe=PEND[id];if(pe&&pe.to){const el=performance.now()-pe.t0;pe.T+=10000;clearTimeout(pe.tm);pe.tm=window.setTimeout(pe.to,Math.max(100,pe.T-el))}
   if(DFR){const el=performance.now()-DFR.t0;DFR.T+=10000;clearTimeout(DFR.tm);DFR.tm=window.setTimeout(dreveal,Math.max(100,DFR.T-el))}
-  const ex=[p].concat(api.sqx||[]);[0,1,2].forEach(s=>{if(ex.includes(s))return;if(s==0)specExt();else if(OL.rem[s])send(s,{t:"sx"})})},
+  const ex=[p].concat(api.sqx||[]);[0].concat(RS()).forEach(s=>{if(ex.includes(s))return;if(s==0)specExt();else if(OL.rem[s])send(s,{t:"sx"})})},
  duel(vw){RS().forEach(G=>{if(!OL.rem[G])return;const[v,ms,a,g,tb,bot,hw,L]=vw(M4ON?G&1:G);send(G,{t:"duel",a:[v,ms,a,g,tb,pm(bot,G),hw,pm(L,G)]})})},
  cursel(){return CURSEL||[]},
  pick(k){const br=JMODE=="bridge"&&GBR.includes(k)&&!(CURSEL&&CURSEL.includes(k));if(!CURSEL||(!CURSEL.includes(k)&&!br&&!(SELM=="atk"&&k===onK(0))))return;if(br)GMJ[17]=0;CURSEL=null;busy=true;stopSel();clr();ans(SELID,k)},
@@ -2077,9 +2078,9 @@ function guestMsg(m){
   case"note":note(a[0],a[1],a[2],a[3],a[4]);break;
   case"atkAnim":MKU=performance.now()+1550;atkAnim(a[0],a[1],()=>{});break;case"savunAn":savunAn(a[0]);break;case"sonAn":sonAn();break;
   case"atkMark":MKU=performance.now()+1450;atkMark(a[0],a[1],()=>{},a[2]);break;
-  case"selw":if(a[0]==null){if(SPECSEL)stopSel()}else{selTimer(a[1],m4n(a[0]),a[0]);specHl(a[2],a[0],a[3])}break;
+  case"selw":if(a[0]==null){if(SPECSEL)stopSel()}else{selTimer(a[1],m4n(M4&&a[4]!=null?a[4]:a[0]),a[0]);specHl(a[2],a[0],a[3])}break;
   case"spl":specHl(a[1],a[0],a[2]);break;
-  case"sqn":specN(a[0],a[1]);break;
+  case"sqn":specN(a[0],a[1],a[2]);break;
   case"sx":specExt();break;
   case"castleFall":castleFall(a[0],a[1],a[2],a[3],()=>{});break;
   case"timeUp":timeUp();break;
@@ -2118,10 +2119,10 @@ function mirrorInit(d){if(d.m4)return mirrorInit4(d);RV=null;rvClr();if(SESS)ses
  stopSel();clearInterval(window.QI);stopTick();document.querySelectorAll(".fly").forEach(e=>e.remove());macMus();bulMenu(d);
  prevSc=[0,0,0];lr=-1;SH=[0,0,0];TK=[];RG.forEach(r=>{r.o=-1;r.cap=false;r.v=0;r.hp=0;r.ruin=-1;r.km=0;r.sh=0});elim=[false,false,false];bonus=[0,0,0];GOLD=0;sg="";
  ord=d.ord;renderOrd();oi=0;ph="setup";round=1;busy=true;asked=[];nasked=[];$("q").style.display="none";CURSEL=null;lastJ="";draw0()}
-function applySnap(d){const j=JSON.stringify(d);if(j===lastJ)return;lastJ=j;try{if(d.st&&d.st.length==3)window.STG=d.st}catch(e){__ce(e)}const old=RG.map(r=>r.o);
+function applySnap(d){const j=JSON.stringify(d);if(j===lastJ)return;lastJ=j;const swk=SPECSEL&&d.ph===ph&&d.oi===oi&&d.turn===turn?1:0;try{if(d.st&&d.st.length==3)window.STG=d.st}catch(e){__ce(e)}const old=RG.map(r=>r.o);
  if(d.turn!=0)cjHide();const phO=ph;ph=d.ph;round=d.round;oi=d.oi;turn=d.turn;ord=d.ord;elim=d.elim;bonus=d.bonus;lr=d.lr;if(d.jk)window.GJK=d.jk;if(d.trp)window.GTP=d.trp;{const x=Array.isArray(d.dn)?d.dn:[0,-1,0];TDN=x[0]|0;TDK=x[1]==null?-1:x[1]|0;RB0=x[2]|0}
  RG.forEach((r,k)=>{const x=d.R[k];r.o=x[0];r.cap=!!x[1];r.hp=x[2];r.v=x[3];r.ruin=x[4];r.km=x[5]?1:0;r.sh=x[6]?1:0;r.hz=x[7]?1:0});
- draw();
+ SWK=swk;try{draw()}finally{SWK=0}
  // başkenti düşenin öteki bölgeleri: fetih işareti yalnızca kalenin kendi toprağında çıkar, diğerleri sırayla renk değiştirir (kayipAn)
  const kyp={};RG.forEach((r,k)=>{const p=old[k];if(r.o==p||r.o<0)return;if(p>=0&&phO=="war"&&elim[p]&&r.ruin!==p)(kyp[p]=kyp[p]||[]).push(k);else fxTake(k,p,phO)});
  Object.keys(kyp).forEach(p=>{const m=RG.findIndex(r=>r.ruin===+p);kayipAn(m<0?kyp[p][0]:m,kyp[p],+p)});
