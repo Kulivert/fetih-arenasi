@@ -207,7 +207,7 @@ function step0(first){draw();turn=ord[oi];TDN=0;TDK=-1;glow();OL.on&&!OL.g&&OLH.
   }else if(nc.length){busy=true;gt(adv,250)}else if(!RG.some(r=>r.hz)&&hazSec()){busy=true;gt(step,2700)}else expRound();return}
  {BRG[jI(turn)]=0}const t=targets(turn);if(!t.length){adv();return}
  if(turn==0&&hum0()){busy=false;hl(t);selTimer();}else if(isRem(M4?oi:turn)){busy=true;OLH.sel(turn,t,"atk")}
- else{busy=true;const bk=BKL,ob=onBot(turn);BKL=0;if(ob>=0){gt(()=>act(turn,ob),bk+700);return}gt(()=>{specBot(t,turn,"atk");gt(()=>{const p=turn,k=botSec(p,t).sort((a,b)=>(RG[a].o<0?0:1)-(RG[b].o<0?0:1))[0],def=RG[k].o;
+ else{busy=true;const bk=BKL,ob=onBot(turn);BKL=0;if(ob>=0){gt(()=>{specBot([ob],turn,"onr");gt(()=>act(turn,ob),900)},bk);return}gt(()=>{specBot(t,turn,"atk");gt(()=>{const p=turn,k=botSec(p,t).sort((a,b)=>(RG[a].o<0?0:1)-(RG[b].o<0?0:1))[0],def=RG[k].o;
    const J=jB(jW(p)),jp=jI(p);if(J){const own=RG.map((r,j)=>j).filter(j=>RG[j].o===p&&!RG[j].cap&&TRP[j]==null);if(J[10]&&own.length&&Math.random()<.3)trapSet(jp,own[Math.random()*own.length|0]);
     if(!RG[k].cap){if(J[11]&&Math.random()<.45){const o=t.filter(j=>j!==k&&!RG[j].cap&&RG[j].o===RG[k].o);if(o.length)DBL2[jp]=o[0]}if(J[12]&&own.length&&!(RG[k].v>=1000)&&Math.random()<.3)KUMA[jp]=1}
     return act(p,k)}
@@ -485,22 +485,25 @@ let SPI=0,SPECSEL=0;function specEnd(){clearInterval(SPI);window.__spk=0;stopTic
 function stopSel(){specClr();siraSil();stopTick();clearInterval(window.SI);SPECSEL=0;const el=$("st");if(el){el.style.display="none";el.classList.remove("lo");delete el.dataset.b}OL.on&&!OL.g&&OLH.selwEnd()}
 function setTxt(e,v){v=String(v);if(e.textContent!==v)e.textContent=v}
 /* Süre çizgisi ve soru halkası adım adım ilerler (v6.48: ekran adımlar arasında dinlenir). Adım sıklığı hıza göre seçilir (v6.51): her adım ekranda bir pikseli geçmesin, göz takılma görmesin; gereksiz kare de çizilmesin (ısınma).
-   20 saniyelik soruda ve 15 saniyelik seçimde telefonda saniyede 20, iki saniyelik bot sorusunda 60. Halkanın iki yarısı ayrı anahtar kare aralığıdır, bu yüzden adım sayısı yarıya göre hesaplanır.
+   20 saniyelik soruda ve 15 saniyelik seçimde telefonda saniyede 20, iki saniyelik bot sorusunda 60. Bilgisayarda (PCM: fare) ısınma derdi yok, ekran büyük: hepsi 60. Halkanın iki yarısı ayrı anahtar kare aralığıdır, bu yüzden adım sayısı yarıya göre hesaplanır.
    izgO: adımlı animasyonun başlangıcını 100 ms'lik ortak ızgaraya oturtur. Birlikte görünen halka, çubuk, son saniye nabzı, üst satırdaki portre çerçevesi ve kale dumanı (smkTik) saniyede 20 kez, aynı karelerde ilerler; kareleri toplanmaz.
    Başlangıç anı ancak animasyon hazır olunca (ready) yazılır: Safari erken yazılanı unutuyor, duraklatınca ya da cevap verince halka başa dönüyordu. */
-const izgO=(e,el=0)=>{try{for(const a of e.getAnimations({subtree:true}))a.ready.then(()=>{if(a.playState=="running"&&a.startTime!=null)a.startTime=Math.round((a.startTime-el)/100)*100+el}).catch(()=>{})}catch(x){}},
+const PCM=matchMedia("(hover:hover) and (pointer:fine)"),
+ // bilgisayarda ekranın hızında akar; ekran yavaşlayınca (lite2, __fpsGuard) telefondaki adımlara döner
+ pcAk=()=>PCM.matches&&!document.body.classList.contains("lite2"),
+ izgO=(e,el=0)=>{try{for(const a of e.getAnimations({subtree:true}))a.ready.then(()=>{if(a.playState=="running"&&a.startTime!=null)a.startTime=Math.round((a.startTime-el)/100)*100+el}).catch(()=>{})}catch(x){}},
  tmLo=(e,v)=>{if(e.classList.contains("lo")!==v){e.classList.toggle("lo",v);if(v)izgO(e)}};
 $("bar").addEventListener("animationstart",e=>izgO(e.target)); // üst satırdaki portre çerçevesi sıra gelince birkaç saniye oynar
-function tbRun(e,T,el=0){if(!e)return;if(e.style.animationName){e.classList.remove("tr");e.style.animation="none";void e.offsetWidth}const q=e.id=="tf",v=e.offsetWidth*(q?Math.PI:1)*(window.devicePixelRatio||1)*1e3/T,hz=v<=18?10:v<=(q?40:64)?20:v<=80?30:60;e.style.animation=`${q?"sqrun":"tbar"} ${T}ms steps(${Math.max(1,Math.round(T*hz/(q?2e3:1e3)))}) ${-el}ms forwards`;e.classList.add("tr");izgO(e,el)}
+function tbRun(e,T,el=0){if(!e)return;if(e.style.animationName){e.classList.remove("tr");e.style.animation="none";void e.offsetWidth}const q=e.id=="tf",v=e.offsetWidth*(q?Math.PI:1)*(window.devicePixelRatio||1)*1e3/T,hz=pcAk()||v>80?60:v<=(q?40:64)?20:30;e.style.animation=`${q?"sqrun":"tbar"} ${T}ms steps(${Math.max(1,Math.round(T*hz/(q?2e3:1e3)))}) ${-el}ms forwards`;e.classList.add("tr");izgO(e,el)}
 /* SEL2: çifte saldırıda 2. bölge için ek 15 sn bu turda verildi mi (iptal edip yeniden seçmek süreyi başa döndürmesin) */
 let SEL2=0;
 /* Sıra gösterimi (v6.51): kimin sırasıysa bütün ekranlarda aynı kalıpla görünür. Seçim boyunca üstte portreli ince şerit durur (siraYz); sıra değişince aynı yerde kısa bir duyuru açılır, ekranın kenarı sırası gelenin rengiyle parlar (siraKart).
    Kendi sıramız altın, başkasınınki takım rengindedir. Duyuru dokunuşu engellemez, süreyi bekletmez, aynı sırada ikinci kez çıkmaz (SKK), seçim bitince kalkar (stopSel). Botun seçiminde süre yoktur (T=0).
    HARİTAYI ÖRTMEZ: üst satırla kara arasında telefonda 33-54 px boş deniz vardır; şerit, duyuru ve bekleme rozeti (.wtb) buraya sığar (ustY). Ortaya kart koyma, şeridi büyütme; tests/takim-testi.py "yer" bölümü ölçer. */
 const ustY=()=>Math.round($("bar").getBoundingClientRect().bottom);
-let SKK="";
+let SKK="",SPM="";// SPM: botun işi (specBot), sıra yazısı ona göre
 const daEk=a=>{const s=String(a).toLocaleLowerCase("tr").replace(/[^a-zçğıöşüâîû0-9]+$/,""),h=s.slice(-1);if(/\d/.test(h))return"'"+(h>0?["","de","de","te","te","te","da","de","de","da"][+h]:/00$/.test(s)?"de":/\d0$/.test(s)?["","da","de","da","ta","de","ta","te","de","da"][+s.slice(-2,-1)]:"da");const v=/(kem|cem|cel|bil|hil|nih|zuh|ikb|icl)al$/.test(s)?"e":(s.match(/[aeıioöuüâîû]/g)||["e"]).pop();return"'"+(/[fstkçşhpxq]/.test(h)?"t":"d")+(/[aıouâû]/.test(v)?"a":"e")},
- rkYz=p=>ph=="war"?"Saldıracağı bölgeyi seçiyor":capless().includes(p)?"Başkentini seçiyor":"Alacağı bölgeyi seçiyor",
+ rkYz=p=>ph=="war"?SPM=="onr"?"Kendi kalesini onarıyor":"Saldıracağı bölgeyi seçiyor":capless().includes(p)?"Başkentini seçiyor":"Alacağı bölgeyi seçiyor",
  siraAd=s=>{const n=m4n(s);return`Sıra <em>${xe(n)}</em>${daEk(n)}`},
  siraYz=(s,p)=>`<i class="sq-a" style="--c:${cv(COL[M4?s&1:s])}">${avP(s)}</i>`+(s?`<u class="ss rk" style="--c:${cv(COL[p])}">${siraAd(s)}</u><b class="sw">${rkYz(p)}</b>`:`<u class="ss">Sıra Sende</u><b class="sw sy">${selYz()}</b>`);
 function siraKart(s,p){const y=[GID,ph,round,oi,turn].join();if(SKK===y)return false;SKK=y;const e=document.createElement("div"),r=rkYz(p);e.id="sck";if(!s)e.className="ben";e.style.setProperty("--c",cv(COL[s?p:0]));e.style.setProperty("--y",ustY()+1+"px");
@@ -771,9 +774,9 @@ smkCiz=()=>{const L=document.getElementById("smkI"),R=[smkSprite(false),smkSprit
    if(o.t==2){a=p<.15?p/.15:1-(p-.15)/.85;r*=1-.7*e}else{a=p<.08?E(.4,1,0,.08):p<.45?E(1,.75,.08,.45):E(.75,0,.45,1);r*=.5+(o.z-.5)*e}
    if(a<.02)continue;x+=o.dx*e;y+=o.dy*e;g.globalAlpha=a;const I=smkBoy(o.t,R[o.t],2*r*S.q);if(o.a){g.save();g.translate(x,y);g.rotate(o.a*e);g.drawImage(I,-r,-r,2*r,2*r);g.restore()}else g.drawImage(I,x-r,y-r,2*r,2*r)}
   g.globalAlpha=1}return n},
-// ekran yenilemesinin üçte birinde çizilir (60 Hz'de saniyede 20, eşit aralıkla): saniyede 10 çizim gözle görülür takılıyordu (v6.51, kullanıcı bildirdi), 30 çizim işlemciyi iki kat yoruyordu.
+// telefonda ekran yenilemesinin üçte birinde çizilir (60 Hz'de saniyede 20, eşit aralıkla; bilgisayarda 60): saniyede 10 çizim gözle görülür takılıyordu (v6.51, kullanıcı bildirdi), 30 çizim işlemciyi iki kat yoruyordu.
 // Sayaçla aynı karede çizilir: ortak ızgaranın (izgO) 50 ms'lik adımının ilk karesinde
-smkTik=()=>{if(SMKT)return;const f=()=>{SMKT=0;if(!document.body.classList.contains("ing")||ph=="over")return;const v=smkOl();if(v&&(document.timeline.currentTime||0)%50>17){SMKT=requestAnimationFrame(f);return}try{if(v&&!smkCiz())return}catch(e){__ce(e);return}SMKT=v?setTimeout(()=>requestAnimationFrame(f),36):setTimeout(f,200)};SMKT=setTimeout(f,36)};
+smkTik=()=>{if(SMKT)return;const f=()=>{SMKT=0;if(!document.body.classList.contains("ing")||ph=="over")return;const v=smkOl(),pc=pcAk();if(v&&!pc&&(document.timeline.currentTime||0)%50>17){SMKT=requestAnimationFrame(f);return}try{if(v&&!smkCiz())return}catch(e){__ce(e);return}SMKT=v?setTimeout(()=>requestAnimationFrame(f),pc?9:36):setTimeout(f,200)};SMKT=setTimeout(f,36)};
 function smkDraw(){try{const L=smkLay(),sc=+L.dataset.sc||1;if(Math.abs(sc-(+L.dataset.sc0||0))>.001){L.innerHTML="";L.dataset.sc0=sc;L.parentNode.dataset.sc0=sc}
  const want={};RG.forEach((r,k)=>{const I=casI(k);if(!I||I.s<1)return;const sv=M4?[0,1,1,2,3][I.s]:I.s;const o=casD(k,I);want[k+":"+sv]={k,sv,o}});
  L.querySelectorAll(".smk").forEach(e=>{if(!want[e.dataset.key])e.remove();else delete want[e.dataset.key]});
@@ -1654,8 +1657,8 @@ function specHl(l,wp,m){specClr();if(!l||!l.length||!(M4?oi!==0&&wp>=0&&wp<2:wp>
  requestAnimationFrame(()=>{if(!document.querySelector(".spk"))return;const L=document.createElement("div");L.id="spl";L.style.setProperty("--c",c);$("map").appendChild(L);hlkKoy(L,svg.querySelectorAll(".spk .spm"),1.2)})}
 // halkalar #map'in içindedir, yerleri haritanın yakınlaşmamış hâline göre yazılır: harita yakınken ya da uzaklaşırken kurulsa bile işaretle birlikte gider (v6.45)
 function hlkKoy(L,l,b){const m=$("map"),R=m.getBoundingClientRect(),d=PT(),s=(d?R.height:R.width)/m.offsetWidth;L.innerHTML="";if(s>0)l.forEach(q=>{const r=q.getBoundingClientRect(),w=r.width/s*b;if(!w)return;const x=r.left+r.width/2,y=r.top+r.height/2,X=(d?y-R.top:x-R.left)/s,Y=(d?R.right-x:y-R.top)/s,e=document.createElement("i");e.style.cssText=`left:${X-w/2}px;top:${Y-w/2}px;width:${w}px;height:${w}px`;L.appendChild(e)})}
-// botun seçimi: süresiz sıra şeridi ve hedefler (konuklarda "spl" iletisi aynı işlevi çağırır). Saldırı işareti uçunca kalkar (atkMark)
-function specBot(l,p,m){if(l&&l.length)selTimer(0,1,p);specHl(l,p,m);OL.on&&!OL.g&&OLH.spl(p,l,m)}
+// botun seçimi: süresiz sıra şeridi ve hedefler; kale onarımında ("onr") yalnızca şerit (konuklarda "spl" iletisi aynı işlevi çağırır). Saldırı işareti uçunca kalkar (atkMark)
+function specBot(l,p,m){SPM=m;if(l&&l.length)selTimer(0,1,p);SPM="";if(m!="onr")specHl(l,p,m);OL.on&&!OL.g&&OLH.spl(p,l,m)}
 function apkBlock(){if(document.getElementById("apkb"))return;const e=document.createElement("div");e.id="apkb";e.innerHTML='<div class="apkc"><img alt="" src="'+cu("o")+'"><b>Oyunun yeni sürümü hazır</b><p>Oyuna devam edebilmek için uygulamayı güncellemen gerekiyor. Aşağıdaki düğmeye dokun; indirme bitince yükleme ekranı açılır.</p><button id="apkg">Uygulamayı Güncelle</button><small id="apks">İlk güncellemede Android, bu uygulamadan yüklemeye izin vermeni isteyebilir.</small></div>';document.body.appendChild(e);$("apkg").onclick=()=>{sfx("tikla");try{FetihNative.install("https://kulivert.github.io/fetih-arenasi/fetih-arenasi.apk")}catch(x){__ce(x)}}}
 function playBlock(){if(document.getElementById("apkb"))return;const e=document.createElement("div");e.id="apkb";e.innerHTML='<div class="apkc"><img alt="" src="'+cu("o")+'"><b>Yeni sürüm hazır</b><p>Oyuna devam edebilmek için uygulamayı Google Play üzerinden güncellemen gerekiyor.</p><button id="apkg">Google Play\'de Güncelle</button></div>';document.body.appendChild(e);$("apkg").onclick=()=>{sfx("tikla");try{FetihNative.playUpdate()}catch(x){__ce(x)}}}
 window.faApkSt=c=>{try{const t=c=="perm"?"Açılan ekranda bu uygulama için yüklemeye izin ver, sonra buraya dönüp tekrar dokun.":c=="dl"?"Güncelleme indiriliyor, bitince yükleme ekranı açılacak…":"Güncelleme indirilemedi, bağlantını kontrol edip tekrar dene.";const x=document.getElementById("apks");if(x)x.textContent=t;else fbToast(t)}catch(e){__ce(e)}};

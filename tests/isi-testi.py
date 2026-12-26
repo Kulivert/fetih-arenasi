@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
 """Isınma testi (v6.48): maçın bekleme anlarında ekran durulmalı, sürekli oynayan akıcı bir şey kalmamalı.
 
-Kullanım: python3 -I tests/isi-testi.py [parça numaraları, boşsa hepsi: 1-5] [--kok=/başka/sürüm]
+Kullanım: python3 -I tests/isi-testi.py [parça numaraları, boşsa hepsi: 1-6] [--kok=/başka/sürüm]
 1: 3 kişilik seçim, soru, yaralı kale   2: son tur, rakibin sorusu, maç sonu   3: 2v2   4: satın alınan kart, çerçeve ve unvanlar, deniz kuralı
 5: maç dışı: ana menü, Seri Modu, eğitim, rakip arama; online maçtaki "bekleniyor" yazısı (v6.49)
+6: sayaç, çubuk ve kale dumanı saniyede kaç adım ilerliyor: telefonda 20, bilgisayarda (fare) ekranın hızında (v6.51)
 Her an oturduktan sonra iki şeye bakar:
  - çalışan animasyonlar: 2 sn'den uzun sürecek olan hepsi steps() ile adımlı olmalı (akıcı animasyon ekranı saniyede 60-120 kez çizdirir),
- - saniyede çizilen kare: en çok 40 (v6.47'de her anda 60'tı), soru beklerken en çok 15 (süre halkası saniyede 10 adım).
+ - saniyede çizilen kare: en çok 34 (v6.47'de her anda 60'tı), soru beklerken en çok 24 (süre halkası saniyede 20 adım).
 Parçalar birbirinden bağımsızdır, ayrı ayrı ve aynı anda çalışabilir.
 """
 import os,sys,threading,functools,time
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 KOK=next((a[6:] for a in sys.argv[1:] if a.startswith('--kok=')),os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PAR=[a for a in sys.argv[1:] if a.isdigit()] or list('12345');HATA=[];KARE=34;SORU=24 # soruda halka saniyede 20 adım atar (tbRun, v6.51)
+PAR=[a for a in sys.argv[1:] if a.isdigit()] or list('123456');HATA=[];KARE=34;SORU=24 # soruda halka saniyede 20 adım atar (tbRun, v6.51)
 class H(SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 s=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=KOK));threading.Thread(target=s.serve_forever,daemon=True).start();U='http://127.0.0.1:%d/index.html'%s.server_address[1]
@@ -103,8 +104,25 @@ def p5(b):
     n=g.evaluate("()=>{const L=[...document.querySelectorAll('.san .pfa')];L.forEach(e=>e.className='pfa fr-anka');return L.length}");m.olc('rakip arama, hareketli çerçeveyle',ok and n>0,2500,35);m.son('5')
     m=Mac(b);m.kur(3,2);ok=m.secim();m.g.wait_for_timeout(3500);m.g.evaluate("()=>document.body.appendChild(Object.assign(document.createElement('div'),{className:'wtb',textContent:'⏳ Emre soruyu yanıtlıyor'}))");m.olc('online maçta bekleme yazısı',ok,2500)
     ok=m.saldir();m.g.wait_for_timeout(1200);bak(ok and m.g.evaluate("()=>{const c=getComputedStyle(document.querySelector('.wtb'));return !document.querySelector('#q.qth')||c.opacity=='0'&&c.animationName=='none'}"),'soru açıkken bekleme yazısı gizli ve durgun');m.son('5, online yazısı')
+ADIM="""([s,ms])=>new Promise(r=>{let n=0,k=0,o=null;const t0=performance.now(),f=()=>{const e=document.querySelector(s);if(!e)return r([-1,0]);const v=getComputedStyle(e).transform;if(o!==null&&v!==o)n++;o=v;k++;const d=performance.now()-t0;d<ms?requestAnimationFrame(f):r([n*1000/d,k*1000/d])};requestAnimationFrame(f)})"""
+DUMAN="""ms=>new Promise(r=>{let n=0;const t0=performance.now(),P=CanvasRenderingContext2D.prototype,o=P.clearRect;P.clearRect=function(...a){if(this.canvas.classList.contains('smk'))n++;return o.apply(this,a)};let k=0;const f=()=>{k++;if(performance.now()-t0<ms)return requestAnimationFrame(f);P.clearRect=o;const d=performance.now()-t0;r([n*1000/d,k*1000/d])};requestAnimationFrame(f)})"""
+def p6(b):
+    for ad,k in(('telefon',dict(viewport={'width':932,'height':430},has_touch=True)),('bilgisayar',dict(viewport={'width':1280,'height':640}))):
+        class B:# aynı maç, bu cihazda
+            def new_context(s,**z):return b.new_context(device_scale_factor=1,service_workers='block',**k)
+            def new_browser_cdp_session(s):return b.new_browser_cdp_session()
+        m=Mac(B());g=m.g;yv=[0]
+        def ol(v,h):return 18<=v<=23 if ad=='telefon' else 18<=v<=31 if yv[0] else v>=.8*h # geniş ekranda halka büyüktür, adımı 30'a çıkar (tbRun)
+        def hiz(x):# yavaş ekran bekçisinin kararını (lite2) test verir
+            yv[0]=x;g.evaluate("x=>{window.__fpsGuard=()=>{};document.body.classList.toggle('lite2',!!x)}",x)
+        def bir(ek=''):
+            m.kur(3,2);ok=m.secim();g.evaluate("()=>{RG.find(r=>r.cap&&r.o==0).hp=1;smkDraw()}");g.wait_for_timeout(2500);v,h=g.evaluate(ADIM,['#st .trk i',1500]);bak(ok and ol(v,h),ad+ek+': seçim çubuğu','%.0f adım/sn, ekran %.0f'%(v,h));n=g.evaluate("()=>document.querySelectorAll('.smk').length");d,h=g.evaluate(DUMAN,1500);bak(n==1 and ol(d,h),ad+ek+': yaralı kalenin dumanı','%.0f çizim/sn, ekran %.0f'%(d,h))
+            ok=m.saldir();g.wait_for_timeout(1500);v,h=g.evaluate(ADIM,['#tf s:last-child u',1200]);bak(ok and ol(v,h),ad+ek+': soru halkası','%.0f adım/sn, ekran %.0f'%(v,h))
+        hiz(0);bir()
+        if ad=='bilgisayar':hiz(1);bir(', yavaş ekranda')
+        m.son('6, '+ad)
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=os.environ.get('CHROME','/usr/bin/google-chrome'),args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
-    for p in PAR:{'1':p1,'2':p2,'3':p3,'4':p4,'5':p5}[p](b)
+    for p in PAR:{'1':p1,'2':p2,'3':p3,'4':p4,'5':p5,'6':p6}[p](b)
     b.close()
 s.shutdown();print('SONUÇ:','TAMAM' if not HATA else '%d HATA: %s'%(len(HATA),'; '.join(HATA)));sys.exit(1 if HATA else 0)

@@ -238,14 +238,14 @@ def yer(b):
             for ad,z in S:bak('yer (%s, %dx%d): %s bölgeyi ve etiketi örtmüyor'%('2v2' if m4 else '3 kişi',W,H,ad),z and z['kara']==0 and z['etiket']==0 and z['ust']>=z['bar'],z)
         x.close()
 def bot(b):
-    # botlu maç: bot seçerken de sıra göstergesi çıkar (süresiz), işaret uçarken kapanır
+    # botlu maç: bot seçerken ve kalesini onarırken de sıra göstergesi çıkar (süresiz), işaret uçarken kapanır
     for m4 in(False,True):
         p=b.new_context(viewport={'width':932,'height':430}).new_page();E=[];p.on('pageerror',lambda e:E.append(str(e)[:200]));p.add_init_script("localStorage.setItem('fa_egt','1');localStorage.setItem('fa_tut','1')")
         p.goto(G['U']);p.wait_for_timeout(1500);p.evaluate("()=>document.querySelectorAll('#gir,#egt,.updo,.coach').forEach(e=>e.remove())");p.evaluate(BASLA,m4);p.wait_for_function("()=>!document.querySelector('.jsel')&&RG.some(r=>r.cap)",timeout=15000);p.wait_for_timeout(500);p.evaluate(SKZ)
-        for o in(1,0):
-            p.evaluate("o=>{__sk.length=0;GID++;stopSel();clearInterval(window.QI);document.querySelectorAll('.ovl,.jsel,.atm,.atr,.ntc').forEach(e=>e.remove());$('q').style.display='none';exqDraw({});elim=[false,false,false];const n=M4?2:3;if(!M4)ord=[0,1,2];ph='war';round=2;RG.forEach((r,i)=>{r.o=i%n;r.cap=i<n;r.v=200;r.hz=0;r.hp=i<n?3:0;r.sh=0;r.km=0});busy=false;oi=o;turn=ord[o];renderOrd();draw();step()}",o)
+        for o,on in((1,0),(1,1),(0,0)):
+            p.evaluate("([o,on])=>{__sk.length=0;GID++;stopSel();clearInterval(window.QI);document.querySelectorAll('.ovl,.jsel,.atm,.atr,.ntc').forEach(e=>e.remove());$('q').style.display='none';exqDraw({});elim=[false,false,false];const n=M4?2:3;if(!M4)ord=[0,1,2];ph='war';round=2;RG.forEach((r,i)=>{r.o=i%n;r.cap=i<n;r.v=200;r.hz=0;r.hp=i<n?(M4?4:3)-on:0;r.sh=0;r.km=0});busy=false;oi=o;turn=ord[o];renderOrd();draw();const R=Math.random;if(on)Math.random=()=>.05;step();Math.random=R}",[o,on])
             p.wait_for_timeout(420);e=p.evaluate(ST);a=p.evaluate("o=>M4?M4P[o]:NM[o]",o)
-            bak('botlu maç (%s): sıra %s'%('2v2' if m4 else '3 kişi',a if o else 'oyuncuda'),len(e['kart'])==1 and (('Sıra Sende' in e['ust'] and e['kendi']>0) if not o else ('Sıra '+a+"'" in e['ust'] and not re.search(r'\d',e['ust']))),e)
+            bak('botlu maç (%s): sıra %s%s'%('2v2' if m4 else '3 kişi',a if o else 'oyuncuda',' (kalesini onarıyor)' if on else ''),len(e['kart'])==1 and ('endi kalesini onarıyor' in e['ust'])==bool(on) and (('Sıra Sende' in e['ust'] and e['kendi']>0) if not o else ('Sıra '+a+"'" in e['ust'] and not re.search(r'\d',e['ust']))),e)
         bak('botlu maç: sayfa hatası yok',not E,E);p.close()
 def devir(b):
     # jokerler maçtan maça karışmaz, oda sahibi ayrılınca kaybolmaz
