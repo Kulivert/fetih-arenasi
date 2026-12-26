@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""Üç ve dört gerçek oyunculu maç testi: her oyuncunun ekranında, sesinde ve sırasında doğru şey var mı.
+
+Kullanım: python3 -I tests/takim-testi.py [bölümler, boşsa hepsi] [--resim KLASÖR]
+Bölümler (her biri ayrı ayrı ve yan yana çalıştırılabilir):
+  0 1 2 3   saldıran koltuk: seçim, sıra göstergesi, şıklı ve tahmin sorusu, müzik
+  üç        üç oyunculu maçta seçim ve sıra göstergesi
+  bitiş     fetih efekti ve maç sonu müziği (görünüm bilgisi geç gelse de)
+  joker     takım savaşında joker seçimi, Sabotaj, Kalkan ve joker rozetleri
+  görünüm   her jokerin rozeti yalnızca görmesi gerekenlere, doğru anda çıkar ("görünüm 3", "görünüm 2v2" ya da "görünüm bot": tek parça)
+  sohbet    mesajlar her ekranda doğru oyuncuda
+  altın     altın soruyu herkes cevaplar
+  bot       botlu maçta sıra göstergesi
+  devir     jokerler maçtan maça karışmaz, oda sahibi ayrılınca kaybolmaz
+  yer       sıra şeridi, duyurusu ve bekleme rozeti hiçbir telefonda bölgeleri ve hedef etiketlerini örtmez ("yer 3" ya da "yer 2v2": tek harita)
+Oda ve sunucu sahtedir (tests/online-testi.py içindeki MOCK).
+"""
+import os,re,sys,json
+K=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));A=sys.argv[1:];RES=None
+if '--resim' in A:i=A.index('--resim');RES=A[i+1];del A[i:i+2]
+BOL=['0','1','2','3','üç','bitiş','joker','görünüm','sohbet','altın','bot','devir','yer'];TEK=A[1] if len(A)==2 and A[0] in('yer','görünüm') and A[1] in('3','2v2','bot') else None;HAR=[TEK=='2v2'] if TEK else [False,True];A=A[:1] if TEK else A;SEC=A or BOL;assert all(x in BOL for x in SEC),BOL;sys.argv=[sys.argv[0],'0']
+T=open(K+'/tests/sira-testi.py',encoding='utf-8').read();G={'__file__':K+'/tests/sira-testi.py'};exec(T[:T.index('def S8(')],G);HATA=G['HATA']
+AD=['Ali','Berk','Cem','Deniz']
+KUR="""o=>{GID++;stopSel();clearInterval(window.QI);stopTick();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());$('q').style.display='none';exqDraw({});
+ ph='war';round=2;oi=o;turn=ord[o];elim=[false,false];RG.forEach((r,i)=>{r.o=i%2;r.cap=false;r.v=200;r.hz=0;r.hp=0;r.sh=0;r.km=0});RG[0].cap=RG[1].cap=true;RG[0].hp=RG[1].hp=4;JK.forEach(a=>a.fill(0));busy=true;renderOrd();draw();glow();OLH.snap();
+ const k=RG.findIndex((r,i)=>i>3&&r.o==1-turn);window.__son=null;setTimeout(()=>battle(k,turn,1-turn,(a,b)=>{window.__son=[a,b]}),600);return m4h(turn,1-turn).ds}"""
+EKR="""()=>{const q=$('q'),a=q.style.display=='flex',v=[...q.querySelectorAll('.vs .vp')].map(e=>e.querySelector('.vn').textContent.trim()+(e.querySelector('.vr')?'/'+e.querySelector('.vr').textContent.trim():''));
+ return{acik:a,v,yon:!!q.querySelector('.sq-vs'),fz:(q.querySelector('.sq-fz')||{}).textContent||'',tahmin:!!q.querySelector('.sq-nd,.sq-en')&&!$('qa'),sonuc:!!q.querySelector('#qa.rv,.good'),muz:musK()}}"""
+DOGRU="()=>{const t=$('q').querySelector('.sq-t').textContent.trim(),q=Q.find(z=>z[0]===t);[...$('qa').children].find(b=>b.dataset.a===String(q[1])).click()}"
+def bak(ad,ok,ek=''):
+    print('TAMAM' if ok else 'HATA ',ad,'' if ok else json.dumps(ek,ensure_ascii=False),flush=True)
+    if not ok:HATA.append(ad)
+def hazirla(P):
+    for p in P:p.evaluate("()=>{MV=1;mute=false;document.querySelectorAll('#gir,#egt').forEach(e=>e.remove())}")
+FX=['fx_anka','fx_buz',None,'fx_dalga'];MU=['mu_ejder','mu_canlar','mu_mehter','mu_epik']
+class Takili:
+    # her sayfa açılırken kendi takılı müziğini ve efektini kayıtlı cüzdanından okur
+    def __init__(s,b):s.b=b
+    def new_context(s,**k):
+        x=s.b.new_context(**k);y=x.new_page;n=[0]
+        def ac():
+            q=y();i=n[0];n[0]+=1;q.add_init_script("localStorage.setItem('fa_wal',JSON.stringify(%s))"%json.dumps({'g':0,'own':[],'eq':{a:v for a,v in(('mu',MU[i]),('fx',FX[i])) if v},'u':None}));return q
+        x.new_page=ac;return x
+def bitis(b):
+    # herkes kendi zafer müziğini duyar; fetih efekti bölgeyi alan oyuncunun kendi efektidir
+    M0=G['MOCK'];G['MOCK']=M0.rstrip()[:-1]+';const F=%s;S.looksGet=async l=>l.map(id=>({id,avatar:null,photo:null,frame:null,fx:F[id]||null}))}'%json.dumps({'u%d'%i:f for i,f in enumerate(FX)})
+    x,P=G['ac'](Takili(b),True,AD);G['MOCK']=M0;h=P[0];hazirla(P);ad=h.evaluate("()=>M4P.map((n,i)=>i?n:'Ali')");S=[P[AD.index(n)] for n in ad];mu=[MU[AD.index(n)] for n in ad];fx=[FX[AD.index(n)] for n in ad]
+    for p in S:p.evaluate("()=>{window.__p=[];window.__f=[];const o=play;play=function(n){const r=o(n);if(/^(mu_|zafer|yenilgi)/.test(n))__p.push([n,!!r]);return r};const f=document.body.appendChild;document.body.appendChild=function(e){if(e.className=='cfxc')__f.push(1);return f.call(this,e)}}")
+    h.evaluate("()=>{GID++;stopSel();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());$('q').style.display='none';exqDraw({});ph='war';round=2;elim=[false,false];RG.forEach((r,i)=>{r.o=i%2;r.cap=false;r.v=200;r.hz=0;r.hp=0;r.sh=0;r.km=0});RG[0].cap=RG[1].cap=true;RG[0].hp=RG[1].hp=4;busy=true}")
+    for o in range(4):
+        for p in S:p.evaluate("()=>{__f.length=0}")
+        h.evaluate("o=>{oi=o;turn=ord[o];renderOrd();draw();glow();OLH.snap()}",o);h.wait_for_timeout(500)
+        h.evaluate("()=>{take(RG.findIndex((r,i)=>i>3&&!r.cap&&r.o==1-turn));OLH.snap()}");h.wait_for_timeout(900)
+        F=[p.evaluate("()=>__f.length") for p in S];bak('fetih: %s aldı, efekt %s'%(ad[o],fx[o] or 'yok'),F==[1 if fx[o] else 0]*4,F)
+    for w in(0,1):
+        for p in S:p.evaluate("()=>{__p.length=0;document.querySelectorAll('.ovl').forEach(e=>e.remove());vicStop()}")
+        h.evaluate("w=>{ph='war';round=ROUNDS+1;GOLD=0;bonus=[0,0,0];bonus[w]=9000;oi=0;step()}",w);h.wait_for_timeout(2600)
+        for i,p in enumerate(S):
+            L=p.evaluate("()=>__p");bek=[[mu[i],True]] if i%2==w else [['yenilgi',True]];bak('maç sonu: %s %s'%(ad[i],'kendi zafer müziğini duyuyor' if i%2==w else 'yenilgi sesini duyuyor'),L==bek,[bek,L])
+    x.close()
+# bir oyuncu bölge seçerken herkes kimin seçtiğini, süreyi ve hedefleri görmeli; sıra değişince kart bir kez çıkmalı
+SKZ="()=>{window.__sk=[];new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(e=>{if(e.id=='sck')__sk.push(e.innerText.replace(/\\s+/g,' ').trim())}))).observe(document.body,{childList:true})}"
+ST="()=>{const s=$('st');return{ust:s.style.display=='flex'?s.innerText.replace(/\\s+/g,' ').trim():'-',hedef:svg.querySelectorAll('.spk').length,kendi:svg.querySelectorAll('.can').length,kart:__sk,panel:document.querySelectorAll(M4?'.tm2>u.sirabu':'#bar .sc.act').length}}"
+def secim(b,o,m4=True):
+    n=4 if m4 else 3;x,P=G['ac'](b,m4,AD[:n]);h=P[0];hazirla(P)
+    ad=h.evaluate("()=>M4?M4P.map((n,i)=>i?n:'Ali'):NM.map((n,i)=>i?n:'Ali')");S=[P[AD.index(q)] for q in ad];[p.evaluate(SKZ) for p in P]
+    h.evaluate("([o,n])=>{GID++;stopSel();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());$('q').style.display='none';exqDraw({});ph='war';round=2;elim=[false,false,false];RG.forEach((r,i)=>{r.o=i%n;r.cap=i<n;r.v=200;r.hz=0;r.hp=i<n?3:0;r.sh=0;r.km=0});busy=false;if(!M4)ord=[0,1,2];oi=o;renderOrd();step()}",[o,2 if m4 else 3])
+    for t in(1200,3500):
+        h.wait_for_timeout(t)
+        for i,p in enumerate(S):
+            e=p.evaluate(ST);ok='Sıra Sende' in e['ust'] and 'Saldıracağın bölgeyi seç' in e['ust'] and e['kendi']>0 if i==o else "Sıra "+ad[o]+"'" in e['ust'] and 'Saldıracağı bölgeyi seçiyor' in e['ust'] and e['hedef']>0
+            bak('seçim (%d kişi, %d. sn): sıra %s, bakan %s'%(n,1 if t==1200 else 5,ad[o],ad[i]),ok and e['panel']==1,e)
+            if t!=1200:bak('sıra kartı (%d kişi): sıra %s, bakan %s'%(n,ad[o],ad[i]),len(e['kart'])==1 and ('SIRA SENDE' if i==o else ad[o]) in e['kart'][0],e['kart'])
+        if t==1200 and RES:
+            os.makedirs(RES,exist_ok=True)
+            for i,p in enumerate(S):p.screenshot(path='%s/%d-seçim%d-%d.png'%(RES,o,n,i))
+    x.close()
+def dene(b,o):
+    x,P=G['ac'](b,True,AD);h=P[0]
+    hazirla(P)
+    # koltuklar menüde karışabilir: her sayfanın koltuğunu ev sahibinin adlarından bul
+    ad=h.evaluate("()=>M4P.map((n,i)=>i?n:'Ali')");S=[P[AD.index(n)] for n in ad];d=h.evaluate(KUR,o);izl=[i for i in range(4) if i not in(o,d)]
+    print('== saldıran',ad[o],'savunan',ad[d],'izleyen',[ad[i] for i in izl])
+    S[o].wait_for_function("()=>$('q').style.display=='flex'&&$('qa')",timeout=15000);h.wait_for_timeout(900)
+    def ekran(asama):
+        E=[p.evaluate(EKR) for p in S]
+        if RES:
+            os.makedirs(RES,exist_ok=True)
+            for i,p in enumerate(S):p.screenshot(path='%s/%d-%s-%d.png'%(RES,o,asama,i))
+        for i,e in enumerate(E):
+            iz=i in izl;n=lambda s:'Sen' if s==i else ad[s]
+            bak('%s: %s %s müziği'%(asama,ad[i],'izleme' if iz else 'fetih'),e['muz']==('mac_izleme' if iz else 'mac_fetih'),e)
+            bak('%s: %s önce saldıranı, sonra savunanı görüyor'%(asama,ad[i]),[z.split('/')[0] for z in e['v']]==[n(o),n(d)] and e['yon'],e)
+            if iz:bak('%s: %s kimin saldırdığını yazıyla görüyor'%(asama,ad[i]),[z.split('/')[-1] for z in e['v']]==['Saldırıyor','Savunuyor'] and e['fz'].startswith('İzliyorsun'),e)
+    ekran('şıklı');S[o].evaluate(DOGRU);S[d].evaluate(DOGRU);h.wait_for_timeout(700)
+    for i,p in enumerate(S):
+        e=p.evaluate(EKR);bak('şıklı: %s doğru cevabı görüyor'%ad[i],e['sonuc'],e)
+    for i in(o,d):S[i].wait_for_function("()=>$('q').style.display=='flex'&&$('np')",timeout=12000)
+    h.wait_for_timeout(900);ekran('tahmin')
+    for i in(o,d):S[i].evaluate("()=>{const e=new KeyboardEvent('keydown',{key:'5'});document.dispatchEvent(e);document.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}))}")
+    h.wait_for_function("()=>window.__son",timeout=20000);x.close()
+KURJ="""o=>{GID++;stopSel();clearInterval(window.QI);stopTick();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());$('q').style.display='none';exqDraw({});
+ ph='war';round=2;elim=[false,false,false];const n=M4?2:3;if(!M4)ord=[0,1,2];RG.forEach((r,i)=>{r.o=i%n;r.cap=i<n;r.v=200;r.hz=0;r.hp=i<n?3:0;r.sh=0;r.km=0});oi=o;turn=ord[o];JK.forEach(a=>a.fill(1));busy=true;renderOrd();draw();glow();OLH.snap();if(M4)M4H=m4h(turn,1-turn)}"""
+ROZ="()=>{window.__rz=[];const o=window.jkPop;window.jkPop=function(p,k){const z=o.apply(this,arguments),e=document.querySelector('.jkps');__rz.push([k,e?e.lastChild.innerText.replace(/\\s+/g,' ').trim():'']);return z}}"
+BAS="s=>{const b=[...document.querySelectorAll('.sq-js .sq-j')].find(b=>b.title==s);if(b)b.click();return !!b}"
+def joker(b):
+    # 2v2: seçim ekranı dört oyuncuya da açılır, hazır olan herkeste görünür, herkesin jokeri kendisinindir
+    JR="()=>{const e=document.querySelector('.jsel');return e?[...e.querySelectorAll('#jrd .jrp')].map(x=>x.innerText.replace(/\\s+/g,' ').trim()+(x.classList.contains('on')?'+':'')):null}"
+    def sec(P):
+        for p in P[1:]:p.wait_for_function("()=>document.querySelector('.jsel')",timeout=6000)
+        E=[p.evaluate(JR) for p in P];bak('joker seçimi: ekran dört oyuncuda da açık',all(e and len(e)==4 and not any(z.endswith('+') for z in e) for e in E),E)
+        [p.evaluate("()=>$('jrnd').click()") for p in P];P[1].wait_for_timeout(300);P[1].evaluate("()=>{$('jgo').click();const n=document.querySelector('.cfm.jgw .nx');n&&n.click()}");P[1].wait_for_timeout(700)
+        E=[p.evaluate(JR) for p in P];bak('joker seçimi: hazır olan oyuncu dört ekranda da "Hazır"',all(e and sum(z.endswith('+') for z in e)==1 and all('Hazır' in z for z in e if z.endswith('+')) for e in E),E)
+        if RES:
+            os.makedirs(RES,exist_ok=True)
+            for i,p in enumerate(P):p.screenshot(path='%s/joker-seçimi-%d.png'%(RES,i))
+    x,P=G['ac'](b,True,AD,sec);h=P[0];hazirla(P);ad=h.evaluate("()=>M4P.map((n,i)=>i?n:'Ali')");S=[P[AD.index(n)] for n in ad]
+    J=h.evaluate("()=>JK.map(a=>a.filter(v=>v>0).length)");bak('joker seçimi: dört oyuncunun da kendi jokeri var',len(J)>=4 and all(v>=3 for v in J[:4]),J)
+    for p in S:p.evaluate("()=>{OJL.length=0}");p.evaluate(ROZ)
+    def rozet(kim,k,ne):
+        h.wait_for_timeout(500);E=[p.evaluate("()=>__rz") for p in S];bek=['Joker kullandın' if i==kim else ad[kim]+' joker kullandı' for i in range(4)]
+        bak('joker rozeti: %s %s kullandı, dört ekranda doğru ad'%(ad[kim],ne),all(len(e)==1 and e[0][0]==k and bek[i] in e[0][1] for i,e in enumerate(E)),E);[p.evaluate("()=>{__rz.length=0}") for p in S]
+    # Sabotaj: tahmin düellosunda savunanın süresi 10 sn kısalır
+    for o in(1,2):
+        h.evaluate(KURJ,o);v=h.evaluate("()=>M4H.ds");h.evaluate("()=>{const k=RG.findIndex((r,i)=>i>4&&r.o==1-turn);setTimeout(()=>duel(k,true,true,turn,1-turn,()=>{}),300)}")
+        for i in(o,v):S[i].wait_for_function("()=>$('q').style.display=='flex'&&$('np')",timeout=9000)
+        h.wait_for_timeout(700);SN="()=>+($('tm')||{}).textContent";a=[S[o].evaluate(SN),S[v].evaluate(SN)];d=S[o].evaluate(BAS,h.evaluate("()=>JKD[13].s"));h.wait_for_timeout(500);c=[S[o].evaluate(SN),S[v].evaluate(SN)]
+        bak('Sabotaj: %s bastı, %s oyuncusunun süresi kısaldı'%(ad[o],ad[v]),d and a[1]-c[1]>=9 and a[0]-c[0]<=2,[d,a,c]);rozet(o,13,'Sabotaj')
+    # Kalkan: sırası gelen konuk jokerini görür, kullanır; seçim ekranı ve süresi kaybolmaz
+    for o in(0,1):
+        h.evaluate("o=>{GID++;stopTick();document.querySelectorAll('.ovl').forEach(e=>e.remove());$('q').style.display='none';oi=o;turn=ord[o];JK.forEach(a=>a.fill(0));JK[o][16]=1;busy=true;draw();OLH.snap()}",o);S[o].evaluate("()=>{if(OL.g){GMJ[16]=1}}");h.evaluate("()=>{busy=false;step()}")
+        S[o].wait_for_function("()=>$('st').style.display=='flex'&&/Sıra Sende/.test($('st').innerText)",timeout=6000);h.wait_for_timeout(500)
+        d=S[o].evaluate("()=>[...document.querySelectorAll('#mjt .mjx,#mjt .mjb')].some(b=>/Kalkan/.test(b.innerText))");S[o].evaluate("()=>mjTap(16)");h.wait_for_timeout(200)
+        k=S[o].evaluate("()=>{const L=[...svg.querySelectorAll('.mk[data-k]')].map(e=>+e.dataset.k);if(L.length)pick(L[0]);return L[0]}");rozet(o,16,'Kalkan');h.wait_for_timeout(700)
+        E=[p.evaluate("k=>({st:$('st').style.display=='flex'?$('st').innerText.replace(/\\s+/g,' ').trim():'-',sh:RG[k]&&RG[k].sh})",k) for p in S]
+        bak('Kalkan: %s kullandı, bölge korumalı ve seçim sürüyor'%ad[o],d and k is not None and 'Sıra Sende' in E[o]['st'] and all('Sıra '+ad[o] in e['st'] for i,e in enumerate(E) if i!=o) and all(e['sh'] for e in E),[d,k,E])
+    # öbür harita jokerleri: oda sahibi de konuk da kullanabilir, herkes görür. Kategori'de öbürleri kimin seçtiğini okur, soru seçilen kategoriden gelir
+    for o,j,ad2 in((0,11,'Çifte Saldırı'),(3,11,'Çifte Saldırı'),(0,17,'Köprü'),(1,17,'Köprü'),(0,7,'Kategori'),(2,7,'Kategori')):
+        for p in S:p.evaluate("()=>{GID++;clearInterval(window.QI);stopSel();stopTick();$('q').style.display='none';$('q').innerHTML='';document.querySelectorAll('.cpk').forEach(e=>e.remove());__rz.length=0}")
+        h.evaluate("([o,j])=>{oi=o;turn=ord[o];JK.forEach(a=>a.fill(0));JK[o][j]=1;RG.forEach((r,i)=>{r.o=i<2?i:j==17?1-turn:i%2;r.cap=i<2;r.hp=i<2?4:0;r.sh=0});busy=true;draw();OLH.snap()}",[o,j]);S[o].evaluate("j=>{if(OL.g){if(j==7)GCJ=1;if(j==11)GMJ[11]=1}}",j);h.evaluate("()=>{busy=false;step()}")
+        S[o].wait_for_function("()=>$('st').style.display=='flex'&&/Sıra Sende/.test($('st').innerText)",timeout=6000);h.wait_for_timeout(500)
+        d=S[o].evaluate("t=>{const b=[...document.querySelectorAll('#mjt .mjb,#cjb')].find(b=>b.innerText.includes(t));if(b)b.click();return !!b}",ad2);h.wait_for_timeout(250)
+        k=S[o].evaluate("j=>{const L=[...svg.querySelectorAll('.mk[data-k]')].map(e=>+e.dataset.k).filter(k=>!RG[k].cap),B=OL.g?GBR:brList(0),k=j==17?L.find(k=>B.includes(k)):L[0];if(k!=null)pick(k);return k}",j)
+        if j==11:h.wait_for_timeout(250);S[o].evaluate("a=>{const L=[...svg.querySelectorAll('.mk[data-k]')].map(e=>+e.dataset.k).filter(k=>!RG[k].cap&&k!=a);pick(L[0])}",k)
+        if j!=7:rozet(o,j,ad2);bak('%s: %s düğmesini gördü ve kullandı'%(ad2,ad[o]),d and k is not None,[d,k]);continue
+        S[o].wait_for_function("()=>document.querySelector('.cpk')",timeout=9000);h.wait_for_timeout(500);E=[p.evaluate("()=>[...document.querySelectorAll('.wtb')].map(e=>e.innerText.replace(/\\s+/g,' ').trim()).join(' / ')") for p in S]
+        bak('Kategori: %s seçerken öbür üç ekranda yazıyor'%ad[o],d and all(ad[o] in e and 'ategori seçiyor' in e for i,e in enumerate(E) if i!=o),E)
+        S[o].evaluate("()=>document.querySelector('.cpk [data-c=\"Coğrafya\"]').click()");[p.wait_for_function("()=>$('q').style.display=='flex'&&$('qa')",timeout=6000) for p in S];h.wait_for_timeout(300);E=[p.evaluate("()=>$('q').querySelector('.sq-rw').innerText.trim()") for p in S]
+        bak('Kategori: %s seçti, soru dört ekranda o kategoriden'%ad[o],all('COĞRAFYA' in e.upper().replace('I','I') for e in E),E)
+    x.close()
+# joker rozeti: 'hemen' herkese kullanıldığı anda, 'sonra' rakiplere cevaplar açılınca, 'hiç' rakiplere gösterilmez. Kullanan ve takım arkadaşı hep hemen görür
+KIM={0:'sonra',2:'sonra',4:'sonra',8:'hiç',9:'hemen',6:'sonra',5:'sonra',13:'hemen',18:'hiç'}
+TAH="()=>{if($('q').style.display!='flex'||!$('np'))return;const b=k=>document.dispatchEvent(new KeyboardEvent('keydown',{key:k}));b('5');b('Enter')}"
+def gorunum(b):
+    if TEK!='bot':[gorunum1(b,m4) for m4 in HAR]
+    if TEK in(None,'bot'):gorunumBot(b)
+def gorunum1(b,m4):
+    n=4 if m4 else 3;x,P=G['ac'](b,m4,AD[:n]);h=P[0];hazirla(P);ad=h.evaluate("()=>M4?M4P.map((n,i)=>i?n:'Ali'):NM.map((n,i)=>i?n:'Ali')");S=[P[AD.index(q)] for q in ad]
+    for p in S:p.evaluate("()=>{OJL.length=0}");p.evaluate(ROZ)
+    JD={int(k):v for k,v in h.evaluate("()=>{const r={};for(const k in JKD)r[k]=[JKD[k].n,JKD[k].s];return r}").items()};yol=lambda s,p:s==p or m4 and s%2==p%2;AL="()=>__rz.map(z=>[[].concat(z[0]).join('+'),z[1]])"
+    for tur,L in(('saldırı',(0,2,4,8,9)),('düello',(6,5,13,18)),('yarış',(0,8,2))):
+        for z,k in enumerate(L):
+            o=z%n;[p.evaluate("()=>{GID++;clearInterval(window.QI);stopTick();$('q').style.display='none';$('q').innerHTML=''}") for p in S];h.evaluate(KURJ,o);d=h.evaluate("()=>M4?M4H.ds:(turn+1)%3");kim=[o,d][z%2] if tur!='yarış' else o;ce=[o,d] if tur!='yarış' else list(range(n))
+            h.evaluate({'saldırı':"d=>{const t=M4?d&1:d,k=RG.findIndex((r,i)=>i>4&&r.o==t);setTimeout(()=>once(k,turn,t,()=>{}),200)}",'düello':"d=>{const t=M4?d&1:d,k=RG.findIndex((r,i)=>i>4&&r.o==t);setTimeout(()=>duel(k,true,true,turn,t,()=>{}),200)}",'yarış':"()=>setTimeout(()=>groupMC(M4?[0,2,1,3]:[0,1,2],d1(Q,asked),()=>{}),200)"}[tur],d)
+            for i in ce:S[i].wait_for_function("t=>$('q').style.display=='flex'&&(t?$('np'):$('qa'))",arg=tur=='düello',timeout=9000)
+            h.wait_for_timeout(600);[p.evaluate("()=>{__rz.length=0}") for p in S];bas=S[kim].evaluate(BAS,JD[k][1]);h.wait_for_timeout(550);A=[p.evaluate(AL) for p in S]
+            nm='%s · %s (%s, %s kullandı)'%('2v2' if m4 else '3 kişi',JD[k][0],tur,ad[kim]);yz=lambda i:'Joker kullandın '+JD[k][0] if i==kim else ad[kim]+' joker kullandı '+JD[k][0]
+            bak('görünüm: %s: soru sürerken doğru ekranlarda'%nm,bas and all((len(e)==1 and e[0][1].endswith(yz(i))) if yol(i,kim) or KIM[k]=='hemen' else not e for i,e in enumerate(A)),A)
+            if k==0:
+                E=[p.evaluate("()=>document.querySelectorAll('#qa .el').length") for p in S];bak('görünüm: %s: elenen şıkları yalnızca %s görüyor'%(nm,'takımı' if m4 and kim in ce and tur!='yarış' else 'kendisi'),E==[2 if i==kim or i not in ce and yol(i,kim) else 0 for i in range(n)],E)
+            if RES and z<2:
+                os.makedirs(RES,exist_ok=True);[p.screenshot(path='%s/gör-%s-%s-%d-önce-%d.png'%(RES,'2v2' if m4 else '3',tur,k,i)) for i,p in enumerate(S)]
+            [p.evaluate("()=>{__rz.length=0}") for p in S]
+            for i in ce:
+                if tur=='düello':S[i].evaluate(TAH);k==18 and i==kim and (h.wait_for_timeout(250),S[i].evaluate(TAH))
+                elif not(k==4 and i==kim):S[i].evaluate(DOGRU)
+            h.wait_for_timeout(750);A=[p.evaluate(AL) for p in S]
+            bak('görünüm: %s: cevaplar %s'%(nm,{'sonra':'açılınca rakipler de görüyor','hiç':'açılınca da rakibe çıkmıyor','hemen':'açılınca ikinci kez çıkmıyor'}[KIM[k]]),all((len(e)==1 and e[0][1].endswith(yz(i))) if KIM[k]=='sonra' and not yol(i,kim) else not e for i,e in enumerate(A)),A)
+            if RES:os.makedirs(RES,exist_ok=True);[p.screenshot(path='%s/gör-%s-%s-%d-sonra-%d.png'%(RES,'2v2' if m4 else '3',tur,k,i)) for i,p in enumerate(S)]
+            h.wait_for_timeout(950)
+    x.close()
+# botun jokeri: soru açılırken söylenmez, cevaplar açılınca görünür
+def gorunumBot(b):
+    for m4 in(False,True):
+        p=b.new_context(viewport={'width':932,'height':430}).new_page();E=[];p.on('pageerror',lambda e:E.append(str(e)[:200]));p.add_init_script("localStorage.setItem('fa_egt','1');localStorage.setItem('fa_tut','1')")
+        p.goto(G['U']);p.wait_for_timeout(1500);p.evaluate("()=>document.querySelectorAll('#gir,#egt,.updo,.coach').forEach(e=>e.remove())");p.evaluate(BASLA,m4);p.wait_for_function("()=>!document.querySelector('.jsel')&&RG.some(r=>r.cap)",timeout=15000);p.wait_for_timeout(500);p.evaluate(ROZ)
+        # bot soruyu bilemez ve joker kullanır; öbür rastgele seçimler olduğu gibi kalır
+        p.evaluate("()=>{const r=Math.random;Math.random=()=>{const s=new Error().stack.split('\\n').slice(1,4).join();return /\\bbp\\b|\\bbq\\b/.test(s)?.999:/\\bbjG\\b|\\bbgJ\\b/.test(s)?.1:r()}}")
+        for ad,kod,bekle in(('bot savunurken',"once(k,0,1,()=>{})",0),('iki bot arasında',"M4?0:once(k,1,2,()=>{})",1),('tahmin düellosunda',"duel(k,true,true,0,1,()=>{})",0)):
+            if m4 and bekle:continue
+            p.evaluate(KURJ,1 if bekle else 0);p.evaluate("t=>{const k=RG.findIndex((r,i)=>i>4&&r.o==t);BJ=1;JK.forEach((a,i)=>i&&a.fill(1));__rz.length=0;setTimeout(()=>%s,200)}"%kod,2 if bekle else 1)
+            p.wait_for_function("()=>$('q').style.display=='flex'&&($('qa')||$('np'))",timeout=9000);p.wait_for_timeout(700);a=p.evaluate("()=>__rz.length")
+            if bekle:p.wait_for_function("()=>$('qa')&&$('qa').classList.contains('rv')",timeout=5000)
+            elif 'duel' in kod:p.evaluate(TAH);p.wait_for_function("()=>document.querySelector('.sq-fr')",timeout=20000)
+            else:p.evaluate(DOGRU)
+            p.wait_for_timeout(500);c=p.evaluate("()=>__rz.map(z=>[[].concat(z[0]).join('+'),z[1]])");bak('görünüm: botlu maç (%s), %s: joker cevaplar açılınca görünüyor'%('2v2' if m4 else '3 kişi',ad),a==0 and len(c)>=1 and all('joker kullandı' in z[1] for z in c),[a,c])
+            if RES:os.makedirs(RES,exist_ok=True);p.screenshot(path='%s/gör-bot-%s-%s.png'%(RES,'2v2' if m4 else '3',ad.replace(' ','-')))
+        bak('görünüm: botlu maç: sayfa hatası yok',not E,E);p.close()
+def sohbet(b):
+    for m4 in(True,False):
+        n=4 if m4 else 3;x,P=G['ac'](b,m4,AD[:n]);h=P[0];hazirla(P);ad=h.evaluate("()=>M4?M4P.map((n,i)=>i?n:'Ali'):NM.map((n,i)=>i?n:'Ali')");S=[P[AD.index(q)] for q in ad]
+        h.evaluate("m=>{GID++;stopSel();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());$('q').style.display='none';ph='war';round=2;busy=true;const n=m?2:3;RG.forEach((r,i)=>{r.o=i%n;r.cap=i<n});draw();OLH.snap()}",m4);h.wait_for_timeout(500)
+        for p in S:p.evaluate("()=>{window.__ch=[];const f=document.body.appendChild;document.body.appendChild=function(e){const z=f.call(this,e);if(e.className=='chm')__ch.push([+e.dataset.s,e.innerText.replace(/\\n/g,': ')]);return z}}")
+        for i,p in enumerate(S):
+            for q in S:q.evaluate("()=>{__ch.length=0}")
+            p.evaluate("()=>{CHATSHOW(0,'p',1);OLH.chatSend('p',1)}");h.wait_for_timeout(700);E=[q.evaluate("()=>__ch") for q in S]
+            # koltuk numarası her ekranda kendine göredir: ad doğruysa ve tek baloncuk çıktıysa mesaj doğru oyuncudadır
+            AK=[q.evaluate("()=>(M4?M4P:NM).slice()") for q in S]
+            bak('sohbet (%d kişi): %s yazdı, herkeste doğru oyuncuda'%(n,ad[i]),all(len(e)==1 and (e[0][0]==0 if j==i else AK[j][e[0][0]]==ad[i]) for j,e in enumerate(E)),[E,AK]);h.wait_for_timeout(300)
+        x.close()
+def altin(b):
+    # 2v2 eşitlikle biterse altın soru: dört oyuncu da cevaplar, sonuç yazısında bölge ödülü geçmez
+    x,P=G['ac'](b,True,AD);h=P[0];hazirla(P);ad=h.evaluate("()=>M4P.map((n,i)=>i?n:'Ali')");S=[P[AD.index(n)] for n in ad]
+    h.evaluate("()=>{GID++;stopSel();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());$('q').style.display='none';exqDraw({});ph='war';round=ROUNDS+1;GOLD=0;elim=[false,false,false];RG.forEach((r,i)=>{r.o=i%2;r.cap=i<2;r.v=200;r.hp=i<2?4:0;r.sh=0;r.km=0;r.hz=0});bonus=[0,0,0];const a=OWN().map(SC),m=Math.max(...a);bonus=a.map(v=>m-v);oi=0;busy=true;draw();OLH.snap();step()}")
+    for i,p in enumerate(S):
+        try:p.wait_for_function("()=>$('q').style.display=='flex'&&(($('qa')&&!$('qa').classList.contains('spec'))||$('np'))",timeout=9000);ok=True
+        except Exception:ok=False
+        bak('altın soru: %s cevaplayabiliyor'%ad[i],ok,p.evaluate(EKR))
+    if RES:
+        os.makedirs(RES,exist_ok=True)
+        for i,p in enumerate(S):p.screenshot(path='%s/altın-%d.png'%(RES,i))
+    x.close()
+BASLA=re.search(r'^BASLA="(.*)"$',open(K+'/tests/isi-testi.py',encoding='utf-8').read(),re.M)[1]
+def yer(b):
+    # kaplanan yer: şeridin altında kalan kara (bölge yolu) ve hedef etiketi aranır
+    KAP="""s=>{const e=document.querySelector(s);if(!e||getComputedStyle(e).display=='none')return null;const r=e.getBoundingClientRect(),M=RG[0].g.getScreenCTM().inverse(),pt=svg.createSVGPoint();let k=0;for(let y=r.top+.5;y<r.bottom;y+=2)for(let x=Math.max(r.left,0);x<Math.min(r.right,innerWidth);x+=5){pt.x=x;pt.y=y;const q=pt.matrixTransform(M);if(RG.some(z=>z.g.isPointInFill(q)))k++}
+     const kes=[...svg.querySelectorAll('.can rect,.can path,.can text,.spk text')].map(z=>z.getBoundingClientRect()).filter(a=>a.width&&a.width<innerWidth*.3&&!(a.right<=r.left||a.left>=r.right||a.bottom<=r.top||a.top>=r.bottom)).length;return{ust:Math.round(r.top),alt:Math.round(r.bottom),sol:Math.round(r.left),sag:Math.round(r.right),kara:k,etiket:kes,bar:Math.round($('bar').getBoundingClientRect().bottom)}}"""
+    for m4 in HAR:
+        x=b.new_context(viewport={'width':932,'height':430},device_scale_factor=2 if RES else 1,has_touch=True,is_mobile=True);p=x.new_page();p.add_init_script("localStorage.setItem('fa_egt','1');localStorage.setItem('fa_tut','1')");p.goto(G['U']);p.wait_for_timeout(1500);p.evaluate("()=>document.querySelectorAll('#gir,#egt,.updo,.coach').forEach(e=>e.remove())");p.evaluate(BASLA,m4);p.wait_for_function("()=>!document.querySelector('.jsel')&&RG.some(r=>r.cap)",timeout=15000);p.wait_for_timeout(500)
+        for W,H,L in((932,430,59),(844,390,47),(812,375,44),(740,360,0),(667,375,0),(640,360,0),(1180,820,0)):
+            p.set_viewport_size({'width':W,'height':H});p.evaluate("([l,b])=>{const r=document.documentElement.style;r.setProperty('--sil',l+'px');r.setProperty('--sir',l+'px');r.setProperty('--sib',b+'px');dispatchEvent(new Event('resize'))}",[L,21 if L else 0]);p.wait_for_timeout(250);S=[]
+            p.evaluate("()=>{GID++;SKK='';stopSel();clearInterval(window.QI);document.querySelectorAll('.ovl,.jsel,.atm,.atr,.ntc,#sck').forEach(e=>e.remove());$('q').style.display='none';exqDraw({});elim=[false,false,false];const n=M4?2:3;if(!M4)ord=[0,1,2];ph='war';round=2;RG.forEach((r,i)=>{r.o=i%n;r.cap=i<n;r.v=200;r.hz=0;r.hp=i<n?3:0;r.sh=0;r.km=0});busy=false;oi=0;turn=ord[0];renderOrd();draw();step()}")
+            p.wait_for_timeout(420);S.append(('duyuru',p.evaluate(KAP,'.sck-r')));RES and [os.makedirs(RES,exist_ok=True),p.screenshot(path='%s/yer-%s-%d-duyuru.png'%(RES,'2v2' if m4 else '3',W))]
+            p.wait_for_timeout(1500);S.append(('kendi sıran',p.evaluate(KAP,'#st')));RES and p.screenshot(path='%s/yer-%s-%d-ben.png'%(RES,'2v2' if m4 else '3',W))
+            p.evaluate("()=>{busy=true;stopSel();if(M4)M4P[1]='DenizAslantepe';else NM[1]='DenizAslantepe';oi=1;turn=ord[1];selTimer(15000,1,turn)}");p.wait_for_timeout(420);S.append(('başkasının duyurusu',p.evaluate(KAP,'.sck-r')));RES and p.screenshot(path='%s/yer-%s-%d-duyuru2.png'%(RES,'2v2' if m4 else '3',W))
+            S.append(('başkasının sırası',p.evaluate(KAP,'#st')));p.wait_for_timeout(1400 if RES else 0);RES and p.screenshot(path='%s/yer-%s-%d-baska.png'%(RES,'2v2' if m4 else '3',W))
+            p.evaluate("()=>{stopSel();OLH.bn([1,2],M4?'⚔ \\u00021\\u0002 → \\u00022\\u0002 · soru cevaplanıyor':'⚔ \\u00011\\u0001 → \\u00012\\u0001 · soru cevaplanıyor')}");p.wait_for_timeout(350);S.append(('bekleme rozeti',p.evaluate(KAP,'.wtb')));RES and p.screenshot(path='%s/yer-%s-%d-bekle.png'%(RES,'2v2' if m4 else '3',W));p.evaluate("()=>OLH.bn(null,null)")
+            for ad,z in S:bak('yer (%s, %dx%d): %s bölgeyi ve etiketi örtmüyor'%('2v2' if m4 else '3 kişi',W,H,ad),z and z['kara']==0 and z['etiket']==0 and z['ust']>=z['bar'],z)
+        x.close()
+def bot(b):
+    # botlu maç: bot seçerken ve kalesini onarırken de sıra göstergesi çıkar (süresiz), işaret uçarken kapanır
+    for m4 in(False,True):
+        p=b.new_context(viewport={'width':932,'height':430}).new_page();E=[];p.on('pageerror',lambda e:E.append(str(e)[:200]));p.add_init_script("localStorage.setItem('fa_egt','1');localStorage.setItem('fa_tut','1')")
+        p.goto(G['U']);p.wait_for_timeout(1500);p.evaluate("()=>document.querySelectorAll('#gir,#egt,.updo,.coach').forEach(e=>e.remove())");p.evaluate(BASLA,m4);p.wait_for_function("()=>!document.querySelector('.jsel')&&RG.some(r=>r.cap)",timeout=15000);p.wait_for_timeout(500);p.evaluate(SKZ)
+        for o,on in((1,0),(1,1),(0,0)):
+            p.evaluate("([o,on])=>{__sk.length=0;GID++;stopSel();clearInterval(window.QI);document.querySelectorAll('.ovl,.jsel,.atm,.atr,.ntc').forEach(e=>e.remove());$('q').style.display='none';exqDraw({});elim=[false,false,false];const n=M4?2:3;if(!M4)ord=[0,1,2];ph='war';round=2;RG.forEach((r,i)=>{r.o=i%n;r.cap=i<n;r.v=200;r.hz=0;r.hp=i<n?(M4?4:3)-on:0;r.sh=0;r.km=0});busy=false;oi=o;turn=ord[o];renderOrd();draw();const R=Math.random;if(on)Math.random=()=>.05;step();Math.random=R}",[o,on])
+            p.wait_for_timeout(420);e=p.evaluate(ST);a=p.evaluate("o=>M4?M4P[o]:NM[o]",o)
+            bak('botlu maç (%s): sıra %s%s'%('2v2' if m4 else '3 kişi',a if o else 'oyuncuda',' (kalesini onarıyor)' if on else ''),len(e['kart'])==1 and ('endi kalesini onarıyor' in e['ust'])==bool(on) and (('Sıra Sende' in e['ust'] and e['kendi']>0) if not o else ('Sıra '+a+"'" in e['ust'] and not re.search(r'\d',e['ust']))),e)
+        bak('botlu maç: sayfa hatası yok',not E,E);p.close()
+def devir(b):
+    # jokerler maçtan maça karışmaz, oda sahibi ayrılınca kaybolmaz
+    p=b.new_context(viewport={'width':932,'height':430}).new_page();p.add_init_script("localStorage.setItem('fa_egt','1');localStorage.setItem('fa_tut','1')")
+    p.goto(G['U']);p.wait_for_timeout(1500);p.evaluate("()=>{document.querySelectorAll('#gir,#egt,.updo,.coach').forEach(e=>e.remove());const r=Date.now.bind(Date);window.__ek=0;Date.now=()=>r()+__ek}")
+    AC="()=>{M4REQ=true;start()}";p.evaluate(AC);p.wait_for_selector('.jsel',timeout=15000);p.wait_for_timeout(700);p.evaluate("()=>document.querySelector('.jsel .jbk').click()");p.wait_for_timeout(900);bir=p.evaluate("()=>!!document.querySelector('.jsel')")
+    p.evaluate("()=>{__ek=40000}");p.evaluate(AC);p.wait_for_selector('.jsel',timeout=15000);p.wait_for_timeout(700);p.evaluate("()=>{__ek=66000}");p.wait_for_timeout(1500);e=p.evaluate("()=>{const e=document.querySelector('.jsel');return[!!e,!!e&&e.classList.contains('rdy'),e?$('jtm').textContent:'']}")
+    bak('yarıda bırakılan joker seçiminin sayacı yeni maçın seçimini kapatmaz',not bir and e[0] and not e[1],[bir,e]);p.close()
+    class Eski:# sayfa, önceki maçtan kalan jokerlerle açılır
+        def __init__(s):pass
+        def new_context(s,**k):
+            x=b.new_context(**k);y=x.new_page
+            def ac():
+                q=y();q.add_init_script("addEventListener('load',()=>{JK[0]=jkArr({mc:[0,2,4],num:[6,5],map:[11]})})");return q
+            x.new_page=ac;return x
+    for m4 in(False,True):
+        ads=AD if m4 else AD[:3];x,P=G['ac'](Eski(),m4,ads);h=P[0];hazirla(P);ad=h.evaluate("()=>(M4?M4P:NM).map((n,i)=>i?n:'Ali')");S=[P[AD.index(n)] for n in ad];t='2v2' if m4 else '3 kişi'
+        h.evaluate("""()=>{GID++;stopSel();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());JK.forEach(a=>a.fill(0));JK[1][8]=1;ph='war';round=2;elim=[false,false,false];const n=M4?2:3;RG.forEach((r,i)=>{r.o=i%n;r.cap=i<n;r.hp=i<n?3:0;r.v=200;r.hz=0;r.sh=0});oi=1;turn=ord[1];busy=true;renderOrd();draw();OLH.snap();
+          const k=RG.findIndex((r,i)=>i>4&&r.o==0);setTimeout(()=>once(k,turn,1,()=>{}),300)}""")
+        S[1].wait_for_function("()=>$('q').style.display=='flex'&&$('qa')",timeout=9000);S[1].wait_for_timeout(500);L=S[1].evaluate("()=>[...$('q').querySelectorAll('.sq-j')].map(e=>e.innerText.trim())")
+        bak('%s: konuğun soru ekranında önceki maçın jokerleri yok'%t,len(L)==1 and L[0]!='Kullanıldı',L)
+        # oda sahibi ayrılır: herkesin jokeri kendinde kalır
+        J={n:[[0,16],[8,5,11],[2,17],[9,6,7]][i] for i,n in enumerate(ad)}
+        h.evaluate("""J=>{GID++;stopSel();clearInterval(window.QI);stopTick();$('q').style.display='none';JK=JK.map((a,i)=>{const z=a.slice().fill(0);(J[i]||[]).forEach(k=>z[k]=1);return z});oi=1;turn=ord[1];busy=true;draw();OLH.snap()}""",[J[n] for n in ad]);h.wait_for_timeout(900);G['cik'](P,'()=>showMenu()');h.wait_for_timeout(8000)
+        D={a:q.evaluate("()=>({ev:OL.on&&!OL.g,ad:(M4?M4P:NM).slice(),jk:JK.map(a=>a.map((v,k)=>v?k:-1).filter(k=>k>=0)),har:[...Object.keys(GMJ).filter(k=>GMJ[k]).map(Number),...(GCJ?[7]:[])].sort((a,b)=>a-b)})") for a,q in zip(ads[1:],P[1:])};ev=[a for a in D if D[a]['ev']]
+        d={n:sorted(D[ev[0]]['jk'][0 if n==ev[0] else D[ev[0]]['ad'].index(n)]) for n in D} if ev else {};har={n:D[n]['har'] for n in D if n not in ev};bek={n:sorted(J[n]) for n in D};bh={n:[k for k in sorted(J[n]) if k in(7,11,16,17)] for n in har}
+        bak('%s: oda sahibi ayrıldı, %s devraldı, herkesin jokeri kendinde'%(t,ev),len(ev)==1 and d==bek and har==bh,[d,bek,har,bh]);x.close()
+with G['sync_playwright']() as pw:
+    b=pw.chromium.launch(executable_path='/opt/pw-browsers/chromium',args=['--autoplay-policy=no-user-gesture-required','--mute-audio'])
+    for q in SEC:
+        if q in '0123':secim(b,int(q));dene(b,int(q))
+        elif q=='üç':[secim(b,o,False) for o in(0,1,2)]
+        else:{'bitiş':bitis,'joker':joker,'görünüm':gorunum,'sohbet':sohbet,'altın':altin,'bot':bot,'devir':devir,'yer':yer}[q](b)
+    b.close()
+print('SONUÇ:',('%d HATA'%len(HATA)) if HATA else 'TAMAM');[print('  ',h) for h in HATA if 'sayfa hatası' in h];G['s'].shutdown();sys.exit(1 if HATA else 0)
