@@ -47,7 +47,7 @@ def yuz(k):
         koy(z, ac("crown"), 118, 69, 0, 0, 6)
     else:  # beğeni: yüz + başparmak
         koy(z, ac("smiling_face_with_smiling_eyes"), 216, 8, 12)
-        koy(z, ac("thumbs_up"), 116, 134, 112, -8, 7)
+        koy(z, ac("thumbs_up"), 108, 134, 104, -8, 7)
     return z
 
 
