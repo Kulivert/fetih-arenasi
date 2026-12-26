@@ -11,13 +11,14 @@ Bölümler (her biri ayrı ayrı ve yan yana çalıştırılabilir):
   sohbet    mesajlar her ekranda doğru oyuncuda
   altın     altın soruyu herkes cevaplar
   bot       botlu maçta sıra göstergesi
+  devir     jokerler maçtan maça karışmaz, oda sahibi ayrılınca kaybolmaz
   yer       sıra şeridi, duyurusu ve bekleme rozeti hiçbir telefonda bölgeleri ve hedef etiketlerini örtmez ("yer 3" ya da "yer 2v2": tek harita)
 Oda ve sunucu sahtedir (tests/online-testi.py içindeki MOCK).
 """
 import os,re,sys,json
 K=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));A=sys.argv[1:];RES=None
 if '--resim' in A:i=A.index('--resim');RES=A[i+1];del A[i:i+2]
-BOL=['0','1','2','3','üç','bitiş','joker','görünüm','sohbet','altın','bot','yer'];TEK=A[1] if len(A)==2 and A[0] in('yer','görünüm') and A[1] in('3','2v2','bot') else None;HAR=[TEK=='2v2'] if TEK else [False,True];A=A[:1] if TEK else A;SEC=A or BOL;assert all(x in BOL for x in SEC),BOL;sys.argv=[sys.argv[0],'0']
+BOL=['0','1','2','3','üç','bitiş','joker','görünüm','sohbet','altın','bot','devir','yer'];TEK=A[1] if len(A)==2 and A[0] in('yer','görünüm') and A[1] in('3','2v2','bot') else None;HAR=[TEK=='2v2'] if TEK else [False,True];A=A[:1] if TEK else A;SEC=A or BOL;assert all(x in BOL for x in SEC),BOL;sys.argv=[sys.argv[0],'0']
 T=open(K+'/tests/sira-testi.py',encoding='utf-8').read();G={'__file__':K+'/tests/sira-testi.py'};exec(T[:T.index('def S8(')],G);HATA=G['HATA']
 AD=['Ali','Berk','Cem','Deniz']
 KUR="""o=>{GID++;stopSel();clearInterval(window.QI);stopTick();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());$('q').style.display='none';exqDraw({});
@@ -246,11 +247,37 @@ def bot(b):
             p.wait_for_timeout(420);e=p.evaluate(ST);a=p.evaluate("o=>M4?M4P[o]:NM[o]",o)
             bak('botlu maç (%s): sıra %s'%('2v2' if m4 else '3 kişi',a if o else 'oyuncuda'),len(e['kart'])==1 and (('Sıra Sende' in e['ust'] and e['kendi']>0) if not o else ('Sıra '+a+"'" in e['ust'] and not re.search(r'\d',e['ust']))),e)
         bak('botlu maç: sayfa hatası yok',not E,E);p.close()
+def devir(b):
+    # jokerler maçtan maça karışmaz, oda sahibi ayrılınca kaybolmaz
+    p=b.new_context(viewport={'width':932,'height':430}).new_page();p.add_init_script("localStorage.setItem('fa_egt','1');localStorage.setItem('fa_tut','1')")
+    p.goto(G['U']);p.wait_for_timeout(1500);p.evaluate("()=>{document.querySelectorAll('#gir,#egt,.updo,.coach').forEach(e=>e.remove());const r=Date.now.bind(Date);window.__ek=0;Date.now=()=>r()+__ek}")
+    AC="()=>{M4REQ=true;start()}";p.evaluate(AC);p.wait_for_selector('.jsel',timeout=15000);p.wait_for_timeout(700);p.evaluate("()=>document.querySelector('.jsel .jbk').click()");p.wait_for_timeout(900);bir=p.evaluate("()=>!!document.querySelector('.jsel')")
+    p.evaluate("()=>{__ek=40000}");p.evaluate(AC);p.wait_for_selector('.jsel',timeout=15000);p.wait_for_timeout(700);p.evaluate("()=>{__ek=66000}");p.wait_for_timeout(1500);e=p.evaluate("()=>{const e=document.querySelector('.jsel');return[!!e,!!e&&e.classList.contains('rdy'),e?$('jtm').textContent:'']}")
+    bak('yarıda bırakılan joker seçiminin sayacı yeni maçın seçimini kapatmaz',not bir and e[0] and not e[1],[bir,e]);p.close()
+    class Eski:# sayfa, önceki maçtan kalan jokerlerle açılır
+        def __init__(s):pass
+        def new_context(s,**k):
+            x=b.new_context(**k);y=x.new_page
+            def ac():
+                q=y();q.add_init_script("addEventListener('load',()=>{JK[0]=jkArr({mc:[0,2,4],num:[6,5],map:[11]})})");return q
+            x.new_page=ac;return x
+    for m4 in(False,True):
+        ads=AD if m4 else AD[:3];x,P=G['ac'](Eski(),m4,ads);h=P[0];hazirla(P);ad=h.evaluate("()=>(M4?M4P:NM).map((n,i)=>i?n:'Ali')");S=[P[AD.index(n)] for n in ad];t='2v2' if m4 else '3 kişi'
+        h.evaluate("""()=>{GID++;stopSel();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());JK.forEach(a=>a.fill(0));JK[1][8]=1;ph='war';round=2;elim=[false,false,false];const n=M4?2:3;RG.forEach((r,i)=>{r.o=i%n;r.cap=i<n;r.hp=i<n?3:0;r.v=200;r.hz=0;r.sh=0});oi=1;turn=ord[1];busy=true;renderOrd();draw();OLH.snap();
+          const k=RG.findIndex((r,i)=>i>4&&r.o==0);setTimeout(()=>once(k,turn,1,()=>{}),300)}""")
+        S[1].wait_for_function("()=>$('q').style.display=='flex'&&$('qa')",timeout=9000);S[1].wait_for_timeout(500);L=S[1].evaluate("()=>[...$('q').querySelectorAll('.sq-j')].map(e=>e.innerText.trim())")
+        bak('%s: konuğun soru ekranında önceki maçın jokerleri yok'%t,len(L)==1 and L[0]!='Kullanıldı',L)
+        # oda sahibi ayrılır: herkesin jokeri kendinde kalır
+        J={n:[[0,16],[8,5,11],[2,17],[9,6,7]][i] for i,n in enumerate(ad)}
+        h.evaluate("""J=>{GID++;stopSel();clearInterval(window.QI);stopTick();$('q').style.display='none';JK=JK.map((a,i)=>{const z=a.slice().fill(0);(J[i]||[]).forEach(k=>z[k]=1);return z});oi=1;turn=ord[1];busy=true;draw();OLH.snap()}""",[J[n] for n in ad]);h.wait_for_timeout(900);G['cik'](P,'()=>showMenu()');h.wait_for_timeout(8000)
+        D={a:q.evaluate("()=>({ev:OL.on&&!OL.g,ad:(M4?M4P:NM).slice(),jk:JK.map(a=>a.map((v,k)=>v?k:-1).filter(k=>k>=0)),har:[...Object.keys(GMJ).filter(k=>GMJ[k]).map(Number),...(GCJ?[7]:[])].sort((a,b)=>a-b)})") for a,q in zip(ads[1:],P[1:])};ev=[a for a in D if D[a]['ev']]
+        d={n:sorted(D[ev[0]]['jk'][0 if n==ev[0] else D[ev[0]]['ad'].index(n)]) for n in D} if ev else {};har={n:D[n]['har'] for n in D if n not in ev};bek={n:sorted(J[n]) for n in D};bh={n:[k for k in sorted(J[n]) if k in(7,11,16,17)] for n in har}
+        bak('%s: oda sahibi ayrıldı, %s devraldı, herkesin jokeri kendinde'%(t,ev),len(ev)==1 and d==bek and har==bh,[d,bek,har,bh]);x.close()
 with G['sync_playwright']() as pw:
     b=pw.chromium.launch(executable_path='/opt/pw-browsers/chromium',args=['--autoplay-policy=no-user-gesture-required','--mute-audio'])
     for q in SEC:
         if q in '0123':secim(b,int(q));dene(b,int(q))
         elif q=='üç':[secim(b,o,False) for o in(0,1,2)]
-        else:{'bitiş':bitis,'joker':joker,'görünüm':gorunum,'sohbet':sohbet,'altın':altin,'bot':bot,'yer':yer}[q](b)
+        else:{'bitiş':bitis,'joker':joker,'görünüm':gorunum,'sohbet':sohbet,'altın':altin,'bot':bot,'devir':devir,'yer':yer}[q](b)
     b.close()
 print('SONUÇ:',('%d HATA'%len(HATA)) if HATA else 'TAMAM');[print('  ',h) for h in HATA if 'sayfa hatası' in h];G['s'].shutdown();sys.exit(1 if HATA else 0)

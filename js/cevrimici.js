@@ -47,9 +47,35 @@ const rIni=n=>{const c=[...String(n||"").trim()][0];return c?esc(c.toLocaleUpper
 const rSlot=(n,tags)=>n==null?`<div class="rps e"><span class="rav">${RIC('<path d="M12 6v12M6 12h12"/>')}</span><b>Oyuncu bekleniyor</b><i class="rdt"><i></i><i></i><i></i></i></div>`:n===""?`<div class="rps e"><span class="rav"></span><b>Bağlanıyor</b><i class="rdt"><i></i><i></i><i></i></i></div>`:`<div class="rps"><span class="rav" style="--h:${rHue(n)}">${rIni(n)}</span><b>${esc(n)}</b>${(tags||[]).map(x=>`<em class="rtg${x=="Ev sahibi"?" h":""}">${x}</em>`).join("")}</div>`;
 const rBot=()=>`<div class="rps"><span class="rav" style="--h:200">${RIC('<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/>')}</span><b>Bot</b></div>`;
 const rCode=(c,pw,hint)=>`<div class="rcard"><div class="rl2">Oda Kodu</div><div class="code">${esc(String(c||"").toUpperCase())}</div>${hint?`<small>${hint}</small>`:""}${pw?`<div class="rpw">${RLK}<span>Şifre</span><b>${esc(pw)}</b></div>`:""}</div>`;
-function nkBad(v){const a=String(v||"").toLocaleLowerCase("tr").replace(/[ığüşöç]/g,c=>({"ı":"i","ğ":"g","ü":"u","ş":"s","ö":"o","ç":"c"})[c]).replace(/[\s_.\-]/g,"");
- const b=a.replace(/[013457@$]/g,c=>({"0":"o","1":"i","3":"e","4":"a","5":"s","7":"t","@":"a","$":"s"})[c]).replace(/(.)\1+/g,"$1"),c=a.replace(/[0-9]/g,"").replace(/(.)\1+/g,"$1");
- return /orospu|orspu|yarak|amcik|aminako|sikerim|siktir|sikis|sikik|pezevenk|yavsak|kahpe|surtuk|gavat|kaltak|ibne|gotveren|gotlek|ananisik|fuck|shit|bitch|pusy|porn|hitler/.test(b)||[b,c].some(x=>/^(amk|aq|oc|pic|got|sik|sikim|sex|seks|pust)$/.test(x))}
+/* Kullanıcı adında küfür denetimi. Sunucudaki nick_temiz (supabase-v307.sql) aynı metinleri kullanır: biri değişirse öbürü de değişir, tests/ad-testi.py ikisini karşılaştırır.
+   Harf oyunları çözülür (SİKEN, s1k3n, s.i.k.e.n, siiiken, süslü ve Kiril harfler). Kalıplarda S ş'dir, I noktasız ı, O ö, C ç: Aşık, Işık Eren, Sıkı, Götür, Askerim, Şehitler gibi adlar serbest kalır. */
+const NKA="âîûşıöçğüаеоркхутмнісѕјԁɡαειοκρτυχνᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘʀꜱᴛᴜᴠᴡʏᴢłøđ@$€!|",NKB="aiuSIOCguaeopkxytmhicsjdgaeiokptuxvabcdefghijklmnoprstuvwyzlodaseii",
+ NKR=new RegExp(["s[iI]k(er|en|ey|ec|t[iI]r|i[sS])","sik(em|ic|ik|im|iy|it|ie|ii|in[ie]|t[iI]|d[iI]|me|mi|se|sin|ler|ko|ben|kaf|esi|il(esi|m[iI]S))"," sik(i|t|m|ip|in|inde|inden|li|siz|sok)? ",
+" s[iI]?kt[iI]*r"," sk(er[iI]?m|ec[ae]m|ey[iI]m|mek|t[iI]+m)","s[iI]kd[iI]r","s[iI]q(er|en|ey|i[sS]|t[iI]r|im)"," [zx][iI]k(er[iI]m|ey|t[iI]r|i+[sSmk] )",
+" g[iI]b(er[iI]m|t[iI]|mek|ey|[iI][sS] )"," (has+)?s[iI]tt[iI]r ","hsktr"," S(ikt[iI]r|[iI]k(er |ey[iI]m|en |i[sS] ))","[^t]orospu"," oros(p|b|top)"," orus[pb]"," ors[pb]"," oropsu",
+"[^i]yarr+a+[kgq]"," yarr+a+[mn]"," yara[kq]( |l[iI]|lar|s[iI]z|[iI]m|t)"," yarag[iI]","(dal|at|kara|koca)yara[kq]"," y[ae]?rr[ae]?k","[ aeiIou]amc[iIu][kg]"," amc[iI] ",
+"am[iI]?na(ko[^r]|go|so)","am[iI]na [kg]oy(a[rcy]|[iI]*m)"," amI(na|n|n[iI]|s[iI]n[aiI]) "," amInogl"," am(k|salak|yala|dele|biti |q |s[iI]k)","[aeiIouOntkygv]amk ","(ral|ter|ler|lar)amk ",
+" awk "," aq ","anan[iI](n[iI]? ?am[iI]|n[iI]?am|s[iI]k|z[iI]s[iI]k|z[iI]n ?am[iI])","anas[iI]n[iI]n ?am[iI]"," anan[iI](z[iI])? ","avrad[iI]n"," koy[iI]+m "," sok(ay[iI]m|ar[iI]m|am )",
+"[kg]odu(g|gu|u)?mun ","pezeve[nk]"," pezo ","yavu?[sS]a[kg]","kah[pb]e"," kanc[iI]k","surtu[kg]"," [gk]ava[td] "," gavat","kaltak","keva[sS]e","fahi[sS]e","[^e]kerh?ane",
+"genelev( |ler|ci|de)","[kg]ulampara"," ib[iI]?ne"," ipne","[iI]bne "," puSt( |lar|luk|um|un|t)"," pust( |lar|luk)","g[oO]tver"," gtver"," g[oO]t ",
+" g[oO]t(e?lek|[oO][sS] |cu |un[ue] |unde|s[iI]k|lala|une?(ko|gir|sok))"," gOt(?!ur|z|eb|al|h)"," piC"," pic( |ler |lik )","pickuru"," oC( |ocu)"," Cuk ",
+" [td]a[sS]+a(k( |l[iI]|lar|s[iI]z)|g[iI]( |[mn]))","dalta[sS]+ak"," porn","[^as]porno","pornhub"," seks(?!en|e[kg]|iyon|an|tan)","seks "," sex(?!ta|to)","(grup|oral|anal|cam)sex",
+"sev[iI](Sel[iI]m|[sS]me[kl ])","[^yk]azg[iI]n"," azd[iI](m |r([ae]n|[iI]c[iI]))"," abazan","ma[sS]turb","otuzbirc","tecavuz","pedo(f|ph)il","subyanc[iI]"," oglanc[iI] "," va[jg][iI]na",
+"[kc]l[iI]tor[iI]s"," sakso(?!f|n)","es[ck]ort"," domal( |[ae]n|t|d[iI]|m|s)"," malafat","e[sS]og?l?u?l?e[sS]e[kg]","itoglu ?it"," [sS]erefs[iI]z"," hays[iI]yets[iI]z"," c[iI]b[iI]l+[iI]yets",
+" namus+uz"," ger[iI]zekal"," [vw]eled[iI]?z[iI]na","dumbuk","dey+us"," godo[sS]"," bok( |tan|cu |lu |lar|yiyen|um )"," bombok"," os+ur(u|g|m|a| )","s[iI][cC](ar[iI]m|ay[iI]m)",
+" s[iI][cC](t[iI][mnkg]|m[iI]k)","d[oO]l[iI]sraf"," [sS][iI]ll[iI]k ","fuck","fuxk","phuck"," fcuk"," fuk(er)? ","motherf","madafaka"," shit(?!ak)","(bul+|hol+y|dog|horse|dip)shit","bitch",
+"biatch"," pus+y ","as+hole","arsehole","(blow|hand)job","cumshot","creampie","gangbang","xvideos","xhamster","redtube","brazzers","onlyfans","faggot","nigger","nigga"," hitler",
+"(adolf|heil|hayl) ?hitler","erot[iI][kc]","hentai","whore"," bastard(s|o)? "," (dick|cock|cunt|slut|twat|milf|tits|boobs?|rapist|anal|anus|cum|wanker|xnxx|dildo|penis) "].join("|")),
+ NKX=/^(aq|o[cC]|pi[cC]|g[oO]t|s[iI]k|sik([iI]|en|er([iI]m)?|ey[iI]m|i[sSkm]|ici|t[iI]r(git)?)|pu[sS]t|kaSar|orospu(cocugu)?|yarak|amc[iI]k|[iI][bp]ne|pezevenk|surtuk|yav[sS]ak|kah[pb]e|kaltak|gavat|ta[sS]ak|fahi[sS]e|azg[iI]n|porno(cu)?|fuck)$/,/* adın tamamı */
+ NKS=/(?:sikke(?= |ci|li|ler|m |si|den |de )| sikender| (?:(?:oz|gun|ay)?[iI]|a|ba|be|de|deg[iI]|e|ek|fa|ka|ke|kla|k[iI]|mu|p|p[iI]|ten|tev|tok|ant[iI]tok)[sS][iI]k)/g,NKI=/S[iI]k(?!t[iI]r|er |ey[iI]m|en |i[sS] )/g,/* serbest "sik"ler: ışık, aşık, klasik, kaşık, sikke */
+ NK31=/(^|[^0-9])31 ?(c[iı]|[cç]ek(en|er)?)($|[^a-zçğıöşü])/;
+function nkBad(v){const h=String(v||"").trim();if(/^Oyuncu_[0-9a-f]{3,4}(_[0-9a-f]{3})?$/.test(h))return false;/* sunucunun ürettiği ad */
+ const tr=(t,a,b)=>{const A=[...a];return[...t].map(c=>{const i=A.indexOf(c);return i<0?c:b[i]}).join("")},k=h.normalize("NFKC").replace(/([a-zçğıöşü])([A-ZÇĞİÖŞÜ])/g,"$1 $2").replace(/[İI]/g,"i").toLowerCase();if(NK31.test(k))return true;
+ const u=tr(tr(k,NKA,NKB).normalize("NFKD").replace(/[\u0300-\u036f]/g,""),NKA,NKB),bos=t=>" "+t.replace(/[^a-zSIOC]+/g," ").trim()+" ",tek=t=>t.replace(/([a-zA-Z])\1+/g,"$1"),ser=t=>t.replace(NKS," #").replace(NKI,"#");
+ /* rakamlar harf sayılarak (yalnızca harf içeren parçada) ve ayraç sayılarak iki kez bakılır; x: ad + noktalı parçaları birleşik + tek tek yazılan harfleri birleşik */
+ return[u.replace(/[^ _.\-]+/g,t=>/[a-zSIOC]/.test(t)?tr(t,"013457","oieast"):t),u].some(t=>{const s=bos(t),j=s.replace(/ /g,""),
+  x=ser(s+bos(t.replace(/[_.\-]+(?=[a-zA-Z0-9][a-zA-Z0-9])/g,""))+s.replace(/ ([a-zA-Z]{1,2})(?= )/g,"_$1_").replace(/__/g,"").replace(/_/g," "));
+  return NKR.test(x)||NKR.test(ser(tek(x)))||NKX.test(j)||NKX.test(tek(j))})}
 window.nkBad=nkBad;
 const btn=(ic,t,d,cls)=>`<button class="mi ${cls||""}"><span class="ic">${ic}</span><span><b>${t}</b>${d?`<small>${d}</small>`:""}</span></button>`;
 function wire(root,map){[...root.querySelectorAll("button.mi")].forEach((b,i)=>{const f=map[i];if(f)b.onclick=()=>{sfx("tikla");f()}})}
@@ -78,7 +104,7 @@ function grAdim(s,msg){const a=grHe();if(!a)return;const SB=window.FA_SRV.__supa
  on("gsb",async()=>{if(offNow())return grEr(NETMSG);const er=$("er");mes(1);try{sessionStorage.setItem("fa_gd",String(Date.now()))}catch(x){__ce(x)}try{await gGo(er,ok=>{if(ok)girTamam()})}finally{mes(0)}});
  on("grp",()=>{e.classList.add("gizli");supaLogin0(0).then(ok=>{if(ok==="unut"){GR.e=null;e.remove();return}e.classList.remove("gizli");if(ok)girTamam();else $("menu").style.display="none"})});
  on("grm",async()=>{if(offNow())return grEr(NETMSG);if(!SB.guestSaved())return grAdim("ad");mes(1);grEr("Bağlanıyor…");try{window.faSetRem(true);if(await SB.guestResume())return girTamam();grAdim("ad")}catch(x){__ce(x);grAdim(SB.guestSaved()?"sec":"ad",String(x&&x.message||x))}finally{mes(0)}});
- const f=a.querySelector("form");if(f)f.onsubmit=async ev=>{ev.preventDefault();if(a.classList.contains("mes"))return;const v=$("nk").value.trim();if(nkMsg(v))return grEr(nkMsg(v));if(window.nkBad(v))return grEr("Bu kullanıcı adı kullanılamaz.");
+ const f=a.querySelector("form");if(f)f.onsubmit=async ev=>{ev.preventDefault();if(a.classList.contains("mes"))return;const v=$("nk").value.trim();if(nkMsg(v))return grEr(nkMsg(v));if(window.nkBad(v))return grEr("Bu kullanıcı adı alınamaz.");
   if(offNow())return grEr(NETMSG);sfx("tikla");mes(1);try{document.activeElement.blur()}catch(x){__ce(x)}grEr("Hesabın hazırlanıyor…");window.faSetRem(true);
   try{egtIste(1);await SB.guestNew(v);girTamam()}catch(x){egtIste(0);mes(0);grEr(String(x&&x.message||x))}};
  if(f&&matchMedia("(pointer:fine)").matches)setTimeout(()=>{const x=$("nk");x&&x.focus()},60)}
@@ -167,7 +193,7 @@ function gQuit(){acDone(false);gOff();api.logout()}
 async function nkHas(u){if(u.user_metadata&&u.user_metadata.nick||ACN[u.id])return true;
  try{const D=await FA_SRV.use("db"),p=await D.doc("players/"+u.id).get();if(p.exists&&p.data().nick){ACN[u.id]=1;try{localStorage.setItem("fa_nick",p.data().nick)}catch(e){__ce(e)}return true}return false}catch(e){__ce(e);return true}}
 function gNickOv(u,msg){if(!GR.e)girAc();grAdim("yuk");GR.e.classList.add("adk");gOv("ad",`<div class="gr-f"><b>Kullanıcı Adını Seç</b><div class="gr-r"><input class="in" id="gnk" data-na="1" maxlength="14" autocomplete="off" placeholder="3-14 karakter" aria-label="Kullanıcı adı"><button class="gr-o" id="gok" type="button"><span>Başla</span></button></div><div class="err" id="gerr" role="alert">${esc(msg||"")}</div><p>Diğer oyuncular seni bu adla görür.</p><button class="gr-y" id="glo" type="button">Çıkış Yap</button></div>`);
- $("gok").onclick=async()=>{sfx("tikla");const v=$("gnk").value.trim(),er=$("gerr"),bt=$("gok");if(nkMsg(v))return er.textContent=nkMsg(v);if(window.nkBad(v))return er.textContent="Bu kullanıcı adı kullanılamaz.";er.textContent="Kaydediliyor…";bt.disabled=true;
+ $("gok").onclick=async()=>{sfx("tikla");const v=$("gnk").value.trim(),er=$("gerr"),bt=$("gok");if(nkMsg(v))return er.textContent=nkMsg(v);if(window.nkBad(v))return er.textContent="Bu kullanıcı adı alınamaz.";er.textContent="Kaydediliyor…";bt.disabled=true;
   try{const SB=gSB();if(!(await SB.nickFree(v)))throw new Error("Bu kullanıcı adı alınmış. Başka bir ad dene.");const D=await FA_SRV.use("db");await D.doc("players/"+u.id).set({nick:v,ts:Date.now()});ACN[u.id]=1;egtIste(1);try{localStorage.setItem("fa_nick",v)}catch(x){__ce(x)}ME.nick=v;SB.metaSet({nick:v}).catch(x=>__ce(x));gOff();try{acctDraw()}catch(x){__ce(x)}acDone(true);acChk()}catch(x){er.textContent=String(x&&x.message||x);bt.disabled=false}};
  $("glo").onclick=()=>{sfx("tikla");gQuit()}}
 function gLinkOv(msg){const old=gOld();gOv("bag",`<b>Hesabını Google'a Bağla</b><p>E-postayla giriş kaldırıldı. Hesabını Google'a bağla, bundan sonra Google ile gir. Kupaların, altının ve tüm ilerlemen korunur.</p>${GBB()}${old?'<p>Bunun için önce uygulamayı güncellemen gerekiyor.</p><div class="tbn"><button class="nx" id="gup" type="button">Uygulamayı Güncelle</button></div>':gBtn("gok","Google ile Bağla")}<div class="err" id="gerr">${esc(msg||"")}</div><button class="glo" id="glo" type="button">Çıkış Yap</button>`);
@@ -229,7 +255,7 @@ async function gate(){
 function register(msg){
  const pre=(ME.nick||ME.name||"").split(" ")[0].slice(0,14);
  const b=shell("Giriş","Kullanıcı adını seç",`<input class="in" id="nk" maxlength="14" placeholder="Kullanıcı adı (3-14 karakter)" value="${esc(pre)}"><div class="err" id="er">${esc(msg||"")}</div>${btn("✔","Kaydol / Giriş Yap","","main")}${btn("‹","Geri")}`);
- wire(b,[async()=>{const v=$("nk").value.trim();if(nkMsg(v))return $("er").textContent=nkMsg(v);if(window.nkBad(v))return $("er").textContent="Bu kullanıcı adı kullanılamaz.";
+ wire(b,[async()=>{const v=$("nk").value.trim();if(nkMsg(v))return $("er").textContent=nkMsg(v);if(window.nkBad(v))return $("er").textContent="Bu kullanıcı adı alınamaz.";
   try{await API.db.doc("players/"+ME.id).set({nick:v,ts:Date.now()});ME.nick=v;try{localStorage.setItem("fa_nick",v)}catch(e){__ce(e)}gate()}catch(e){$("er").textContent="Kayıt yapılamadı: "+(e&&e.message||e)}},back])}
 const VER=(document.title.match(/v(\d+\.\d+)/)||[])[1]||"";
 function blocked(){const b=shell("Erişim Kapalı","",`${bosD(BOI.kilit,"Erişim Kapalı","Hesabın online oyundan engellenmiş.")}${btn("‹","Geri")}`);wire(b,[back])}
@@ -478,7 +504,7 @@ function specQ(tt,q,who,vs){seenAdd(q[0]);const d=$("q"),o=q.slice(1).sort(()=>M
  window.__spk=tok;specTimer(d);{const nw=Date.now(),qq=SJQ.filter(z=>nw-z[2]<4000);SJQ=[];qq.forEach(z=>specJ(z[0],z[1],1))}}
 let SJQ=[];function specJ(k,x,q){const d=$('q'),qa=$('qa');if(!window.__spk||!d||!qa||d.style.display=='none'){if(!q)SJQ.push([k,x,Date.now()]);return}if(k==0&&Array.isArray(x))[...qa.children].forEach(b=>{if(x.includes(b.dataset.a)){b.disabled=true;b.classList.add('el')}});}
 function specExt(){const tf=$("tf");if(!window.__spk||!tf)return;const el=performance.now()-SPT0;SPX+=10000;tbRun(tf,20000+SPX,el);stopTick();const q=$("q");sqHn(q,"sure",JSV(1)+"<span>Ek süre kullanıldı · +10 sn</span>");setTimeout(()=>sqHn(q,"sure",null),2600)}
-function specTimer(d){clearInterval(SPI);stopTick();SPX=0;const tm=d.querySelector(".tm"),t0=SPT0=performance.now();if(tm)tm.textContent="20";SPI=setInterval(()=>{const r=Math.max(0,20000+SPX-(performance.now()-t0));if(tm){setTxt(tm,Math.ceil(r/1000));if(r<=5000)tm.classList.add("lo")}if(r<=5960&&r>0)startTick();if(r<=0){clearInterval(SPI);stopTick()}},100)}
+function specTimer(d){clearInterval(SPI);stopTick();SPX=0;const tm=d.querySelector(".tm"),t0=SPT0=performance.now();if(tm)tm.textContent="20";SPI=setInterval(()=>{const r=Math.max(0,20000+SPX-(performance.now()-t0));if(tm){setTxt(tm,Math.ceil(r/1000));if(r<=5000)tmLo(tm,true)}if(r<=5960&&r>0)startTick();if(r<=0){clearInterval(SPI);stopTick()}},100)}
 function specN(tt,who,vs){const d=$("q"),tok=++SPQ;sqAc(d);d.innerHTML=sqH(vs||{r:"g",l:who})+`<div class="sq-m">${sqR(tt,"İzliyorsun")}<h2 class="sq-t">${tt}</h2><div class="sq-en"><small>En yakın cevabı veren kazanır</small></div></div>`;
  sqFit(d);sqPs();tbRun($("tf"),20000);window.__spk=tok;specTimer(d)}
 function specE(ok,picks){const tok=window.__spk;if(!tok||tok!==SPQ)return;{const q0=$("qa");q0&&q0.classList.add("rv")}clearInterval(SPI);stopTick();{const hs=(picks||[]).filter(x=>!(M4?B4:BOT)[x[0]]),g=hs.some(x=>x[1]===ok);sfx(g?"ok":hs.length?"no":"sure_doldu")}const d=$("q"),bs=[...d.querySelectorAll("#qa button")];bs.forEach(x=>{const cs=(picks||[]).filter(p=>p[1]==x.dataset.a).map(p=>p[0]);x.classList.add(x.dataset.a==ok?"good":cs.length?"bad":"dim");if(cs.length)x.insertAdjacentHTML("beforeend",sqPk(cs))});{const r={};(picks||[]).forEach(([w,c])=>r[w]=c===ok);vsMark(r)}const tf=$("tf");if(tf)tf.style.animationPlayState="paused";window.setTimeout(()=>{if(SPQ===tok){d.style.display="none";window.__spk=0}},1500)}
@@ -1740,7 +1766,7 @@ const api={
    try{await SB.deleteAccount();ME.id=null;ME.admin=false;showMenu()}catch(e){er.textContent=String(e&&e.message||e)}},()=>api.account()])},
  changeNick(uid,nk){
   const b=shell("Kullanıcı Adını Değiştir","Diğer oyuncular seni bu adla görür",`<input class="in" id="nk" data-na="1" maxlength="14" placeholder="Kullanıcı adı (3-14 karakter)" value="${esc(nk||"")}"><div class="err" id="er"></div>${btn("✔","Devam",nkPr()?nkPr()+" altın":"","main")}${btn("‹","Geri")}`);
-  wire(b,[async()=>{const v=$("nk").value.trim(),er=$("er");if(nkMsg(v))return er.textContent=nkMsg(v);if(v===nk)return er.textContent="Bu zaten senin kullanıcı adın.";if(window.nkBad(v))return er.textContent="Bu kullanıcı adı kullanılamaz.";er.textContent="Kontrol ediliyor…";
+  wire(b,[async()=>{const v=$("nk").value.trim(),er=$("er");if(nkMsg(v))return er.textContent=nkMsg(v);if(v===nk)return er.textContent="Bu zaten senin kullanıcı adın.";if(window.nkBad(v))return er.textContent="Bu kullanıcı adı alınamaz.";er.textContent="Kontrol ediliyor…";
    const SB=SBX();await walLoad();if(v.toLowerCase()!==String(nk||"").toLowerCase()&&!(await SB.nickFree(v))){if(er.isConnected)er.textContent="Bu kullanıcı adı alınmış. Başka bir ad dene.";return}
    if(!er.isConnected)return;er.textContent="";nickAsk(nk,v)},()=>api.account()])},
  changePw(em,msg,ok){const SB=window.FA_SRV.__supa;

@@ -13,11 +13,11 @@ import os,sys,threading,functools,time
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 KOK=next((a[6:] for a in sys.argv[1:] if a.startswith('--kok=')),os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PAR=[a for a in sys.argv[1:] if a.isdigit()] or list('12345');HATA=[];KARE=40;SORU=15
+PAR=[a for a in sys.argv[1:] if a.isdigit()] or list('12345');HATA=[];KARE=34;SORU=24 # soruda halka saniyede 20 adım atar (tbRun, v6.51)
 class H(SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 s=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=KOK));threading.Thread(target=s.serve_forever,daemon=True).start();U='http://127.0.0.1:%d/index.html'%s.server_address[1]
-INIT="localStorage.setItem('sb-test-auth-token','0123456789');localStorage.setItem('fa_rn','9999');localStorage.setItem('fa_tut','1');localStorage.setItem('fa_shopnews2','1');localStorage.setItem('fa_gqs','1');"
+INIT="localStorage.setItem('sb-test-auth-token','0123456789');localStorage.setItem('fa_rn','9999');localStorage.setItem('fa_tut','1');localStorage.setItem('fa_shopnews2','1');localStorage.setItem('fa_gqs','1');Object.defineProperty(window,'devicePixelRatio',{get:()=>3});" # sayaç adım sıklığını piksel yoğunluğuna göre seçer (tbRun): telefonunki
 BASLA="m4=>{document.querySelectorAll('.ovl,.coach,#tut,.updo').forEach(e=>e.remove());M4REQ=m4;document.getElementById('menu').style.display='none';start();setTimeout(()=>{const r=document.getElementById('jrnd');r&&r.click();setTimeout(()=>{const g=document.getElementById('jgo');g&&g.click()},300)},900)}"
 # maçı istenen ana getirir: kalelerin canı, tur, sıra
 KUR="""([hp,tur,sira])=>{GID++;try{stopSel()}catch(e){}clearInterval(window.QI);try{stopTick()}catch(e){}document.querySelectorAll('.ovl,.jsel,.cfm,.atm,.atr,.fta').forEach(e=>e.remove());$('q').style.display='none';odakSil();
@@ -56,11 +56,16 @@ class Mac:
             if o.bit:break
             o.g.wait_for_timeout(50)
         return sum(e['name']=='DirectRenderer::DrawFrame' for e in o.ev)/sn
-    # soru ve bekleme anlarında iki ölçümün küçüğü: araya giren kısa bir olay (cevap işareti, kare sayan bekçi) sonucu bozmasın
-    def durgun(o):return min(o.kare(),o.kare())
+    # soru ve bekleme anlarında birkaç ölçümün en küçüğü: araya giren kısa bir olay (cevap işareti, kare sayan bekçi) sonucu bozmasın
+    def durgun(o,en):
+        k=99
+        for _ in range(4):
+            k=min(k,o.kare())
+            if k<=en:break
+        return k
     def olc(o,ad,geldi,bekle,en=KARE):
         if not geldi:return bak(False,ad,'bu ana gelinemedi')
-        o.g.wait_for_timeout(bekle);a=o.g.evaluate(AKICI);k=o.kare() if en==KARE or en>=30 else o.durgun();a={**a,**o.g.evaluate(AKICI)};bak(not a and k<=en,ad,'%.0f kare/sn%s'%(k,' | sürekli akıcı: '+', '.join(list(a)[:8]) if a else ''))
+        o.g.wait_for_timeout(bekle);a=o.g.evaluate(AKICI);k=o.kare() if en==KARE or en>=30 else o.durgun(en);a={**a,**o.g.evaluate(AKICI)};bak(not a and k<=en,ad,'%.0f kare/sn%s'%(k,' | sürekli akıcı: '+', '.join(list(a)[:8]) if a else ''))
     def son(o,ad):bak(not o.er,ad+': sayfa hatası yok',o.er[:2] or '');o.c.close()
 def p1(b):
     m=Mac(b);m.kur(3,2);m.olc('bölge seçimi',m.secim(),6500);ok=m.saldir();m.g.wait_for_timeout(900);bak(ok and m.g.evaluate(DURUK),'soruda ve sıra şeridinde küçük resimlerin çerçevesi durur');m.olc('soru',ok,3600,SORU);m.olc('sorunun son saniyeleri',m.bek("()=>!!document.querySelector('#q .tm.lo')",15000),400,30);m.kur(1,2);m.olc('yaralı kaleyle seçim',m.secim(),6500,36);m.olc('seçimin son saniyeleri',m.bek("()=>!!document.querySelector('#st.lo')",12000),400,38);m.son('1')
