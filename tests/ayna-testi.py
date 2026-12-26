@@ -45,8 +45,11 @@ class Hizli:
         x=s.b.new_context(**k);x.add_init_script(HIZLI);return x
 with G['sync_playwright']() as pw:
     b=pw.chromium.launch(executable_path='/opt/pw-browsers/chromium',args=['--autoplay-policy=no-user-gesture-required','--mute-audio'])
-    x,P=G['ac'](Hizli(b),M4,AD);h=P[0];ad=h.evaluate("a=>NM.map((n,i)=>i?n:a)",AD[0]);S=[P[AD.index(a)] for a in ad]
-    for i,p in enumerate(S):p.evaluate(KAYIT,UYKU and i==len(S)-1)
+    def kayit(P):# kayıt joker ekranında, maç başlamadan açılır: ilk ses ve olaylar da sayılır
+        for p in P[1:]:p.wait_for_function("()=>document.querySelector('.jsel')",timeout=9000)
+        ad=P[0].evaluate("a=>NM.map((n,i)=>i?n:a)",AD[0])
+        for i,a in enumerate(ad):P[AD.index(a)].evaluate(KAYIT,UYKU and i==len(ad)-1)
+    x,P=G['ac'](Hizli(b),M4,AD,kayit);h=P[0];ad=h.evaluate("a=>NM.map((n,i)=>i?n:a)",AD[0]);S=[P[AD.index(a)] for a in ad]
     if ESIT:h.evaluate(ESITLE)
     t0=time.time();bitti=False
     while time.time()-t0<400 and not bitti:
@@ -61,7 +64,10 @@ with G['sync_playwright']() as pw:
             elif e[0]=='ses' and e[1] in ORTAK_SES:C['ses '+e[1]][i]+=1
     bak('izlenen işlevlerin hepsi oyunda var',not yok,sorted(yok));erken=M4 and C['bildirim BAŞKENT ELE GEÇİRİLDİ'][0]>=2  # iki rakip kale düşünce maç hemen biter
     bak('maçta en az on saldırı oynandı (ya da iki kale düşüp maç erken bitti)',erken or C['atkAnim'][0]>=(3 if ESIT else 10),C['atkAnim'])
-    for a,v in sorted(C.items()):bak('%s: herkeste aynı sayıda (%d)'%(a,v[0]),len(set(v))==1,dict(zip(ad,v)))
+    el=[i for i,p in enumerate(S) if UYKU and p.evaluate("()=>!!elim[0]&&OL.g")]  # uyuyan oyuncu "Elendin" kartını hiç kapatmaz: kart açıkken oyun sesleri bilerek susar
+    for a,v in sorted(C.items()):
+        if el and a.startswith('ses '):v=[x for i,x in enumerate(v) if i not in el]
+        bak('%s: herkeste aynı sayıda (%d)'%(a,v[0]),len(set(v))==1,dict(zip(ad,v)))
     kp=[sum(e[0]=='ses' and e[1]=='kategori_penceresi' for e in l) for l in L]
     if any(kp):print('BİLGİ  Kategori jokeri penceresi (yalnızca kullanana açılır):',dict(zip(ad,kp)))
     if ESIT:bak('altın soru bütün ekranlarda duyuruldu',C['bildirim ALTIN SORU']==[1]*len(S),C['bildirim ALTIN SORU'])
