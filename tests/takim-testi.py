@@ -75,6 +75,10 @@ def secim(b,o,m4=True):
             os.makedirs(RES,exist_ok=True)
             for i,p in enumerate(S):p.screenshot(path='%s/%d-seçim%d-%d.png'%(RES,o,n,i))
     x.close()
+def sureAkar(ad,p):
+    # cevap veren oyuncunun ekranında süre, rakibi cevaplayana kadar akar (v6.54)
+    AN="()=>{const a=$('tf')&&$('tf').getAnimations({subtree:true})[0];return a?[a.playState,a.currentTime]:null}"
+    p.wait_for_timeout(150);x=p.evaluate(AN);p.wait_for_timeout(1300);y=p.evaluate(AN);bak('süre: %s soruda cevaptan sonra da akıyor'%ad,bool(x and y and y[0]=='running' and y[1]-x[1]>600),[x,y])
 def dene(b,o):
     x,P=G['ac'](b,True,AD);h=P[0]
     hazirla(P)
@@ -92,12 +96,14 @@ def dene(b,o):
             bak('%s: %s %s müziği'%(asama,ad[i],'izleme' if iz else 'fetih'),e['muz']==('mac_izleme' if iz else 'mac_fetih'),e)
             bak('%s: %s önce saldıranı, sonra savunanı görüyor'%(asama,ad[i]),[z.split('/')[0] for z in e['v']]==[n(o),n(d)] and e['yon'],e)
             if iz:bak('%s: %s kimin saldırdığını yazıyla görüyor'%(asama,ad[i]),[z.split('/')[-1] for z in e['v']]==['Saldırıyor','Savunuyor'] and e['fz'].startswith('İzliyorsun'),e)
-    ekran('şıklı');S[o].evaluate(DOGRU);S[d].evaluate(DOGRU);h.wait_for_timeout(700)
+    ekran('şıklı');S[o].evaluate(DOGRU);sureAkar('şıklı',S[o]);S[d].evaluate(DOGRU);h.wait_for_timeout(700)
     for i,p in enumerate(S):
         e=p.evaluate(EKR);bak('şıklı: %s doğru cevabı görüyor'%ad[i],e['sonuc'],e)
     for i in(o,d):S[i].wait_for_function("()=>$('q').style.display=='flex'&&$('np')",timeout=12000)
     h.wait_for_timeout(900);ekran('tahmin')
-    for i in(o,d):S[i].evaluate("()=>{const e=new KeyboardEvent('keydown',{key:'5'});document.dispatchEvent(e);document.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}))}")
+    for i in(o,d):
+        S[i].evaluate("()=>{const e=new KeyboardEvent('keydown',{key:'5'});document.dispatchEvent(e);document.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}))}")
+        if i==o:sureAkar('tahmin',S[o])
     h.wait_for_function("()=>window.__son",timeout=20000);h.wait_for_timeout(300)
     # kategori ustalığı: soruyu cevaplayan herkes için kendi ekranında bir kez sayılır, izleyende sayılmaz
     for i,p in enumerate(S):
