@@ -211,6 +211,18 @@ def sohbet(b):
             # koltuk numarası her ekranda kendine göredir: ad doğruysa ve tek baloncuk çıktıysa mesaj doğru oyuncudadır
             AK=[q.evaluate("()=>(M4?M4P:NM).slice()") for q in S]
             bak('sohbet (%d kişi): %s yazdı, herkeste doğru oyuncuda'%(n,ad[i]),all(len(e)==1 and (e[0][0]==0 if j==i else AK[j][e[0][0]]==ad[i]) for j,e in enumerate(E)),[E,AK]);h.wait_for_timeout(300)
+        # tepki yüzü: her ekranda tek, gönderenin panelinde, resmi yüklü, haritaya sarkmıyor, süresi bitince kalkıyor
+        YZ="()=>[...document.querySelectorAll('.che')].map(e=>{e.getAnimations({subtree:true}).forEach(a=>{if(a.effect.getTiming().iterations==1&&a.effect.getTiming().duration==560)a.finish()});const r=e.getBoundingClientRect(),q=e.parentNode.getBoundingClientRect(),m=e.querySelector('img');return{s:+e.dataset.s,k:+e.parentNode.dataset.k,ic:r.left>=q.left&&r.right<=q.right,alt:(r.bottom-q.bottom)/q.height,w:m.naturalWidth}})"
+        for i,p in enumerate(S):
+            p.evaluate("()=>{CHATSHOW(0,'e',4);OLH.chatSend('e',4)}")
+            for q in S:
+                try:q.wait_for_selector('.che',state='attached',timeout=4000)
+                except Exception:pass
+            E=[q.evaluate(YZ) for q in S];AK=[q.evaluate("()=>(M4?M4P:NM).slice()") for q in S]
+            bak('tepki yüzü (%d kişi): %s gönderdi, herkeste onun panelinde'%(n,ad[i]),all(len(e)==1 and e[0]['ic'] and e[0]['alt']<.5 and e[0]['w']>0 and e[0]['k']==(e[0]['s']&1 if m4 else e[0]['s']) and (e[0]['s']==0 if j==i else AK[j][e[0]['s']]==ad[i]) for j,e in enumerate(E)),E)
+            for q in S:
+                try:q.wait_for_function("()=>!document.querySelector('.che')",timeout=6000)
+                except Exception:bak('tepki yüzü (%d kişi): %s, süresi bitince kalktı'%(n,ad[i]),False)
         x.close()
 def altin(b):
     # 2v2 eşitlikle biterse altın soru: dört oyuncu da cevaplar, sonuç yazısında bölge ödülü geçmez
