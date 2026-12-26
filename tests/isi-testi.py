@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Isınma testi (v6.48): maçın bekleme anlarında ekran durulmalı, sürekli oynayan akıcı bir şey kalmamalı.
 
-Kullanım: python3 -I tests/isi-testi.py [parça numaraları, boşsa hepsi: 1-4] [--kok=/başka/sürüm]
+Kullanım: python3 -I tests/isi-testi.py [parça numaraları, boşsa hepsi: 1-5] [--kok=/başka/sürüm]
 1: 3 kişilik seçim, soru, yaralı kale   2: son tur, rakibin sorusu, maç sonu   3: 2v2   4: satın alınan kart, çerçeve ve unvanlar, deniz kuralı
+5: maç dışı: ana menü, Seri Modu, eğitim, rakip arama; online maçtaki "bekleniyor" yazısı (v6.49)
 Her an oturduktan sonra iki şeye bakar:
  - çalışan animasyonlar: 2 sn'den uzun sürecek olan hepsi steps() ile adımlı olmalı (akıcı animasyon ekranı saniyede 60-120 kez çizdirir),
  - saniyede çizilen kare: en çok 40 (v6.47'de her anda 60'tı).
@@ -12,7 +13,7 @@ import os,sys,threading,functools,time
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 KOK=next((a[6:] for a in sys.argv[1:] if a.startswith('--kok=')),os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PAR=[a for a in sys.argv[1:] if a.isdigit()] or list('1234');HATA=[];KARE=40
+PAR=[a for a in sys.argv[1:] if a.isdigit()] or list('12345');HATA=[];KARE=40
 class H(SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 s=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=KOK));threading.Thread(target=s.serve_forever,daemon=True).start();U='http://127.0.0.1:%d/index.html'%s.server_address[1]
@@ -74,9 +75,25 @@ def p4(b):
           const p=e.querySelector('.pfa');if(p)p.className='pfa fr-'+f;void e.offsetWidth;e.classList.add('act')})}""",L[i:i+3])
         m.olc('plaka: '+', '.join((k if len(k)>1 else v[1]) for k,v in L[i:i+3]),True,8000)
     ort="()=>document.documentElement.classList.contains('ort')";bak(g.evaluate(ort),'telefonda haritanın altındaki deniz durur');m.son('4')
-    m=Mac(b,False,1366,1024);m.g.wait_for_timeout(1500);bak(not m.g.evaluate(ort) and m.g.evaluate("()=>getComputedStyle(document.body,'::before').top.startsWith('-')||parseFloat(getComputedStyle(document.body,'::before').top)<innerHeight/2"),'geniş tablette kenarda görünen deniz çizilir');m.son('4, tablet')
+    m=Mac(b,False,1366,1024);m.g.wait_for_timeout(1500);bak(not m.g.evaluate(ort) and m.g.evaluate("()=>getComputedStyle(document.body,'::before').top.startsWith('-')||parseFloat(getComputedStyle(document.body,'::before').top)<innerHeight/2"),'geniş tablette kenarda görünen deniz çizilir');m.kur(3,2);m.olc('tablette bölge seçimi, deniz görünürken',m.secim(),6500);m.son('4, tablet')
+class Sayfa(Mac):
+    # maça girmeden açılan sayfa: menü, Seri, eşleşme
+    def __init__(o,b):
+        c=b.new_context(viewport={'width':932,'height':430},device_scale_factor=1,has_touch=True,service_workers='block');o.g=g=c.new_page();o.c=c;o.er=[]
+        g.on('pageerror',lambda e:o.er.append(str(e)[:200]));c.route('**/*',lambda r:r.continue_() if '127.0.0.1' in r.request.url else r.abort());g.add_init_script(INIT);g.goto(U);g.wait_for_timeout(2500)
+        o.cd=b.new_browser_cdp_session();o.ev=[];o.bit=[];o.cd.on('Tracing.dataCollected',lambda e:o.ev.extend(e['value']));o.cd.on('Tracing.tracingComplete',lambda e:o.bit.append(1))
+def p5(b):
+    # menüdeki parıltı 4 kez oynayıp biter (~20 sn); düğmeye gerçekten basılır
+    m=Sayfa(b);g=m.g;m.olc('ana menü',True,19000,25);g.evaluate("()=>[...document.querySelectorAll('#menu .mi')].find(x=>/^\\s*Seri/.test(x.innerText)).click()")
+    m.olc('Seri sorusu',m.bek("()=>!!document.querySelector('.srl .sq-c')"),2500,15);m.olc('Seri sonucu',m.bek("()=>!!document.querySelector('.srl .sre')"),1500,3)
+    g.evaluate("()=>document.querySelector('.srl .sg2').click()");g.wait_for_timeout(600);bak(g.evaluate("()=>{const m=$('menu');return !document.querySelector('.srl')&&getComputedStyle(m).visibility=='visible'&&m.getAnimations({subtree:true}).some(a=>a.playState=='running')}"),'Seri kapanınca menü geri gelir ve canlanır')
+    g.wait_for_timeout(1500);g.evaluate("()=>[...document.querySelectorAll('#menu .mi')].find(x=>/^\\s*Eğitim/.test(x.innerText)).click()");m.olc('eğitim, komutan beklerken',m.bek("()=>!!document.querySelector('.eg-p.on')",15000),17000,35);g.evaluate("()=>document.querySelector('.eg-a').click()");m.bek("()=>!document.body.matches('.egm,.tutm')&&$('menu').style.display=='flex'",9000)
+    F=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'online-testi.py'),encoding='utf-8').read();g.evaluate(F.split('MOCK = r"""')[1].split('"""')[0],['u-ev','Ali',{'u-ev':'Ali'}]);g.evaluate("()=>OLH.open()")
+    ok=m.bek("()=>!!document.querySelector('#menu [data-a=\"q3\"]')",9000);g.evaluate("()=>document.querySelector('#menu [data-a=\"q3\"]').click()");m.olc('rakip arama',ok and m.bek("()=>!!document.querySelector('.san-b i')",9000),2500,30);m.son('5')
+    m=Mac(b);m.kur(3,2);ok=m.secim();m.g.wait_for_timeout(3500);m.g.evaluate("()=>document.body.appendChild(Object.assign(document.createElement('div'),{className:'wtb',textContent:'⏳ Emre soruyu yanıtlıyor'}))");m.olc('online maçta bekleme yazısı',ok,2500)
+    ok=m.saldir();m.g.wait_for_timeout(1200);bak(ok and m.g.evaluate("()=>{const c=getComputedStyle(document.querySelector('.wtb'));return !document.querySelector('#q.qth')||c.opacity=='0'&&c.animationName=='none'}"),'soru açıkken bekleme yazısı gizli ve durgun');m.son('5, online yazısı')
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=os.environ.get('CHROME','/usr/bin/google-chrome'),args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
-    for p in PAR:{'1':p1,'2':p2,'3':p3,'4':p4}[p](b)
+    for p in PAR:{'1':p1,'2':p2,'3':p3,'4':p4,'5':p5}[p](b)
     b.close()
 s.shutdown();print('SONUÇ:','TAMAM' if not HATA else '%d HATA: %s'%(len(HATA),'; '.join(HATA)));sys.exit(1 if HATA else 0)
