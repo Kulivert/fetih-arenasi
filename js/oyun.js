@@ -1063,7 +1063,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
-  707:["Düzeltme|Joker seçerken çıkan açıklama artık jokerlerin üstünü kapatmıyor.","Düzeltme|Maç sonunda üçüncünün sırası kürsüde yazıyor.","İyileştirme|Maç sonunda kazandığın altın ve TP birlikte yazıyor."],
+  707:["Düzeltme|Joker seçerken çıkan açıklama artık jokerlerin üstünü kapatmıyor.","Düzeltme|Maç sonunda üçüncünün sırası kürsüde yazıyor.","İyileştirme|Maç sonunda kazandığın altın ve TP birlikte yazıyor.","Yeni|Neşeli Kutlama zafer müziği yenilendi."],
   706:["Yeni|Takım Savaşı'nda bölgeler tahmin sorusuyla paylaşılıyor: en yakın cevabı veren önce seçiyor ve daha çok bölge alıyor.","İyileştirme|Bölge seçerken kimin seçtiği ve sıradakinin kim olduğu ekranda yazıyor."],
  705:["İyileştirme|Harita, soru ekranı tamamen kapandıktan sonra değişiyor; bölge ve puan değişiklikleri bütün telefonlarda görülüyor.","İyileştirme|Online oyunlarda sıradaki saldırı ve soru bütün oyuncularda aynı anda açılıyor."],
   704:["Yeni|Takım Savaşı'nda iki takımın toplam puanı ekranın üstünde görünüyor, önde olan takım sola geçiyor.","Yeni|Takım Savaşı'nda takım arkadaşının sınırından da saldırabilirsin."],
