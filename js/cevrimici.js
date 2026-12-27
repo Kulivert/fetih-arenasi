@@ -395,7 +395,7 @@ function lobbySend(){if(!H)return;if(M4ON&&!H.pc)H.pc=rnd([0,1,2]);if(M4ON)TMP=H
 async function hostMsg(m){
  const d=m.data;if(!d||(m.isMe&&m.sameTab))return;
  if(d.t=="hb"){if(H&&H.started&&H.code&&m.by&&m.by!==ME.id&&((d.ep|0)>(H.ep|0)||((d.ep|0)==(H.ep|0)&&String(m.by)<String(ME.id))))rejoin(H.code,H.pw);return}
- if(d.t=="hz"){const s=BKW&&d.n===BKW.n&&RS().find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(s){OL.rem[s].kac=0;if(!BKW.w[s])BKW.w[s]=performance.now()}return}
+ if(d.t=="hz"){const s=RS().find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(s){OL.rem[s].kac=0;if(BKW&&d.n===BKW.n&&!BKW.w[s])BKW.w[s]=performance.now()}return}
  if(d.t=="hello")return admit(m,d);
  if(d.t=="team"){if(!H||H.started||!M4ON)return;const s=RS().find(x=>H.slots[x]&&H.slots[x].peer===m.peer);if(s&&H.slots[s].nick&&(d.x===0||d.x===1)&&H.slots[s].tm!==d.x&&tmCnt(d.x)<2){H.slots[s].tm=d.x;hostLobby()}return}
 if(d.t=="vote"){const s=H&&RS().find(x=>H.slots[x]&&H.slots[x].peer===m.peer);if(s){H.vv=H.vv||{};H.vv[s]={df:[0,1,2].includes(d.df)?d.df:1,bj:d.bj===1?1:0}}return}
@@ -490,9 +490,9 @@ const MA={
  duelCue:(a,G)=>[a[0].map(x=>pq(x,G))],
  bn:(a,G)=>[a[0]==null?null:mapTok(a[0],G)]};
 /* Sonraki adımdan önce bütün konuklar beklenir (bk → hz): ms, en yavaş telefonun haritayı gördüğü andan sayılır; toplam en çok BKE kadar uzar.
-   Üst üste iki kez cevap vermeyen telefon (uygulama arkada, bağlantı kopuk) yeniden cevap verene kadar beklenmez. */
+   ms 0 ise (soru hemen önce) harita değişmemiştir, yalnızca saldırı sahnesinin bitmesi beklenir. Üst üste iki kez cevap vermeyen telefon (uygulama arkada, bağlantı kopuk) yeniden cevap verene kadar beklenmez. */
 let BKW=null,BKN=0;const BKE=2500;
-function bek(ms,f){flush();const g=GID,t0=performance.now(),L=RS().filter(x=>OL.rem[x]),W=BKW={n:++BKN,w:{}};L.forEach(x=>send(x,{t:"bk",n:W.n}));
+function bek(ms,f){flush();const g=GID,t0=performance.now(),L=RS().filter(x=>OL.rem[x]),W=BKW={n:++BKN,w:{}};L.forEach(x=>send(x,{t:"bk",n:W.n,h:ms?1:0}));
  const bak=()=>{if(g!==GID)return;const B=L.filter(x=>OL.rem[x]&&!((OL.rem[x].kac|0)>1)),h=performance.now(),e=B.filter(x=>!W.w[x]),son=h>=t0+ms+BKE;
   if(!son&&(e.length||h<Math.max(t0,...B.map(x=>W.w[x]))+ms))return void window.setTimeout(bak,30);
   L.forEach(x=>{if(OL.rem[x]&&!W.w[x])OL.rem[x].kac=(OL.rem[x].kac|0)+1});if(BKW===W)BKW=null;f()};bak()}
@@ -2145,7 +2145,7 @@ function guestMsg(m){
   case"chat":if(window.CHATSHOW&&/^[peqf]$/.test(a[1]))CHATSHOW(+a[0],a[1],+a[2]);break;
   case"rvs":rvMsg(a);break;
   // oda sahibi sonraki adım için bekliyor: harita bu ekranda görünür olunca haber verilir
-  case"bk":harAc(()=>{if(room&&OL.g)room.emit("m",{t:"hz",n:d.n,s:++seq}).catch(()=>{})},1);break;
+  case"bk":{const f=()=>{if(room&&OL.g)room.emit("m",{t:"hz",n:d.n,s:++seq}).catch(()=>{})};d.h?harAc(f,1):f();break}
   case"mres":MRS=a;break;
   case"msum":SUMD=Array.isArray(a[0])?a[0].map(sySay):null;try{const m=GMS=SUMD?SUMD[0]:a[1]?sySay(a[1]):null;if(m)dlRecord(m,SUMD?m.sc>=Math.max(SUMD[0].sc,SUMD[1].sc,SUMD[2].sc):!!m.w),dlToast()}catch(e){__ce(e)}break;
   case"init":mirrorInit(a[0]);break;
