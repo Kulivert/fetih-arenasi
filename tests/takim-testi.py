@@ -133,13 +133,13 @@ def arma(b):
     h.evaluate("()=>{GID++;document.querySelectorAll('.ovl').forEach(e=>e.remove());ph='war';round=2;ord=[0,1,2,3];elim=[false,false,false,false];RG.forEach((r,i)=>{r.o=i%4;r.cap=i<4;r.v=200;r.hp=i<4?3:0});oi=0;turn=0;busy=true;draw();OLH.snap()}");h.wait_for_timeout(700)
     E=[p.evaluate("()=>[svg.querySelectorAll('.arm').length,document.querySelectorAll('#bar .arb').length]") for p in P];bak('arma: dört kalede ve dört oyuncu kutusunda duruyor',E==[[4,4]]*4,E)
     h.evaluate("()=>{RG.forEach(r=>{if(r.o==2){r.o=1;r.cap=false}});elim[2]=true;draw();OLH.snap()}");h.wait_for_timeout(700);E=[p.evaluate("()=>[svg.querySelectorAll('.arm').length,document.querySelectorAll('#bar .arb').length]") for p in P];bak('arma: elenenin arması kalkıyor',E==[[3,3]]*4,E)
-    # takım tabelası: her ekranda solda kendi takımı, toplam = iki oyuncunun puanı, önde olan 1.; sıra dört ekranda da aynı takımı gösterir
-    TK="()=>{const d=[...document.querySelectorAll('#tkp>div')].map(e=>[e.querySelector('em').textContent,+e.querySelector('b').textContent]),k=[0,1,2,3].map(i=>+document.querySelector('#bar .sc[data-k=\"'+i+'\"] b').textContent),x=[...document.querySelectorAll('#bar .sc,#tkp')].map(e=>[e.getBoundingClientRect().left,e.id||e.dataset.k]).sort((a,b)=>a[0]-b[0]).map(y=>y[1]).join('');return[d,[k[0]+k[2],k[1]+k[3]],x]}"
-    def tb(ad,deg,bek):
+    # takım tabelası: önde olan takım her ekranda oyuncularıyla birlikte solda ve 1.; toplam = iki oyuncunun puanı; eşitlikte yerler değişmez
+    TK="()=>{const d=[...document.querySelectorAll('#tkp>div')].map(e=>[e.querySelector('em').textContent,+e.querySelector('b').textContent,+e.dataset.t]),k=[0,1,2,3].map(i=>+document.querySelector('#bar .sc[data-k=\"'+i+'\"] b').textContent),x=[...document.querySelectorAll('#bar .sc,#tkp')].map(e=>[e.getBoundingClientRect().left,e.id||e.dataset.k]).sort((a,b)=>a[0]-b[0]).map(y=>y[1]).join('');return[d,[k[0]+k[2],k[1]+k[3]],x]}"
+    def tb(ad,deg,bek,yz):
         h.evaluate("k=>{ph='war';RG.forEach((r,i)=>{r.o=i%4;r.v=k[i&1]});elim=[false,false,false,false];draw();OLH.snap()}",deg);h.wait_for_timeout(2900);E=[p.evaluate(TK) for p in P]
-        kv=[AD.index('Ali' if n=='Sen' else n)for n in h.evaluate("()=>NM")];B=[bek if kv.index(i)%2==0 else bek[::-1] for i in range(4)]
-        bak('tabela: '+ad,all([y[0] for y in e[0]]==B[i] and [y[1] for y in e[0]]==e[1] and e[2]=='02tkp13' for i,e in enumerate(E)),E)
-    tb('oda sahibinin takımı önde',[400,200],['1.','2.']);tb('rakip takım öne geçti',[100,300],['2.','1.']);tb('puanlar eşit',[200,200],['Eşit','Eşit'])
+        kv=[AD.index('Ali' if n=='Sen' else n)for n in h.evaluate("()=>NM")];B=[(bek+kv.index(i))%2 for i in range(4)]
+        bak('tabela: '+ad,all([y[0] for y in e[0]]==yz and [y[2] for y in e[0]]==[B[i],1-B[i]] and all(y[1]==e[1][y[2]] for y in e[0]) and e[2]==('02tkp13','13tkp02')[B[i]] for i,e in enumerate(E)),E)
+    tb('oda sahibinin takımı önde, dört ekranda da solda',[400,200],0,['1.','2.']);tb('rakip takım öne geçti ve sola kaydı',[100,300],1,['1.','2.']);tb('eşitlikte yerler değişmiyor',[200,200],1,['Eşit','Eşit']);tb('yeniden öne geçti',[400,200],0,['1.','2.'])
     # renk tonları: aynı kişi her ekranda koyu ya da açık
     TN=[{('Ali' if n=='Sen' and i==0 else AD[i] if n=='Sen' else n):t for n,t in p.evaluate("()=>NM.map((n,i)=>[i?n:'Sen',TON[i]])")} for i,p in enumerate(P)];bak('renk: aynı kişi her ekranda aynı tonda, takımda bir koyu bir açık',all(t==TN[0] for t in TN) and sorted(TN[0].values())==[0,0,1,1],TN)
     # hedef önerisi: takım arkadaşının dokunduğu bölge yalnızca sırası gelenin ekranında parlar
