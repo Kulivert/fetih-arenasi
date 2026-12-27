@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """Harita soru ekranından sonra değişir ve sıradaki adım bütün telefonlarda aynı anda başlar (v7.05).
 
-Kullanım: python3 -I tests/esit-testi.py [2v2] [3] [bot] [kopuk]   (boşsa hepsi; her bölüm ayrı ayrı ve yan yana çalıştırılabilir)
+Kullanım: python3 -I tests/esit-testi.py [2v2] [3] [bot] [kopuk] [puan]   (boşsa hepsi; her bölüm ayrı ayrı ve yan yana çalıştırılabilir)
   2v2, 3   online maçta bir telefon yavaştır (zamanlayıcıları gecikir, işlemcisi sık sık takılır). Üç saldırı oynanır:
            hiçbir ekranda soru ya da sonuç açıkken bölge ve puan değişmez; sıradaki saldırı yavaş telefon haritayı görmeden başlamaz;
            soru bütün ekranlarda aynı anda açılır
   bot      botlu maçta yavaş telefonda harita soru ekranının arkasında değişmez
+  puan     oda sahibi puan sayılırken çıkarsa yeni oda sahibinin üst satırında eski puan kalmaz
   kopuk    bir telefon hiç cevap vermezse maç kilitlenmez, bekleme en çok birkaç saniyedir ve ikinci seferden sonra beklenmez
 Oda ve sunucu sahtedir (tests/online-testi.py içindeki MOCK).
 """
 import os,sys,json
-K=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));BOL=['2v2','3','bot','kopuk'];SEC=sys.argv[1:] or BOL;assert all(x in BOL for x in SEC),BOL;sys.argv=[sys.argv[0],'0']
+K=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));BOL=['2v2','3','bot','kopuk','puan'];SEC=sys.argv[1:] or BOL;assert all(x in BOL for x in SEC),BOL;sys.argv=[sys.argv[0],'0']
 T=open(K+'/tests/sira-testi.py',encoding='utf-8').read();G={'__file__':K+'/tests/sira-testi.py'};exec(T[:T.index('def S8(')],G);HATA=G['HATA']
 AD=['Ali','Berk','Cem','Deniz']
 def bak(ad,ok,ek=''):
@@ -60,10 +61,18 @@ def kopuk(b):
     r=h.evaluate("""async()=>{GID++;stopSel();const k=()=>new Promise(r=>{const t=performance.now();esit(300,()=>r(Math.round(performance.now()-t)))}),L=[await k()],s=OL.rem.findIndex(x=>x),e=OL.rem[s].peer;OL.rem[s].peer='yok';for(let i=0;i<4;i++)L.push(await k());OL.rem[s].peer=e;L.push(await k());return L}""")
     print('  bekleme süreleri (ms):',r,flush=True)
     bak('kopuk: herkes bağlıyken bekleme kısa',r[0]<900,r);bak('kopuk: cevap vermeyen telefon maçı kilitlemiyor, iki kezden sonra beklenmiyor',all(2500<=z<3300 for z in r[1:3]) and all(z<900 for z in r[3:5]),r);x.close()
+def puan(b):
+    x,P=G['ac'](b,True,AD);h=P[0];h.evaluate(BAS,4);h.wait_for_timeout(3500)
+    h.evaluate("()=>{stopSel();RG.forEach((r,i)=>{if(!r.cap)r.v=300});draw()}");h.wait_for_timeout(450);h.evaluate("()=>showMenu()")
+    n=None
+    for _ in range(40):
+        P[1].wait_for_timeout(250);n=next((p for p in P[1:] if p.evaluate("()=>OL.on&&!OL.g")),None)
+        if n:break
+    r=n and n.evaluate("()=>OWN().map(i=>[+bc(i).querySelector('b').textContent,SH[i],SC(i)])");bak('puan: devirden hemen sonra yeni oda sahibinin üst satırı doğru',bool(r) and all(a==b==c for a,b,c in r) and r[0][2]>1500,r);x.close()
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/opt/pw-browsers/chromium',args=['--mute-audio','--autoplay-policy=no-user-gesture-required'])
     for s in SEC:
-        {'2v2':lambda:mac(b,True),'3':lambda:mac(b,False),'bot':lambda:bot(b),'kopuk':lambda:kopuk(b)}[s]()
+        {'2v2':lambda:mac(b,True),'3':lambda:mac(b,False),'bot':lambda:bot(b),'kopuk':lambda:kopuk(b),'puan':lambda:puan(b)}[s]()
     b.close()
 print('SONUÇ:','%d HATA'%len(HATA) if HATA else 'TAMAM');sys.exit(1 if HATA else 0)
