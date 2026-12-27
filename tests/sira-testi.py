@@ -109,6 +109,8 @@ def S(b,n):
     if n=='5' and (not st or st[0][3]=='Cem' or st[0][2]!=3):HATA.append('5: hamlesi biten oyuncuya yeniden sıra geldi: %s'%st)
     if n=='7':
         q=[z[3].split('/ad ')[1] for z in D[1]['iz'] if len(z)>1 and z[1]=='step0' and z[2]==6]
+        # koltuklar karışır: sıra çıkan Ali'deyse onun yerine geçen bot oynar
+        q=['Ali' if a not in A+['Sen'] else a for a in q]
         if q!=BKL:HATA.append('7: devirden sonra son turun sırası yanlış: %s, beklenen %s'%(q,BKL))
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])

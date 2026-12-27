@@ -130,9 +130,28 @@ def arma(b):
         T(1,5);P[1].wait_for_timeout(400);E=[p.evaluate(ARM) for p in P];bak('arma: fikir değişince eskisi yeniden seçilebiliyor',E[1]['on']==5 and all(sorted(e['al'])==([4,5] if i>1 else [5]) for i,e in enumerate(E) if i!=1),E)
     x,P=G['ac'](b,True,AD,sec);h=P[0];h.wait_for_timeout(1500);A=[p.evaluate("()=>NM.map((n,i)=>[i?n:'Sen',ARMA[i]])") for p in P];D=[{(AD[i] if n=='Sen' else n):a for n,a in L} for i,L in enumerate(A)]
     bak('arma: maçta dört farklı arma var ve her ekranda aynı',all(d==D[0] for d in D) and sorted(D[0])==sorted(AD) and len(set(D[0].values()))==4 and D[0]['Ali']==4 and D[0]['Berk']==5,D)
+    # GID++ sayılmakta olan puanı keser: önce kalelerin kurulması ve sayımı biter
+    h.wait_for_function("()=>RG.filter(r=>r.cap).length==4&&OWN().every(i=>SH[i]===SC(i)&&+bc(i).querySelector('b').textContent===SC(i))",timeout=25000)
     h.evaluate("()=>{GID++;document.querySelectorAll('.ovl').forEach(e=>e.remove());ph='war';round=2;ord=[0,1,2,3];elim=[false,false,false,false];RG.forEach((r,i)=>{r.o=i%4;r.cap=i<4;r.v=200;r.hp=i<4?3:0});oi=0;turn=0;busy=true;draw();OLH.snap()}");h.wait_for_timeout(700)
     E=[p.evaluate("()=>[svg.querySelectorAll('.arm').length,document.querySelectorAll('#bar .arb').length]") for p in P];bak('arma: dört kalede ve dört oyuncu kutusunda duruyor',E==[[4,4]]*4,E)
     h.evaluate("()=>{RG.forEach(r=>{if(r.o==2){r.o=1;r.cap=false}});elim[2]=true;draw();OLH.snap()}");h.wait_for_timeout(700);E=[p.evaluate("()=>[svg.querySelectorAll('.arm').length,document.querySelectorAll('#bar .arb').length]") for p in P];bak('arma: elenenin arması kalkıyor',E==[[3,3]]*4,E)
+    # takım tabelası: önde olan takım her ekranda oyuncularıyla birlikte solda ve 1.; toplam = iki oyuncunun puanı; eşitlikte yerler değişmez
+    TK="()=>{const d=[...document.querySelectorAll('#tkp>div')].map(e=>[e.querySelector('em').textContent,+e.querySelector('b').textContent,+e.dataset.t]),k=[0,1,2,3].map(i=>+document.querySelector('#bar .sc[data-k=\"'+i+'\"] b').textContent),x=[...document.querySelectorAll('#bar .sc,#tkp')].map(e=>[e.getBoundingClientRect().left,e.id||e.dataset.k]).sort((a,b)=>a[0]-b[0]).map(y=>y[1]).join('');return[d,[k[0]+k[2],k[1]+k[3]],x]}"
+    def tb(ad,deg,bek,yz):
+        h.evaluate("k=>{ph='war';RG.forEach((r,i)=>{r.o=i%4;r.v=k[i&1]});elim=[false,false,false,false];draw();OLH.snap()}",deg);h.wait_for_timeout(300)
+        try:
+            for p in P:p.wait_for_function("k=>OWN().every(i=>SH[i]===SC(i))&&SH[0]+SH[1]===5*(k[0]+k[1])&&[...$('bar').children,...$('tkp').children].every(c=>!c.__zr)",arg=deg,timeout=20000)
+        except Exception:return bak('tabela: '+ad,False,[p.evaluate("()=>({ph,round,busy,SH,SC:OWN().map(SC),v:RG.map(r=>[r.o,r.v,r.cap]),bonus,zr:[...$('bar').children,...$('tkp').children].filter(c=>c.__zr).length,hld:$('q').style.display})") for p in P])
+        E=[p.evaluate(TK) for p in P]
+        kv=[AD.index('Ali' if n=='Sen' else n)for n in h.evaluate("()=>NM")];B=[(bek+kv.index(i))%2 for i in range(4)]
+        bak('tabela: '+ad,all([y[0] for y in e[0]]==yz and [y[2] for y in e[0]]==[B[i],1-B[i]] and all(y[1]==e[1][y[2]] for y in e[0]) and e[2]==('02tkp13','13tkp02')[B[i]] for i,e in enumerate(E)),E)
+    tb('oda sahibinin takımı önde, dört ekranda da solda',[400,200],0,['1.','2.']);tb('rakip takım öne geçti ve sola kaydı',[100,300],1,['1.','2.']);tb('eşitlikte yerler değişmiyor',[200,200],1,['Eşit','Eşit']);tb('yeniden öne geçti',[400,200],0,['1.','2.'])
+    # saldırı sınırı takımındır: iki arkadaşın hedefleri aynıdır, kendi takımından bölge hedef olmaz; kale kurulurken ve bölge alınırken yalnızca kendi sınırı
+    e=h.evaluate("""()=>{const k=[...RG.keys()],y=(f,p,t)=>{ph=p;round=t;RG.forEach((r,i)=>{r.o=f(i);r.cap=false});return OWN().map(s=>targets0(s).sort((a,b)=>a-b).join())},A=y(i=>i%4,'war',2),B=y(i=>i<14?0:i==14?2:i==15?3:1,'war',2),
+     bek=t=>k.filter(i=>(RG[i].o&1)!=t&&[...RN[i]].some(j=>(RG[j].o&1)==t)).join(),Bb=[bek(0),bek(1)],dst=OWN().every(s=>targets0(s).every(i=>(RG[i].o&1)!=(s&1))),C=y(i=>i%5==4?-1:i%4,'setup',1);return{A,B,Bb,dst,C}}""")
+    bak('sınır: iki takım arkadaşı takımın sınırındaki her rakibe saldırabiliyor',e['A'][0]==e['A'][2] and e['A'][1]==e['A'][3] and e['B']==[e['Bb'][0],e['Bb'][1]]*2 and e['dst'],e)
+    bak('sınır: bölge alma aşamasında kural değişmedi',e['C'][0]!=e['C'][2],e['C'])
+    h.evaluate("()=>{ph='war';round=2}")
     # renk tonları: aynı kişi her ekranda koyu ya da açık
     TN=[{('Ali' if n=='Sen' and i==0 else AD[i] if n=='Sen' else n):t for n,t in p.evaluate("()=>NM.map((n,i)=>[i?n:'Sen',TON[i]])")} for i,p in enumerate(P)];bak('renk: aynı kişi her ekranda aynı tonda, takımda bir koyu bir açık',all(t==TN[0] for t in TN) and sorted(TN[0].values())==[0,0,1,1],TN)
     # hedef önerisi: takım arkadaşının dokunduğu bölge yalnızca sırası gelenin ekranında parlar
