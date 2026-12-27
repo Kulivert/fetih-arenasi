@@ -395,6 +395,7 @@ function lobbySend(){if(!H)return;if(M4ON&&!H.pc)H.pc=rnd([0,1,2]);if(M4ON)TMP=H
 async function hostMsg(m){
  const d=m.data;if(!d||(m.isMe&&m.sameTab))return;
  if(d.t=="hb"){if(H&&H.started&&H.code&&m.by&&m.by!==ME.id&&((d.ep|0)>(H.ep|0)||((d.ep|0)==(H.ep|0)&&String(m.by)<String(ME.id))))rejoin(H.code,H.pw);return}
+ if(d.t=="hz"){const s=RS().find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(s){OL.rem[s].kac=0;if(BKW&&d.n===BKW.n&&!BKW.w[s])BKW.w[s]=performance.now()}return}
  if(d.t=="hello")return admit(m,d);
  if(d.t=="team"){if(!H||H.started||!M4ON)return;const s=RS().find(x=>H.slots[x]&&H.slots[x].peer===m.peer);if(s&&H.slots[s].nick&&(d.x===0||d.x===1)&&H.slots[s].tm!==d.x&&tmCnt(d.x)<2){H.slots[s].tm=d.x;hostLobby()}return}
 if(d.t=="vote"){const s=H&&RS().find(x=>H.slots[x]&&H.slots[x].peer===m.peer);if(s){H.vv=H.vv||{};H.vv[s]={df:[0,1,2].includes(d.df)?d.df:1,bj:d.bj===1?1:0}}return}
@@ -488,6 +489,13 @@ const MA={
  goldAnim:(a,G)=>[a[0].map(x=>pm(x,G))],
  duelCue:(a,G)=>[a[0].map(x=>pq(x,G))],
  bn:(a,G)=>[a[0]==null?null:mapTok(a[0],G)]};
+/* Sonraki adımdan önce bütün konuklar beklenir (bk → hz): ms, en yavaş telefonun haritayı gördüğü andan sayılır; toplam en çok BKE kadar uzar.
+   ms 0 ise (soru hemen önce) harita değişmemiştir, yalnızca saldırı sahnesinin bitmesi beklenir. Üst üste iki kez cevap vermeyen telefon (uygulama arkada, bağlantı kopuk) yeniden cevap verene kadar beklenmez. */
+let BKW=null,BKN=0;const BKE=2500;
+function bek(ms,f){flush();const g=GID,t0=performance.now(),L=RS().filter(x=>OL.rem[x]),W=BKW={n:++BKN,w:{}};L.forEach(x=>send(x,{t:"bk",n:W.n,h:ms?1:0}));
+ const bak=()=>{if(g!==GID)return;const B=L.filter(x=>OL.rem[x]&&!((OL.rem[x].kac|0)>1)),h=performance.now(),e=B.filter(x=>!W.w[x]),son=h>=t0+ms+BKE;
+  if(!son&&(e.length||h<Math.max(t0,...B.map(x=>W.w[x]))+ms))return void window.setTimeout(bak,30);
+  L.forEach(x=>{if(OL.rem[x]&&!W.w[x])OL.rem[x].kac=(OL.rem[x].kac|0)+1});if(BKW===W)BKW=null;f()};bak()}
 function snap(){if(!OL.on||OL.g||!H||!H.started)return;dirty=true;if(!dTm)dTm=setTimeout(()=>{dTm=null;flush()},40)}
 function flush(){if(!dirty)return;dirty=false;if(dTm){clearTimeout(dTm);dTm=null}
  RS().forEach(G=>{if(!OL.rem[G])return;const L=x=>pm(x,G),A=a=>don(a,G);
@@ -1856,6 +1864,7 @@ const api={
  psEnd(){if(PSS){PSS=null;psSend()}},
  dfrBegin(L,q,pre){SPYW=null;if(DFR)clearTimeout(DFR.tm);DFR={ps:L,q,pk:Object.assign({},pre||{}),t0:performance.now(),T:22000,tm:window.setTimeout(dreveal,22000)};OLH.psBegin(L)},
  dpick(p,c){if(!DFR)return;DFR.pk[p]=c===undefined?null:c;OLH.ps(p);if(DFR.ps.every(x=>DFR.pk[x]!==undefined))dreveal()},
+ bek,
  elim(d){send(d,{t:"elim",a:[STS[d]||null]})},
  jk(s,k,id,x){jkUse(s,k,id,x)},
  // 50/50: elenen şıkları yalnızca izleyen takım arkadaşı görür
@@ -2061,7 +2070,7 @@ function becomeHost(){
   subs=[room.on("m",hostMsg),room.onPeers(ch=>ch.left.forEach(p=>peerLeft(p.peer)))];
   stGeri();GID++;if(!jkRest())JK=JK0();TRP=trpRest();DBL2=[null,null,null,null];KUMA=[0,0,0,0];BRG=[0,0,0,0];DBX=null;KUM=null;CJ=0;ARM=[0,0,0,0];GCJ=1;BT=[0,0,0,0];SHD=[0,0,0,0];NOJ=0;EXPP=null;asked=[];nasked=[];busy=false;stopSel();clearInterval(window.QI);stopTick();
   document.querySelectorAll(".ovl,.atm,.atr,#pst,.fly").forEach(e=>e.remove());$("q").style.display="none";clr();showBn(null);
-  SH=OWN().map(SC);prevSc=SH.slice();renderOrd();draw();startResync();note("📡","OYUN SENDE","Oyuna devam ediyorsun","#3fb950",2600);gt(devral,2200);return}
+  puanYaz();renderOrd();draw();startResync();note("📡","OYUN SENDE","Oyuna devam ediyorsun","#3fb950",2600);gt(devral,2200);return}
  const G=OL.G,o0=(3-G)%3,ot=3-o0,mode=GMODE||2;
  subs.forEach(u=>{try{u()}catch(e){__ce(e)}});
  OL.g=false;OL.G=0;OL.on=true;OL.st=false;OL.rem=[null,null,null];MIG=false;
@@ -2071,7 +2080,7 @@ function becomeHost(){
  subs=[room.on("m",hostMsg),room.onPeers(ch=>ch.left.forEach(p=>peerLeft(p.peer)))];
  stGeri();GID++;if(!jkRest()){JK=JK0();JK[0]=jkArr(JLD());RS().forEach(p=>{if((BJ||M4)&&!(OL.on&&OL.rem&&OL.rem[p]))JK[p]=jkArr({mc:rnd([0,2,4]).slice(0,3),num:rnd(JNM.filter(k=>k!=18)).slice(0,2),map:[11]})})}TRP=trpRest();DBL2=[null,null,null,null];KUMA=[0,0,0,0];BRG=[0,0,0,0];DBX=null;KUM=null;CJ=0;ARM=[0,0,0,0];GCJ=1;BT=[0,0,0,0];SHD=[0,0,0,0];NOJ=0;EXPP=null;asked=[];nasked=[];busy=false;stopSel();clearInterval(window.QI);stopTick();
  document.querySelectorAll(".ovl,.atm,.atr,#pst,.fly").forEach(e=>e.remove());$("q").style.display="none";clr();showBn(null);
- SH=OWN().map(SC);prevSc=SH.slice();renderOrd();draw();startResync();
+ puanYaz();renderOrd();draw();startResync();
  note("📡","OYUN SENDE","Oda sahibi olarak devam ediyorsun","#3fb950",2600);
  gt(devral,2200)}
 function hostGone(){if(RV&&rvE())return rvOff((M4ON?4:3)-OL.G);if(OL.g&&OL.st&&ME.id&&GU&&GU.some(Boolean)&&room)return migrate();const rq=OL.auto&&!OL.st;sessSet(null);dropRoom();abortGame();OL.auto=false;OL.st=false;if(rq&&ME.id)return quickMatch(QM4);const b=shell("Online","",bosD(BOI.ag,"Oda Kapandı","Ev sahibi odadan ayrıldı.")+btn("‹","Menüye Dön"));wire(b,[back])}
@@ -2109,7 +2118,11 @@ function rejoin(c,pw){if(!c||Date.now()-RJT<15000)return;RJT=Date.now();Object.k
 /* Bölge el değiştiren kopya, konuğun soru ya da sonuç ekranı hâlâ açıkken gelirse ekran kapanana dek (en çok 1,8 sn) bekler;
    arkasından gelenler de sırayla bekler ki harita ekran kapanmadan boyanmasın */
 let HLD=[],HLT=0;
-function hldGo(){if(HLT)return;const t0=performance.now();HLT=setInterval(()=>{if(OL.g&&room&&$("q").style.display!="none"&&performance.now()-t0<1800)return;clearInterval(HLT);HLT=0;const l=HLD;HLD=[];if(OL.g&&room)l.forEach(guestMsg)},40)}
+/* sonuç ekranı açıkken bekleyen iletiler: haritayı ya da puanı değiştiren kopya ve haritada oynayan sahneler */
+const HLS=["savunAn","castleFall","atkMark","sonAn","siraEkr","kaleGel","elim","showEnd","note"],
+ hldMi=d=>{const k=!qAc()&&QKP==2,n=k||qSon();if(!k&&!qAc())return false;const a=d.a||[],s=a[0];if(d.t!="snap")return HLS.includes(d.t)&&n;if(!s||!Array.isArray(s.R))return false;
+  return s.R.some((x,k)=>RG[k]&&x[0]!==RG[k].o)||n&&(s.R.some((x,k)=>RG[k]&&(x[3]!==(RG[k].v||0)||x[2]!==(RG[k].hp||0)))||Array.isArray(s.bonus)&&s.bonus.some((x,k)=>x!==bonus[k]))};
+function hldGo(){if(HLT)return;HLT=1;const r=room;harAc(z=>{HLT=0;const l=HLD;HLD=[];if(OL.g&&room&&r===room)l.forEach(m=>{m.data.__h=z?1:0;guestMsg(m)})},1)}
 // ev sahibinden gelen maç sayıları: yalnızca sayı ve evet/hayır
 const sySay=o=>{if(!o||typeof o!="object")return null;const r={};Object.keys(o).forEach(k=>{r[k]=typeof o[k]=="boolean"?o[k]:Math.max(0,Math.min(1e6,+o[k]||0))});return r};
 function guestMsg(m){
@@ -2125,12 +2138,14 @@ function guestMsg(m){
  if(d.t=="deny"){const w=d.why,o=OL.auto||RSM;clearInterval(hello);sessSet(null);dropRoom();return o?odaYok(w||"Katılamadın."):joinScreen(w||"Katılamadın.")}
  if(m.peer!==hostPeer)return;
  const a=d.a||[];
- {const w=MKU-performance.now();if(w>0&&!d.__d&&["ask","sq","watch","duel","sqn","sj"].includes(d.t)){d.__d=1;window.setTimeout(()=>guestMsg(m),w+30);return}}
- if(!d.__h&&(HLD.length||(d.t=="snap"&&a[0]&&$("q").style.display!="none"&&$("q").style.display!=""&&Array.isArray(a[0].R)&&a[0].R.some((x,k)=>RG[k]&&x[0]!==RG[k].o)))){d.__h=1;HLD.push(m);hldGo();return}
+ {const w=MKU-performance.now();if(w>0&&!d.__d&&["ask","sq","watch","duel","sqn","sj","bk"].includes(d.t)){d.__d=1;window.setTimeout(()=>guestMsg(m),w+30);return}}
+ if(!d.__h&&(HLD.length||hldMi(d))){HLD.push(m);hldGo();return}
  switch(d.t){
   case"lobby":OL.auto=!!d.auto;LBU=(Array.isArray(d.u)?d.u:[]).slice(0,4).map(x=>/^[\w-]{6,60}$/.test(String(x||""))?String(x):null);if(d.pc)TMP=d.pc;GTM=d.tm||null;if(menu().style.display!="none")waitScreen(d.names,d.mode);break;case"vfx":voteFx(a[0],1);break;
   case"chat":if(window.CHATSHOW&&/^[peqf]$/.test(a[1]))CHATSHOW(+a[0],a[1],+a[2]);break;
   case"rvs":rvMsg(a);break;
+  // oda sahibi sonraki adım için bekliyor: harita bu ekranda görünür olunca haber verilir
+  case"bk":{const f=()=>{if(room&&OL.g)room.emit("m",{t:"hz",n:d.n,s:++seq}).catch(()=>{})};d.h?harAc(f,1):f();break}
   case"mres":MRS=a;break;
   case"msum":SUMD=Array.isArray(a[0])?a[0].map(sySay):null;try{const m=GMS=SUMD?SUMD[0]:a[1]?sySay(a[1]):null;if(m)dlRecord(m,SUMD?m.sc>=Math.max(SUMD[0].sc,SUMD[1].sc,SUMD[2].sc):!!m.w),dlToast()}catch(e){__ce(e)}break;
   case"init":mirrorInit(a[0]);break;
