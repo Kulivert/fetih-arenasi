@@ -1953,7 +1953,7 @@ body:has(#q.qth) .wtb *{animation:none!important}
 .gc-sr .gc-o.alt p{font-size:calc(23*var(--u,1px));font-weight:800;color:#fff}.gc-sr .gc-o.alt p em{font-style:normal;color:#ffd968}.gc-sr .gc-o.alt .gc-t{font-size:calc(58*var(--u,1px));white-space:nowrap}
 .gc-sr .ben .gc-n{font-size:calc(38*var(--u,1px));box-shadow:0 0 0 2px #fff3c9,0 0 18px #ffd257cc,0 3px 9px #0008}
 .sq-en small:has(.srm){color:#4a2705;text-shadow:none}.srm{display:block;padding:calc(7*var(--u)) calc(15*var(--u));border-radius:99px;font-size:max(14px,calc(17.5*var(--u)));font-weight:800;line-height:1.15;white-space:nowrap;color:#4a2705;background:linear-gradient(180deg,#fff1b8,#ffd257 45%,#f0a624);box-shadow:0 0 0 1.4px #6b4110,0 3px 10px #0008}
-.t4 .sq-fs .so:has(br){line-height:1.1;font-size:calc(17*var(--f))}.sq-fs .so:has(.srb){opacity:1}.sq-fs .srb{font:800 1.35em/1 FCz,Georgia,serif;font-variant-numeric:lining-nums;white-space:nowrap}
+.sq-fs .so:has(.srb){opacity:1}.sq-fs .srb{font:800 1.35em/1 FCz,Georgia,serif;font-variant-numeric:lining-nums;white-space:nowrap}
 /* sıra şeridi (sağ alt) */
 #ord{position:fixed;right:max(10px,var(--sir));bottom:max(10px,var(--sib));z-index:7;display:flex;align-items:center;color:#fff;pointer-events:none;filter:drop-shadow(0 3px 6px #000a)}
 #ord .rd{position:relative;z-index:6;flex:none;display:grid;justify-items:center;align-content:center;gap:calc(1*var(--tu));height:calc(42*var(--tu));min-width:calc(43*var(--tu));padding:0 calc(7*var(--tu));box-sizing:border-box;border-radius:calc(13*var(--tu));background:linear-gradient(180deg,#234f84,#0a1c38);box-shadow:inset 0 0 0 calc(1.5*var(--tu)) #e9bf62,inset 0 calc(2.6*var(--tu)) 0 #ffffff30}
