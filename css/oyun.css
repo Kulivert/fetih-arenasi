@@ -249,7 +249,7 @@ body.low #smkL{display:none}
 .jtl .jtc{position:absolute;left:-6px;top:-6px;width:19px;height:19px;padding:3px;box-sizing:border-box;border-radius:50%;background:var(--jc);border:2px solid #fff;fill:none;stroke:#fff;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;transform:scale(0);transition:transform .22s cubic-bezier(.2,1.7,.4,1);box-shadow:0 0 10px var(--jc);z-index:1}
 .jtl.on{border-color:var(--jc);background:linear-gradient(180deg,color-mix(in srgb,var(--jc) 42%,transparent),color-mix(in srgb,var(--jc) 12%,transparent));box-shadow:0 0 14px color-mix(in srgb,var(--jc) 55%,transparent)}.jtl.on .jtc{transform:scale(1)}
 .jtl.jfc:not(.on){border-color:#ffffffaa}
-.jtl.rpl{animation:jrpl .5s ease}@keyframes jrpl{0%{background:#ef444466;transform:translateX(-4px)}40%{transform:translateX(4px)}100%{transform:none}}
+.jtl.jrpl{animation:jrpl .5s ease}@keyframes jrpl{0%{background:#ef444466;transform:translateX(-4px)}40%{transform:translateX(4px)}100%{transform:none}}
 .jif{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:italic 800 14px Georgia,serif;background:#ffffff1f;border:1px solid #ffffff55;color:#fff;margin-right:2px}
 .jtl .jlk{display:none;flex:none;width:17px;height:17px;fill:#fff;opacity:.9}.jtl.lk>:not(.jif){opacity:.5}.jtl.lk .jif{opacity:1;background:#ffffff33;border-color:#ffffffaa}.jtl.lk .jlk{display:block}.jtl.lk .jti{filter:grayscale(.9)}
 .jinf{flex:none;height:30px;box-sizing:border-box;font-size:13px;opacity:0;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:12px;background:#ffffff12;border:1px solid #ffffff1f;overflow:hidden;white-space:nowrap}.jinf.on{opacity:1}.jinf.pop{animation:jinp .25s ease}@keyframes jinp{from{opacity:.3;transform:translateY(4px)}}.jinf b{flex:none;font-weight:900;color:#ffd54a}.jinf .jtx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.jinf .jwn{flex:none;font-style:normal;color:#ffb4b4;font-weight:800}
@@ -1449,7 +1449,7 @@ body.low .san-b i{animation-duration:3s}
 #gir.uc .gr-a,#gir.uc .mver{opacity:0;transition:opacity .25s linear;pointer-events:none}
 #gir.uc .gr-l{transform-origin:50% 0;transition:transform calc(var(--ucs)*.9) cubic-bezier(.45,0,.45,1),opacity .3s}#gir.uc .gr-l>svg,#gir.uc .gr-l hr{animation:none;opacity:0;transition:opacity .35s linear}#gir.uc .gr-l h1 span{animation:none}
 #gir.uc .gr-c,#gir.uc .gr-p,#gir.uc .gr-d{opacity:0!important;transition:opacity .8s linear}
-#gir.in{pointer-events:none;opacity:0;transition:opacity .5s linear}
+#gir.gkap{pointer-events:none;opacity:0;transition:opacity .5s linear}
 body.gruc #menu{z-index:41;background:none!important}body.gruc #menu,body.gruc #menu *{pointer-events:none!important}
 body.gruc #menu.mm :is(.mh,.anm-z,.acc,.mi,.anm-a,.anm-o,.mpl,.anm-s,.mver){animation:none!important}
 body.gruc #menu.mm :is(.anm-s,.anm-b,.anm-k,.mtt){opacity:0}
@@ -1636,7 +1636,7 @@ body.tutm:has(.eg-a) #top{padding-right:calc(max(calc(11*var(--tu)),var(--sir)) 
 @keyframes egPt{0%{opacity:0;transform:scale(.4)}22%{opacity:1;transform:scale(1.08)}34%,74%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-22%) scale(1.02)}}@keyframes egPi{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.25)}}
 /* gökten inen başkent */
 .eg-l{position:fixed;z-index:11;width:0;height:0;pointer-events:none}.eg-l img{position:absolute;left:0;top:0;animation:egKi .54s cubic-bezier(.5,0,.9,.6) both}@keyframes egKi{from{opacity:0;transform:translateY(-230%) scale(1.5)}30%{opacity:1}to{opacity:1;transform:none}}
-.eg-l u{position:absolute;left:0;top:0;translate:-50% -8%;box-sizing:border-box;border-radius:50%;border:4px solid #fff;box-shadow:0 0 14px var(--c),inset 0 0 14px var(--c);opacity:0}.eg-l.in u{animation:egTz .72s ease-out both}@keyframes egTz{from{opacity:1;transform:scale(.35)}to{opacity:0;transform:scale(1.9)}}
+.eg-l u{position:absolute;left:0;top:0;translate:-50% -8%;box-sizing:border-box;border-radius:50%;border:4px solid #fff;box-shadow:0 0 14px var(--c),inset 0 0 14px var(--c);opacity:0}.eg-l.iner u{animation:egTz .72s ease-out both}@keyframes egTz{from{opacity:1;transform:scale(.35)}to{opacity:0;transform:scale(1.9)}}
 /* bitiş */
 .eg-b{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;pointer-events:auto;background:radial-gradient(ellipse at 50% 42%,#1c4a7cf5,#081629fb 74%);animation:egBt .45s ease-out both}@keyframes egBt{from{opacity:0}}
 .eg-r{position:absolute;left:50%;top:44%;width:calc(1500*var(--e));height:calc(1500*var(--e));margin:calc(-750*var(--e)) 0 0 calc(-750*var(--e));background:repeating-conic-gradient(#ffd67924 0 9deg,#0000 9deg 20deg);-webkit-mask:radial-gradient(closest-side,#000 10%,#0000 78%);mask:radial-gradient(closest-side,#000 10%,#0000 78%);animation:egDn 46s linear infinite}@keyframes egDn{to{transform:rotate(1turn)}}
@@ -1937,7 +1937,7 @@ body:has(#q.qth) .wtb *{animation:none!important}
 .arl button.on{background:linear-gradient(180deg,#fff1b8,#f0a624);box-shadow:0 0 0 1.2px #6b4110,0 0 12px #ffd25780}.arl button.on svg{transform:scale(1.06)}.arl button.al{opacity:.28}
 .jsel:has(.arp) .jsw{gap:7px}.jinf .jac{display:contents}@media(max-width:620px){.jinf{font-size:11.5px;gap:6px;padding:0 8px}.jinf .jshp{padding:3px 8px;font-size:11px}}.jsh2>.jinf{display:none;flex:1 1 0;min-width:0;height:40px;margin:-7px 4px;padding:0 12px;gap:9px;white-space:normal;font-size:13px;line-height:1.18;overflow:visible}.jsh2>.jinf.on{display:flex}.jsh2:has(>.jinf.on)>.jst{flex:none}
 .jsh2>.jinf .jac{display:block;flex:1;min-width:0}.jsh2>.jinf .jtx{overflow:visible}.jsh2>.jinf .jac b{margin-right:6px}@media(max-width:860px){.jsh2>.jinf{height:36px;font-size:12px;padding:0 9px;gap:6px}.jsh2>.jinf .jlkI{display:none}.jsh2>.jinf .jshp{padding:4px 9px;font-size:11.5px}}@media(max-width:760px){.jsh2:has(>.jinf.on)>.jst{display:none}}
-@media(max-width:760px){.arp{gap:6px;padding:2px 8px 2px 11px}.arp>span{font-size:12px}.arb button{width:44px;height:38px}.arb svg{width:26px;height:31px}}
+@media(max-width:760px){.arp{gap:6px;padding:2px 8px 2px 11px}.arp>span{font-size:12px}.arl button{width:44px;height:38px}.arl svg{width:26px;height:31px}}
 .arm{pointer-events:none}.hdt{fill:#fff;fill-opacity:0;stroke:none;pointer-events:all;cursor:pointer}
 .hdo{fill:#fff;stroke:#ffe27a;stroke-width:6;stroke-linejoin:round;pointer-events:none;opacity:0;animation:hdo .85s ease-in-out 3}@keyframes hdo{50%{opacity:.62}}
 .fta.kg i{left:-46px;top:-26px;width:92px;height:52px}

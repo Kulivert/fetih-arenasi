@@ -18,6 +18,12 @@ OLC="""()=>{const O=[];let n=0;for(const L of[0,1]){if(M4)jinKap();const Y0=docu
  if(q.top<r.top-1.5||q.bottom>r.bottom+1.5)y.push('yazı taşıyor '+Math.round(q.height)+'/'+Math.round(r.height));
  if(d&&d.getBoundingClientRect().right>r.right+1)y.push('düğme taşıyor');
  if(q.left<0||q.right>innerWidth||r.top<0)y.push('ekran dışında');if(Math.abs(document.querySelector('.jsel .jtl').getBoundingClientRect().top-Y0)>.6)y.push('jokerler kayıyor');if(y.length)O.push([L?'açık':'kilitli',t.querySelector('b').textContent,y])})}return[n,O]}"""
+# Rastgele/seçim sonrası: her jokere sırayla dokunulur (dolu türde öncekinin yerini alır), kutuların boyu ve içi bozulmaz (kullanıcı bildirdi, v7.08)
+KUT="""async()=>{const bek=n=>new Promise(o=>setTimeout(o,n)),T=()=>[...document.querySelectorAll('.jsel .jtl')],R=e=>e.getBoundingClientRect(),O=[];window.WOWN=()=>true;OJG=-1;ojInit();jsRefresh();if(M4)jinKap();await bek(80);
+ const H=T().map(e=>R(e).height),bk=ad=>T().forEach((e,i)=>{const a=R(e),y=[];if(Math.abs(a.height-H[i])>1)y.push('boy '+Math.round(H[i])+'>'+Math.round(a.height));if(getComputedStyle(e).display!='flex')y.push('düzen '+getComputedStyle(e).display);
+  const m=a.top+a.height/2;for(const q of['.jti','b','.jif']){const k=R(e.querySelector(q));if(Math.abs(k.top+k.height/2-m)>2)y.push(q+' kaymış')}if(y.length&&O.length<6)O.push([ad,e.querySelector('b').textContent,y])});
+ let n=0;for(let t=0;t<2;t++){document.getElementById('jrnd').click();await bek(60);bk('rastgele');for(const e of T()){e.click();n++;await bek(15)}await bek(650);bk('dokunuş')}
+ for(let i=0;i<5;i++)document.getElementById('jrnd').click();await bek(650);bk('art arda rastgele');return[n,O]}"""
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/opt/pw-browsers/chromium',args=['--mute-audio'])
     for m in SEC:
@@ -28,6 +34,7 @@ with sync_playwright() as pw:
             p.evaluate("([l,s])=>{const d=document.documentElement.style;d.setProperty('--sil',l+'px');d.setProperty('--sir',l+'px');d.setProperty('--sib',s+'px')}",[sl,sb])
             p.evaluate("m=>{try{localStorage.setItem('fa_tk7','1')}catch(e){}M4REQ=m;M4ON=false;$('menu').style.display='none';TUT.on=false;DF=1;BJ=1;start()}",m=='2v2');p.wait_for_selector('.jsel .jtl',timeout=8000);p.wait_for_timeout(900)
             n,O=p.evaluate(OLC);ad='%s %dx%d: '%(m,w,h);bak(ad+'%d açıklamanın hiçbiri jokerleri ya da düğmeleri kapatmıyor, yazı sığıyor'%n,n>=26 and not O,O)
+            n,O=p.evaluate(KUT);bak(ad+'rastgele ve %d dokunuştan sonra joker kutuları düzgün'%n,n>=26 and not O,O)
             if RES:p.wait_for_timeout(400);p.screenshot(path=RES+'/joker-%s-%d.png'%(m,w))
             if m=='2v2':
                 y=p.evaluate("()=>{const s=document.querySelector('.arp>span'),i=document.querySelector('.jinf'),B=document.querySelectorAll('.arl button'),g=()=>[i.offsetWidth>0,s.offsetWidth>0,B[0].offsetWidth>0],a=g();i.querySelector('.jtx').click();const o=g(),t=document.querySelector('.jst').offsetWidth>0;document.querySelector('.jsel .jif').click();B[3].click();return[a,o,t,s.textContent,ARMA[0]]}")

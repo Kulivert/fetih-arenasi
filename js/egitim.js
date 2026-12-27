@@ -60,7 +60,7 @@ const egSec=l=>egM(r=>{turn=0;busy=false;glow();hl(l);TUT.sec=k=>{if(busy||!l.in
 const egAl=(p,k)=>egM(r=>{turn=p;glow();atkMark(p,k,()=>{take(k);r()},"🚩")});
 // başkent gökten iner, yerine oturunca toz halkası yayılır
 async function egKale(p,k){turn=p;glow();const d=IM2[CK[p]][0],z=svg.getBoundingClientRect(),s=Math.max(z.width,z.height)/1000,f=LR[k]||.6,w=d.dw*f*s,h=d.dh*f*s,[x,y]=scr(k,KY),e=document.createElement("div");e.className="eg-l";e.style.cssText=`left:${x}px;top:${y}px;--c:${cv(COL[p])}`;e.innerHTML=`<u style="width:${w*1.5}px;height:${w*.62}px"></u><img alt="" src="data:image/webp;base64,${d.u.split(",").pop()}" style="width:${w}px;height:${h}px;margin:${-h/2}px 0 0 ${-w/2}px">`;document.body.appendChild(e);
- await egB(520);e.classList.add("in");RG[k].cap=true;take(k);await egB(120);e.lastChild.remove();await egB(620);e.remove()}
+ await egB(520);e.classList.add("iner");RG[k].cap=true;take(k);await egB(120);e.lastChild.remove();await egB(620);e.remove()}
 // boş kalan bölgeleri rakipler sırayla, başkentlerine yakın olandan başlayarak alır
 async function egDoldur(){const uz=(p,k)=>Math.hypot(LP[k][0]-LP[EG.b[p]][0],LP[k][1]-LP[EG.b[p]][1]);for(let p=1;neut().length;p=3-p){turn=p;take(exp(p).sort((x,y)=>uz(p,x)-uz(p,y))[0]);await egB(240)}}
 /* ---- akış ---- */
