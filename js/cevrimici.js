@@ -2070,7 +2070,7 @@ function becomeHost(){
   subs=[room.on("m",hostMsg),room.onPeers(ch=>ch.left.forEach(p=>peerLeft(p.peer)))];
   stGeri();GID++;if(!jkRest())JK=JK0();TRP=trpRest();DBL2=[null,null,null,null];KUMA=[0,0,0,0];BRG=[0,0,0,0];DBX=null;KUM=null;CJ=0;ARM=[0,0,0,0];GCJ=1;BT=[0,0,0,0];SHD=[0,0,0,0];NOJ=0;EXPP=null;asked=[];nasked=[];busy=false;stopSel();clearInterval(window.QI);stopTick();
   document.querySelectorAll(".ovl,.atm,.atr,#pst,.fly").forEach(e=>e.remove());$("q").style.display="none";clr();showBn(null);
-  SH=OWN().map(SC);prevSc=SH.slice();renderOrd();draw();startResync();note("📡","OYUN SENDE","Oyuna devam ediyorsun","#3fb950",2600);gt(devral,2200);return}
+  puanYaz();renderOrd();draw();startResync();note("📡","OYUN SENDE","Oyuna devam ediyorsun","#3fb950",2600);gt(devral,2200);return}
  const G=OL.G,o0=(3-G)%3,ot=3-o0,mode=GMODE||2;
  subs.forEach(u=>{try{u()}catch(e){__ce(e)}});
  OL.g=false;OL.G=0;OL.on=true;OL.st=false;OL.rem=[null,null,null];MIG=false;
@@ -2080,7 +2080,7 @@ function becomeHost(){
  subs=[room.on("m",hostMsg),room.onPeers(ch=>ch.left.forEach(p=>peerLeft(p.peer)))];
  stGeri();GID++;if(!jkRest()){JK=JK0();JK[0]=jkArr(JLD());RS().forEach(p=>{if((BJ||M4)&&!(OL.on&&OL.rem&&OL.rem[p]))JK[p]=jkArr({mc:rnd([0,2,4]).slice(0,3),num:rnd(JNM.filter(k=>k!=18)).slice(0,2),map:[11]})})}TRP=trpRest();DBL2=[null,null,null,null];KUMA=[0,0,0,0];BRG=[0,0,0,0];DBX=null;KUM=null;CJ=0;ARM=[0,0,0,0];GCJ=1;BT=[0,0,0,0];SHD=[0,0,0,0];NOJ=0;EXPP=null;asked=[];nasked=[];busy=false;stopSel();clearInterval(window.QI);stopTick();
  document.querySelectorAll(".ovl,.atm,.atr,#pst,.fly").forEach(e=>e.remove());$("q").style.display="none";clr();showBn(null);
- SH=OWN().map(SC);prevSc=SH.slice();renderOrd();draw();startResync();
+ puanYaz();renderOrd();draw();startResync();
  note("📡","OYUN SENDE","Oda sahibi olarak devam ediyorsun","#3fb950",2600);
  gt(devral,2200)}
 function hostGone(){if(RV&&rvE())return rvOff((M4ON?4:3)-OL.G);if(OL.g&&OL.st&&ME.id&&GU&&GU.some(Boolean)&&room)return migrate();const rq=OL.auto&&!OL.st;sessSet(null);dropRoom();abortGame();OL.auto=false;OL.st=false;if(rq&&ME.id)return quickMatch(QM4);const b=shell("Online","",bosD(BOI.ag,"Oda Kapandı","Ev sahibi odadan ayrıldı.")+btn("‹","Menüye Dön"));wire(b,[back])}
