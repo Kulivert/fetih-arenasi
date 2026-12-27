@@ -467,7 +467,7 @@ function rvOff(s){if(!RV||RV.off)return;RV.off=1;RV.ok=[];if(s!=null)RV.gone.pus
 const RNK={},bnm=s=>rkYer(NM[s],NM);
 const nmFor=G=>don(NM,G).map((n,i)=>i==0?"Sen":(i+G)%KN()==0?ME.nick:n),botFor=G=>don(BOT,G),nmM=G=>({t:"nm",a:[nmFor(G),botFor(G),seatU(G)]}),
  // maç başlangıcı ve maça dönüş iletisi (ton: 2v2 renk tonları)
- initM=G=>({t:"init",a:[{m4:M4ON?1:0,G,pm:H.pm||[0,1,2],nm:nmFor(G),bot:botFor(G),ton:M4ON?don(TON,G):null,arma:M4ON?don(ARMA,G):null,ord:ord.map(x=>pm(x,G)),u:seatU(G),mid:OL.mid}]});
+ initM=G=>({t:"init",a:[{m4:M4ON?1:0,G,df:DF,bj:BJ,pm:H.pm||[0,1,2],nm:nmFor(G),bot:botFor(G),ton:M4ON?don(TON,G):null,arma:M4ON?don(ARMA,G):null,ord:ord.map(x=>pm(x,G)),u:seatU(G),mid:OL.mid}]});
 function startResync(){clearInterval(resync);resync=setInterval(()=>{if(OL.on&&!OL.g&&H&&H.started){dirty=true;flush();rvSend();if(room)room.emit("m",{t:"hb",ep:H.ep||0,hu:[ME.id].concat(RS().map(x=>H.slots[x]&&H.slots[x].by).filter(Boolean)),s:++seq}).catch(()=>{})}},4000)}
 const send=(slot,o)=>{const r=OL.rem[slot];if(!r||!room)return;room.emit("m",Object.assign({s:++seq,to:r.peer},o)).catch(()=>{})};
 const ev=(t,a)=>RS().forEach(s=>OL.rem[s]&&send(s,{t,a:MA[t]?MA[t](a,s):a}));
@@ -1824,6 +1824,8 @@ const api={
  sets(){return RS().map(s=>OL.rem[s]&&OL.rem[s].sn).filter(Boolean)},
  report(i,t,n){report(i,t,n)},
  admin(){GOADM=true;open()},bindKb(r){bindKb(r)},sess:sessGet,resume(){const r=sessGet();if(!r)return;RES=r;open()},
+ // s numaralı koltukta, çıkan bir oyuncunun yerine geçen bot mu var (ev sahibinde)
+ yb:s=>!!H&&BOT[s]&&Object.values(H.gone||{}).some(g=>g.s===s),
  names(pm_){RS().forEach(k=>{const r=OL.rem[k];if(r){NM[k]=r.nick;BOT[k]=false}})},
  init(pm_){RV=null;rvClr();H&&(H.pm=pm_);window.setTimeout(hostSess,0);if(!OL.g){OL.mid=newMid();mjoin(OL.mid,seatU(0))}RS().forEach(k=>OL.rem[k]&&send(k,initM(k)));dirty=true;flush()},
  // sonuç ekranındaki Rövanş düğmesi (yalnız online)
@@ -2042,6 +2044,7 @@ function migrate(){
 function stGeri(){stR();try{const g=window.STG;if(Array.isArray(g)&&g.length==STS.length)STS=STS.map((x,i)=>Object.assign(x,g[i]))}catch(e){__ce(e)}}
 function becomeHost(){
  if(!room||!OL.g||hostPeer)return;clearInterval(hello);JSD=document.querySelector(".jsel")?1:0;jsClose();
+ if(window.__DF0==null)window.__DF0=DF;if(window.__BJ0==null)window.__BJ0=BJ;[DF,BJ]=GZB;
  if(M4ON){const G=OL.G,o0=(4-G)%4;subs.forEach(u=>{try{u()}catch(e){__ce(e)}});
   OL.g=false;OL.G=0;OL.on=true;OL.st=false;OL.rem=[null,null,null,null];MIG=false;
   H={code:SESS?SESS.c:"",mode:4,pw:SESS?SESS.pw:"",need:3,slots:{1:null,2:null,3:null},started:true,auto:OL.auto,gone:{},ep:HEP+1,pm:GPM?GPM.slice():[0,1,2]};
@@ -2065,6 +2068,8 @@ function becomeHost(){
 function hostGone(){if(RV&&rvE())return rvOff((M4ON?4:3)-OL.G);if(OL.g&&OL.st&&ME.id&&GU&&GU.some(Boolean)&&room)return migrate();const rq=OL.auto&&!OL.st;sessSet(null);dropRoom();abortGame();OL.auto=false;OL.st=false;if(rq&&ME.id)return quickMatch(QM4);const b=shell("Online","",bosD(BOI.ag,"Oda Kapandı","Ev sahibi odadan ayrıldı.")+btn("‹","Menüye Dön"));wire(b,[back])}
 const ans=(id,v,ms)=>{if(room)room.emit("m",{t:"a",id,v,ms,s:++seq}).catch(()=>{})};
 let GV={df:1,bj:0};
+// konuk: odanın bot seviyesi ve bot jokeri; oyun devralınınca kendi ayarının yerine bunlar kullanılır
+let GZB=[1,0];
 let GTM=null;
 function waitScreen(names,mode){if(mode==4)tkAnlat();if(mode==4&&GTM&&!OL.auto)return waitTeams(names);const vt=mode==2&&!OL.auto,L=(names||[]).slice(0,mode==3?3:mode==4?4:2),nf=L.filter(Boolean).length,SL=L.map((x,i)=>x?{n:i==OL.G?"Sen":x,n0:x,me:i==OL.G,u:LBU[i],t:i==0&&!OL.auto?"Ev sahibi":""}:null).concat(mode==2?[{n:"Bot",bot:1}]:[]),pl=snR(SL,OL.auto?"Bağlanıyor":"Bekleniyor"),b=rshell(OL.auto?"Oyuncular Bağlanıyor":"Odadaki Oyuncular","",(OL.auto||!SESS?`${pl}`:`<div class="rg"><div>${rCode(SESS.c,SESS.pw,"Arkadaşlarını bu kodla çağırabilirsin")}</div><div>${pl}`)+`${vt?`<div class="sr"><span>Bot zorluğu</span><div class="seg" id="gdf">${["Kolay","Orta","Zor"].map((n,i)=>`<button data-i="${i}" class="${i==GV.df?"on":""}">${n}</button>`).join("")}</div></div><div class="sr"><span>Bot joker kullansın</span><div class="seg" id="gbj">${["Hayır","Evet"].map((n,i)=>`<button data-j="${i}" class="${i==GV.bj?"on":""}">${n}</button>`).join("")}</div></div>`:""}<div class="rwt"><i class="rsp"></i><span>${OL.auto?"Oyun kendiliğinden başlayacak":"Ev sahibinin oyunu başlatması bekleniyor"}</span></div>${OL.auto||!SESS?"":"</div></div>"}${btn("‹",OL.auto?"Ayrıl":"Odadan Ayrıl")}`);
  snLk(SL);const sv=()=>{try{room&&room.emit("m",{t:"vote",df:GV.df,bj:GV.bj,s:++seq}).catch(()=>{})}catch(e){__ce(e)}};
@@ -2155,7 +2160,7 @@ function onAsk(d){
  else if(d.k=="num"){busy=true;CURSEL=null;askNum(d.tt,(v,ms)=>ans(d.id,v,ms),{av:d.jk||[0,0,0,0,0,0,0],a:d.a,send:k=>{if(room)room.emit("m",{t:"jk",id:d.id,k,s:++seq}).catch(()=>{})}},d.vs||null)}}
 // konuk: menü ya da maç sonu ekranı bulutların altında kapanır (d.jk: süren maça dönüş)
 function bulMenu(d){const m=$("menu");if(m.style.display=="none"&&"jk" in d)return;bulKap(()=>{m.style.display="none"})}
-function mirrorInit(d){M4=M4ON=!!d.m4;if(d.G!=null)OL.G=d.G;setMap(M4?20:18);document.body.classList.toggle("t4",M4);RV=null;rvClr();if(SESS)sessSet({c:SESS.c,pw:SESS.pw,t:Date.now()});macSil();yikYuk();document.body.classList.add("ing");gmjYaz(d.jk||jkArr(JLD()));JK=JK0();window.GJK=null;window.GTP=null;GTRP=new Set(d.trp||[]);JMODE=null;KARM=0;DSEL=null;jsClose();CJ=0;OL.st=true;SUMD=null;GMS=null;MRS=null;GU=d.u||[null,null,null];if(d.mid){OL.mid=d.mid;mjoin(d.mid,GU)}GPM=d.pm;RPQ.length=0;GID++;showBn(null);$("bar").innerHTML="";document.body.classList.remove("endd");document.querySelectorAll(".ovl,.atm,.atr,#pst").forEach(e=>e.remove());
+function mirrorInit(d){GZB=[[0,1,2].includes(d.df)?d.df:1,d.bj===1?1:0];M4=M4ON=!!d.m4;if(d.G!=null)OL.G=d.G;setMap(M4?20:18);document.body.classList.toggle("t4",M4);RV=null;rvClr();if(SESS)sessSet({c:SESS.c,pw:SESS.pw,t:Date.now()});macSil();yikYuk();document.body.classList.add("ing");gmjYaz(d.jk||jkArr(JLD()));JK=JK0();window.GJK=null;window.GTP=null;GTRP=new Set(d.trp||[]);JMODE=null;KARM=0;DSEL=null;jsClose();CJ=0;OL.st=true;SUMD=null;GMS=null;MRS=null;GU=d.u||[null,null,null];if(d.mid){OL.mid=d.mid;mjoin(d.mid,GU)}GPM=d.pm;RPQ.length=0;GID++;showBn(null);$("bar").innerHTML="";document.body.classList.remove("endd");document.querySelectorAll(".ovl,.atm,.atr,#pst").forEach(e=>e.remove());
  const LP_=(window.PMN&&window.PMN.length>=3)?window.PMN.slice():(window.__LPM||[0,1,2]);window.__LPM=LP_;window.PMN=null;if(M4)TON=Array.isArray(d.ton)&&d.ton.length==4?d.ton.map(x=>x?1:0):[0,0,1,1];ARMA=[-1,-1,-1,-1];armOku(d.arma);renkKur(LP_);NM=d.nm.map((n,i)=>i?String(n==null?"Oyuncu":n):"Sen");BOT=d.bot.map(x=>!!x);
  stopSel();clearInterval(window.QI);stopTick();document.querySelectorAll(".fly").forEach(e=>e.remove());macMus();bulMenu(d);
  prevSc=NM.map(()=>0);lr=-1;SH=NM.map(()=>0);TK=[];RG.forEach(r=>{r.o=-1;r.cap=false;r.v=0;r.hp=0;r.ruin=-1;r.km=0;r.sh=0;r.hz=0});elim=NM.map(()=>false);bonus=NM.map(()=>0);GOLD=0;sg="";

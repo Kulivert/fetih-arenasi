@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Online sıra testi: başkenti düşen ya da odadan ayrılan ev sahibinden sonra sıra doğru geçiyor mu (v6.37).
 
-Kullanım: python3 -I tests/sira-testi.py [senaryo numaraları, boşsa hepsi: 1-9]
+Kullanım: python3 -I tests/sira-testi.py [senaryo numaraları, boşsa hepsi: 1-9 ve b]
 Oda ve sunucu sahtedir (tests/online-testi.py içindeki MOCK).
 """
 import os,sys,threading,functools,json,re
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
-K=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));SEC=sys.argv[1:] or list('123456789');HATA=[]
+K=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));SEC=sys.argv[1:] or list('123456789b');HATA=[]
 T=open(K+'/tests/online-testi.py',encoding='utf-8').read();MOCK=re.search(r'MOCK = r"""(.*?)"""',T,re.S)[1]
 class H(SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
@@ -18,8 +18,11 @@ KUR="""([tur,oyn,hed])=>{// oyn: hamleyi yapan yuva, hed: başkenti düşen yuva
  GID++;stopSel();clearInterval(window.QI);stopTick();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());$('q').style.display='none';
  ph='war';round=tur;ord=[3-oyn-hed,oyn,hed];oi=1;turn=oyn;elim=[false,false,false];RG.forEach((r,i)=>{r.o=i%3;r.cap=false;r.v=200;r.hz=0;r.hp=0});RG[0].cap=RG[1].cap=RG[2].cap=true;renderOrd();busy=true;draw();OLH.snap();
  window.__go=k=>{turn=ord[oi];fin(k)(1)}}"""
-def ac(b,m4,ads,sec=None):# sec: joker ekranı açıkken çağrılır (sayfalar)
-    x=b.new_context(viewport={'width':932,'height':430});US={'u%d'%i:a for i,a in enumerate(ads)};P=[]
+def ac(b,m4,ads,sec=None,iki=0):# sec: joker ekranı açıkken çağrılır (sayfalar); iki: iki kişi + bot odası (oylanan seviye Zor, bot jokeri açık)
+    x=b.new_context(viewport={'width':932,'height':430});
+    if iki:# hızlı eşleşmedeki oda türü; menüden açılamadığı için dosya sunulurken seçilir
+        c=open(K+'/js/cevrimici.js',encoding='utf-8').read();a='H={code,mode,pw,';assert c.count(a)==1;c=c.replace(a,'mode=2;H={df:2,bj:1,vv:{1:{df:2,bj:1}},code,mode,pw,');x.route('**/js/cevrimici.js*',lambda r:r.fulfill(body=c,content_type='text/javascript'))
+    US={'u%d'%i:a for i,a in enumerate(ads)};P=[]
     for u,a in US.items():
         p=x.new_page();p.on('pageerror',lambda e,a=a:HATA.append('%s sayfa hatası: %s | %s'%(a,str(e)[:200],' '.join((getattr(e,'stack','') or '').split())[-500:])));p.goto(U);p.wait_for_timeout(1300);p.evaluate("()=>document.querySelectorAll('.ovl,.coach,#tut,.updo').forEach(e=>e.remove())");p.evaluate(MOCK,[u,a,US]);p.evaluate('()=>OLH.open()');P.append(p)
     h=P[0];h.wait_for_timeout(900)
@@ -61,8 +64,26 @@ def S8(b,n):
         D=[p.evaluate("()=>({hp:RG[1].hp,oi,round})") for p in P];print('== 9 misafir kalesini onarıyor',D)
         if any(d['hp']!=2 or d['oi']!=2 for d in D):HATA.append('9: kale bir kat yükselmeli ve sıra geçmeli: %s'%D)
     x.close()
+def SB(b):
+    # v7.02: çıkan oyuncunun yerine geçen bot her zaman orta; iki kişi + bot odasının kendi botu oylanan seviyede kalır, devralanın kişisel ayarı geri gelir
+    def bak(ad,v,bek):
+        print('== b',ad,v)
+        if v!=bek:HATA.append('b %s: %s, beklenen %s'%(ad,v,bek))
+    DU="()=>({ev:OL.on&&!OL.g,df:DF,bj:BJ,zor:[1,2].map(k=>BOT[k]?zor(k):null)})"
+    x,P=ac(b,False,['Ali','Berk','Cem']);h,g,c=P
+    g.evaluate("()=>{DF=2;BJ=1}");h.evaluate("()=>{DF=2}");c.evaluate("()=>showMenu()");h.wait_for_timeout(1500)
+    bak('3 kişi, Cem çıktı',h.evaluate(DU),{'ev':True,'df':2,'bj':0,'zor':[None,1]});c.close()
+    cik(P[:2],'()=>showMenu()');g.wait_for_function("()=>OL.on&&!OL.g",timeout=15000);g.wait_for_timeout(500)
+    bak('3 kişi, ev sahibi de çıktı',g.evaluate(DU),{'ev':True,'df':1,'bj':0,'zor':[1,1]})
+    g.evaluate("()=>showMenu()");g.wait_for_timeout(900);bak('menüde kişisel ayar',g.evaluate("()=>[DF,BJ]"),[2,1]);x.close()
+    x,P=ac(b,False,['Ali','Berk'],iki=1);h,g=P;g.evaluate("()=>{DF=0;BJ=0}")
+    bak('2 kişi + bot',h.evaluate(DU),{'ev':True,'df':2,'bj':1,'zor':[None,2]})
+    cik(P,'()=>showMenu()');g.wait_for_function("()=>OL.on&&!OL.g",timeout=15000);g.wait_for_timeout(500)
+    bak('2 kişi + bot, ev sahibi çıktı',g.evaluate(DU),{'ev':True,'df':2,'bj':1,'zor':[2,1]})
+    g.evaluate("()=>showMenu()");g.wait_for_timeout(900);bak('menüde kişisel ayar (2)',g.evaluate("()=>[DF,BJ]"),[0,0]);x.close()
 def S(b,n):
     if n in '89':return S8(b,n)
+    if n=='b':return SB(b)
     A=['Ali','Berk','Cem','Deniz']
     if n in('1','2','3','4','5','6'):
         x,P=ac(b,False,A[:3]);h=P[0]

@@ -254,9 +254,15 @@ const fin=k=>(w,dOk)=>{const X=DBX&&DBX.p==turn?DBX:null,KU=KUM&&KUM.p==turn&&KU
 /* BKL: saldırı bitince harita geri uzaklaşır; sıradaki bot hemen saldırmasın, oyuncu haritada ne değiştiğini görsün (ms) */
 let BKL=0;
 const fin0=k=>(w,dOk)=>{const go2=()=>{tdSet(1);BKL=w?1000:400;let d=-1,W=0;if(!w&&RG[k].o>=0&&dOk!==false){bonus[RG[k].o]+=100;lr=k;sfx("savunma");draw();ph=="war"&&savunAn(k)}if(w){d=RG[k].cap?RG[k].o:-1;take(k);if(d>=0){elim[d]=true;bonus[turn]+=bonus[d];bonus[d]=0;sfx("elim");const L=[],at=turn;RG.forEach((r,j)=>{if(r.o==d){r.o=turn;r.cap=false;L.push(j);if(M4){r.sh=0;TRP[j]=null}}});draw();if(L.length)W=kayipAn(k,L,d);gt(()=>note("⚔","BAŞKENT ELE GEÇİRİLDİ",`\u0001${at}\u0001, \u0001${d}\u0001 oyuncusunun tüm bölgelerini aldı`,cv(COL[at]),d===0?1900:2400),W)}}const son=d>=0&&sonMu();if(d===0&&!son&&!OL.on)gt(()=>elimScreen(adv),W+2000);else{if(son);else if(d===0)gt(()=>elimScreen(()=>{}),W+2000);else if(d>0&&isRem(d))gt(()=>OLH.elim(d),W+2000);gt(adv,d>=0?W+2600:1500)}};if(w&&RG[k].cap&&RG[k].o>=0&&ph=="war"){tdSet(2,k);castleFall(k,RG[k].o,casI(k).s,3,go2)}else go2()};
-const bp=(s,q)=>Math.random()<[.4,.6,.8][M4?1:DF]+rkK(s,q),bq=(s,q)=>Math.random()<[.5,.65,.8][M4?1:DF]+rkK(s,q),botGuess=a=>{if(Math.random()<[.05,.11,.2][M4?1:DF])return a;const Y=new Date().getFullYear(),yr=Number.isInteger(a)&&a>=1000&&a<=Y,e=Math.max(1,Math.round((.15+.85*Math.random())*(yr?[70,35,15][M4?1:DF]:Math.abs(a)*[.24,.12,.06][M4?1:DF])));let g=a+(Math.random()<.5?-1:1)*e;if(yr&&g>Y)g=a-e;return g},botTime=s=>[[3000,7000],[2000,6000],[1500,3500]][M4?1:DF].reduce((a,b)=>a+Math.random()*b)*rkH(s);
+/* zor: s numaralı botun seviyesi (0 kolay, 1 orta, 2 zor). 2v2 botları ve online maçta çıkan oyuncunun yerine geçen bot her zaman orta (kullanıcı kuralı).
+   BSV: her seviyenin ayarı. m: şıklı soruyu bilme olasılığı (sorunun zorluğuna göre kolay, orta, zor), t: tahminde tam isabet, y: tarih sorusunda en çok kaç yıl,
+   e: öbür tahminlerde en çok ne kadar sapar (oran), s: cevap süresi (en az, eklenen; ms), o: kalesini onarma isteği (tek canı kalınca, iki canı varken) */
+const BSV=[{m:[.46,.34,.22],t:.03,y:90,e:.35,s:[3500,7000],o:[.35,.08]},{m:[.6,.46,.32],t:.07,y:50,e:.2,s:[2800,6000],o:[.5,.14]},{m:[.78,.66,.52],t:.15,y:22,e:.1,s:[1800,4500],o:[.6,.18]}],
+ zor=s=>M4||(OL.on&&OLH.yb(s))?1:DF,bp=(s,q)=>Math.random()<BSV[zor(s)].m[((q&&q.d)||1)-1]+rkK(s,q),
+ botGuess=(a,s)=>{const z=BSV[zor(s)];if(Math.random()<z.t)return a;const Y=new Date().getFullYear(),yr=Number.isInteger(a)&&a>=1000&&a<=Y,e=Math.max(1,Math.round((.15+.85*Math.random())*(yr?z.y:Math.abs(a)*z.e)));let g=a+(Math.random()<.5?-1:1)*e;if(yr&&g>Y)g=a-e;return g},
+ botTime=s=>{const[a,b]=BSV[zor(s)].s;return(a+Math.random()*b)*rkH(s)};
 function bjG(p,ok){const J=NOJ?null:jB(p);if(ok||!J||Math.random()>.4)return ok;const av=[4,2,0,1].filter(k=>J[k]);if(!av.length)return ok;const k=av[Math.random()*av.length|0];J[k]=0;jkAnn(p,k);return k==4?true:Math.random()<(k==2?.7:k==0?.55:.3)}
-function bgJ(p,a){const g=botGuess(a),J=NOJ?null:jB(p);if(!J||Math.random()>.35)return g;const av=[5,6,15,13].filter(k=>J[k]&&(k!=13||(window.NST&&!NST.done)));if(!av.length)return g;const k=av[Math.random()*av.length|0];J[k]=0;jkAnn(p,k);if(k==5)return a;if(k==6){const e=Math.max(1,Math.round(Math.abs(a)*.02));return Number.isInteger(a)&&a>=1000&&a<=new Date().getFullYear()?a+(Math.random()<.5?-1:1):a+(Math.random()<.5?-e:e)}if(k==15)return Math.round(a+(g-a)*.4);if(k==13)gt(()=>jkSab(p),50);return g}
+function bgJ(p,a){const g=botGuess(a,p),J=NOJ?null:jB(p);if(!J||Math.random()>.35)return g;const av=[5,6,15,13].filter(k=>J[k]&&(k!=13||(window.NST&&!NST.done)));if(!av.length)return g;const k=av[Math.random()*av.length|0];J[k]=0;jkAnn(p,k);if(k==5)return a;if(k==6){const e=Math.max(1,Math.round(Math.abs(a)*.02));return Number.isInteger(a)&&a>=1000&&a<=new Date().getFullYear()?a+(Math.random()<.5?-1:1):a+(Math.random()<.5?-e:e)}if(k==15)return Math.round(a+(g-a)*.4);if(k==13)gt(()=>jkSab(p),50);return g}
 /* Jokerler oyunu bekletmez: Çifte Saldırı ve kumar bölgesi için açıklama kartı yok (üstteki "Joker kullandı" rozeti, haritadaki işaretler ve sorunun üstündeki satır anlatır).
    Aynı bölge için ikinci soru gerekince kart JKW kadar görünür, sonraki soru hemen ardından açılır. */
 const JKW=1500;
@@ -321,7 +327,7 @@ function expPicks(p,n,done){
  else{busy=true;specBot(list,p,"exp");gt(()=>{const k=botSec(p,list)[0];atkMark(p,k,()=>{take(k);expNext()},"🚩")},1000)}}
 function groupMC(L,q,cb,tt){
  const hu=x=>x==0||isRem(x),res={},pre={};let n=0;
- L.forEach(p=>{if(!hu(p)){const ok=bjG(p,bq(p,q));res[p]=ok;pre[p]=ok?q[1]:rnd(q.slice(2))[0]}});
+ L.forEach(p=>{if(!hu(p)){const ok=bjG(p,bp(p,q));res[p]=ok;pre[p]=ok?q[1]:rnd(q.slice(2))[0]}});
  const dfr=OL.on;if(OL.on){OLH.sqx=L.slice();OLH.dfrBegin(L,q,pre);L.filter(p=>!hu(p)).forEach(b=>gt(()=>OLH.ps(b),botTime(b)))}
  const fin=()=>{if(OL.on)OLH.sqx=[];if(L.includes(0))mstAdd(!!res[0]);L.forEach(p=>{const t=STS[p];if(t){t.q++;if(res[p])t.ok++}});cb(res)},t=(tt||"🏳 Bölge Yarışı")+"<br>"+QT(0,q);
  L.forEach(p=>{if(hu(p)){n++;askQ(p,t,q,ok=>{res[p]=!!ok;if(--n==0)fin()},dfr?null:{m:L.filter(x=>!hu(x)).map(x=>({c:x,pk:pre[x]}))},dfr,{r:"g",l:L})}});
@@ -788,7 +794,7 @@ function jkSab(p){const N=window.NST;if(!N||N.done)return;N.L.forEach(x=>{if(x==
    bilemezse sıra boşa gider. Puan vermez. ONAR=0 özelliği tamamen kapatır. onK: oyuncunun onarılabilir kalesi, yoksa -1. */
 const ONAR=1,onK=p=>ONAR&&ph=="war"&&!TUT.on?RG.findIndex(r=>r.cap&&r.o===p&&r.hp>0&&r.hp<3):-1,
  // bot: kalesi ne kadar hasarlıysa o kadar sık onarır; kendisinden sonra oynayacak kimse kalmadıysa onarmaz
- onBot=p=>{const k=onK(p);if(k<0)return-1;if(round>=ROUNDS){let s=0;for(let j=(oi+1)%ord.length;j!=RB0;j=(j+1)%ord.length)if(!elim[ord[j]]&&ord[j]!==p)s=1;if(!s)return-1}return Math.random()<(RG[k].hp<=1?[.35,.5,.6]:[.08,.14,.18])[M4?1:DF]?k:-1};
+ onBot=p=>{const k=onK(p);if(k<0)return-1;if(round>=ROUNDS){let s=0;for(let j=(oi+1)%ord.length;j!=RB0;j=(j+1)%ord.length)if(!elim[ord[j]]&&ord[j]!==p)s=1;if(!s)return-1}return Math.random()<BSV[zor(p)].o[RG[k].hp<=1?0:1]?k:-1};
 function onar(p,k){const s=p,hu=p==0||isRem(p),sI=h=>h>=3?0:h==2?1:2;DBL2[p]=null;KUMA[p]=0;BRG[p]=0;DBX=null;KUM=null;if(p==0)JMODE=null;busy=true;stopSel();
  const son=ok=>{if(STS[s]){STS[s].q++;ok&&STS[s].ok++}BKL=600;if(!ok){tdSet(1);note(JSV("o"),"KALE ONARILAMADI","\u0001"+p+"\u0001 soruyu bilemedi",cv(COL[p]),1800);return gt(adv,1900)}
   const h=RG[k].hp;gt(()=>sfx("savunma"),900);castleFall(k,p,sI(h),sI(h+1),()=>{RG[k].hp=h+1;draw();tdSet(1);note(JSV("o"),"KALE ONARILDI","\u0001"+p+"\u0001 kalesini bir kat onardı",cv(COL[p]),1800);gt(adv,1900)})};
@@ -1026,6 +1032,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  702:["İyileştirme|Botların soru bilme oranı artık sorunun zorluğuna göre değişiyor; Kolay, Orta ve Zor seviyeleri yeniden ayarlandı.","İyileştirme|Online maçtan ayrılan oyuncunun yerine geçen bot her zaman Orta seviyede oynuyor."],
   701:["İyileştirme|Takım Savaşı haritası 20 bölgeyle yeniden çizildi: her soruda 4 bölge dağıtılıyor, sona eksik tur kalmıyor.","İyileştirme|Takım Savaşı Kuralları penceresindeki görsel yenilendi."],
   700:["Yeni|Takım Savaşı: dört oyuncunun her birinin kendi kalesi ve toprağı var. Kalesi üç kez vurulan oyuncu elenir, toprakları saldırana geçer.","Yeni|Takım Savaşı'nda maçtan önce kalenin üstünde duracak armanı seçiyorsun.","Yeni|Takım Savaşı'nda saldırı sırasını savaş başlamadan önce sorulan sıralama sorusu belirliyor.","Yeni|3 kişilik maçın haritası daha düzenli ve birbirine yakın büyüklükte 18 bölgeyle yeniden çizildi.","İyileştirme|Takım Savaşı'nda kalesi düşen oyuncu maçtan ayrılsa da ödülünü maç sonuçlanınca ana menüde alıyor.","İyileştirme|Saldırı sırasını gösteren şerit yenilendi.","İyileştirme|Soru havuzu baştan sona gözden geçirildi: yetersiz sorular çıkarıldı, yeni sorularla havuz 9.000 soruya ulaştı, yanlış şıklar güçlendirildi.","Düzeltme|Joker seçilirken oda sahibi ayrılırsa seçim yeni oda sahibiyle devam ediyor.","Düzeltme|Unvanlar oyuncu kartının içine sığıyor, artık kesilmiyor.","Düzeltme|Jokerler seçildikten sonra maç başlarken duyulan süre bitti sesi kaldırıldı.","Yeni|Kariyer bölümünde alınmayı bekleyen ödül sayısı ana menüdeki profilin üzerinde de gösterilir."],
   654:["Düzeltme|Tahmin sorusunda cevap verildikten sonra süre artık durmaz, diğer oyuncular cevaplayana kadar akar."],
