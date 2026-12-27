@@ -11,7 +11,7 @@ if "--kok" in A:
 F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "online-testi.py")
 exec(open(F, encoding="utf-8").read().split("def oyun(")[0].replace("__file__", repr(F)))
 if KOK2: KOK = KOK2
-SEC = [int(x) for x in A if x.isdigit()] or list(range(1, 11))
+SEC = [int(x) for x in A if x.isdigit()] or list(range(1, 12))
 AYRI = """k=>{const s=window.__kay={},g=Storage.prototype.getItem,p=Storage.prototype.setItem,r=Storage.prototype.removeItem;
  Storage.prototype.getItem=function(a){return a=='fa_sess'?(s[a]??null):g.call(this,a)};Storage.prototype.setItem=function(a,v){a=='fa_sess'?s[a]=String(v):p.call(this,a,v)};Storage.prototype.removeItem=function(a){a=='fa_sess'?delete s[a]:r.call(this,a)};
  const d=Date.now.bind(Date);Date.now=()=>d()+k;
@@ -146,6 +146,21 @@ def s10(b):
         for p in P[1:-1]: p.evaluate("()=>{window.__gec=0}")
         for p in P[:-1]: bekle(p, lambda x: len(x["ad"]) == n - 1 and not x["on"], 5000, "gecikme %d, kalan oyuncu sırada" % gec)
         P[0].wait_for_timeout(13000); [dogru(not d(p)["on"] and len(d(p)["ad"]) == n - 1, "13 sn sonra da sırada") for p in P[:-1]]; ctx.close()
+
+
+def s11(b):
+    "oda sahibi oyunu kapatır ya da interneti kesilir; ağır kimlik denetimi oyuncuyu sıraya düşürmez"
+    for ad, kod in (("kapattı", None), ("internet kesildi", "()=>{window.__cut=1}")):
+        ctx, P = ac(b, 3); h = P[0]
+        for p in P[:2]: sira(p); p.wait_for_timeout(400)
+        for p in P[1:]: p.evaluate("()=>{const e=FA_SRV.use;FA_SRV.use=async n=>{const o=await e(n);return n!='room'?o:{async join(x){if(/^fa-[a-z0-9]{5}$/.test(x)&&!window.__bir){window.__bir=1;await new Promise(r=>setTimeout(r,1500))}return o.join(x)}}}}")
+        sira(P[2]); h.wait_for_function("()=>document.querySelector('#menu').innerText&&!document.querySelector('#qcd')", timeout=9000); h.wait_for_timeout(700)
+        h.evaluate(kod) if kod else h.close()
+        for p in P[1:]: bekle(p, lambda x: "Sen" in x["ad"] and not x["on"] and len(x["ad"]) == 2, 9000, "%s, kalan oyuncu sırada" % ad)
+        ctx.close()
+    ctx, P = ac(b, 3); P[0].evaluate("()=>{const e=FA_SRV.use;FA_SRV.use=async n=>{const o=await e(n);return n!='db'?o:{...o,doc:k=>{const r=o.doc(k);return{...r,get:async()=>{await new Promise(z=>setTimeout(z,3000));return r.get()}}}}}}")
+    for p in P: sira(p); p.wait_for_timeout(300)
+    [bekle(p, lambda x: x["mac"], 20000, "ağır denetimde maç yine başlar") for p in P]; ctx.close()
 
 
 def s7(b):
