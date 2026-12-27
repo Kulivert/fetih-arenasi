@@ -712,7 +712,7 @@ function jsUI(root,o){const TY=[["mc","Şıklı Soru",JMC,3],["num","Tahmin Soru
   if(ojLk(k)){sfx("no");info(k);const tl=root.querySelector(`.jtl[data-k="${k}"]`);if(tl){tl.classList.remove("shk2");void tl.offsetWidth;tl.classList.add("shk2")}return}
   if(mx<1){slotMsg(t);return}
   let out=null;if(a.length>=mx)out=a.shift();a.push(k);sfx("isaret");info(k);paint();
-  if(out!=null){const ot=root.querySelector(`.jtl[data-k="${out}"]`);if(ot){ot.classList.remove("rpl");void ot.offsetWidth;ot.classList.add("rpl")}}
+  if(out!=null){const ot=root.querySelector(`.jtl[data-k="${out}"]`);if(ot){ot.classList.remove("jrpl");void ot.offsetWidth;ot.classList.add("jrpl")}}
   o.onChange&&o.onChange()};
  build();paint();return{r:paint,need:()=>TY.reduce((a,x)=>a+need(x[0]),0)}}
 function jsNeed(go){const e=document.createElement("div");e.className="shq";e.innerHTML='<div class="shc"><b class="shn">Harita slotu gerekli</b><p style="margin:2px 0 6px;font-size:13px;line-height:1.35;opacity:.9">Bu jokeri kullanabilmek için önce Harita Joker Slotunu satın almalısın.</p><div class="shbt"><button class="shx">Vazgeç</button><button class="shy">Slota Git</button></div></div>';document.body.appendChild(e);const cl=()=>{e.classList.add("out");setTimeout(()=>e.remove(),200)};e.onclick=v=>{if(v.target===e){sfx("tikla");cl()}};e.querySelector(".shx").onclick=()=>{sfx("tikla");cl()};e.querySelector(".shy").onclick=()=>{sfx("tikla");cl();go()}}
@@ -1063,6 +1063,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  708:["Düzeltme|Joker değiştirirken joker kutularının bozulması giderildi.","Düzeltme|Küçük telefonlarda üst satırdaki kale arması doğru boyda görünüyor."],
   707:["Düzeltme|Joker seçerken çıkan açıklama artık jokerlerin üstünü kapatmıyor.","Düzeltme|Maç sonunda üçüncünün sırası kürsüde yazıyor.","İyileştirme|Maç sonunda kazandığın altın ve TP birlikte yazıyor.","Yeni|Neşeli Kutlama zafer müziği yenilendi."],
   706:["Yeni|Takım Savaşı'nda bölgeler tahmin sorusuyla paylaşılıyor: en yakın cevabı veren önce seçiyor ve daha çok bölge alıyor.","İyileştirme|Bölge seçerken kimin seçtiği ve sıradakinin kim olduğu ekranda yazıyor."],
  705:["İyileştirme|Harita, soru ekranı tamamen kapandıktan sonra değişiyor; bölge ve puan değişiklikleri bütün telefonlarda görülüyor.","İyileştirme|Online oyunlarda sıradaki saldırı ve soru bütün oyuncularda aynı anda açılıyor."],
