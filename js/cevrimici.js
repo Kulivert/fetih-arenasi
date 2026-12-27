@@ -2120,8 +2120,8 @@ function rejoin(c,pw){if(!c||Date.now()-RJT<15000)return;RJT=Date.now();Object.k
 let HLD=[],HLT=0;
 /* sonuç ekranı açıkken bekleyen iletiler: haritayı ya da puanı değiştiren kopya ve haritada oynayan sahneler */
 const HLS=["savunAn","castleFall","atkMark","sonAn","siraEkr","kaleGel","elim","showEnd","note"],
- hldMi=d=>{if(!qAc())return false;const a=d.a||[],s=a[0];if(d.t!="snap")return HLS.includes(d.t)&&qSon();if(!s||!Array.isArray(s.R))return false;
-  return s.R.some((x,k)=>RG[k]&&x[0]!==RG[k].o)||qSon()&&(s.R.some((x,k)=>RG[k]&&(x[3]!==(RG[k].v||0)||x[2]!==(RG[k].hp||0)))||Array.isArray(s.bonus)&&s.bonus.some((x,k)=>x!==bonus[k]))};
+ hldMi=d=>{const k=!qAc()&&QKP==2,n=k||qSon();if(!k&&!qAc())return false;const a=d.a||[],s=a[0];if(d.t!="snap")return HLS.includes(d.t)&&n;if(!s||!Array.isArray(s.R))return false;
+  return s.R.some((x,k)=>RG[k]&&x[0]!==RG[k].o)||n&&(s.R.some((x,k)=>RG[k]&&(x[3]!==(RG[k].v||0)||x[2]!==(RG[k].hp||0)))||Array.isArray(s.bonus)&&s.bonus.some((x,k)=>x!==bonus[k]))};
 function hldGo(){if(HLT)return;HLT=1;const r=room;harAc(z=>{HLT=0;const l=HLD;HLD=[];if(OL.g&&room&&r===room)l.forEach(m=>{m.data.__h=z?1:0;guestMsg(m)})},1)}
 // ev sahibinden gelen maç sayıları: yalnızca sayı ve evet/hayır
 const sySay=o=>{if(!o||typeof o!="object")return null;const r={};Object.keys(o).forEach(k=>{r[k]=typeof o[k]=="boolean"?o[k]:Math.max(0,Math.min(1e6,+o[k]||0))});return r};

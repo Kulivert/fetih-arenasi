@@ -21,7 +21,9 @@ YAVAS="()=>{const o=window.setTimeout.bind(window);window.setTimeout=(f,t,...a)=
 # her karede: soru açık mı, bölgeler ve puanlar değişti mi. Kendi kendine oynar: saldıran bilir, savunan __bil doğruysa bilir
 KAYIT="""()=>{MV=1;mute=false;document.querySelectorAll('#gir,#egt').forEach(e=>e.remove());window.__bil=0;window.__ih=[];window.__ac=[];window.__ha=[];window.__sl=[];let a0=null,s0=null;
  const acik=()=>!['','none'].includes($('q').style.display),im=()=>RG.map(r=>r.o+':'+r.v+':'+r.hp).join()+'|'+bonus.join();
- const k=()=>{const a=acik(),s=im(),t=Date.now();if(ph=='war'){if(a&&!a0){__ac.push(t);(window.__ae=window.__ae||[]).push([t,$('q').innerText.replace(/\\s+/g,' ').slice(0,90)])}if(s0!==null&&s!==s0){__ha.push(t);if(a||a0)__ih.push([t,$('q').className,($('qa')||{}).className||''])}}a0=a;s0=s;requestAnimationFrame(k)};requestAnimationFrame(k);
+ const k=()=>{const a=acik(),s=im(),t=Date.now();if(ph=='war'){if(s0!==null&&s!==s0){__ha.push(t);if(a||a0)__ih.push([t,$('q').className,($('qa')||{}).className||''])}}a0=a;s0=s;requestAnimationFrame(k)};requestAnimationFrame(k);
+ /* açılış anı ekran kartı olmayan deneme makinesinin çizim hızından etkilenmesin diye karede değil, açıldığı anda alınır */
+ let o0=acik();new MutationObserver(()=>{const a=acik();if(a&&!o0&&ph=='war')__ac.push(Date.now());o0=a}).observe($('q'),{attributes:true,attributeFilter:['style']});
  const m0=atkMark;atkMark=function(...x){__sl.push(Date.now());return m0(...x)};
  setInterval(()=>{const d=$('q');if(ph!='war')return;if(acik()){const qa=$('qa');if(qa&&!qa.classList.contains('spec')&&!qa.classList.contains('rv')&&!d.dataset.fin){const t=(d.querySelector('.sq-t')||{textContent:''}).textContent.trim(),q=Q.find(z=>z[0]===t);if(q){const B=[...qa.children],w=turn==0||__bil;const b=B.find(b=>(b.dataset.a===String(q[1]))==!!w&&!b.disabled);b&&b.click()}}
    else if($('np')&&!d.dataset.sent){d.dataset.sent=1;document.dispatchEvent(new KeyboardEvent('keydown',{key:turn==0?'5':'9'}));document.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}))}}
@@ -45,10 +47,9 @@ def mac(b,m4):
     bak('%s: sıradaki saldırı yavaş telefon haritayı gördükten sonra başlıyor'%et,len(sl)==3 and all(f is not None and f>=700 for f in F),[F,sl,Y])
     AC=[]
     for a in sl:
-        L=[next((y for y in r['ac'] if y>a),None) for r in R];AC.append(max(L)-min(L) if None not in L else None);print('   ',ad,[y and y-a for y in L],flush=True);max(L)-min(L)>450 and print(S[n-1].evaluate('()=>__ae'),h.evaluate('()=>__ae'))
+        L=[next((y for y in r['ac'] if y>a),None) for r in R];AC.append(max(L)-min(L) if None not in L else None);print('   ',ad,[y and y-a for y in L],flush=True)
     print('  soru açılışları arasındaki en büyük fark (ms):',AC,'· harita görüldükten sonraki bekleme (ms):',F,flush=True)
-    # ilk soruda ekranın parçaları ilk kez çizilir, fark o yüzden biraz büyük olabilir
-    bak('%s: soru bütün ekranlarda aynı anda açılıyor'%et,None not in AC and AC[0]<=1200 and max(AC[1:])<=500,AC);x.close()
+    bak('%s: soru bütün ekranlarda aynı anda açılıyor'%et,None not in AC and max(AC)<=400,AC);x.close()
 def bot(b):
     x,P=G['ac'](b,False,AD[:3]);h=P[0];h.evaluate("()=>{try{OLH.leave()}catch(e){}}");h.wait_for_timeout(500)
     h.evaluate("()=>{M4REQ=false;document.querySelectorAll('.ovl').forEach(e=>e.remove());$('menu').style.display='none';start();setTimeout(()=>{jsClose&&jsClose()},50)}");h.wait_for_timeout(600)

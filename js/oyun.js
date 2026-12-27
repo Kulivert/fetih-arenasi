@@ -884,6 +884,8 @@ const stF=(p,ms)=>{const t=STS[p];if(t&&ms>0&&(!t.fast||ms<t.fast))t.fast=Math.r
    harAc: ekranın kapanmasını, ardından telefonun haritayı iki kare çizmesini ve HARB ms'yi bekler; yavaş telefonda bekleme kendiliğinden uzar.
    Ekran kapanmıyorsa beklemeyi keser: sonuç ekranını (5 sn) kapatır, cevaplanan soruya (1,8 sn) dokunmaz. s: maç numarasına bakma (konuk kuyruğu). */
 const HARB=120,qAc=()=>!["","none"].includes($("q").style.display),qSon=()=>qAc()&&($("q").classList.contains("sq-fm")||!!$("q").querySelector("#qa.rv,#qa .good"));
+// QKP: ekran kapandı ama harita henüz çizilmedi
+let QKP=0;new MutationObserver(()=>{if(qAc()){QKP=1}else if(QKP==1){QKP=2;window.requestAnimationFrame(()=>window.requestAnimationFrame(()=>window.setTimeout(()=>{if(QKP==2)QKP=0},HARB)));window.setTimeout(()=>{if(QKP==2)QKP=0},1500)}}).observe($("q"),{attributes:true,attributeFilter:["style"]});
 function harAc(f,s){const g=GID,t0=performance.now();let b=0;
  const son=z=>{if(b)return;b=1;if(s||g===GID)f(z)},ciz=()=>{if(document.hidden)return son();window.requestAnimationFrame(()=>window.requestAnimationFrame(()=>window.setTimeout(()=>b||(qAc()?bak():son()),HARB)));window.setTimeout(()=>qAc()||son(),1500)},
  bak=()=>{if(b||!s&&g!==GID)return;if(!qAc())return ciz();if(performance.now()-t0>(qSon()?5000:1800)){if(qSon()){$("q").style.display="none";$("q").classList.remove("sq-fm")}return son(1)}window.setTimeout(bak,40)};bak()}
@@ -1053,6 +1055,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  705:["İyileştirme|Harita, soru ekranı tamamen kapandıktan sonra değişiyor; bölge ve puan değişiklikleri bütün telefonlarda görülüyor.","İyileştirme|Online oyunlarda sıradaki saldırı ve soru bütün oyuncularda aynı anda açılıyor."],
   704:["Yeni|Takım Savaşı'nda iki takımın toplam puanı ekranın üstünde görünüyor, önde olan takım sola geçiyor.","Yeni|Takım Savaşı'nda takım arkadaşının sınırından da saldırabilirsin."],
   703:["İyileştirme|Hızlı eşleşmede bir oyuncu maç başlamadan ayrılırsa kalan oyuncular beklemeden yeniden sıraya dönüyor."],
   702:["İyileştirme|Botların soru bilme oranı artık sorunun zorluğuna göre değişiyor; Kolay, Orta ve Zor seviyeleri yeniden ayarlandı.","İyileştirme|Online maçtan ayrılan oyuncunun yerine geçen bot her zaman Orta seviyede oynuyor."],
