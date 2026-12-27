@@ -3,7 +3,7 @@
 
 Kaynaklar docs/zafer-muzikleri.md'de. Parça kesilmez: yalnızca baştaki sessizlik ve bitiş notasının duyulmayan
 kuyruğu gider, ses düzeyi -16 LUFS'a eşitlenir. Her müzik ayrı dosyadır, telefon yalnızca kullanılanı indirir.
-Çalıştırma: python3 -I tools/zafer.py KAYIT DUZEN   (sonra tools/surum.py)
+Çalıştırma: python3 -I tools/zafer.py KAYIT DUZEN [mu_ad ...]   (sonra tools/surum.py; ad verilirse yalnızca o müzikler yazılır)
   KAYIT: <Freesound no>.mp3 dosyalarının klasörü, DUZEN: tools/zafer-duzen.py çıktısının klasörü
 """
 import base64, json, os, re, subprocess, sys, tempfile
@@ -13,7 +13,7 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # mağaza kodu -> Freesound numarası ya da düzenleme adı, istenirse alınacak aralık (saniye). Hepsini kullanıcı seçti.
 SES = {
     "mu_epik": ("404025", None),
-    "mu_nese": ("456969", (4.0, 10.35)),  # son nota 9,0'da, sönmesi bırakıldı
+    "mu_nese": ("415504", None),
     "mu_ejder": ("883076", None),
     "mu_col": ("638362", None),
     "mu_anka": ("anka-otus", None),  # 456968 + sonda tek Anka ötüşü (gir_anka ile aynı kayıt)
@@ -60,8 +60,13 @@ def hazirla(no, aralik, tmp, tek=False):
 
 
 with tempfile.TemporaryDirectory() as t:
+    YAL = sys.argv[3:]
     for k, (no, a) in SES.items():
+        if YAL and k not in YAL:
+            continue
         open(os.path.join(KOK, "data", k + ".js"), "w", encoding="utf-8").write("(self.FA_D=self.FA_D||{}).%s=%s;\n" % (k, json.dumps({k: hazirla(no, a, t)}, separators=(",", ":"))))
+    if YAL:
+        sys.exit()
     p = os.path.join(KOK, "data", "snd.js")
     m = re.fullmatch(r"(.*?\.snd=)(\{.*\})(;?\s*)", open(p, encoding="utf-8").read(), re.S)
     d = json.loads(m[2])

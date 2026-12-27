@@ -9,7 +9,7 @@ Kullanıcının ölçütü: yaklaşık 5 saniye, 10 saniye olmayacak. Başı ve 
 | Müzik | Kaynak | Alınacak bölüm | Lisans |
 |---|---|---|---|
 | Epik Fanfar (`mu_epik`) | "Victory Music Cue.wav", joshuaempyre, freesound.org/s/404025 | Tamamı (7,8 sn, yalnızca sondaki duyulmayan kuyruk gider) | CC BY 4.0, uygun |
-| Neşeli Kutlama (`mu_nese`) | "Success Resolution Video Game Fanfare Sound Effect with Drum Roll", FunWithSound, freesound.org/s/456969 | Kullanıcı 4-9 sn istedi. 4,0-10,35 alınır: son nota 9,0'da, sönmesi bırakıldı (6,35 sn) | CC BY 4.0, uygun. İçindeki drumroll.wav: adriann, freesound.org/s/191718, CC0 |
+| Neşeli Kutlama (`mu_nese`) | "Tadaa.wav", Exchanger, freesound.org/s/415504 | Tamamı (4,6 sn). 27 Aralık'ta seçildi (`neseli-6`), 456969 yerine geçti: o kayıt Küllerden Doğuş (456968) ile %92 aynıydı, kullanıcı fark etti | CC0, uygun |
 | Ejder Kükreyişi (`mu_ejder`) | "Evil Orchestral Stinger - Dramatic Dark Fantasy Villain Reveal", TommasoMotteran, freesound.org/s/883076 | Tamamı (5,1 sn). 25 Aralık'ta seçildi | CC BY 4.0, uygun |
 | Çöl Rüzgârı (`mu_col`) | "Egypt mystery by BioHeroGame.mp3", BioHeroGame, freesound.org/s/638362 | Tamamı (7,5 sn). 25 Aralık'ta seçildi | CC0, uygun |
 | Küllerden Doğuş (`mu_anka`) | "Success Resolution Video Game Fanfare Sound Effect.mp3", FunWithSound, freesound.org/s/456968 | Tamamı, sonunda tek Anka ötüşü (kullanıcı istedi, `gir_anka` ile aynı kayıt, `tools/anka-otus.py`). 7,4 sn | CC BY 4.0, uygun |
@@ -142,6 +142,17 @@ Eski standart müzik Fırtına Marşı oldu. Kullanıcı yeni bir standart müzi
 | standart-3 | 49477 "fanfare1.flac" (n2p5) + timpani 369394 + davul 84337 |
 | standart-4 | 518750 "Triumph (jingle)" (lightbulbafagd) |
 | standart-5 | 817922 "Orchestra level up" (TheSoundLibrary) |
+
+## Neşeli Kutlama adayları (27 Aralık 2026, v7.07)
+
+Kullanıcı `neseli-6`yı seçti, diğerleri yeniden önerilmez. Dördü de CC0.
+
+| Dosya | Kaynak (freesound.org/s/…) |
+|---|---|
+| neseli-4 | 418526 "fasching fanfare - Karnevals Tusch" (Audeption) |
+| neseli-5 | 256128 "TaDa!.aif" (jimhancock) |
+| neseli-6 | 415504 "Tadaa.wav" (Exchanger) |
+| neseli-7 | 350428 "Trumpet Fanfare" (bevibeldesign) |
 
 ## Müzik ekleme ya da değiştirme
 1. Kayıt `tools/zafer.py` içindeki `SES` sözlüğüne yazılır (Freesound numarası ya da `tools/zafer-duzen.py` düzenlemesinin adı), `python3 -I tools/zafer.py KAYIT DUZEN` çalıştırılır: `data/mu_<ad>.js` oluşur, standart müzik `data/snd.js` içine yazılır.
