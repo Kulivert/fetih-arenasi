@@ -140,7 +140,12 @@ def oyun(b, url, m4, sure, kopan=None):
         if k and {x for x in k[0][1] if x} != set(U):
             bad("%s: katılım listesi yanlış: %s" % (kim, k[0][1]))
     if not m4 and not kopan and len(mids) == 1:
-        h.evaluate("()=>showEnd(0,SC(0),false)"); h.wait_for_timeout(4000)
+        # maç yarıda kesilir, oyundaki gibi önde olan kazanır. Konukta sonuç ekranı açıksa bitiş onun kapanmasını bekler (harAc, en çok 5 sn)
+        h.evaluate("()=>{const sc=[0,1,2].map(SC),m=Math.max(...sc);showEnd(sc.indexOf(m),m,false)}")
+        for _ in range(48):
+            h.wait_for_timeout(250)
+            if all(p.evaluate("()=>__rp.length") for p in sayfalar):
+                break
         rp = [p.evaluate("()=>__rp") for p in sayfalar]
         print("  maç sonu raporu:", [k[0][0] if k else None for k in rp])
         for k, kim in zip(rp, ("ev sahibi", "misafir")):
