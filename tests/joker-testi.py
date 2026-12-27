@@ -10,14 +10,14 @@ def bak(ad,ok,ek=''):
     global HT
     if ok:print('TAMAM',ad)
     else:HT+=1;print('HATA ',ad,str(ek)[:600])
-OLC="""()=>{const O=[];let n=0;for(const L of[0,1]){window.WOWN=()=>!!L;OJG=-1;ojInit();jsRefresh();document.querySelectorAll('.jsel .jtl').forEach(t=>{n++;t.querySelector('.jif').click();
+OLC="""()=>{const O=[];let n=0;for(const L of[0,1]){if(M4)jinKap();const Y0=document.querySelector('.jsel .jtl').getBoundingClientRect().top;window.WOWN=()=>!!L;OJG=-1;ojInit();jsRefresh();document.querySelectorAll('.jsel .jtl').forEach(t=>{n++;t.querySelector('.jif').click();
  const i=document.querySelector('.jinf'),r=i.getBoundingClientRect(),x=i.querySelector('.jtx'),q=x.getBoundingClientRect(),d=i.querySelector('.jshp'),y=[];
  if(!r.width||!r.height||+getComputedStyle(i).opacity<.1&&!i.classList.contains('on'))y.push('görünmüyor');
- for(const[ad,k]of[['açıklama',r],['yazı',q]])if([...document.querySelectorAll('.jsel .jtl,.jsel .jft>*,.jsel .arl')].some(e=>{const b=e.getBoundingClientRect();return b.width&&b.top<k.bottom-1&&b.bottom>k.top+1&&b.left<k.right-1&&b.right>k.left+1}))y.push(ad+' bir şeyin üstünde');
+ for(const[ad,k]of[['açıklama',r],['yazı',q]])if([...document.querySelectorAll('.jsel .jtl,.jsel .jch,.jsel .jft>*,.jsel .arp,.jsel .jbk,.jsel .jtm,.jsel .jcn')].some(e=>{const b=e.getBoundingClientRect();return b.width&&b.top<k.bottom-1&&b.bottom>k.top+1&&b.left<k.right-1&&b.right>k.left+1}))y.push(ad+' bir şeyin üstünde');
  if(x.scrollWidth>x.clientWidth+1&&getComputedStyle(x).display!='inline')y.push('yazı kesik');
  if(q.top<r.top-1.5||q.bottom>r.bottom+1.5)y.push('yazı taşıyor '+Math.round(q.height)+'/'+Math.round(r.height));
  if(d&&d.getBoundingClientRect().right>r.right+1)y.push('düğme taşıyor');
- if(q.left<0||q.right>innerWidth)y.push('ekran dışında');if(y.length)O.push([L?'açık':'kilitli',t.querySelector('b').textContent,y])})}return[n,O]}"""
+ if(q.left<0||q.right>innerWidth||r.top<0)y.push('ekran dışında');if(Math.abs(document.querySelector('.jsel .jtl').getBoundingClientRect().top-Y0)>.6)y.push('jokerler kayıyor');if(y.length)O.push([L?'açık':'kilitli',t.querySelector('b').textContent,y])})}return[n,O]}"""
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/opt/pw-browsers/chromium',args=['--mute-audio'])
     for m in SEC:
@@ -28,12 +28,12 @@ with sync_playwright() as pw:
             p.evaluate("([l,s])=>{const d=document.documentElement.style;d.setProperty('--sil',l+'px');d.setProperty('--sir',l+'px');d.setProperty('--sib',s+'px')}",[sl,sb])
             p.evaluate("m=>{try{localStorage.setItem('fa_tk7','1')}catch(e){}M4REQ=m;M4ON=false;$('menu').style.display='none';TUT.on=false;DF=1;BJ=1;start()}",m=='2v2');p.wait_for_selector('.jsel .jtl',timeout=8000);p.wait_for_timeout(900)
             n,O=p.evaluate(OLC);ad='%s %dx%d: '%(m,w,h);bak(ad+'%d açıklamanın hiçbiri jokerleri ya da düğmeleri kapatmıyor, yazı sığıyor'%n,n>=26 and not O,O)
-            if RES:p.screenshot(path=RES+'/joker-%s-%d.png'%(m,w))
+            if RES:p.wait_for_timeout(400);p.screenshot(path=RES+'/joker-%s-%d.png'%(m,w))
             if m=='2v2':
-                y=p.evaluate("()=>{const s=document.querySelector('.arp>span'),i=document.querySelector('.jinf'),B=document.querySelectorAll('.arl button'),a=[i.offsetWidth>0,s.offsetWidth>0];i.querySelector('.jtx').click();const o=[i.offsetWidth>0,s.offsetWidth>0,B[0].offsetWidth>0];document.querySelector('.jsel .jif').click();if(B[3].offsetWidth)B[3].click();else{i.click();B[3].click()}return[a,o,[i.offsetWidth>0,s.textContent,ARMA[0]]]}")
-                bak(ad+'dokununca açıklama kapanıyor, arma seçilince yazısı geliyor',y[0]==[True,False] and y[1]==[False,True,True] and y[2][0]is False and 'seçtin' in y[2][1] and y[2][2]==3,y)
+                y=p.evaluate("()=>{const s=document.querySelector('.arp>span'),i=document.querySelector('.jinf'),B=document.querySelectorAll('.arl button'),g=()=>[i.offsetWidth>0,s.offsetWidth>0,B[0].offsetWidth>0],a=g();i.querySelector('.jtx').click();const o=g(),t=document.querySelector('.jst').offsetWidth>0;document.querySelector('.jsel .jif').click();B[3].click();return[a,o,t,s.textContent,ARMA[0]]}")
+                bak(ad+'açıklama açıkken arma satırı olduğu gibi duruyor, dokununca açıklama kapanıyor, arma seçiliyor',y[0]==[True,True,True] and y[1]==[False,True,True] and y[2] and 'seçtin' in y[3] and y[4]==3,y)
                 if w==932:
-                    p.evaluate("()=>{document.querySelectorAll('.jsel .jtl.lk .jif,.jsel .jtl .jif')[0].click()}");p.wait_for_timeout(9500);z=p.evaluate("()=>[document.querySelector('.jinf').offsetWidth>0,document.querySelector('.arp>span').offsetWidth>0]");bak(ad+'açıklama kendiliğinden yerini arma yazısına bırakıyor',z==[False,True],z)
+                    p.evaluate("()=>{document.querySelectorAll('.jsel .jtl.lk .jif,.jsel .jtl .jif')[0].click()}");p.wait_for_timeout(9500);z=p.evaluate("()=>[document.querySelector('.jinf').offsetWidth>0,document.querySelector('.arp>span').offsetWidth>0]");bak(ad+'açıklama kendiliğinden kapanıyor',z==[False,True],z)
             bak(ad+'sayfa hatası yok',not er,er);c.close()
     b.close()
 print('SONUÇ:','TAMAM' if not HT else '%d HATA'%HT);sys.exit(1 if HT else 0)
