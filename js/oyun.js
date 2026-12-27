@@ -223,9 +223,9 @@ function kaleGel(k){const p=scr(k),e=document.createElement("div");e.className="
    Önce dört oyuncuya bir şıklı soru. Bilenler üst sıralar, bilemeyenler alt sıralar için kendi aralarında bir tahmin sorusunda yarışır;
    herkes bildiyse ya da kimse bilemediyse dördü birden yarışır. Y: {oyuncu:[yarıştığı en iyi sıra, en kötü sıra]} */
 function siraSor(cb){NOJ=1;clr();turn=-1;glow();OL.on&&!OL.g&&OLH.snap();siraGir();const P=[0,2,1,3];
- gt(()=>groupMC(P,d1(Q,asked),res=>{const B=P.filter(p=>res[p]),n=B.length,Y={};P.forEach(p=>Y[p]=n%4?res[p]?[1,n]:[n+1,4]:[1,4]);
+ esit(2700,()=>groupMC(P,d1(Q,asked),har(res=>{const B=P.filter(p=>res[p]),n=B.length,Y={};P.forEach(p=>Y[p]=n%4?res[p]?[1,n]:[n+1,4]:[1,4]);
   const L=P.slice().sort((a,b)=>Y[a][0]-Y[b][0]),K=L.filter(p=>Y[p][0]<Y[p][1]);siraEkr(L.map(p=>[p,...Y[p]]),0);
-  gt(()=>numStage(K,rows=>{rows.forEach(x=>Y[x[0]]=[x[3],x[3]]);siraEkr(L.map(p=>[p,...Y[p],K.includes(p)?1:0]),1);NOJ=0;gt(()=>cb(P.slice().sort((a,b)=>Y[a][0]-Y[b][0])),SEB)},2,null,Y),SEA)},"Sıralama Sorusu"),2700)}
+  esit(SEA,()=>numStage(K,har(rows=>{rows.forEach(x=>Y[x[0]]=[x[3],x[3]]);siraEkr(L.map(p=>[p,...Y[p],K.includes(p)?1:0]),1);NOJ=0;gt(()=>cb(P.slice().sort((a,b)=>Y[a][0]-Y[b][0])),SEB)}),2,null,Y))}),"Sıralama Sorusu"))}
 const SEA=3600,SEB=4200;
 // tahmin satırlarını (en yakından uzağa) yarıştıkları sıraya göre dizer, 4. alana kazandığı sırayı yazar
 function siraYer(rows,Y){rows.forEach((x,i)=>x.i=i);rows.sort((a,b)=>Y[a[0]][0]-Y[b[0]][0]||a.i-b.i);const n={};rows.forEach(x=>{const lo=Y[x[0]][0];x[3]=lo+(n[lo]=(n[lo]||0)+1)-1})}
@@ -234,7 +234,7 @@ const siraMt=y=>y[1]-y[0]==1?y[0]+". veya "+y[1]+". sıra":y[1]-y[0]==2?y[0]+", 
 let STPD=0;function step(first){if(ph=="over")return;if(STPD>12){STPD=0;return gt(step,300)}STPD++;try{return step0(first)}finally{STPD--}}
 function step0(first){draw();turn=ord[oi];TDN=0;TDK=-1;glow();OL.on&&!OL.g&&OLH.snap();sfx("sira");
  if(ph=="setup"&&(!neut().length||(!capless().length&&!OWN().some(k=>exp(k).length)))){busy=true;if(M4)return siraSor(L=>{ord=L;renderOrd();savasBas()});return savasBas()}
- if(ph=="war"){const al=OWN().filter(k=>!elim[k]);if(kalan()==1||round>ROUNDS){const T=M4?[0,1]:OWN(),sc=T.map(M4?TSC:SC),m=Math.max(...sc),ts=T.filter(t=>sc[t]==m&&(M4?al.some(k=>(k&1)==t):al.includes(t))),TG=M4?al.filter(k=>ts.includes(k&1)):ts;if(ts.length>1&&!GOLD){GOLD=1;busy=true;return goldQ(TG,w=>{bonus[w]+=100;draw();step()})}sfx((M4||!elim[0])&&sc.indexOf(m)==0?"win":"lose");showEnd(sc.indexOf(m),m,elim[0]);busy=true;ph="over";glow();OL.on&&!OL.g&&OLH.snap();return}}
+ if(ph=="war"){const al=OWN().filter(k=>!elim[k]);if(kalan()==1||round>ROUNDS){const T=M4?[0,1]:OWN(),sc=T.map(M4?TSC:SC),m=Math.max(...sc),ts=T.filter(t=>sc[t]==m&&(M4?al.some(k=>(k&1)==t):al.includes(t))),TG=M4?al.filter(k=>ts.includes(k&1)):ts;if(ts.length>1&&!GOLD){GOLD=1;busy=true;return goldQ(TG,har(w=>{bonus[w]+=100;draw();step()}))}sfx((M4||!elim[0])&&sc.indexOf(m)==0?"win":"lose");showEnd(sc.indexOf(m),m,elim[0]);busy=true;ph="over";glow();OL.on&&!OL.g&&OLH.snap();return}}
 
  if(ph=="setup"&&capless().length){busy=true;const cs=capless(),cl=ord.filter(k=>cs.includes(k));if(M4)return kaleKur(cl);let n=[];for(let t=0;t<60&&n.length<cl.length;t++){n=[];rnd(capOK().slice()).forEach(k=>{if(n.length<cl.length&&!n.some(x=>[...RN[x]].includes(k)))n.push(k)})}rnd(neut().slice()).forEach(k=>{if(n.length<cl.length&&!n.includes(k))n.push(k)});
   cl.forEach((p,i)=>gt(()=>{const k=n[i];RG[k].cap=true;turn=p;glow();take(k);OL.on&&!OL.g&&OLH.snap();note("🏛","BAŞKENT","\u0001"+p+"\u0001 başkentini kurdu",cv(COL[p]),1500)},1000+i*2000));
@@ -253,7 +253,7 @@ const fin=k=>(w,dOk)=>{const X=DBX&&DBX.p==turn?DBX:null,KU=KUM&&KUM.p==turn&&KU
   else{const own=RG.map((r,j)=>j).filter(j=>RG[j].o===at&&!RG[j].cap);if(own.length){const j=own[Math.random()*own.length|0];RG[j].o=def>=0?def:-1;RG[j].sh=0;if(def<0)RG[j].v=0;TRP[j]=null;draw();gt(()=>note(JSV(12),"KUMAR KAYBEDİLDİ",def<0?"Bir bölge tarafsız kaldı":"Bir bölge \u0001"+def+"\u0001 oyuncusuna geçti",cv(COL[at]),1700),350)}}}};
 /* BKL: saldırı bitince harita geri uzaklaşır; sıradaki bot hemen saldırmasın, oyuncu haritada ne değiştiğini görsün (ms) */
 let BKL=0;
-const fin0=k=>(w,dOk)=>{const go2=()=>{tdSet(1);BKL=w?1000:400;let d=-1,W=0;if(!w&&RG[k].o>=0&&dOk!==false){bonus[RG[k].o]+=100;lr=k;sfx("savunma");draw();ph=="war"&&savunAn(k)}if(w){d=RG[k].cap?RG[k].o:-1;take(k);if(d>=0){elim[d]=true;bonus[turn]+=bonus[d];bonus[d]=0;sfx("elim");const L=[],at=turn;RG.forEach((r,j)=>{if(r.o==d){r.o=turn;r.cap=false;L.push(j);if(M4){r.sh=0;TRP[j]=null}}});draw();if(L.length)W=kayipAn(k,L,d);gt(()=>note("⚔","BAŞKENT ELE GEÇİRİLDİ",`\u0001${at}\u0001, \u0001${d}\u0001 oyuncusunun tüm bölgelerini aldı`,cv(COL[at]),d===0?1900:2400),W)}}const son=d>=0&&sonMu();if(d===0&&!son&&!OL.on)gt(()=>elimScreen(adv),W+2000);else{if(son);else if(d===0)gt(()=>elimScreen(()=>{}),W+2000);else if(d>0&&isRem(d))gt(()=>OLH.elim(d),W+2000);gt(adv,d>=0?W+2600:1500)}};if(w&&RG[k].cap&&RG[k].o>=0&&ph=="war"){tdSet(2,k);castleFall(k,RG[k].o,casI(k).s,3,go2)}else go2()};
+const fin0=k=>(w,dOk)=>{const go2=()=>{tdSet(1);BKL=w?1000:400;let d=-1,W=0;if(!w&&RG[k].o>=0&&dOk!==false){bonus[RG[k].o]+=100;lr=k;sfx("savunma");draw();ph=="war"&&savunAn(k)}if(w){d=RG[k].cap?RG[k].o:-1;take(k);if(d>=0){elim[d]=true;bonus[turn]+=bonus[d];bonus[d]=0;sfx("elim");const L=[],at=turn;RG.forEach((r,j)=>{if(r.o==d){r.o=turn;r.cap=false;L.push(j);if(M4){r.sh=0;TRP[j]=null}}});draw();if(L.length)W=kayipAn(k,L,d);gt(()=>note("⚔","BAŞKENT ELE GEÇİRİLDİ",`\u0001${at}\u0001, \u0001${d}\u0001 oyuncusunun tüm bölgelerini aldı`,cv(COL[at]),d===0?1900:2400),W)}}const son=d>=0&&sonMu();if(d===0&&!son&&!OL.on)gt(()=>elimScreen(adv),W+2000);else{if(son);else if(d===0)gt(()=>elimScreen(()=>{}),W+2000);else if(d>0&&isRem(d))gt(()=>OLH.elim(d),W+2000);esit(d>=0?W+2600:1500,adv)}};if(w&&RG[k].cap&&RG[k].o>=0&&ph=="war"){tdSet(2,k);castleFall(k,RG[k].o,casI(k).s,3,go2)}else go2()};
 /* zor: s numaralı botun seviyesi (0 kolay, 1 orta, 2 zor). 2v2 botları ve online maçta çıkan oyuncunun yerine geçen bot her zaman orta (kullanıcı kuralı).
    BSV: her seviyenin ayarı. m: şıklı soruyu bilme olasılığı (sorunun zorluğuna göre kolay, orta, zor), t: tahminde tam isabet, y: tarih sorusunda en çok kaç yıl,
    e: öbür tahminlerde en çok ne kadar sapar (oran), s: cevap süresi (en az, eklenen; ms), o: kalesini onarma isteği (tek canı kalınca, iki canı varken) */
@@ -266,10 +266,10 @@ function bgJ(p,a){const g=botGuess(a,p),J=NOJ?null:jB(p);if(!J||Math.random()>.3
 /* Jokerler oyunu bekletmez: Çifte Saldırı ve kumar bölgesi için açıklama kartı yok (üstteki "Joker kullandı" rozeti, haritadaki işaretler ve sorunun üstündeki satır anlatır).
    Aynı bölge için ikinci soru gerekince kart JKW kadar görünür, sonraki soru hemen ardından açılır. */
 const JKW=1500;
-function battle(k,att,def,done){const cap=RG[k].cap;let KMR=!cap&&RG[k].km?2:1;{const X=DBX&&DBX.p==att?DBX:null;if(X)gt(()=>atkMark(att,X.k2,()=>{},"2"),300);atkMark(att,k,()=>atkAnim(att,def,()=>go()))}
+function battle(k,att,def,done){const cap=RG[k].cap;let KMR=!cap&&RG[k].km?2:1;{const X=DBX&&DBX.p==att?DBX:null;if(X)gt(()=>atkMark(att,X.k2,()=>{},"2"),300);atkMark(att,k,()=>atkAnim(att,def,()=>esit(0,go)))}
  const go=()=>{const hp=cap?(RG[k].hp||3):KMR;sg=cap?`Kuşatma · Kalan kale: ${hp}<br>`:KMR>1||RG[k].km?`Kumar bölgesi · Kalan soru: ${hp}<br>`:"";
-  const ok=(r,dOk)=>{sg="";if(!r)return done(false,dOk);if(hp<=1)return done(true);if(!cap){KMR--;note(JSV(12),"İLK SORU DOĞRU","Son bir soru kaldı",cv(COL[att]),JKW+100);return gt(go,JKW)}const sI=h=>h>=3?0:h==2?1:2;castleFall(k,RG[k].o,sI(hp),sI(hp-1),()=>{RG[k].hp=hp-1;draw();gt(go,600)})};
-  const run=()=>{once(k,att,def,(r,dOk)=>{if(r&&RG[k].sh){RG[k].sh=0;sfx("isaret");draw();note(JSV(16),"KALKAN KIRILDI","Bölge için bir soru daha kaldı",cv(COL[att]),JKW+100);return gt(run,JKW)}if(r&&TRP[k]!=null&&TRP[k]===RG[k].o&&TRP[k]!==att){TRP[k]=null;sfx("isaret");note(JSV(10),"TUZAK!","Bir soru daha bilinmeli","#ef4444",JKW+100);return gt(()=>once(k,att,def,ok),JKW)}ok(r,dOk)})};
+  const ok=(r,dOk)=>{sg="";if(!r)return done(false,dOk);if(hp<=1)return done(true);if(!cap){KMR--;note(JSV(12),"İLK SORU DOĞRU","Son bir soru kaldı",cv(COL[att]),JKW+100);return esit(JKW,go)}const sI=h=>h>=3?0:h==2?1:2;castleFall(k,RG[k].o,sI(hp),sI(hp-1),()=>{RG[k].hp=hp-1;draw();esit(600,go)})};
+  const run=()=>{once(k,att,def,har((r,dOk)=>{if(r&&RG[k].sh){RG[k].sh=0;sfx("isaret");draw();note(JSV(16),"KALKAN KIRILDI","Bölge için bir soru daha kaldı",cv(COL[att]),JKW+100);return esit(JKW,run)}if(r&&TRP[k]!=null&&TRP[k]===RG[k].o&&TRP[k]!==att){TRP[k]=null;sfx("isaret");note(JSV(10),"TUZAK!","Bir soru daha bilinmeli","#ef4444",JKW+100);return esit(JKW,()=>once(k,att,def,har(ok)))}ok(r,dOk)}))};
   run()}}
 function catPick(cb,T){T=T||10000;const e=document.createElement("div");e.className="cfm cpk";let done=false;const cats=Object.keys(CE);
  e.innerHTML=`<div class="cfb"><b>Kategori seç</b><p>Soru bu kategoriden gelecek</p><div class="cpg">${cats.map(c=>`<button data-c="${c}" style="--k:${CTI[c][1]}"><i>${CE[c]}</i><span>${c}</span></button>`).join("")}</div><div class="cpt"><i id="cpi"></i></div></div>`;document.body.appendChild(e);sfx("soru_ac");e.querySelector("#cpi").style.animation=`cpw ${T}ms linear forwards`;
@@ -356,23 +356,23 @@ function showRank(a,rows,fn,al){const q=window.DQT,r=window.RQT||q||window.LQN,m
    Eşit bölünmüyorsa fazlası tahmin sorusunda en yakın olanlara gider (3 bilen: 2-1-1). */
 const EKS={1:"1'er",2:"2'şer"};
 function expRound4(){busy=true;EXPP=null;clr();turn=-1;glow();OL.on&&!OL.g&&OLH.snap();exqSet({});
- groupMC([0,2,1,3],d1(Q,asked),res=>{const ok=[0,2,1,3].filter(p=>res[p]),n=ok.length,N=Math.min(4,neut().length),nxt=()=>{exqSet({});gt(step,900)},
+ esit(0,()=>groupMC([0,2,1,3],d1(Q,asked),har(res=>{const ok=[0,2,1,3].filter(p=>res[p]),n=ok.length,N=Math.min(4,neut().length),nxt=()=>{exqSet({});esit(900,step)},
   dag=L=>{const S=L.filter(x=>x[1]>0),o={};S.forEach(x=>o[x[0]]=x[1]);exqSet(o);const run=i=>i>=S.length?nxt():expPicks(S[i][0],S[i][1],()=>run(i+1));run(0)};
-  if(!n){note("✖","KİMSE BİLEMEDİ","Bu soruda bölge dağıtılmadı","#e5484d",2000);return gt(step,2400)}
+  if(!n){note("✖","KİMSE BİLEMEDİ","Bu soruda bölge dağıtılmadı","#e5484d",2000);return esit(2400,step)}
   if(n==1){const w=ok[0];note("🗺","BÖLGE KAZANDI","\u0001"+w+"\u0001 tek başına bildi, "+N+" bölge seçecek",cv(COL[w]),2200);return gt(()=>dag([[w,N]]),2300)}
   const b=N/n|0,ar=N%n;
   if(!ar){note("🗺","BÖLGELER PAYLAŞILDI",(n==4?"Herkes bildi, ":"\u0001"+ok[0]+"\u0001 ve \u0001"+ok[1]+"\u0001 bildi, ")+EKS[b]+" bölge seçilecek","#e0a526",2200);return gt(()=>dag(rnd(ok.slice()).sort((x,y)=>SC(x)-SC(y)).map(p=>[p,b])),2300)}
-  duelCue(ok);gt(()=>numStage(ok,rows=>dag(rows.map(x=>[x[0],x[3]])),0,ok.map((p,i)=>b+(i<ar?1:0))),2300)})}
+  duelCue(ok);esit(2300,()=>numStage(ok,har(rows=>dag(rows.map(x=>[x[0],x[3]]))),0,ok.map((p,i)=>b+(i<ar?1:0))))})))}
 function expRound(){
  if(M4)return expRound4();
  busy=true;EXPP=null;clr();turn=-1;glow();OL.on&&!OL.g&&OLH.snap();
  const q=d1(Q,asked);
  exqSet({});
- groupMC([0,1,2],q,res=>{const ok=[0,1,2].filter(p=>res[p]),nxt=()=>{exqSet({});gt(step,900)};
-  if(!ok.length){note("✖","KİMSE BİLEMEDİ","Bu turda bölge dağıtılmadı","#e5484d",2000);return gt(step,2400)}
+ esit(0,()=>groupMC([0,1,2],q,har(res=>{const ok=[0,1,2].filter(p=>res[p]),nxt=()=>{exqSet({});esit(900,step)};
+  if(!ok.length){note("✖","KİMSE BİLEMEDİ","Bu turda bölge dağıtılmadı","#e5484d",2000);return esit(2400,step)}
   if(ok.length==1){const w=ok[0];note("🗺","BÖLGE KAZANDI","\u0001"+w+"\u0001 tek başına bildi, 3 bölge seçecek",cv(COL[w]),2200);return gt(()=>{exqSet({[w]:3});expPicks(w,3,nxt)},2300)}
   duelCue(ok);
-  gt(()=>numStage(ok,rows=>{const seq=rows.filter(x=>x[3]>0);{const o={};seq.forEach(x=>o[x[0]]=x[3]);exqSet(o)}const run=i=>{if(i>=seq.length)return nxt();expPicks(seq[i][0],seq[i][3],()=>run(i+1))};run(0)}),2300)})}
+  esit(2300,()=>numStage(ok,har(rows=>{const seq=rows.filter(x=>x[3]>0);{const o={};seq.forEach(x=>o[x[0]]=x[3]);exqSet(o)}const run=i=>{if(i>=seq.length)return nxt();expPicks(seq[i][0],seq[i][3],()=>run(i+1))};run(0)})))})))}
 /* ---- Geçiş ekranları: Sancak teması. Tahmin düellosu, altın soru, savaş başlangıcı, saldırı ve son tur aynı parçaları kullanır (gc- sınıfları, stilleri css/oyun.css sonunda) ---- */
 const GCK='<path d="M-3.4 12C-4.6-4-2.6-20 9.5-33.5C7.6-20 5.6-5 4.2 12Z" fill="url(#gckb)" stroke="#5b6779" stroke-width=".5"/><path d="M4.2 12C5.6-5 7.6-20 9.5-33.5C3.5-24 .7-8 1.1 12Z" fill="#8392a8" opacity=".55"/><path d="M-1.3 10C-2-4 .4-17 6.2-26" fill="none" stroke="#fff" stroke-width=".7" opacity=".8"/><path d="M-10.5 12.8C-6 10.8 6.5 10.8 11 12.8C12.5 13.5 12.5 16 11 16.4C6 15.2-5.5 15.2-10.5 16.4C-12 16-12 13.5-10.5 12.8Z" fill="url(#gckg)" stroke="#5a3508" stroke-width=".5"/><circle cx="-11" cy="14.6" r="2.2" fill="url(#gckg)" stroke="#5a3508" stroke-width=".5"/><circle cx="11.5" cy="14.6" r="2.2" fill="url(#gckg)" stroke="#5a3508" stroke-width=".5"/><path d="M-2.2 16H2.8C2.4 21 1.6 25 4.2 29.5C1.5 31.5-2.5 30.5-3 27C-3.3 23-2.6 20-2.2 16Z" fill="#4a2413" stroke="#2a1208" stroke-width=".5"/><path d="M-2.4 18.5L2.5 17.7M-2.7 21.3L2 20.5M-2.9 24.1L1.9 23.3M-2.9 26.9L2.6 26.2" stroke="#e9bf62" stroke-width=".8"/><circle cx="1.3" cy="30.8" r="2.7" fill="url(#gckg)" stroke="#5a3508" stroke-width=".5"/>',
  GCD='<defs><linearGradient id="gckb"><stop offset="0" stop-color="#f9fbff"/><stop offset=".55" stop-color="#cfd8e6"/><stop offset="1" stop-color="#98a6bb"/></linearGradient><linearGradient id="gckg" x2="0" y2="1"><stop offset="0" stop-color="#fff0be"/><stop offset=".5" stop-color="#dfa947"/><stop offset="1" stop-color="#8a5a1e"/></linearGradient></defs>',
@@ -796,14 +796,14 @@ const ONAR=1,onK=p=>ONAR&&ph=="war"&&!TUT.on?RG.findIndex(r=>r.cap&&r.o===p&&r.h
  // bot: kalesi ne kadar hasarlıysa o kadar sık onarır; kendisinden sonra oynayacak kimse kalmadıysa onarmaz
  onBot=p=>{const k=onK(p);if(k<0)return-1;if(round>=ROUNDS){let s=0;for(let j=(oi+1)%ord.length;j!=RB0;j=(j+1)%ord.length)if(!elim[ord[j]]&&ord[j]!==p)s=1;if(!s)return-1}return Math.random()<BSV[zor(p)].o[RG[k].hp<=1?0:1]?k:-1};
 function onar(p,k){const s=p,hu=p==0||isRem(p),sI=h=>h>=3?0:h==2?1:2;DBL2[p]=null;KUMA[p]=0;BRG[p]=0;DBX=null;KUM=null;if(p==0)JMODE=null;busy=true;stopSel();
- const son=ok=>{if(STS[s]){STS[s].q++;ok&&STS[s].ok++}BKL=600;if(!ok){tdSet(1);note(JSV("o"),"KALE ONARILAMADI","\u0001"+p+"\u0001 soruyu bilemedi",cv(COL[p]),1800);return gt(adv,1900)}
-  const h=RG[k].hp;gt(()=>sfx("savunma"),900);castleFall(k,p,sI(h),sI(h+1),()=>{RG[k].hp=h+1;draw();tdSet(1);note(JSV("o"),"KALE ONARILDI","\u0001"+p+"\u0001 kalesini bir kat onardı",cv(COL[p]),1800);gt(adv,1900)})};
- atkMark(p,k,()=>{if(!hu)return gt(()=>{const r=bjG(s,bp(s));jkAc();son(r)},500);pickQ(p,q=>askQ(s,"Kaleyi Onar · "+QT(k,q),q,ok=>{if(p==0)mstAdd(!!ok);gt(()=>son(!!ok),350)},null,false,{r:"g",l:[s]}))},"O")}
+ const son=har(ok=>{if(STS[s]){STS[s].q++;ok&&STS[s].ok++}BKL=600;if(!ok){tdSet(1);note(JSV("o"),"KALE ONARILAMADI","\u0001"+p+"\u0001 soruyu bilemedi",cv(COL[p]),1800);return esit(1900,adv)}
+  const h=RG[k].hp;gt(()=>sfx("savunma"),900);castleFall(k,p,sI(h),sI(h+1),()=>{RG[k].hp=h+1;draw();tdSet(1);note(JSV("o"),"KALE ONARILDI","\u0001"+p+"\u0001 kalesini bir kat onardı",cv(COL[p]),1800);esit(1900,adv)})});
+ atkMark(p,k,()=>{if(!hu)return gt(()=>{const r=bjG(s,bp(s));jkAc();son(r)},500);esit(0,()=>pickQ(p,q=>askQ(s,"Kaleyi Onar · "+QT(k,q),q,ok=>{if(p==0)mstAdd(!!ok);gt(()=>son(!!ok),350)},null,false,{r:"g",l:[s]})))},"O")}
 function act(p,k){
  if(ph=="setup"){
-  if(capless().includes(p)){if(RG[k].o>=0)return;busy=true;stopSel();atkMark(p,k,()=>{pickQ(p,q=>askQ(p,"Başkent · "+QT(k,q),q,ok=>gt(()=>{if(ok){RG[k].cap=true;take(k)}else note("✖","BAŞKENT KURULAMADI","Sıran gelince yeniden başkent seçeceksin","#e5484d");gt(adv,900)},350)))},"🚩")}
+  if(capless().includes(p)){if(RG[k].o>=0)return;busy=true;stopSel();atkMark(p,k,()=>{pickQ(p,q=>askQ(p,"Başkent · "+QT(k,q),q,ok=>gt(har(()=>{if(ok){RG[k].cap=true;take(k)}else note("✖","BAŞKENT KURULAMADI","Sıran gelince yeniden başkent seçeceksin","#e5484d");esit(900,adv)}),350)))},"🚩")}
   else if(EXPP&&EXPP.p==p){if(!neut().includes(k)||!exp(p).includes(k))return;busy=true;stopSel();atkMark(p,k,()=>{take(k);expNext()},"🚩")}
-  else{if(!(neut().length>capless().length&&exp(p).includes(k)))return;busy=true;stopSel();atkMark(p,k,()=>{pickQ(p,q=>askQ(p,QT(k,q),q,ok=>gt(()=>{if(ok)take(k);else note("✖","BÖLGE ALINAMADI","Yanlış cevap","#e5484d");gt(adv,900)},350)))},"🚩")}
+  else{if(!(neut().length>capless().length&&exp(p).includes(k)))return;busy=true;stopSel();atkMark(p,k,()=>{pickQ(p,q=>askQ(p,QT(k,q),q,ok=>gt(har(()=>{if(ok)take(k);else note("✖","BÖLGE ALINAMADI","Yanlış cevap","#e5484d");esit(900,adv)}),350)))},"🚩")}
   return}
  if(ph=="war"&&k===onK(p))return onar(p,k);
  if(!targets(p).includes(k))return;const j=p,w=p;if(BRG[j]){const adj=targets0(p).includes(k);BRG[j]=0;if(!adj&&JK[j]&&JK[j][17]){JK[j][17]=0;jkAnn(w,17)}if(p==0)JMODE=null}{const k2=DBL2[j],ku=KUMA[j];DBL2[j]=null;KUMA[j]=0;DBX=null;KUM=null;if(k2!=null&&JK[j][11]&&k2!==k&&targets(p).includes(k2)&&!RG[k].cap&&!RG[k2].cap&&RG[k2].o===RG[k].o){JK[j][11]=0;jkAnn(w,11);DBX={p,k2}}if(ku&&JK[j][12]&&!RG[k].cap&&!(RG[k].v>=1000)&&RG.some(r=>r.o===p&&!r.cap)){JK[j][12]=0;jkAnn(w,12);KUM={p,k}}}busy=true;stopSel();battle(k,p,RG[k].o,fin(k))}
@@ -880,6 +880,16 @@ function drawCas(){labFs();dnGec();svg.querySelectorAll(".cas").forEach(e=>e.rem
 let STS=[],SUMD=null;
 const stR=()=>{STS=(M4?[0,1,2,3]:[0,1,2]).map(()=>({ok:0,q:0,rg:0,fast:0,dw:0}));SUMD=null};stR();
 const stF=(p,ms)=>{const t=STS[p];if(t&&ms>0&&(!t.fast||ms<t.fast))t.fast=Math.round(ms)};
+/* Harita, soru ve sonuç ekranı kapanıp kendisi ekrana çizilmeden değişmez (v7.05, kullanıcı kuralı; bütün modlar).
+   harAc: ekranın kapanmasını, ardından telefonun haritayı iki kare çizmesini ve HARB ms'yi bekler; yavaş telefonda bekleme kendiliğinden uzar.
+   Ekran kapanmıyorsa beklemeyi keser: sonuç ekranını (5 sn) kapatır, cevaplanan soruya (1,8 sn) dokunmaz. s: maç numarasına bakma (konuk kuyruğu). */
+const HARB=120,qAc=()=>!["","none"].includes($("q").style.display),qSon=()=>qAc()&&($("q").classList.contains("sq-fm")||!!$("q").querySelector("#qa.rv,#qa .good"));
+function harAc(f,s){const g=GID,t0=performance.now();let b=0;
+ const son=z=>{if(b)return;b=1;if(s||g===GID)f(z)},ciz=()=>{if(document.hidden)return son();window.requestAnimationFrame(()=>window.requestAnimationFrame(()=>window.setTimeout(()=>b||(qAc()?bak():son()),HARB)));window.setTimeout(()=>qAc()||son(),1500)},
+ bak=()=>{if(b||!s&&g!==GID)return;if(!qAc())return ciz();if(performance.now()-t0>(qSon()?5000:1800)){if(qSon()){$("q").style.display="none";$("q").classList.remove("sq-fm")}return son(1)}window.setTimeout(bak,40)};bak()}
+const har=f=>(...a)=>harAc(()=>f(...a));
+/* esit: ms kadar sonra sürer; online'da oda sahibi ayrıca bütün konukların haritayı görmesini bekler ki sonraki adım herkeste aynı anda başlasın */
+const esit=(ms,f)=>OL.on&&!OL.g?OLH.bek(ms,f):gt(f,ms);
 let GID=0;const gt=(f,t)=>{const g=GID;return window.setTimeout(()=>{if(g===GID)f()},t)};
 function abortGame(){GID++;document.body.classList.remove("endd");document.querySelectorAll(".ovl,.atm,.atr,#pst").forEach(e=>e.remove());busy=true;stopSel();clearInterval(window.QI);specEnd();$("q").style.display="none";document.querySelectorAll(".fly,.fta,.ala").forEach(e=>e.remove());odakSil();document.body.classList.remove("son");$("sonv")&&$("sonv").remove();clr();$("ord").innerHTML="";$("msg").classList.remove("on")}
 /* Döngüler (saniye): [dönülecek yer, döngü boyu, ölçü boyu]. Parça baştan başlar, döngü sonunda dönülecek yere atlar; dosyada döngüden sonra yarım saniye devamı vardır.
