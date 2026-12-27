@@ -205,12 +205,15 @@ function renkKur(pm){if(!M4){COL=pm.map(i=>CL[i]);CK=pm.map(i=>"brg"[i]);window.
  COL=[CL[pm[0]],CL[pm[1]]];window.rcApply&&rcApply();const oz=COL[0]!==CL[pm[0]]&&cv(COL[0]).trim(),T=[/^#[0-9a-f]{6}$/i.test(oz)?[rnkK(oz,"#06101c",.3),rnkK(oz,"#ffffff",.34)]:TNR[pm[0]],TNR[pm[1]]];
  COL=[0,1,2,3].map(k=>{document.documentElement.style.setProperty("--k"+k,T[k&1][TON[k]?1:0]);return"--k"+k});CK=[0,1,2,3].map(k=>"brg"[pm[k&1]])}
 const savasBas=()=>{ph="war";oi=RB0=0;round=1;busy=true;warStart();gt(step,2700)};
+const KYP=70;
 /* Takım Savaşı'nda kale yerleri: takım arkadaşlarının kaleleri birbirine, rakiplerinkinden daha yakındır; hiçbiri bitişik değildir ve
    her oyuncunun en yakın rakibi benzer uzaklıktadır. V: kurulmuş kaleler (oyun devredilmişse), cl: kale bekleyenler. {oyuncu:bölge} döndürür. */
-function kaleYer(cl){const V={};RG.forEach((r,i)=>{if(r.cap&&r.o>=0)V[r.o]=i});const A=neut().filter(basOK),uz=(a,b)=>Math.hypot(LP[a][0]-LP[b][0],LP[a][1]-LP[b][1]);let en=null,ep=-1e9;
+function kaleYer(cl){const V={};RG.forEach((r,i)=>{if(r.cap&&r.o>=0)V[r.o]=i});const A=neut().filter(basOK),D=new Map(),uz=(a,b)=>Math.hypot(LP[a][0]-LP[b][0],LP[a][1]-LP[b][1]); // D: denenen düzenler ve puanları; en iyi puana yakın olanlardan biri rastgele seçilir ki her maç aynı yerlere kale çıkmasın
+ let ep=-1e9;
  for(let t=0;t<900;t++){const W=Object.assign({},V);let ok=1;for(const p of cl){const c=A.filter(k=>!Object.values(W).some(x=>x==k||RN[x].has(k)));if(!c.length){ok=0;break}W[p]=c[Math.random()*c.length|0]}if(!ok)continue;
   const r=p=>[1,3].map(j=>uz(W[p],W[(p+j)%4])),Y=[0,1,2,3].map(p=>Math.min(...r(p))),m=Math.min(...Y),d=Math.max(uz(W[0],W[2]),uz(W[1],W[3])),kn=[0,1,2,3].map(p=>RN[W[p]].size),
-   puan=(d<m?0:-600)+Math.min(m,330)-(Math.max(...Y)-m)*.7-Math.max(0,d-230)*.5-(Math.max(...kn)-Math.min(...kn))*14+Math.random()*70;if(puan>ep){ep=puan;en=W}}
+   puan=(d<m?0:-600)+Math.min(m,330)-(Math.max(...Y)-m)*.7-Math.max(0,d-230)*.5-(Math.max(...kn)-Math.min(...kn))*14;D.set([0,1,2,3].map(p=>W[p]).join(),[puan,W]);if(puan>ep)ep=puan}
+ let en=[...D.values()].filter(x=>x[0]>ep-KYP);en=en.length&&en[Math.random()*en.length|0][1];
  if(!en){en=Object.assign({},V);const L=rnd(neut().slice());cl.forEach(p=>en[p]=L.pop())}return en}
 // kaleler sırayla belirir; o sırada kalenin sahibinin üstteki kutusu parlar
 const KLA=950;
