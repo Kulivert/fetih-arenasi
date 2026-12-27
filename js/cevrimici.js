@@ -487,7 +487,7 @@ const MA={
  watch:(a,G)=>[a[0],pm(a[1],G),pm(a[2],G),a[3],a[4],a[5]],
  jkBadge:(a,G)=>[pq(a[0],G),a[1],0],
  goldAnim:(a,G)=>[a[0].map(x=>pm(x,G))],
- duelCue:(a,G)=>[a[0].map(x=>pq(x,G))],
+ duelCue:(a,G)=>[a[0].map(x=>pq(x,G)),a[1]||null],
  bn:(a,G)=>[a[0]==null?null:mapTok(a[0],G)]};
 /* Sonraki adımdan önce bütün konuklar beklenir (bk → hz): ms, en yavaş telefonun haritayı gördüğü andan sayılır; toplam en çok BKE kadar uzar.
    ms 0 ise (soru hemen önce) harita değişmemiştir, yalnızca saldırı sahnesinin bitmesi beklenir. Üst üste iki kez cevap vermeyen telefon (uygulama arkada, bağlantı kopuk) yeniden cevap verene kadar beklenmez. */
@@ -1857,7 +1857,7 @@ const api={
  spl(p,l,m){flush();RS().forEach(x=>{if(x!=p&&OL.rem[x])send(x,{t:"spl",a:[pm(p,x),l,m]})})},
  selwEnd(){const sl=SWS;SWS=[];sl.forEach(x=>OL.rem[x]&&send(x,{t:"selw",a:[null]}))},
  sqn(L,t,vs){[0].concat(RS()).forEach(x=>{if(L.includes(x))return;if(x==0)specN(t,L,vs);else if(OL.rem[x])send(x,{t:"sqn",a:[t,L.map(y=>pq(y,x)),vsMap(vs,x)]})})},
- exq(o){RS().forEach(G=>{if(OL.rem[G]){const m={};Object.keys(o).forEach(p=>m[pm(+p,G)]=o[p]);send(G,{t:"exq",a:[m]})}})},
+ exq(o,sr){RS().forEach(G=>{if(OL.rem[G]){const m={};Object.keys(o).forEach(p=>m[pm(+p,G)]=o[p]);send(G,{t:"exq",a:[m,(sr||[]).map(p=>pm(+p,G))]})}})},
  rank(a,rows,al){RS().forEach(G=>{if(OL.rem[G])send(G,{t:"rank",a:[a,rows.map(r=>[pq(r[0],G),r[1],r[2],r[3]]),al|0]})})},
  psBegin(l){PSS=l.map(w=>[w,false]);psSend()},
  ps(w){if(!PSS)return;const e=PSS.find(x=>x[0]==w);if(e&&!e[1]){e[1]=true;psSend()}OLH.spyChk()},qswap(p){const D=DFR;if(!D||!D.ps.includes(p))return;const q=D.q,nq=d1(Q,asked,CATM.get(q[0]))||d1(Q,asked),hu=x=>x==0||isRem(x),pk={};D.q=nq;D.ps.forEach(x=>{if(!hu(x)){const o=D.pk[x];pk[x]=o===q[1]?nq[1]:rnd(nq.slice(2))[0]}});D.pk=pk;clearTimeout(D.tm);D.t0=performance.now();D.T=22000;D.tm=window.setTimeout(dreveal,22000);SPYW=null;PSS=D.ps.map(w=>[w,false]);psSend();Object.keys(PEND).forEach(id=>{const pe=PEND[id];if(pe&&pe.to&&D.ps.includes(pe.slot)){clearTimeout(pe.tm);pe.T=performance.now()-pe.t0+26000;pe.tm=window.setTimeout(pe.to,26000)}});D.ps.forEach(x=>{if(!hu(x))gt(()=>OLH.ps(x),botTime(x)+600)});D.ps.forEach(x=>{if(x==0)window.QSWAP&&QSWAP(nq);else if(OL.rem[x])send(x,{t:"qsw",a:[nq]})});const L=api.sqL;if(L){const ii=L.t.indexOf('<span class="qq">'),nt=(ii<0?"":L.t.slice(0,ii))+'<span class="qq">'+nq[0]+'</span>';api.sqL.t=nt;[0].concat(RS()).forEach(s=>{if(D.ps.includes(s))return;if(s==0)specQ(nt,nq,L.p,L.vs);else if(OL.rem[s])send(s,{t:"sq",a:[nt,nq,pq(L.p,s),vsMap(L.vs,s)]})})}},spyArm(p){if(!DFR||!DFR.ps.includes(p))return;SPYW={p,sn:new Set()};OLH.spyChk()},spyChk(){const W=SPYW;if(!W||!DFR||!PSS){return}PSS.filter(x=>x[1]&&x[0]!==W.p&&DFR.pk[x[0]]!=null&&!W.sn.has(x[0])).forEach(e=>{W.sn.add(e[0]);const w=e[0],pk=DFR.pk[w];if(W.p===0)window.SPYF&&SPYF(w,pk);else if(OL.rem[W.p])send(W.p,{t:"spy",a:[pq(w,W.p),pk]})});if(W.sn.size>=DFR.ps.filter(x=>x!==W.p).length)SPYW=null},
@@ -2165,7 +2165,7 @@ function guestMsg(m){
   case"elim":GEL=a&&a[0]?sySay(a[0]):null;elimScreen(()=>{});break;
   case"sfx":sfx(a[0]);break;
   case"watch":watchMC(a[0],a[1],a[2],a[3],a[4],a[5],()=>{});break;
-  case"exq":exqDraw(a[0]);break;
+  case"exq":exqDraw(a[0],a[1]);break;
   case"rank":showRank(a[0],a[1],()=>{},a[2]);break;
   case"duel":showDuel(a[0],a[1],a[2],a[3],a[4],a[5],a[6],()=>{},a[7]);break;
   case"bn":showBn(a[0]);break;
@@ -2173,7 +2173,7 @@ function guestMsg(m){
   case"sq":specQ(a[0],a[1],a[2],a[3]);break;
   case"jkBadge":jkBadge(a[0],a[1],a[2]);break;
   case"goldAnim":goldAnim(a[0]);break;
-  case"duelCue":duelCue(a[0]);break;
+  case"duelCue":duelCue(a[0],Array.isArray(a[1])?a[1].slice(0,4).map(x=>x|0):null);break;
   case"sj":specJ(a[0],a[1]);break;case"qsw":window.QSWAP&&QSWAP(a[0]);break;case"spy":window.SPYF&&SPYF(a[0],a[1]);break;case"sab":window.NUMSAB&&NUMSAB();break;case"jsel":jsOpen({T:a[0]||60000,t0:Date.now(),onReady:jl=>{OLH.jlSend(jl);gmjYaz(jkArr(jl))}});break;case"jrd":jsPaintRd(a[0]);break;case"arma":armOku(a[0]);jsArma();armPan();break;case"hd":if(turn==0&&!busy)hdGos(a[0]|0);break;case"jgo":jsClose();girShow();break;
   case"sqe":specE(a[0],a[1]);break;
   case"rv":window.RVL&&window.RVL(a[0]);break;
