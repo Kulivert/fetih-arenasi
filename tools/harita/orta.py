@@ -1,4 +1,4 @@
-# Bölgelerin göz ortasını ve sığan kale boyunu hesaplar: js/oyun.js içindeki LPC ile data/map22.js içindeki LP ve LR
+# Bölgelerin göz ortasını ve sığan kale boyunu hesaplar: js/oyun.js içindeki LPC ile data/map20.js içindeki LP ve LR
 #   python3 -I tools/harita/orta.py      (yaklaşık 15 saniye; numpy, pillow, playwright ister; sonra tools/surum.py)
 # LP = kale + puan yazısı grubunun ortası (yalnız puan yazan bölgede yazının ortası). LR = kale çarpanı; 0 ise o bölgeye başkent verilmez.
 # İl sınırları dikkate alınmaz: kale bölgenin gerçek ortasında durur (kullanıcı isteği, 23 Aralık 2026).
@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 KOK = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PORT = "8947"
 EN_BUYUK, EN_KUCUK = 1.0, 0.85  # kale çarpanı aralığı (1 = 52x49,5 harita birimi)
-BASKENT_YOK = {"İstanbul"}  # kale küçük ya da taşmış görünür (kullanıcı isteği)
+BASKENT_YOK = set()  # kalenin küçük ya da taşmış göründüğü bölgelerin adları (şu an yok)
 MASKE = """n=>{setMap(n);const S=2,c=document.createElement('canvas');c.width=1000*S;c.height=422*S;const x=c.getContext('2d',{willReadFrequently:true}),o=new Uint8Array(c.width*c.height);
  RG.forEach((r,k)=>{x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.setTransform(S,0,0,S,0,0);P.filter(p=>p.rg==k).forEach(p=>x.fill(new Path2D(p.d)));const a=x.getImageData(0,0,c.width,c.height).data;for(let i=0;i<o.length;i++)if(a[i*4+3]>110)o[i]=k+1});
  const d=x.createImageData(c.width,c.height);for(let i=0;i<o.length;i++){d.data[i*4]=o[i];d.data[i*4+3]=255}x.setTransform(1,0,0,1,0,0);x.putImageData(d,0,0);return[c.toDataURL('image/png').split(',')[1],RG.map(r=>r.n)]}"""
@@ -25,7 +25,7 @@ def maskeler():
             g = b.new_page(viewport=dict(width=844, height=390))
             g.goto(f"http://localhost:{PORT}/")
             g.wait_for_timeout(1500)
-            r = {n: g.evaluate(MASKE, n) for n in (18, 22)}
+            r = {n: g.evaluate(MASKE, n) for n in (18, 20)}
             b.close()
     finally:
         s.kill()
@@ -77,9 +77,9 @@ if __name__ == "__main__":
     t, a = re.subn(r"const LPC=\{n:83,c:\[\[.*?\]\]\};", "const LPC={n:83,c:[" + ",".join(js(r[:3]) for r in S[18]) + "]};", t)
     assert a == 1, "LPC bulunamadı"
     open(p, "w", encoding="utf-8").write(t)
-    p = os.path.join(KOK, "data", "map22.js")
+    p = os.path.join(KOK, "data", "map20.js")
     t = open(p, encoding="utf-8").read()
-    i = t.index("=", t.index(".map22")) + 1
+    i = t.index("=", t.index(".map20")) + 1
     d = json.loads(t[i:].strip().rstrip(";"))
-    d["LP"], d["LR"] = [[float(v) for v in r[:2]] for r in S[22]], [r[2] for r in S[22]]
+    d["LP"], d["LR"] = [[float(v) for v in r[:2]] for r in S[20]], [r[2] for r in S[20]]
     open(p, "w", encoding="utf-8").write(t[:i] + json.dumps(d, ensure_ascii=False) + ";" + ("\n" if t.endswith("\n") else ""))

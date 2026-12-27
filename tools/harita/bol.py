@@ -1,32 +1,31 @@
-# İki haritayı illerden kurar: Takım Savaşı (2v2, 22 bölge) → data/map22.js, 3 kişilik (18 bölge) → js/oyun.js (RG, BRD, RBS, RN)
+# İki haritayı illerden kurar: Takım Savaşı (2v2, 20 bölge) → data/map20.js, 3 kişilik (18 bölge) → js/oyun.js (RG, BRD, RBS, RN)
 #   python3 -I tools/harita/bol.py      (sonra tools/harita/orta.py: kale yerleri; en son tools/surum.py)
 # Bölünme burada değiştirilir: her bölge derli toplu olsun, büyüklükler birbirine yakın kalsın, haritanın ortasında üst üste küçük parça olmasın (kullanıcı isteği, 24 Aralık 2026).
 import collections, json, math, os, re
 
 KOK = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# 20 bölge: dört kaleden sonra kalan 16 bölge dörder dörder dağıtılır, sona artık kalmaz (kullanıcı isteği, 27 Aralık 2026).
 BOLGE = {
     "Trakya": "Edirne,Kırklareli,Tekirdağ,İstanbul,Gelibolu",
-    "İstanbul": "İstanbul Anadolu,Kocaeli,Sakarya,Düzce,Bolu,Zonguldak,Bartın,Karabük",
-    "G.Marmara": "Çanakkale,Balıkesir,Bursa,Yalova",
-    "K.Ege": "İzmir,Manisa,Uşak",
-    "G.Ege": "Aydın,Muğla,Denizli",
-    "Eskişehir": "Kütahya,Bilecik,Eskişehir,Afyonkarahisar",
-    "B.Akdeniz": "Antalya,Burdur,Isparta",
-    "Kastamonu": "Kastamonu,Sinop,Çankırı",
-    "Ankara": "Ankara,Kırıkkale,Kırşehir",
+    "B.Karadeniz": "İstanbul Anadolu,Kocaeli,Sakarya,Düzce,Zonguldak,Bartın,Karabük,Kastamonu,Çankırı",
+    "G.Marmara": "Çanakkale,Balıkesir,Bursa,Yalova,Bilecik",
+    "K.Ege": "İzmir,Manisa,Uşak,Kütahya",
+    "G.Ege": "Aydın,Muğla,Denizli,Burdur",
+    "Eskişehir": "Eskişehir,Afyonkarahisar,Isparta",
+    "Akdeniz": "Antalya,Karaman,Mersin",
+    "Ankara": "Ankara,Bolu,Kırıkkale",
     "Konya": "Konya",
-    "Mersin": "Mersin,Karaman",
-    "O.Karadeniz": "Samsun,Amasya,Çorum,Yozgat",
-    "Kayseri": "Kayseri,Nevşehir,Niğde,Aksaray",
-    "D.Akdeniz": "Adana,Osmaniye,Hatay,Kahramanmaraş,Gaziantep,Kilis",
+    "Kapadokya": "Aksaray,Nevşehir,Kırşehir,Yozgat",
+    "Çukurova": "Adana,Niğde,Kayseri",
+    "O.Karadeniz": "Samsun,Sinop,Çorum,Amasya",
     "Sivas": "Ordu,Tokat,Sivas",
-    "D.Karadeniz": "Trabzon,Giresun,Gümüşhane,Bayburt,Erzincan",
-    "Şanlıurfa": "Şanlıurfa,Adıyaman,Malatya",
-    "Elazığ": "Tunceli,Elazığ,Bingöl,Diyarbakır",
-    "Erzurum": "Artvin,Rize,Erzurum",
+    "Hatay": "Hatay,Osmaniye,Kahramanmaraş,Gaziantep,Kilis,Malatya",
+    "D.Karadeniz": "Artvin,Rize,Trabzon,Giresun,Gümüşhane,Bayburt",
+    "Elazığ": "Erzincan,Tunceli,Elazığ,Bingöl",
+    "Şanlıurfa": "Şanlıurfa,Adıyaman,Diyarbakır",
+    "Erzurum": "Erzurum,Ardahan,Kars",
     "Mardin": "Şırnak,Mardin,Batman,Siirt,Bitlis,Muş",
-    "Kars": "Ardahan,Kars,Iğdır,Ağrı",
-    "Van": "Van,Hakkari",
+    "Van": "Van,Hakkari,Ağrı,Iğdır",
 }
 # 3 kişilik (klasik) harita, 18 bölge (v7.00, kullanıcı istedi). Sıra önemli: eğitim maçı 11, 16 ve 2 numaralı bölgelere başkent kurar, hazineyi 5'e koyar.
 BOLGE18 = {
@@ -49,7 +48,7 @@ BOLGE18 = {
     "Van": "Kars,Iğdır,Ağrı,Van,Hakkari",
     "Erzurum": "Ardahan,Artvin,Rize,Erzurum",
 }
-BOGAZ = [("Trakya", "İstanbul"), ("Trakya", "G.Marmara")]  # boğazların iki yakası komşudur
+BOGAZ = [("Trakya", "B.Karadeniz"), ("Trakya", "G.Marmara")]  # boğazların iki yakası komşudur
 EN_KISA = 10  # bundan kısa ortak sınır (harita birimi) komşuluk sayılmaz: haritada görünmez
 B36 = "0123456789abcdefghijklmnopqrstuvwxyz"
 
@@ -125,11 +124,11 @@ def kur(BOLGE, NB, BOGAZ):
 
 
 if __name__ == "__main__":
-    ad, RN, BRD, SD = kur(BOLGE, 22, BOGAZ)
-    p = os.path.join(KOK, "data", "map22.js")
-    V = {"names": ad, "lists": list(BOLGE.values()), "RN": RN, "LP": [[0, 0]] * 22, "LR": [0] * 22, "BRD": BRD, "SD": SD}
-    open(p, "w", encoding="utf-8").write("(self.FA_D=self.FA_D||{}).map22=" + json.dumps(V, ensure_ascii=False) + ";\n")
-    ad, RN, BRD, SD = kur(BOLGE18, 18, [("Trakya", "B.Karadeniz"), ("Trakya", "G.Marmara")])
+    ad, RN, BRD, SD = kur(BOLGE, 20, BOGAZ)
+    p = os.path.join(KOK, "data", "map20.js")
+    V = {"names": ad, "lists": list(BOLGE.values()), "RN": RN, "LP": [[0, 0]] * 20, "LR": [0] * 20, "BRD": BRD, "SD": SD}
+    open(p, "w", encoding="utf-8").write("(self.FA_D=self.FA_D||{}).map20=" + json.dumps(V, ensure_ascii=False) + ";\n")
+    ad, RN, BRD, SD = kur(BOLGE18, 18, BOGAZ)
     p = os.path.join(KOK, "js", "oyun.js")
     s = open(p, encoding="utf-8").read()
     for kalip, yaz in (
