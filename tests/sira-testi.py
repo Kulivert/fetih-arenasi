@@ -4,7 +4,7 @@
 Kullanım: python3 -I tests/sira-testi.py [senaryo numaraları, boşsa hepsi: 1-9 ve b]
 Oda ve sunucu sahtedir (tests/online-testi.py içindeki MOCK).
 """
-import os,sys,threading,functools,json,re
+import os,sys,threading,functools,json,re,time
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 K=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));SEC=sys.argv[1:] or list('123456789b');HATA=[]
@@ -60,7 +60,11 @@ def S8(b,n):
         h.evaluate(KUR,[3,2,0]);h.evaluate("()=>{oi=1;ord=[0,1,2];turn=1;RG[1].hp=1;RG[0].hp=RG[2].hp=3;renderOrd();draw();step()}");h.wait_for_timeout(1500)
         g.evaluate("()=>{$('onb').click();return new Promise(r=>setTimeout(()=>{RG[onK(0)].g.onclick();r()},500))}")
         g.wait_for_function("()=>$('q').style.display=='flex'&&$('qa')",timeout=9000)
-        g.evaluate("()=>{const t=$('q').querySelector('.sq-t').textContent.trim(),q=Q.find(z=>z[0]===t);[...$('qa').children].find(b=>b.dataset.a===String(q[1])).click()}");h.wait_for_timeout(8500)
+        g.evaluate("()=>{const t=$('q').querySelector('.sq-t').textContent.trim(),q=Q.find(z=>z[0]===t);[...$('qa').children].find(b=>b.dataset.a===String(q[1])).click()}");t0=time.time()
+        # sıra, bütün telefonlar onarımı haritada görünce geçer (v7.05): süre telefona göre uzar, takılmamalı
+        try:h.wait_for_function('()=>oi==2',timeout=16000)
+        except Exception:pass
+        print('  onarımdan sonra sıranın geçmesi: %.1f sn'%(time.time()-t0));h.wait_for_timeout(700)
         D=[p.evaluate("()=>({hp:RG[1].hp,oi,round})") for p in P];print('== 9 misafir kalesini onarıyor',D)
         if any(d['hp']!=2 or d['oi']!=2 for d in D):HATA.append('9: kale bir kat yükselmeli ve sıra geçmeli: %s'%D)
     x.close()
