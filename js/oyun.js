@@ -1043,7 +1043,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
-  704:["Yeni|Takım Savaşı'nda iki takımın toplam puanı ve hangi takımın önde olduğu ekranın üstünde görünüyor."],
+  704:["Yeni|Takım Savaşı'nda iki takımın toplam puanı ekranın üstünde görünüyor, önde olan takım sola geçiyor.","Yeni|Takım Savaşı'nda takım arkadaşının sınırından da saldırabilirsin."],
   703:["İyileştirme|Hızlı eşleşmede bir oyuncu maç başlamadan ayrılırsa kalan oyuncular beklemeden yeniden sıraya dönüyor."],
   702:["İyileştirme|Botların soru bilme oranı artık sorunun zorluğuna göre değişiyor; Kolay, Orta ve Zor seviyeleri yeniden ayarlandı.","İyileştirme|Online maçtan ayrılan oyuncunun yerine geçen bot her zaman Orta seviyede oynuyor."],
   701:["İyileştirme|Takım Savaşı haritası 20 bölgeyle yeniden çizildi: her soruda 4 bölge dağıtılıyor, sona eksik tur kalmıyor.","İyileştirme|Takım Savaşı Kuralları penceresindeki görsel yenilendi."],
