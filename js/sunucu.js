@@ -205,21 +205,21 @@ const user={
 // ---- room ----
 const rid=()=>Math.random().toString(36).slice(2,10);
 async function join(name){
- const c=cli(),peer=rid(),by=await uid(),H=[],P=[],seen={},pend={},GRACE=9000;
+ const c=cli(),peer=rid(),by=await uid(),H=[],P=[],seen={},pend={},GRACE=9000,oda={};
  const ch=c.channel(name,{config:{broadcast:{self:true,ack:false},presence:{key:peer}}});
  ch.on("broadcast",{event:"m"},({payload})=>{if(!payload)return;const me=payload.peer===peer,pr=typeof payload.peer=="string"?netSafe(payload.peer):null,byv=typeof payload.by=="string"?netSafe(payload.by):null,data=netSafe(payload.data);if(pr)seen[pr]=Date.now();H.forEach(f=>{try{f({data,peer:pr,by:byv,isMe:me,sameTab:me})}catch(e){console.error(e)}})});
  ch.on("presence",{event:"join"},({newPresences})=>{(newPresences||[]).forEach(p=>{if(pend[p.peer]){clearTimeout(pend[p.peer]);delete pend[p.peer];try{window.OLWAIT&&window.OLWAIT(p.peer,0)}catch(e){__ce(e)}}})});
- ch.on("presence",{event:"leave"},({leftPresences})=>{(leftPresences||[]).forEach(p=>{if(!p||!p.peer||p.peer===peer||pend[p.peer])return;const t0=Date.now();try{window.OLWAIT&&window.OLWAIT(p.peer,1)}catch(e){__ce(e)}pend[p.peer]=setTimeout(()=>{delete pend[p.peer];try{window.OLWAIT&&window.OLWAIT(p.peer,0)}catch(e){__ce(e)}if((seen[p.peer]||0)>t0)return;const left=[{peer:p.peer}];P.forEach(f=>{try{f({left,joined:[]})}catch(e){console.error(e)}})},GRACE)})});
+ ch.on("presence",{event:"leave"},({leftPresences})=>{if(oda.__t)return;/* kapanmış, yalnızca cevap için açık tutulan oda */(leftPresences||[]).forEach(p=>{if(!p||!p.peer||p.peer===peer||pend[p.peer])return;const t0=Date.now();try{window.OLWAIT&&window.OLWAIT(p.peer,1)}catch(e){__ce(e)}pend[p.peer]=setTimeout(()=>{delete pend[p.peer];if(oda.__t)return;try{window.OLWAIT&&window.OLWAIT(p.peer,0)}catch(e){__ce(e)}if((seen[p.peer]||0)>t0)return;const left=[{peer:p.peer}];P.forEach(f=>{try{f({left,joined:[]})}catch(e){console.error(e)}})},GRACE)})});
  let joined=false;try{await new Promise((res,rej)=>{let done=false;const tm=setTimeout(()=>{if(!done){done=true;rej(new Error("zaman aşımı"))}},9000);ch.subscribe(st=>{if(done){if(st==="SUBSCRIBED"&&joined){try{ch.track({peer})}catch(e){__ce(e)}}return}if(st==="SUBSCRIBED"){done=true;clearTimeout(tm);res()}else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"||st==="CLOSED"){done=true;clearTimeout(tm);rej(new Error(st))}})})}catch(e){Object.keys(pend).forEach(k=>clearTimeout(pend[k]));try{c.removeChannel(ch)}catch(x){__ce(x)}throw e}joined=true;
  try{await ch.track({peer})}catch(e){__ce(e)}
- return{
+ return Object.assign(oda,{
   peer,
   async emit(topic,data){const r=await ch.send({type:"broadcast",event:topic,payload:{data,peer,by}});if(r&&r!=="ok")throw new Error(String(r))},
   on(topic,fn){H.push(fn);return()=>{const i=H.indexOf(fn);if(i>=0)H.splice(i,1)}},
   onPeers(fn){P.push(fn);return()=>{const i=P.indexOf(fn);if(i>=0)P.splice(i,1)}},
   presence(){},
   leave(){Object.keys(pend).forEach(k=>clearTimeout(pend[k]));try{c.removeChannel(ch)}catch(e){__ce(e)}}
- }
+ })
 }
 const room={join};
 const kick=async why=>{cikti();try{await cli().auth.signOut({scope:"local"})}catch(e){__ce(e)}wipe();try{showMenu()}catch(e){__ce(e)}try{tstShow(why==="blocked"?"Hesabın engellendi.":"Hesabın silindi, oyundan çıkarıldın.",5000)}catch(e){__ce(e)}};
