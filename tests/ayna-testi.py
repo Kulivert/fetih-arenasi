@@ -25,11 +25,11 @@ KAYIT=r"""uyu=>{window.__uyu=uyu;const L=window.__log=[];document.querySelectorA
  const w=(n,f)=>{const o=window[n];if(typeof o!='function'){say('YOK',n);return}window[n]=function(...a){say(...f(a));return o.apply(this,a)}};
  ['atkAnim','atkMark','fetihAn','savunAn','castleFall','kayipAn','showEnd'].forEach(n=>w(n,()=>['olay',n]));
  w('note',a=>['olay','bildirim '+a[1]]);w('gcAc',a=>['kart',duz(a[1])]);w('mstAdd',a=>['ustalık',!!a[0]]);w('dlRecord',a=>['maç sonu',a[0]?{q:a[0].q,ok:a[0].ok}:null,a[0]?null:STS.map(t=>({q:t.q,ok:t.ok}))]);
- {const o=play;play=function(n,...a){say('ses',n);return o.call(this,n,...a)}}
+ {const o=play;play=function(n,...a){say('ses',n==='soru_ac'&&document.querySelector('.cpk')?'kategori_penceresi':n);return o.call(this,n,...a)}}
  const gor=e=>e&&e.checkVisibility({opacityProperty:true,visibilityProperty:true});window.__boz=new Set();
  new MutationObserver(()=>{const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){if(!/undefined|\bnull\b|\bNaN\b|\u0001|\u0002/.test(n.nodeValue))continue;const e=n.parentElement;if(e&&!/SCRIPT|STYLE/.test(e.tagName)&&gor(e))__boz.add((e.className||e.id||e.tagName)+': '+n.nodeValue.slice(0,120))}}).observe(document.body,{subtree:true,childList:true,characterData:true});
  // kendiliğinden oynayan: joker ekranında rastgele seçer, soruların üçte ikisini bilir, seçilebilen bölgelerden birine dokunur
- let son='',bekle=0,js=0;__si(()=>{const J=document.querySelector('.jsel');if(J){if(js++%4!=3)return;const n=document.querySelector('.cfm.jgw .nx');if(n)n.click();else if(!J.classList.contains('rdy')&&!uyu){if(!J.__r){J.__r=1;$('jrnd').click()}else $('jgo').click()}return}
+ let son='',bekle=0,js=0;__si(()=>{const J=document.querySelector('.jsel');if(J){if(js++%4!=3)return;const n=document.querySelector('.cfm.jgw .nx');if(n)n.click();else if(!J.classList.contains('rdy')&&!uyu){{const a=[...document.querySelectorAll('.arp button:not(.al)')];if(a.length&&!document.querySelector('.arp button.on'))a[Math.random()*a.length|0].click()}if(!J.__r){J.__r=1;$('jrnd').click()}else $('jgo').click()}return}
   if(uyu||document.querySelector('.ovl.end'))return;const el=document.querySelector('.ovl.el .b1');if(el){el.click();return}const q=$('q');
   if(q.style.display=='flex'){const t=(q.querySelector('.sq-t')||{}).textContent,qa=$('qa');if(!t)return;const k=t+(qa?'a':'n');if(k!==son){son=k;bekle=2+Math.floor(Math.random()*8);return}if(bekle-->0)return;
    if(qa){if(qa.classList.contains('spec'))return;const z=Q.find(z=>z[0]===t.trim()),B=[...qa.children].filter(b=>!b.disabled);if(!B.length)return;(z&&Math.random()<.65&&B.find(b=>b.dataset.a===String(z[1]))||B[Math.random()*B.length|0]).click()}
@@ -45,8 +45,11 @@ class Hizli:
         x=s.b.new_context(**k);x.add_init_script(HIZLI);return x
 with G['sync_playwright']() as pw:
     b=pw.chromium.launch(executable_path='/opt/pw-browsers/chromium',args=['--autoplay-policy=no-user-gesture-required','--mute-audio'])
-    x,P=G['ac'](Hizli(b),M4,AD);h=P[0];ad=h.evaluate("a=>(M4?M4P:NM).map((n,i)=>i?n:a)",AD[0]);S=[P[AD.index(a)] for a in ad]
-    for i,p in enumerate(S):p.evaluate(KAYIT,UYKU and i==len(S)-1)
+    def kayit(P):# kayıt joker ekranında, maç başlamadan açılır: ilk ses ve olaylar da sayılır
+        for p in P[1:]:p.wait_for_function("()=>document.querySelector('.jsel')",timeout=9000)
+        ad=P[0].evaluate("a=>NM.map((n,i)=>i?n:a)",AD[0])
+        for i,a in enumerate(ad):P[AD.index(a)].evaluate(KAYIT,UYKU and i==len(ad)-1)
+    x,P=G['ac'](Hizli(b),M4,AD,kayit);h=P[0];ad=h.evaluate("a=>NM.map((n,i)=>i?n:a)",AD[0]);S=[P[AD.index(a)] for a in ad]
     if ESIT:h.evaluate(ESITLE)
     t0=time.time();bitti=False
     while time.time()-t0<400 and not bitti:
@@ -59,8 +62,14 @@ with G['sync_playwright']() as pw:
             elif e[0]=='olay':C[e[1]][i]+=1
             elif e[0]=='kart' and 'Süre doldu' not in e[1]:C['kart'][i]+=1
             elif e[0]=='ses' and e[1] in ORTAK_SES:C['ses '+e[1]][i]+=1
-    bak('izlenen işlevlerin hepsi oyunda var',not yok,sorted(yok));bak('maçta en az on saldırı oynandı',C['atkAnim'][0]>=(3 if ESIT else 10),C['atkAnim'])
-    for a,v in sorted(C.items()):bak('%s: herkeste aynı sayıda (%d)'%(a,v[0]),len(set(v))==1,dict(zip(ad,v)))
+    bak('izlenen işlevlerin hepsi oyunda var',not yok,sorted(yok));erken=M4 and C['bildirim BAŞKENT ELE GEÇİRİLDİ'][0]>=2  # iki rakip kale düşünce maç hemen biter
+    bak('maçta en az on saldırı oynandı (ya da iki kale düşüp maç erken bitti)',erken or C['atkAnim'][0]>=(3 if ESIT else 10),C['atkAnim'])
+    el=[i for i,p in enumerate(S) if UYKU and p.evaluate("()=>!!elim[0]&&OL.g")]  # uyuyan oyuncu "Elendin" kartını hiç kapatmaz: kart açıkken oyun sesleri bilerek susar
+    for a,v in sorted(C.items()):
+        if el and a.startswith('ses '):v=[x for i,x in enumerate(v) if i not in el]
+        bak('%s: herkeste aynı sayıda (%d)'%(a,v[0]),len(set(v))==1,dict(zip(ad,v)))
+    kp=[sum(e[0]=='ses' and e[1]=='kategori_penceresi' for e in l) for l in L]
+    if any(kp):print('BİLGİ  Kategori jokeri penceresi (yalnızca kullanana açılır):',dict(zip(ad,kp)))
     if ESIT:bak('altın soru bütün ekranlarda duyuruldu',C['bildirim ALTIN SORU']==[1]*len(S),C['bildirim ALTIN SORU'])
     for i,p in enumerate(S):
         z=p.evaluate('()=>[...__boz]');bak('%s: ekranda bozuk yazı yok'%ad[i],not z,z)

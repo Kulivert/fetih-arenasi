@@ -140,29 +140,29 @@ const rkSvg=(()=>{
 const rkSrc=(()=>{const M={};return r=>M[r.ad]||(M[r.ad]="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+rkSvg(r)+"</svg>"))})();
 const rkAv=(r,sz)=>`<span class="pfa rkp${r.fr?" fr-"+r.fr:""}" style="width:${sz}px;height:${sz}px"><img alt="" src="${rkSrc(r)}"></span>`;
 const rkKs=n=>{const r=rkOf(n);return r?r.kis||r.ad.split(" ").pop():n};
-// koltuktaki bot karakteri (2v2'de koltuk 0-3, diğer oyunda oyuncu numarası); insan oyuncuda null
-const rkS=s=>s==null||s<=0||!(M4?B4[s]:BOT[s])?null:rkOf(M4?M4P[s]:NM[s]);
+// s numaralı oyuncunun bot karakteri; insan oyuncuda null
+const rkS=s=>s==null||s<=0||!BOT[s]?null:rkOf(NM[s]);
 // n farklı karakter; son maçlarda çıkanlar geriye atılır. Rövanşta (RVN) aynı rakipler gelir
 function rkSec(n){if(RVN){const a=RVN;RVN=null;if(a.length>=n)return a.slice(0,n)}let L=[];try{L=JSON.parse(localStorage.getItem("fa_rk")||"[]")}catch(e){__ce(e)}if(!Array.isArray(L))L=[];const A=rnd(RK.map(r=>r.ad)).sort((a,b)=>L.indexOf(a)-L.indexOf(b)),S=A.slice(0,n);try{localStorage.setItem("fa_rk",JSON.stringify(L.filter(x=>!S.includes(x)).concat(S).slice(-18)))}catch(e){__ce(e)}return S}
 // oyundan ayrılanın yerine geçen karakter: addan hesaplanır, her cihazda aynı çıkar
 function rkYer(nick,dolu){let h=7;for(const c of String(nick||""))h=(h*31+c.charCodeAt(0))%9973;for(let i=0;i<RK.length;i++){const a=RK[(h+i)%RK.length].ad;if(!dolu.includes(a))return a}return RK[0].ad}
 // güçlü konuda biraz daha iyi, zayıf konuda biraz daha kötü; ortalama zorluk değişmez
 const rkK=(s,q)=>{const r=rkS(s),c=r&&q&&CATM.get(q[0]);return!c?0:c==r.guc?.14:c==r.zay?-.14:0},rkH=s=>{const r=rkS(s);return r?r.h:1};
-// oyun tarzı: hedef seçiminde eklenen ağırlık (p oyuncu ya da takım)
-const rkDeg=(p,k)=>{const r=rkS(M4?oi:p);if(!r)return 0;const o=RG[k].o,w=ph=="war"&&o>=0&&o!=p,ko=[...RN[k]].filter(j=>RG[j].o==p).length,uc=y=>{const L=[0,1,2].filter(x=>x!=p&&x<NM.length&&!elim[x]&&RG.some(g=>g.o==x));return L.length?L.sort((a,b)=>y*(SC(b)-SC(a)))[0]:-1};
+// oyun tarzı: hedef seçiminde eklenen ağırlık
+const rkDeg=(p,k)=>{const r=rkS(p);if(!r)return 0;const o=RG[k].o,w=ph=="war"&&o>=0&&o!=p,ko=[...RN[k]].filter(j=>RG[j].o==p).length,uc=y=>{const L=OWN().filter(x=>!dost(x,p)&&!elim[x]&&RG.some(g=>g.o==x));return L.length?L.sort((a,b)=>y*(SC(b)-SC(a)))[0]:-1};
  return r.tarz=="atak"?(w?1.1:0):r.tarz=="kale"?(w&&RG[k].cap?1.8:0):r.tarz=="hazine"?(RG[k].hz?2.4:0):r.tarz=="bolge"?ko*.8:r.tarz=="lider"?(w&&o==uc(1)?1.8:0):r.tarz=="zayif"?(w&&o==uc(-1)?1.8:0):(RG[k].cap?-1.4:0)+ko*.4};
 // konuşma: puan kutusunun altında kısa balon. i: 1 saldırı, 2 sevinç, 3 üzüntü
 let rkT=0;
-function rkSoz(s,i){const r=rkS(s);if(!r)return;const n=performance.now();if(n<rkT)return;rkT=n+2600;const c=document.querySelector('#bar .sc[data-k="'+(M4?s&1:s)+'"]');if(!c)return;c.querySelectorAll(".rks").forEach(e=>e.remove());const e=document.createElement("q");e.className="rks";e.innerHTML=(M4?`<b>${xe(rkKs(r.ad))}</b> `:"")+xe(r.soz[i]);c.appendChild(e);window.setTimeout(()=>e.remove(),2400)}
+function rkSoz(s,i){const r=rkS(s);if(!r)return;const n=performance.now();if(n<rkT)return;rkT=n+2600;const c=document.querySelector('#bar .sc[data-k="'+s+'"]');if(!c)return;c.querySelectorAll(".rks").forEach(e=>e.remove());const e=document.createElement("q");e.className="rks";e.innerHTML=xe(r.soz[i]);c.appendChild(e);window.setTimeout(()=>e.remove(),2400)}
 // bölge el değiştirince (ev sahibi ve konuk aynı yoldan geçer): alan sevinir ya da kaybeden üzülür
-function rkFetih(yeni,eski){const S=t=>(M4?[t,t+2]:[t]).filter(x=>rkS(x)),a=S(yeni),b=S(eski),L=a.length&&(!b.length||Math.random()<.6)?[a,2]:b.length?[b,3]:null;if(!L||Math.random()<.35)return;rkSoz(rnd(L[0].slice())[0],L[1])}
-// dar alanlarda gösterilen ad: karakterse kısası (n oyuncu numarası; 2v2 düellosunda takım)
-const rkAd=n=>{const r=M4&&NM.length==2?null:rkS(n);return r?rkKs(r.ad):pnm(n)};
+function rkFetih(yeni,eski){const S=t=>[t].filter(x=>rkS(x)),a=S(yeni),b=S(eski),L=a.length&&(!b.length||Math.random()<.6)?[a,2]:b.length?[b,3]:null;if(!L||Math.random()<.35)return;rkSoz(rnd(L[0].slice())[0],L[1])}
+// dar alanlarda gösterilen ad: karakterse kısası
+const rkAd=n=>{const r=rkS(n);return r?rkKs(r.ad):pnm(n)};
 const rkKn=c=>{const m=CTI[c]||["","#6e7681"];return`<span class="rkc" style="--k:${m[1]}"><i>${m[0]}</i>${c}</span>`};
 // puan kutusundaki portreye dokununca açılan kart
 function rkKart(r){if(document.querySelector(".cfm.mpf"))return;const e=document.createElement("div");e.className="cfm mpf";e.innerHTML=`<div class="cfb mpb rkm"><div class="mpx"><div class="mpz"><div class="mpa">${rkAv(r,76)}</div><b>${r.ad}</b><div class="rkl">${r.la}</div><em class="rkbt">Bilgisayar rakibi</em></div><div class="mpk"><q>${r.soz[0]}</q><dl><div><dt>Güçlü kategorisi</dt><dd>${rkKn(r.guc)}</dd></div><div><dt>Zayıf kategorisi</dt><dd>${rkKn(r.zay)}</dd></div><div class="gn"><dt>Oyun tarzı</dt><dd><b>${RKT[r.tarz][0]}</b><small>${RKT[r.tarz][1]}</small></dd></div></dl></div></div><div class="tbn"><button class="sk mpc">Kapat</button></div></div>`;document.body.appendChild(e);
  const qv=()=>{const q=$("q");return!!q&&getComputedStyle(q).display!="none"};let q0=qv();const tm=window.setInterval(()=>{if(!e.isConnected)return window.clearInterval(tm);const v=qv();if(v&&!q0)kap();q0=v},200),kap=()=>{window.clearInterval(tm);e.remove()};e.querySelector(".mpc").onclick=()=>{sfx("tikla");kap()};e.onclick=x=>{if(x.target===e)kap()}}
 // maç başı: rakiplerin (2v2'de takım arkadaşının da) kısa tanıtımı; dokununca geçer
 function rkGir(cb){const L=(M4?[2,1,3]:[1,2]).map(s=>[s,rkS(s)]).filter(x=>x[1]);if(OL.on||!L.length||typeof TUT!="undefined"&&TUT.on)return cb();const g=GID,e=document.createElement("div");e.className="ovl rkg";let b=0;
- e.innerHTML=`<h3>${M4?"Takımlar":"Rakiplerin"}</h3><div>${L.map(([s,r],i)=>`<section style="--c:${cv(COL[M4?s&1:s])};--i:${i}">${rkAv(r,84)}<b>${r.ad}</b><em>${M4?(s==2?"Takım arkadaşın":"Rakibin"):r.la}</em><q>${r.soz[0]}</q><p><small>Güçlü kategorisi</small>${rkKn(r.guc)}</p></section>`).join("")}</div><small class="rkd">Devam etmek için dokun</small>`;
+ e.innerHTML=`<h3>${M4?"Takımlar":"Rakiplerin"}</h3><div>${L.map(([s,r],i)=>`<section style="--c:${cv(COL[s])};--i:${i}">${rkAv(r,84)}<b>${r.ad}</b><em>${M4?(s==2?"Takım arkadaşın":"Rakibin"):r.la}</em><q>${r.soz[0]}</q><p><small>Güçlü kategorisi</small>${rkKn(r.guc)}</p></section>`).join("")}</div><small class="rkd">Devam etmek için dokun</small>`;
  const git=()=>{if(b)return;b=1;bulAc();e.classList.add("ck");window.setTimeout(()=>e.remove(),220);if(g===GID)cb()};document.body.appendChild(e);window.setTimeout(()=>{e.onclick=()=>{sfx("tikla");git()}},350);gt(git,3800)}
