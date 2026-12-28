@@ -58,7 +58,9 @@ def bot(b):
     r=h.evaluate("()=>[OL.on,__ih,__ha]");bak('bot: yavaş telefonda soru açıkken harita değişmiyor',not r[0] and not r[1] and len(r[2])>=2,r);x.close()
 def kopuk(b):
     x,P=G['ac'](b,False,AD[:3]);h=P[0];h.evaluate(BAS,3);h.wait_for_timeout(1500);[p.evaluate("()=>{$('q').style.display='none'}") for p in P]
-    r=h.evaluate("""async()=>{GID++;stopSel();const k=()=>new Promise(r=>{const t=performance.now();esit(300,()=>r(Math.round(performance.now()-t)))}),L=[await k()],s=OL.rem.findIndex(x=>x),e=OL.rem[s].peer;OL.rem[s].peer='yok';for(let i=0;i<4;i++)L.push(await k());OL.rem[s].peer=e;L.push(await k());return L}""")
+    K="()=>new Promise(r=>{const t=performance.now();esit(300,()=>r(Math.round(performance.now()-t)))})";h.evaluate("()=>{GID++;stopSel()}");r=[h.evaluate(K)]
+    # ilk konuğun bağlantısı, oda sahibi fark etmeden susar
+    P[1].evaluate("()=>{window.__cut=true}");r+=[h.evaluate(K) for _ in range(4)];P[1].evaluate("()=>{window.__cut=false}");r.append(h.evaluate(K))
     print('  bekleme süreleri (ms):',r,flush=True)
     bak('kopuk: herkes bağlıyken bekleme kısa',r[0]<900,r);bak('kopuk: cevap vermeyen telefon maçı kilitlemiyor, iki kezden sonra beklenmiyor',all(2500<=z<3300 for z in r[1:3]) and all(z<900 for z in r[3:5]),r);x.close()
 def puan(b):

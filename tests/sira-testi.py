@@ -21,7 +21,7 @@ KUR="""([tur,oyn,hed])=>{// oyn: hamleyi yapan yuva, hed: başkenti düşen yuva
 def ac(b,m4,ads,sec=None,iki=0):# sec: joker ekranı açıkken çağrılır (sayfalar); iki: iki kişi + bot odası (oylanan seviye Zor, bot jokeri açık)
     x=b.new_context(viewport={'width':932,'height':430});
     if iki:# hızlı eşleşmedeki oda türü; menüden açılamadığı için dosya sunulurken seçilir
-        c=open(K+'/js/cevrimici.js',encoding='utf-8').read();a='H={code,mode,pw,';assert c.count(a)==1;c=c.replace(a,'mode=2;H={df:2,bj:1,vv:{1:{df:2,bj:1}},code,mode,pw,');x.route('**/js/cevrimici.js*',lambda r:r.fulfill(body=c,content_type='text/javascript'))
+        c=open(K+'/js/cevrimici.js',encoding='utf-8').read();a='H={code:room.kod,mode,pw,';assert c.count(a)==1;c=c.replace(a,'mode=2;H={df:2,bj:1,vv:{1:{df:2,bj:1}},code:room.kod,mode,pw,');x.route('**/js/cevrimici.js*',lambda r:r.fulfill(body=c,content_type='text/javascript'))
     US={'u%d'%i:a for i,a in enumerate(ads)};P=[]
     for u,a in US.items():
         p=x.new_page();p.on('pageerror',lambda e,a=a:HATA.append('%s sayfa hatası: %s | %s'%(a,str(e)[:200],' '.join((getattr(e,'stack','') or '').split())[-500:])));p.goto(U);p.wait_for_timeout(1300);p.evaluate("()=>document.querySelectorAll('.ovl,.coach,#tut,.updo').forEach(e=>e.remove())");p.evaluate(MOCK,[u,a,US]);p.evaluate('()=>OLH.open()');P.append(p)

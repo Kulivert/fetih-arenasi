@@ -22,7 +22,7 @@ let qh="",qt=0;setInterval(()=>{try{if(document.visibilityState!=="visible")retu
  if(typeof RG!=="undefined"&&typeof ph!=="undefined"&&ph&&ph!=="menu"){const bad=[];RG.forEach((r,k)=>{if(r&&!(r.o>=-1&&r.o<OWN().length))bad.push("bölge "+k+" sahibi "+r.o)});OWN().forEach(p=>{try{if(SC(p)<0)bad.push("puan eksi "+p);if(JK&&JK[p]&&Object.values(JK[p]).some(v=>v<0))bad.push("joker sayısı eksi "+p)}catch(e){__ce(e)}});if(bad.length)rp("KURAL",bad.join(", "),"kontrol",null,3)}}catch(e){__ce(e)}},5000);
 }
 let RES=null,SESS=null,GOADM=false,GOCREATE=false,LTK=0;const SK="fa_sess",sessGet=()=>{try{const o=JSON.parse(localStorage.getItem(SK)||"null");return o&&o.c&&Date.now()-o.t<3e5?o:null}catch(e){return null}},sessSet=o=>{try{o?localStorage.setItem(SK,JSON.stringify(o)):localStorage.removeItem(SK)}catch(e){__ce(e)}};
-let BNON=false,room=null,seq=0,AID=0,PEND={},dirty=false,dTm=null,lastJ="",hostPeer=null,myPeer=null,H=null,CURSEL=null,SELID=0,hello=null,subs=[],resync=null,bnEl=null,adminSubs=[];
+let BNON=false,room=null,seq=0,AID=0,PEND={},dirty=false,dTm=null,lastJ="",hostPeer=null,H=null,CURSEL=null,SELID=0,hello=null,subs=[],resync=null,bnEl=null,adminSubs=[];
 window.OLWAIT=(peer,on)=>{try{document.querySelectorAll(".olw").forEach(x=>x.remove());clearTimeout(window.__owt);if(!on||!OL.on||!OL.st&&!(H&&H.started))return;let nk="";try{if(H&&H.slots)RS().forEach(k=>{const sl=H.slots[k];if(sl&&sl.peer===peer)nk=sl.nick||""})}catch(e){__ce(e)}try{RS().forEach(k=>{const r=OL.rem&&OL.rem[k];if(r&&r.peer===peer)nk=r.nick||nk})}catch(e){__ce(e)}const e=document.createElement("div");e.className="olw";e.innerHTML='<i class="olws"></i><span>'+(nk?"<b>"+esc(nk)+"</b> bekleniyor…":"Bir oyuncu bekleniyor…")+"<small>Bağlantı yeniden kuruluyor</small></span>";document.body.appendChild(e);window.__owt=setTimeout(()=>e.remove(),25000)}catch(e){__ce(e)}};
 const menu=()=>$("menu");
 const KR=["1234567890","qwertyuıopğü","asdfghjklşi","zxcvbnmöç"];let KT=null,KC=false,vk=null;
@@ -272,61 +272,49 @@ function home(){if(GOADM){GOADM=false;if(ME.admin)return adminHub()}if(GOCREATE)
 <div class="tiles${fr?"":" t2"}"><button class="ot2" data-a="mk"><span class="tic">${I('<path d="M12 5v14M5 12h14"/>')}</span><span><b>Oda Kur</b><small>Kod oluştur, arkadaşını çağır</small></span></button><button class="ot2" data-a="jn"><span class="tic">${I('<path d="M14 3h5a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-5M10 8l4 4-4 4M14 12H3"/>')}</span><span><b>Odaya Katıl</b><small>Oda kodunu yaz</small></span></button>${fr?`<button class="ot2" data-a="fr"><span class="tic">${I('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14c2.8 0 5 2.2 5 5"/>')}</span><span><b>Arkadaşlarım</b><small>Çevrimiçi arkadaşını davet et</small></span></button>`:""}</div>${btn("‹","Geri")}</div>`;
  m.querySelector(".onl>.mi").dataset.a="bk";
  const go=(a,f)=>{const e=m.querySelector('[data-a="'+a+'"]');if(e)e.onclick=()=>{sfx("tikla");f()}};
- go("bk",back);go("q3",()=>quickMatch(false));go("q4",()=>quickMatch(true));go("mk",createScreen);go("jn",joinScreen);go("fr",()=>friendsScreen("play"));
+ go("bk",back);go("q3",()=>quickMatch(false));go("q4",()=>quickMatch(true));go("mk",()=>createScreen());go("jn",joinScreen);go("fr",()=>friendsScreen("play"));
  if(fr){frLoad().then(l=>{const sm=m.querySelector('[data-a="fr"] small');const n=l.filter(f=>f.rel=="friend"&&frOn(f)).length;const iq=l.filter(f=>f.rel=="in").length;if(sm)sm.textContent=(n?n+" arkadaşın çevrimiçi":"Çevrimiçi arkadaşını davet et")+(iq?" · "+iq+" yeni istek":"")})}}
 // ---------- host ----------
-function createScreen(){gstChk("Özel oda kurmak için Google hesabı gerekir.").then(b=>{if(!b)createScreen0()})}
-function createScreen0(){
+function createScreen(...a){gstChk("Özel oda kurmak için Google hesabı gerekir.").then(b=>{if(!b)createScreen0(...a)})}
+function createScreen0(msg){
  let mode=3;const ck=RIC('<path d="m5 12 5 5 9-10"/>'),md=(m,t,d)=>`<button class="oc${m==3?" on":""}" data-m="${m}">${mdS(m)}<i class="rck">${ck}</i><span class="oy"><span><b>${t}</b><small>${d}</small></span></span></button>`;
- const b=rshell("Oda Kur","Arkadaşlarınla özel oda aç",`<div class="onl"><div class="hero" id="md">${md(3,"3 Kişilik","Herkes tek başına")}${md(4,"Takım Savaşı","2 takım, 4 oyuncu")}</div></div><div class="rpl"><div class="rl2">Oda Şifresi<em>İsteğe bağlı</em></div><div class="rrow"><label class="rin">${RLK}<input class="in" id="pw" maxlength="12" placeholder="Şifresiz oda"></label>${btn("▶","Odayı Aç","","main")}</div></div><div class="err" id="er"></div>${btn("‹","Geri")}`);
+ const b=rshell("Oda Kur","Arkadaşlarınla özel oda aç",`<div class="onl"><div class="hero" id="md">${md(3,"3 Kişilik","Herkes tek başına")}${md(4,"Takım Savaşı","2 takım, 4 oyuncu")}</div></div><div class="rpl"><div class="rl2">Oda Şifresi<em>İsteğe bağlı</em></div><div class="rrow"><label class="rin">${RLK}<input class="in" id="pw" maxlength="12" placeholder="Şifresiz oda"></label>${btn("▶","Odayı Aç","","main")}</div></div><div class="err" id="er">${esc(msg||"")}</div>${btn("‹","Geri")}`);
  b.querySelectorAll("#md button").forEach(x=>x.onclick=()=>{sfx("tikla");mode=+x.dataset.m;b.querySelectorAll("#md button").forEach(y=>y.classList.toggle("on",y===x))});
  wire(b,[()=>{H4N=+((location.search.match(/dev22=(\d)/)||[])[1]||3);hostRoom(mode,$("pw").value.trim())},home])}
-const CODE="abcdefghjkmnpqrstuvwxyz23456789",rc=()=>Array.from({length:5},()=>CODE[Math.random()*CODE.length|0]).join("");
-let QM4=false,QN=3,QR=null,QT=0,QU=null,QMAP={},QDONE=0,QC=0,QS={n:1,at:0};
-let H4N=3,QJ=false,QDF={v:1,at:0},QOK=0,QBJ={v:0,at:0};
-// QG: arama sayacı (iptal edilen aramanın geç gelen oda bağlantısı sırayı yeniden başlatmasın). QA: bu aramanın başladığı an.
-// Sıradan çıkan "qx" gönderir, karşı taraf onu hemen siler. Süre yalnızca y (kaç ms'dir sırada) ile hesaplanır: telefonların saatleri birbirini tutmayabilir.
-let QG=0,QA=0;const qBye=()=>{try{QR&&QR.emit("m",{t:"qx",at:QA,v:VER}).catch(()=>{})}catch(e){__ce(e)}},qGiz=()=>document.hidden&&matchMedia("(pointer:coarse)").matches;
-// sayfası kapanan da haber verir: sıradayken "qx", oyun başlamamış odada "bye" / "hbye" (başlamış maçta verilmez, 9 sn içinde dönerse kaldığı yerden sürer)
-window.addEventListener("pagehide",()=>{if(QT)qBye();else if(room&&OL.on&&(OL.g?!OL.st:H&&!H.started))try{room.emit("m",{t:OL.g?"bye":"hbye",s:++seq}).catch(()=>{})}catch(e){__ce(e)}});
-document.addEventListener("visibilitychange",()=>{if(!QT)return;if(qGiz())qBye();else if(!document.hidden){const n=Date.now();Object.values(QMAP).forEach(x=>x.seen=n);QTK&&QTK()}});
+let QM4=false,QN=3,QT=0,QC=0,QS={n:1,at:0};
+let H4N=3,QDF=1,QOK=0,QBJ=0;
+// Sırayı sunucu tutar (es_ara): bekleyenleri, sürelerini ve kurulan odayı o söyler. QG: arama sayacı (iptal edilen aramanın geç gelen yanıtı sırayı yeniden başlatmasın).
+let QG=0;const qGiz=()=>document.hidden&&matchMedia("(pointer:coarse)").matches,qBye=son=>{try{API.room&&API.room.araCik(son)}catch(e){__ce(e)}};
+// sayfası kapanan haber verir: sıradayken sıradan, oyun başlamamış odada odadan çıkar (başlamış maçta verilmez, 9 sn içinde dönerse kaldığı yerden sürer)
+window.addEventListener("pagehide",()=>{if(QT)qBye(1);else if(room&&OL.on&&(OL.g?!OL.st:H&&!H.started))try{room.emit("m",{t:OL.g?"bye":"hbye",s:++seq}).catch(()=>{});room.cik(1)}catch(e){__ce(e)}});
+document.addEventListener("visibilitychange",()=>{if(!QT)return;if(qGiz())qBye(1);else if(!document.hidden)QTK&&QTK()});
 let QTK=null,JG=0;/* JG: odaya bağlanma sayacı, vazgeçilen bağlantı sonradan odayı açmasın */
-function qStop(){QG++;JG++;QTK=null;clearInterval(QT);QT=0;clearInterval(QC);QC=0;if(QU){try{QU()}catch(e){__ce(e)}QU=null}if(QR){qBye();try{QR.leave()}catch(e){__ce(e)}QR=null}QMAP={}}
+function qStop(){QG++;JG++;QTK=null;if(QT)qBye();clearInterval(QT);QT=0;clearInterval(QC);QC=0}
 async function quickMatch(m4){
- QM4=!!m4;QN=QM4?4:3;qStop();QDONE=0;QDF={v:1,at:0};QOK=0;QBJ={v:0,at:0};const me={by:ME.id,nick:ME.nick,at:Date.now()},g=QG;QA=me.at;
- QS={n:1,at:Date.now(),L:[{by:ME.id,nick:ME.nick}]};
- let ln="";const draw=()=>{const L=(QS.L||[]).slice(0,QN),n=L.length,key=L.map(x=>x.by).join("|");if(key===ln)return;ln=key;const S=[{n:"Sen",n0:ME.nick,me:1}].concat(L.filter(x=>x.by!==ME.id).map(x=>({n:x.nick,u:x.by})));while(S.length<QN)S.push(null);S.length=QN;
+ QM4=!!m4;QN=QM4?4:3;qStop();QDF=1;QOK=0;QBJ=0;const bas=Date.now(),g=QG;
+ QS={n:1,at:bas,L:[{by:ME.id,nick:ME.nick}]};
+ let ln="",mesgul=0;const draw=()=>{const L=(QS.L||[]).slice(0,QN),n=L.length,key=L.map(x=>x.by).join("|");if(key===ln)return;ln=key;const S=[{n:"Sen",n0:ME.nick,me:1}].concat(L.filter(x=>x.by!==ME.id).map(x=>({n:x.nick,u:x.by})));while(S.length<QN)S.push(null);S.length=QN;
   const b=shell("Eşleşme Aranıyor",QM4?"Takım Savaşı":"3 Kişilik",`<div class="esl${n>1&&n<QN?" iki":""}">${snR(S,"Aranıyor",QM4?o=>o.me?snRk(0):"#6b52b8":0)}<div class="esl-p"><div class="qcd" id="qcd"></div><div id="qok"></div><div id="qdf"></div><div id="qbo"></div></div></div>${btn("‹","Aramayı İptal Et")}`);wire(b,[()=>{qStop();home()}]);snLk(S);cd()};
- const say=o=>{try{QR&&QR.emit("m",Object.assign({t:"q",nick:ME.nick,at:me.at,y:Date.now()-me.at,v:VER,df:QDF.v,dfa:QDF.at,bj:QBJ.v,bja:QBJ.at,ok:QOK},o)).catch(()=>{})}catch(e){__ce(e)}},
-  sec=(t,L,k)=>`<div class="sr"><span>${t}</span><div class="seg">${L.map((x,i)=>`<button data-${k}="${i}">${x}</button>`).join("")}</div></div>`;
+ const sec=(t,L,k)=>`<div class="sr"><span>${t}</span><div class="seg">${L.map((x,i)=>`<button data-${k}="${i}">${x}</button>`).join("")}</div></div>`;
  const cd=()=>{const el=$("qcd");if(!el)return;const n=QS.n,due=n>=2&&n<QN,r=due?Math.max(0,Math.min(20,Math.ceil((20000-(Date.now()-QS.at))/1000))):0,k=n>=QN?"f":n<2?"s":(r>0?"c":"x")+n;
   if(el.dataset.k!==k){el.dataset.k=k;el.innerHTML=k=="f"?"<b>Oyuncular bulundu</b><small>Oyun başlıyor</small>":k=="s"?`<b>Rakip aranıyor</b><small>${QN} oyuncu tamamlanınca oyun hemen başlar</small>`:r>0?`<div class="qn"></div><small>${n+1}. oyuncu aranıyor</small><div class="qbar"><i></i></div>`:`<b>${n+1}. oyuncu bulunamadı</b><small>Beklemeye devam edebilir ya da botla başlayabilirsiniz</small>`}
   if(r>0){const q=el.querySelector(".qn");if(q.textContent!==String(r)){q.textContent=r;el.querySelector(".qbar i").style.transform=`scaleX(${r/20})`}}
   // hızlı başlama onayı: onaylayanın sancağında tik görünür
   (QS.L||[]).forEach(x=>document.querySelectorAll(".san-r .san").forEach(e=>{if(e.dataset.b===(x.by===ME.id?"ben":x.by))e.classList.toggle("onay",!!(due&&x.ok))}));
-  const qo=$("qok"),ky=due?QOK+"|"+n:"";if(qo.dataset.k!==ky){qo.dataset.k=ky;qo.innerHTML=!due?"":`<span><b>${n} kişi + ${QN-n} bot ile başlansın mı?</b><small>${QOK?"Onayladın, diğer oyuncu bekleniyor":(n==2?"İkiniz de":"Hepiniz")+" onaylayınca oyun hemen başlar"}</small></span>${QOK?'<i class="rsp"></i>':'<button class="hzb">Hızlı Başla</button>'}`;const bb=qo.querySelector(".hzb");if(bb)bb.onclick=()=>{sfx("tikla");QOK=1;say({ok:1});if(QMAP[ME.id])QMAP[ME.id].ok=1;QS.L=live();cd()}}
-  const qd=$("qdf");if(n==2&&!QM4){if(!qd.firstChild){qd.innerHTML=sec("Bot zorluğu",["Kolay","Orta","Zor"],"i")+sec("Bot joker kullansın",["Hayır","Evet"],"j");qd.querySelectorAll("button").forEach(x=>x.onclick=()=>{sfx("tikla");if(x.dataset.j!=null)QBJ={v:+x.dataset.j,at:Date.now()};else QDF={v:+x.dataset.i,at:Date.now()};say();cd()})}qd.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.j!=null?+x.dataset.j===QBJ.v:+x.dataset.i===QDF.v))}else if(qd.firstChild)qd.innerHTML="";
-  const bo=$("qbo");if(n==1&&Date.now()-me.at>=30000){if(!bo.firstChild){bo.innerHTML='<span><b>Rakip çıkmadı</b><small>Botlarla oynanan maçta kupa verilmez</small></span><button class="hzb">Botlarla Oyna</button>';bo.querySelector("button").onclick=()=>{sfx("tikla");qStop();const t4=QM4;macKap(()=>{$("menu").style.display="none";if(t4)M4REQ=true;start()})}}}else if(n>1)bo.innerHTML=""};
- draw();
- let R=null;try{R=await API.room.join(QM4?"fa-eslesme4":"fa-eslesme")}catch(e){return g===QG?unavailable("Eşleşme odasına bağlanılamadı."):undefined}if(g!==QG){try{R.leave()}catch(e){__ce(e)}return}QR=R;
- const live=()=>{const now=Date.now();Object.keys(QMAP).forEach(k=>{if(now-QMAP[k].seen>6000&&k!==ME.id)delete QMAP[k]});QMAP[ME.id]={by:ME.id,nick:ME.nick,at:me.at,t0:me.at,seen:now,ok:QOK};return Object.values(QMAP).sort((a,b)=>a.at-b.at||(a.by<b.by?-1:1))};
- // sırayı yeniden say ve çiz; süre ikinci oyuncunun geldiği andan başlar
- const yen=()=>{let L=live();if(L.length<2&&QOK){QOK=0;L=live()}const T=L.map(x=>x.t0).sort((a,b)=>a-b);QS={L,n:L.length,at:T[T.length>1?1:0],ok:L.slice(0,Math.min(L.length,QN-1)).map(x=>x.ok?1:0),nm:L.slice(0,Math.min(L.length,QN-1)).map(x=>x.by===ME.id?"Sen":x.nick)};draw();cd();return L};
- QU=QR.on("m",m=>{const d=m.data;if(!d||QDONE||g!==QG)return;
-  if(d.t=="q"&&m.by&&m.by!==ME.id&&d.v===VER){const o=QMAP[m.by],n=Date.now(),at=+d.at||0,t0=n-Math.max(0,Math.min(36e5,+d.y||0));if(o&&at<o.at)return;
-   if(o&&at>o.at){delete QMAP[m.by];yen();return}/* çıkıp yeniden girmiş: önce boşalır, sonraki iletiyle yeni oyuncu gibi gelir */
-   QMAP[m.by]={by:m.by,nick:String(d.nick||"?").slice(0,14),at,t0:o?Math.min(o.t0,t0):t0,seen:n,ok:d.ok?1:0,df:[0,1,2].includes(d.df)?d.df:1,bj:d.bj===1?1:0};if(!o)say();yen()}
-  else if(d.t=="qx"&&m.by&&m.by!==ME.id){const o=QMAP[m.by];if(o&&(+d.at||0)>=o.at){delete QMAP[m.by];yen()}}
-  else if(d.t=="found"&&Array.isArray(d.to)&&d.to.includes(ME.id)&&m.by!==ME.id){QDONE=1;const c=String(d.code||"");qStop();if(/^[a-z0-9]{5}$/.test(c)){QJ=true;OL.auto=true;joinRoom(c,"")}}});
- const tick=()=>{if(QDONE||!QR||g!==QG||qGiz())return;say();const L=yen();
-  const n=L.length;
-  if(QM4){if(L[0].by===ME.id&&(n>=4||(n>=2&&L.slice(0,n).every(x=>x.ok)))){QDONE=1;qStop0(L.slice(0,Math.min(n,4)),4)}return}
-  if(L[0].by===ME.id&&(n>=3||(n==2&&L[0].ok&&L[1].ok))){QDONE=1;const grp=L.slice(0,n>=3?3:2),mode=n>=3?3:2;qStop0(grp,mode)}};
- QT=setInterval(tick,1500);QC=setInterval(cd,250);QTK=tick;tick()}
-async function qStop0(grp,mode){const R=QR,at=QA,g=QG;QTK=null;clearInterval(QT);QT=0;clearInterval(QC);QC=0;if(QU){try{QU()}catch(e){__ce(e)}QU=null}QR=null;
- await hostRoom(mode,"",true);if(H&&mode==4){H.need=grp.length-1;H.qord=grp.slice(1).map(x=>x.by)}if(H&&mode==2){H.df=QDF.v;H.bj=QBJ.v;const o=grp.find(x=>x.by!==ME.id),q=o&&QMAP[o.by];H.qv=q?{df:q.df,bj:q.bj}:{df:1,bj:0}}const h=H,code=H&&H.code;
- if(R&&code){for(let i=0;i<4&&H===h&&g===QG;i++){/* oda kapandıysa çağrı kesilir, yoksa sıraya dönen oyuncu boş odaya girerdi */try{await R.emit("m",{t:"found",to:grp.map(x=>x.by).filter(x=>x!==ME.id),code})}catch(e){__ce(e)}await new Promise(r=>setTimeout(r,700))}}
- if(R){try{R.emit("m",{t:"qx",at,v:VER}).catch(()=>{});R.leave()}catch(e){__ce(e)}}if(g===QG)QMAP={}}
+  const qo=$("qok"),ky=due?QOK+"|"+n:"";if(qo.dataset.k!==ky){qo.dataset.k=ky;qo.innerHTML=!due?"":`<span><b>${n} kişi + ${QN-n} bot ile başlansın mı?</b><small>${QOK?"Onayladın, diğer oyuncu bekleniyor":(n==2?"İkiniz de":"Hepiniz")+" onaylayınca oyun hemen başlar"}</small></span>${QOK?'<i class="rsp"></i>':'<button class="hzb">Hızlı Başla</button>'}`;const bb=qo.querySelector(".hzb");if(bb)bb.onclick=()=>{sfx("tikla");QOK=1;(QS.L||[]).forEach(x=>{if(x.by===ME.id)x.ok=1});tick();cd()}}
+  const qd=$("qdf");if(n==2&&!QM4){if(!qd.firstChild){qd.innerHTML=sec("Bot zorluğu",["Kolay","Orta","Zor"],"i")+sec("Bot joker kullansın",["Hayır","Evet"],"j");qd.querySelectorAll("button").forEach(x=>x.onclick=()=>{sfx("tikla");if(x.dataset.j!=null)QBJ=+x.dataset.j;else QDF=+x.dataset.i;cd()})}qd.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.j!=null?+x.dataset.j===QBJ:+x.dataset.i===QDF))}else if(qd.firstChild)qd.innerHTML="";
+  const bo=$("qbo");if(n==1&&Date.now()-bas>=30000){if(!bo.firstChild){bo.innerHTML='<span><b>Rakip çıkmadı</b><small>Botlarla oynanan maçta kupa verilmez</small></span><button class="hzb">Botlarla Oyna</button>';bo.querySelector("button").onclick=()=>{sfx("tikla");qStop();const t4=QM4;macKap(()=>{$("menu").style.display="none";if(t4)M4REQ=true;start()})}}}else if(n>1)bo.innerHTML=""};
+ // yanıt gelmeden yeni soru gitmez; onay bu sırada verildiyse hemen ardından bir kez daha sorulur
+ const tick=async()=>{if(g!==QG||qGiz())return;if(mesgul)return void(mesgul=2);mesgul=1;let y=null;try{y=await API.room.ara(QM4?4:3,QOK)}catch(e){__ce(e);hataN++}
+  const yine=mesgul===2;mesgul=0;if(g!==QG){/* arama iptal edildi: yolda kalan istek bizi yeniden sıraya yazmış olabilir */if(y&&y.kod)y.cik();else if(!QT&&!room)qBye();return}
+  if(!y){if(hataN==4&&QS.n==1&&!$("qcd"))unavailable("Eşleşme sırasına bağlanılamadı.");return}hataN=0;
+  if(y.kod){clearInterval(QT);QT=0;clearInterval(QC);QC=0;QTK=null;QG++;JG++;return eslOda(y)}
+  if(Array.isArray(y.bekle)){const L=y.bekle.map(x=>({by:String(x.u||""),nick:String(x.ad||"Oyuncu").slice(0,14),ok:x.ok?1:0,y:Math.max(0,+x.y||0)}));if(!L.some(x=>x.by===ME.id))L.unshift({by:ME.id,nick:ME.nick,ok:QOK,y:0});
+   if(L.length<2)QOK=0;const T=L.map(x=>x.y).sort((a,b)=>b-a);/* süre ikinci oyuncunun geldiği andan başlar */QS={L,n:L.length,at:Date.now()-(T[1]||0)};draw();cd()}
+  if(yine)tick()};let hataN=0;
+ draw();QT=setInterval(tick,1500);QC=setInterval(cd,250);QTK=tick;tick()}
+// eşleşen oyuncuların odası: ilk sıradaki oda sahibidir
+function eslOda(r){const m=r.hal.mod;if(r.ev()){hostRoom(m,"",true,r);if(m==4){H.need=r.hal.uye.length-1;H.qord=r.hal.uye.slice(1).map(x=>x.u)}else if(m==2){H.df=QDF;H.bj=QBJ}return}OL.auto=true;joinRoom("","",0,r)}
 const TMC=["#3b82f6","#ef4444"];
 const tmCnt=t=>(H.hT===t?1:0)+RS().filter(x=>H.slots[x]&&H.slots[x].nick&&H.slots[x].tm===t).length;
 // ===== OYUNCU SANCAKLARI (v6.28): eşleşme, oda ve bekleme ekranları =====
@@ -355,13 +343,16 @@ function tmBotAsk(){if(!H||H.started||!M4ON||document.getElementById("tmbq"))ret
 // Konuk süreyi değil kendi tiklerini sayar: arka plandan dönen telefon yanlışlıkla ayrılmasın.
 function odaBen(h,r){let n=0;const t=setInterval(()=>{if(H!==h||room!==r||h.started&&++n>12)return clearInterval(t);r.emit("m",{t:"la"}).catch(()=>{})},1500)}
 let LAN=0;function odaDinle(hp){LAN=0;const t=setInterval(()=>{if(!OL.auto||OL.st||hostPeer!==hp)return clearInterval(t);if(++LAN>4){clearInterval(t);hostGone()}},1500)}
-async function hostRoom(mode,pw,auto){
- sessSet(null);const code=rc();
- try{room=await API.room.join("fa-"+code)}catch(e){return createScreen()}
- OL.on=true;OL.g=false;OL.rem=[null,null,null];M4ON=mode==4;H={code,mode,pw,need:mode==4?(H4N||3):mode==2?1:2,slots:{1:null,2:null,3:null},started:false,auto:!!auto,hT:0};
+async function hostRoom(mode,pw,auto,r0){
+ sessSet(null);if(r0)room=r0;else{const j=++JG;let r1=null;try{r1=await API.room.ac(mode,pw)}catch(e){__ce(e)}if(j!==JG){if(r1&&r1.kod)r1.cik();return}if(!r1||!r1.kod)return createScreen("Oda açılamadı. Biraz sonra yeniden dene.");room=r1}
+ OL.on=true;OL.g=false;OL.rem=[null,null,null];M4ON=mode==4;H={code:room.kod,mode,pw,need:mode==4?(H4N||3):mode==2?1:2,slots:{1:null,2:null,3:null},started:false,auto:!!auto,hT:0};
  if(M4ON&&!auto)H.botT=window.setTimeout(tmBotAsk,60000);if(mode==3&&!auto)H.botT=window.setTimeout(triBotAsk,60000);
- subs=[room.on("m",hostMsg),room.onPeers(ch=>ch.left.forEach(p=>peerLeft(p.peer)))];
+ hostDinle();
  if(auto)odaBen(H,room);hostLobby();if(PENDINV.length&&!auto){const l=PENDINV;PENDINV=[];l.forEach(f=>sendInv(f))}}
+// oda sahibi: üyelerin iletileri, bağlantısı kopanlar ve sunucudaki oda bilgisi
+function hostDinle(){const r=room;subs.forEach(u=>{try{u()}catch(e){__ce(e)}});subs=[r.on("m",hostMsg),r.onPeers(ch=>ch.left.forEach(p=>peerLeft(p.peer))),r.onHal(x=>{if(room!==r||!H)return;
+  if(x.hata||!r.ev())return H.started?rejoin(H.code,H.pw):hostGone();
+  RS().forEach(s=>{const q=H.slots[s],u=q&&r.uye(q.peer);if(q&&(!u||u.d!=="var"))peerLeft(q.peer)})})]}
 function hostLobby(){
  if(!H)return;
  if(M4ON&&!H.auto){const P=[[ME.nick,H.hT,1]].concat(RS().filter(x=>H.slots[x]&&H.slots[x].nick).map(x=>[H.slots[x].nick,H.slots[x].tm,0,H.slots[x].by])),n=P.length;
@@ -390,53 +381,71 @@ function startHost(ok4){if(!H||H.started)return;const n=RS().filter(s=>H.slots[s
   const A=RS().filter(x=>H.slots[x]&&H.slots[x].nick&&H.slots[x].tm===H.hT),B=RS().filter(x=>H.slots[x]&&H.slots[x].nick&&H.slots[x].tm!==H.hT),NS={1:null,2:null,3:null},NR=[null,null,null,null],mv=(o,t)=>{NS[t]=H.slots[o];NR[t]=OL.rem[o]};
   if(A[0]!=null)mv(A[0],2);if(B[0]!=null)mv(B[0],1);if(B[1]!=null)mv(B[1],3);
   H.slots=NS;OL.rem=NR;OL.rem.length=4;}
- else if(n<H.need){if(H.mode==3&&n>=1&&!H.auto){if(ok4!==true)return triBotAsk(true);H.mode=2;H.need=1;clearTimeout(H.botT);document.querySelectorAll("#tmbq").forEach(e=>e.remove())}else return}H.started=true;if(window.__DF0==null)window.__DF0=DF;let vr=null;if(H.mode==2){const gv=Object.values(H.vv||{})[0]||H.qv||{df:1,bj:0},sl=RS().find(x=>H.slots[x]&&H.slots[x].nick),rd=voteRes(H.df==null?1:H.df,gv.df==null?1:gv.df,3),rb=voteRes(H.bj?1:0,gv.bj?1:0,2);H.df=rd.v;H.bj=rb.v;vr={d:rd,b:rb,n:[ME.nick,sl?H.slots[sl].nick:""]}}DF=H.mode==2&&H.df!=null?H.df:1;if(window.__BJ0==null)window.__BJ0=BJ;BJ=H.mode==2?(H.bj||0):0;const go=()=>macKap(()=>{if(!H)return bulAc();menu().style.display="none";startResync();start()});if(vr){const ms=voteFx(vr,0);RS().forEach(k=>OL.rem[k]&&send(k,{t:"vfx",a:[vr]}));window.setTimeout(go,ms)}else go()}
+ else if(n<H.need){if(H.mode==3&&n>=1&&!H.auto){if(ok4!==true)return triBotAsk(true);H.mode=2;H.need=1;clearTimeout(H.botT);document.querySelectorAll("#tmbq").forEach(e=>e.remove())}else return}H.started=true;room.basla();if(window.__DF0==null)window.__DF0=DF;let vr=null;if(H.mode==2){const gv=Object.values(H.vv||{})[0]||{df:1,bj:0},sl=RS().find(x=>H.slots[x]&&H.slots[x].nick),rd=voteRes(H.df==null?1:H.df,gv.df==null?1:gv.df,3),rb=voteRes(H.bj?1:0,gv.bj?1:0,2);H.df=rd.v;H.bj=rb.v;vr={d:rd,b:rb,n:[ME.nick,sl?H.slots[sl].nick:""]}}DF=H.mode==2&&H.df!=null?H.df:1;if(window.__BJ0==null)window.__BJ0=BJ;BJ=H.mode==2?(H.bj||0):0;const go=()=>macKap(()=>{if(!H)return bulAc();menu().style.display="none";startResync();start()});if(vr){const ms=voteFx(vr,0);RS().forEach(k=>OL.rem[k]&&send(k,{t:"vfx",a:[vr]}));window.setTimeout(go,ms)}else go()}
 function lobbySend(){if(!H)return;if(M4ON&&!H.pc)H.pc=rnd([0,1,2]);if(M4ON)TMP=H.pc;const names=[ME.nick].concat(RS().map(s=>H.slots[s]&&H.slots[s].nick||null)),tm=M4ON?[H.hT].concat(RS().map(s=>H.slots[s]?H.slots[s].tm:null)):undefined;RS().forEach(s=>{const r=H.slots[s];if(r&&r.nick&&r.peer)room.emit("m",{t:"lobby",to:r.peer,names,u:[ME.id].concat(RS().map(s=>H.slots[s]&&H.slots[s].by||null)),tm,pc:M4ON?H.pc:undefined,mode:H.mode,auto:H.auto?1:0,s:++seq}).catch(()=>{})})}
 async function hostMsg(m){
- const d=m.data;if(!d||(m.isMe&&m.sameTab))return;
- if(d.t=="hb"){if(H&&H.started&&H.code&&m.by&&m.by!==ME.id&&((d.ep|0)>(H.ep|0)||((d.ep|0)==(H.ep|0)&&String(m.by)<String(ME.id))))rejoin(H.code,H.pw);return}
+ const d=m.data;if(!d||!H)return;
  if(d.t=="hz"){const s=RS().find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(s){OL.rem[s].kac=0;if(BKW&&d.n===BKW.n&&!BKW.w[s])BKW.w[s]=performance.now()}return}
  if(d.t=="hello")return admit(m,d);
  if(d.t=="team"){if(!H||H.started||!M4ON)return;const s=RS().find(x=>H.slots[x]&&H.slots[x].peer===m.peer);if(s&&H.slots[s].nick&&(d.x===0||d.x===1)&&H.slots[s].tm!==d.x&&tmCnt(d.x)<2){H.slots[s].tm=d.x;hostLobby()}return}
 if(d.t=="vote"){const s=H&&RS().find(x=>H.slots[x]&&H.slots[x].peer===m.peer);if(s){H.vv=H.vv||{};H.vv[s]={df:[0,1,2].includes(d.df)?d.df:1,bj:d.bj===1?1:0}}return}
-if(d.t=="jk"){const p=PEND[d.id],r=p&&OL.rem[p.slot];if(p&&r&&r.peer===m.peer&&p.gid===GID&&typeof d.k=="number")OLH.jk(p.slot,d.k,d.id,Array.isArray(d.x)?d.x.slice(0,2).map(String):undefined);return}
+const pe=()=>{const p=PEND[d.id],r=p&&OL.rem[p.slot];return p&&r&&r.peer===m.peer&&p.gid===GID?p:null};
+if(d.t=="jk"){const p=pe();if(p&&Number.isInteger(d.k))jkAl(p,d.id,d.k);return}
+if(d.t=="gr"){const p=pe();if(p&&p.al==null)p.al=performance.now()-p.t0;return}
 if(d.t=="mj"){const s=RS().find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(!s)return;const x=typeof d.x=="number"?d.x:null;if(d.k==12)KUMA[s]=d.v?1:0;else if(d.k==11)DBL2[s]=x;else if(d.k==10&&x!=null)trapSet(s,x);else if(d.k==16&&x!=null)shlSet(s,x);return}if(d.t=="arm"){const s=RS().find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(s&&window.JSR&&typeof d.i=="number")armAl(s,d.i);return}if(d.t=="hd"){const s=RS().find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(s&&typeof d.k=="number")OLH.hdYol(s,d.k);return}
 if(d.t=="jl"){const s=RS().find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(s&&window.JSR)JSR(s,jlOk(d.jl));return}if(d.t=="chat"){const s=RS().find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(s&&/^[peqf]$/.test(d.k)&&window.CHATSHOW){CHATSHOW(s,d.k,+d.i);RS().forEach(x=>{if(x!=s&&OL.rem[x])send(x,{t:"chat",a:[pq(s,x),d.k,d.i|0]})})}return}if(d.t=="cj"){const s=RS().find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(s&&JK[s]&&JK[s][7])ARM[s]=d.v?1:0;return}
 if(d.t=="rvi"){const s=RS().find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(s&&RV)rvAdd(s);return}
 if(d.t=="s2"){const p=PEND[d.id],r=p&&OL.rem[p.slot];if(p&&r&&r.peer===m.peer&&p.gid===GID&&p.s2)p.s2();return}
-if(d.t=="pk"){const p=PEND[d.id],r=p&&OL.rem[p.slot];if(p&&r&&r.peer===m.peer&&p.gid===GID&&p.onpk){const f=p.onpk;p.onpk=null;f(d.ok,d.c)}return}
- if(d.t=="a"){const p=PEND[d.id],r=p&&OL.rem[p.slot];if(p&&r&&r.peer===m.peer&&p.gid===GID){clearTimeout(p.tm);delete PEND[d.id];const v=d.v,ms=d.ms;p.cb(v==null||typeof v=="boolean"||(typeof v=="number"&&isFinite(v))?v:typeof v=="string"?v.slice(0,40):undefined,ms==null?ms:Math.max(0,Math.min(+ms||0,p.T||60000)))}return}
+if(d.t=="pk"){const p=pe();if(p&&p.k=="mc")mcSec(p,d.id,d.c);return}
+ if(d.t=="a"){const p=pe();if(!p)return;if(p.k=="num")return numAl(p,d.id,d.v,d.v2);if(p.k=="mc"&&!p.bit)mcBit(p,d.id,null);
+  clearTimeout(p.tm);delete PEND[d.id];const v=d.v;p.cb(typeof v=="number"&&isFinite(v)?v:typeof v=="string"?v.slice(0,40):undefined);return}
  if(d.t=="bye")peerLeft(m.peer)}
-async function admit(m,d){
- const rep=(o)=>room.emit("m",Object.assign({to:m.peer,s:++seq},o)).catch(()=>{}),deny=w=>rep({t:"deny",why:w});
- if(!H)return;
- if(d.v!==VER)return deny("Sürümler eşleşmiyor (oda: v"+VER+", sen: v"+(d.v||"?")+"). Odaya katılan tüm oyuncuların oyunu güncel sürümde olduğundan emin olun.");
- const ex=RS().find(s=>H.slots[s]&&H.slots[s].peer===m.peer);if(ex&&H.slots[ex].nick)return rep({t:"welcome",slot:ex,mode:H.mode,v:VER});if(ex)return;
- if(H.started){const o=RS().find(x=>H.slots[x]&&H.slots[x].by===m.by&&H.slots[x].peer!==m.peer),g=H.gone&&H.gone[m.by],s0=o||(g&&g.s);if(!s0||!m.by)return deny("Oyun çoktan başladı.");
-  const nick=(o?H.slots[o].nick:g.nick)||"Oyuncu";if(H.gone)delete H.gone[m.by];const sn=seenDec(d.sn);H.slots[s0]={peer:m.peer,by:m.by,nick,sn};OL.rem[s0]={peer:m.peer,by:m.by,nick,sn};BOT[s0]=false;NM[s0]=nick;barNm();
-  Object.keys(PEND).forEach(id=>{const p=PEND[id];if(p.slot===s0){clearTimeout(p.tm);delete PEND[id];p.cb(undefined)}});
+/* ---------- soruların değerlendirilmesi (oda sahibinde) ----------
+   Karşı telefona soru ve alfabetik sıradaki şıklar gider, hangisinin doğru olduğu gitmez. O telefon yalnızca seçtiği şıkkı ya da yazdığı sayıyı yollar;
+   doğruluğu, süreyi ve cevaba bağlı jokerleri (jr) burası hesaplar. Doğru cevap, soru kapanınca "rv" ile gider.
+   PEND[id]: {slot,k,q,opp,dfr,el: elenen şıklar, dbl: çift şans, bit: cevap kesinleşti, ok: doğru mu, a: sayı sorusunun cevabı, son: süre sınırı, al: sorunun karşı ekrana geldiği an} */
+const qSade=q=>[q[0]].concat(q.slice(1).map(String).sort((a,b)=>a<b?-1:a>b?1:0));
+function mcSec(E,id,c){if(E.bit)return;c=typeof c=="string"&&E.q.slice(1).some(x=>String(x)===c)&&!E.el.includes(c)?c:null;
+ if(c!=null&&E.dbl==1){E.dbl=2;const ok=c===String(E.q[1]);send(E.slot,{t:"jr",id,k:2,x:ok?null:c});if(!ok){E.el.push(c);return}}
+ mcBit(E,id,c)}
+function mcBit(E,id,c){if(E.bit)return;E.bit=1;E.ok=c!=null&&c===String(E.q[1]);clearTimeout(E.sn);
+ if(!E.dfr)send(E.slot,{t:"rv",id,a:[{a:String(E.q[1]),picks:(c!=null?[[0,c]]:[]).concat(E.opp.map(o=>[pm(o.c,E.slot),o.pk]))}]});
+ E.onpk&&E.onpk(E.ok,c)}
+const mcSn=(E,id,ms)=>{clearTimeout(E.sn);if(!E.dfr)E.sn=window.setTimeout(()=>{if(PEND[id]===E)mcBit(E,id,null)},ms)};
+/* sayı sorusunda süre: sorunun gönderilmesinden cevabın gelmesine kadar geçen süreden, yolda ve ekran açılırken geçen kısım (en çok 700 ms) düşülür */
+const numMs=E=>Math.max(0,performance.now()-E.t0-Math.min(E.al||0,700));
+function numAl(E,id,v,v2){const s=x=>typeof x=="number"&&isFinite(x)?x:null,a=+E.a;let ms=numMs(E);v=s(v);v2=s(v2);if(E.iki&&v!=null&&v2!=null&&Math.abs(v2-a)<Math.abs(v-a))v=v2;if(ms>E.son+2500)v=null;
+ clearTimeout(E.tm);delete PEND[id];E.cb(v,Math.min(ms,E.son))}
+const JKMC=[0,1,2,3,4,8,9],JKNM=[1,5,6,13,14,15,18];
+function jkAl(E,id,k){const p=E.slot;if(E.bit||E.k=="mc"&&!JKMC.includes(k)||E.k=="num"&&!JKNM.includes(k)||E.k!="mc"&&E.k!="num")return;if(E.k=="mc"&&k==8&&!E.dfr&&!E.opp.length)return;
+ let x;if(E.k=="mc"&&k==0)x=rnd(E.q.slice(2).map(String).filter(c=>!E.el.includes(c))).slice(0,2);if(!jkUse(p,k,id,x))return;const yan=x=>send(p,{t:"jr",id,k,x});
+ if(E.k=="num"){if(k==18)E.iki=1;else if(k==15)yan(jkAra(E.a));else if(k==6)yan(jkYak(E.a));else if(k==5){yan(+E.a);numAl(E,id,+E.a)}return}
+ if(k==0){E.el.push(...x);yan(x)}else if(k==2)E.dbl=1;else if(k==4){yan(String(E.q[1]));mcBit(E,id,String(E.q[1]))}else if(k==8&&!E.dfr)E.opp.forEach(o=>send(p,{t:"spy",a:[pm(o.c,p),o.pk]}));else if(k==9&&!E.dfr)mcDeg(E,id)}
+// tek kişinin yanıtladığı soruda "soru değiştir": yeni soru, botun yeni cevabı ve yeni süre
+function mcDeg(E,id){const o=E.q,nq=d1(Q,asked,CATM.get(o[0]))||d1(Q,asked);E.q=nq;E.el=[];E.dbl=0;E.opp=E.opp.map(x=>({c:x.c,pk:x.pk===String(o[1])?String(nq[1]):String(rnd(nq.slice(2))[0])}));
+ clearTimeout(E.tm);E.T=performance.now()-E.t0+26000;E.tm=window.setTimeout(E.to,26000);mcSn(E,id,22500);send(E.slot,{t:"qsw",a:[qSade(nq)]});sqYeni(nq,[E.slot])}
+// soru değişince izleyenlerin ekranı da değişir
+function sqYeni(nq,ps){const L=api.sqL;if(!L||!api.sqE||!api.sqE.includes(ps[0]))return;const ii=L.t.indexOf('<span class="qq">'),nt=(ii<0?"":L.t.slice(0,ii))+'<span class="qq">'+nq[0]+'</span>';L.t=nt;api.sqQ=nq;[0].concat(RS()).forEach(s=>{if(api.sqE.includes(s))return;if(s==0)specQ(nt,nq,L.p,L.vs);else if(OL.rem[s])send(s,{t:"sq",a:[nt,qSade(nq),pq(L.p,s),vsMap(L.vs,s)]})})}
+/* Odaya giren üye "hello" yollar: koltuğu, maç sürüyorsa kendi yeri verilir. Üyeliği, adı, şifreyi ve sürümü sunucu denetlemiştir. d.ot: üyenin bu bağlantısı (aynı bağlantının yinelenen isteğine yalnızca yanıt verilir). */
+function admit(m,d){
+ const rep=o=>room.emit("m",Object.assign({to:m.peer,s:++seq},o)).catch(()=>{}),deny=w=>rep({t:"deny",why:w}),u=room.uye(m.peer);
+ if(!H||!m.by||!u)return;const ot=String(d.ot||"").slice(0,20);
+ const ex=RS().find(s=>H.slots[s]&&H.slots[s].peer===m.peer);if(ex&&H.slots[ex].ot===ot)return rep({t:"welcome",slot:ex,mode:H.mode,v:VER});
+ if(H.started){const g=H.gone&&H.gone[m.by],s0=ex||(g&&g.s);if(!s0)return deny("Oyun çoktan başladı.");
+  const nick=(ex?H.slots[ex].nick:g.nick)||"Oyuncu";if(H.gone)delete H.gone[m.by];const sn=seenDec(d.sn);H.slots[s0]={peer:m.peer,by:m.by,nick,sn,ot};OL.rem[s0]={peer:m.peer,by:m.by,nick,sn};BOT[s0]=false;NM[s0]=nick;barNm();
+  Object.keys(PEND).forEach(id=>{const p=PEND[id];if(p.slot===s0){clearTimeout(p.tm);clearTimeout(p.sn);delete PEND[id];p.cb(undefined)}});
   hostSess();rep({t:"welcome",slot:s0,mode:H.mode,resume:1,v:VER});
   window.setTimeout(()=>{if(!H||!OL.rem[s0])return;{const pl=initM(s0);pl.a[0].jk=JK[s0]?JK[s0].slice():null;pl.a[0].trp=Object.keys(TRP).filter(k=>TRP[k]===s0).map(Number);send(s0,pl)}RS().forEach(x=>OL.rem[x]&&x!=s0&&send(x,nmM(x)));note("📡",nick.toLocaleUpperCase("tr")+" GERİ DÖNDÜ","Oyuna devam ediyor","#3fb950",2400);dirty=true;flush();window.JSJOIN&&JSJOIN(s0)},400);return}
- if(!m.by)return deny("Kimlik doğrulanamadı.");
- if(H.pw&&d.pw!==netSafe(H.pw))return deny("Oda şifresi yanlış.");
- rep({t:"al"});const H0=H;let s=RS().slice(0,H.need).find(x=>!H.slots[x]);if(M4ON&&H.qord){const qi=H.qord.indexOf(m.by);if(qi<0)return deny("Oda dolu.");s=qi+1;if(H.slots[s])return deny("Oda dolu.")}if(!s)return deny("Oda dolu.");
- H.slots[s]={peer:m.peer,by:m.by,nick:null,sn:seenDec(d.sn),tm:M4ON?(H.qord?s&1:(tmCnt(0)<=tmCnt(1)&&tmCnt(0)<2?0:1)):0};
- try{
-  const pd=await API.db.doc("players/"+m.by).get(),ad=await API.db.doc("approved/"+m.by).get();
-  if(!pd.exists){H.slots[s]=null;return deny("Önce takma ad kaydı yapmalısın (Online Oyna menüsü).")}
-  if(H!==H0)return;/* oda beklerken kapandı */
-  const a=ad.exists?ad.data():null;
-  if(a&&a.ok===false){H.slots[s]=null;return deny("Erişimin kapalı.")}
-  H.slots[s].nick=String(pd.data().nick||"Oyuncu").slice(0,14);
- }catch(e){if(H&&H===H0)H.slots[s]=null;return deny("Doğrulama başarısız.")}
- if(H!==H0||!H.slots[s])return;
- OL.rem[s]={peer:m.peer,by:m.by,nick:H.slots[s].nick,sn:H.slots[s].sn};
+ let s=ex||RS().slice(0,H.need).find(x=>!H.slots[x]);if(!ex&&M4ON&&H.qord){const qi=H.qord.indexOf(m.by);s=qi<0||H.slots[qi+1]?0:qi+1}if(!s)return deny("Oda dolu.");
+ const nick=String(u.ad||"Oyuncu").slice(0,14),sn=seenDec(d.sn);
+ H.slots[s]={peer:m.peer,by:m.by,nick,sn,ot,tm:ex?H.slots[ex].tm:M4ON?(H.qord?s&1:(tmCnt(0)<=tmCnt(1)&&tmCnt(0)<2?0:1)):0};OL.rem[s]={peer:m.peer,by:m.by,nick,sn};
+ if(H.auto&&d.oy&&H.mode==2)(H.vv=H.vv||{})[s]={df:[0,1,2].includes(d.oy.df)?d.oy.df:1,bj:d.oy.bj===1?1:0};
  rep({t:"welcome",slot:s,mode:H.mode,v:VER});hostLobby()}
 function peerLeft(peer){
  if(!H)return;const s=RS().find(x=>H.slots[x]&&H.slots[x].peer===peer);if(!s)return;
  if(!H.started){H.slots[s]=null;OL.rem[s]=null;return H.auto?qGeri():hostLobby()}
  const nick=OL.rem[s]?OL.rem[s].nick:"";const by0=H.slots[s].by;(H.gone=H.gone||{})[by0]={s,nick,el:M4ON&&elim[s]?1:0};H.slots[s]=null;OL.rem[s]=null;hostSess();const el=M4ON&&elim[s];if(!el){BOT[s]=true;NM[s]=bnm(s)}/* kalesi düşmüş oyuncunun yerine bot geçmez, adı ve resmi kalır */window.JSLEFT&&JSLEFT(s);RNK[s]=nick;barNm();
- Object.keys(PEND).forEach(id=>{const p=PEND[id];if(p.slot===s){clearTimeout(p.tm);delete PEND[id];p.cb(undefined)}});
+ Object.keys(PEND).forEach(id=>{const p=PEND[id];if(p.slot===s){clearTimeout(p.tm);clearTimeout(p.sn);delete PEND[id];p.cb(undefined)}});
  RS().forEach(x=>OL.rem[x]&&send(x,nmM(x)));
  if(RV)rvLeft(s,nick);else{const y=NM[s];note("📡",nick.toLocaleUpperCase("tr")+" AYRILDI",el?"Kalesi düşmüştü, maç sürüyor":rkOf(y)?"Yerine "+y+" oynuyor":"Yerine bot devam ediyor","#8a8f98",2400)}}
 /* ---------- rövanş ----------
@@ -473,7 +482,7 @@ const RNK={},bnm=s=>rkYer(NM[s],NM);
 const nmFor=G=>don(NM,G).map((n,i)=>i==0?"Sen":(i+G)%KN()==0?ME.nick:n),botFor=G=>don(BOT,G),nmM=G=>({t:"nm",a:[nmFor(G),botFor(G),seatU(G)]}),
  // maç başlangıcı ve maça dönüş iletisi (ton: 2v2 renk tonları)
  initM=G=>({t:"init",a:[{m4:M4ON?1:0,G,df:DF,bj:BJ,pm:H.pm||[0,1,2],nm:nmFor(G),bot:botFor(G),ton:M4ON?don(TON,G):null,arma:M4ON?don(ARMA,G):null,ord:ord.map(x=>pm(x,G)),u:seatU(G),mid:OL.mid}]});
-function startResync(){clearInterval(resync);resync=setInterval(()=>{if(OL.on&&!OL.g&&H&&H.started){dirty=true;flush();rvSend();if(room)room.emit("m",{t:"hb",ep:H.ep||0,hu:[ME.id].concat(RS().map(x=>H.slots[x]&&H.slots[x].by).filter(Boolean)),s:++seq}).catch(()=>{})}},4000)}
+function startResync(){clearInterval(resync);resync=setInterval(()=>{if(OL.on&&!OL.g&&H&&H.started){dirty=true;flush();rvSend();if(room)room.hal.uye.forEach(u=>{const p=String(u.n);if(p!==room.peer&&u.d=="var")room.emit("m",{t:"hb",to:p,yok:RS().some(x=>OL.rem[x]&&OL.rem[x].peer===p)?0:1,s:++seq}).catch(()=>{})})}},4000)}
 const send=(slot,o)=>{const r=OL.rem[slot];if(!r||!room)return;room.emit("m",Object.assign({s:++seq,to:r.peer},o)).catch(()=>{})};
 const ev=(t,a)=>RS().forEach(s=>OL.rem[s]&&send(s,{t,a:MA[t]?MA[t](a,s):a}));
 const MA={
@@ -513,7 +522,7 @@ function showBn(t){if(t==null){if(bnEl){bnEl.remove();bnEl=null}return}if(!bnEl)
 let SPQ=0,DFR=null,PSS=null,SWS=[],SPYW=null;
 function psShow(l){const b=sqPs(l||null);let e=$("pst");if(bnEl)bnEl.style.display=l?"none":"";if(!l||b){if(e)e.remove();return}if(!e){e=document.createElement("div");e.id="pst";document.body.appendChild(e)}if(e.parentNode!==document.body)document.body.appendChild(e);e.innerHTML=l.filter(x=>x[0]!=0).map(([w,d])=>`<span class="jrp${d?" on":""}" style="--c:${cv(COL[w])}"><i class="sq-a">${avP(w)}</i><span><b>${esc(m4n(w))}</b><small>${d?"Cevapladı":"Düşünüyor"}</small></span></span>`).join("")}
 function psSend(){psShow(PSS);RS().forEach(s=>OL.rem[s]&&send(s,{t:"ps",a:[PSS?PSS.map(x=>[pq(x[0],s),x[1]]):null]}))}
-function dreveal(){const D=DFR;if(!D)return;SPYW=null;clearTimeout(D.tm);DFR=null;OLH.psEnd();const a=D.q[1],picks=D.ps.map(x=>[x,D.pk[x]==null?null:D.pk[x]]).filter(x=>x[1]!=null);
+function dreveal(){const D=DFR;if(!D)return;SPYW=null;clearTimeout(D.tm);DFR=null;Object.values(PEND).forEach(E=>{if(E.k=="mc"&&D.ps.includes(E.slot)&&!E.bit){E.bit=1;E.ok=false}});OLH.psEnd();const a=D.q[1],picks=D.ps.map(x=>[x,D.pk[x]==null?null:D.pk[x]]).filter(x=>x[1]!=null);
  D.ps.forEach(p=>{if(p==0)window.RVL&&window.RVL({a,picks});else if(OL.rem[p])send(p,{t:"rv",a:[{a,picks:picks.map(x=>[pq(x[0],p),x[1]])}]})});
  [0].concat(RS()).forEach(s=>{if(D.ps.includes(s))return;if(s==0)specE(a,picks);else if(OL.rem[s])send(s,{t:"sqe",a:[a,picks.map(x=>[pq(x[0],s),x[1]])]})});jkAc()}
 function specQ(tt,q,who,vs){seenAdd(q[0]);const d=$("q"),o=q.slice(1).sort(()=>Math.random()-.5),i=tt.indexOf('<span class="qq">'),tok=++SPQ,w=vs||{r:"w",l:[who]},qa=sqMC(d,w,sqFz(w,i<0?"":tt.slice(0,i)),q,i<0?tt:tt.slice(i),o);
@@ -568,7 +577,7 @@ async function friendsScreen(ctx){
 async function inviteTo(f,ctx){
  if(!H){PENDINV=[f];GOCREATE=true;frStop();return open()}
  const ok=await sendInv(f);if(!ok)toast("Davet gönderilemedi")}
-async function sendInv(f){try{const R=API.room||(API.room=await FA_SRV.use("room"));const c=await R.join("fa-u-"+f.id);await c.emit("m",{t:"inv",code:H.code,pw:H.pw||"",nick:ME.nick,ts:Date.now()});window.setTimeout(()=>{try{c.leave()}catch(e){__ce(e)}},1500);NTF({ic:"inv",t:"Davet gönderildi",s:f.nick+" yanıt verdiğinde burada görünecek",snd:"ok"});return true}catch(e){return false}}
+async function sendInv(f){try{API.room=API.room||await FA_SRV.use("room");if(!room||!H||!(await API.room.davet(room.id,f.id)))return false;NTF({ic:"inv",t:"Davet gönderildi",s:f.nick+" yanıt verdiğinde burada görünecek",snd:"ok"});return true}catch(e){__ce(e);return false}}
 function addFriendScreen(msg,ctx,ok){
  const b=shell("Arkadaş Ekle","Kullanıcı adını yaz. ID ile eklerken başına # koy.",`<input class="in" id="fn" maxlength="16" data-na="1" placeholder="Kullanıcı adı veya #ID"><div class="err" id="er" ${ok?'style="color:#7be495"':""}>${esc(msg||"")}</div>${btn("✔","İstek Gönder","","main")}${btn("‹","Geri")}`);
  wire(b,[async()=>{const v=$("fn").value.trim(),er=$("er");if(v.length<3)return er.textContent="Kullanıcı adını ya da # ile başlayan ID'yi yaz.";er.style.color="";er.textContent="Gönderiliyor…";closeKb();
@@ -599,24 +608,24 @@ window.NTF=NTF;
 const FRSEEN={};
 function frIncoming(f,force){if(!f||f.rel!=="in"||(FRSEEN[f.id]&&!force))return;FRSEEN[f.id]=1;
  NTF({key:"fr"+f.id,ic:"fr",t:f.nick+" arkadaşlık isteği gönderdi",s:"Kabul edersen arkadaş listene eklenecek",btns:[{l:"Reddet",fn:async()=>{try{await SBX().friendRespond(f.id,false);FR.t=0}catch(e){toast(String(e&&e.message||e))}}},{l:"Kabul Et",c:"ok",fn:async()=>{try{await SBX().friendRespond(f.id,true);FR.t=0;frAccNotify(f.id);NTF({ic:"ok",t:f.nick+" ile arkadaş oldunuz",snd:"ok"})}catch(e){toast(String(e&&e.message||e))}}}]})}
-async function frNotifyPeer(nick,o0){try{await frLoad(true);const nw=FR.list.filter(x=>x.rel=="out"&&!(o0||[]).includes(x.id)),f=String(nick)[0]=="#"?(nw.length==1?nw[0]:null):FR.list.find(x=>x.nick.toLowerCase()===String(nick).toLowerCase()&&x.rel=="out");if(!f)return;const R=API.room||(API.room=await FA_SRV.use("room"));const c=await R.join("fa-u-"+f.id);await c.emit("m",{t:"frq",ts:Date.now()});window.setTimeout(()=>{try{c.leave()}catch(e){__ce(e)}},1500)}catch(e){__ce(e)}}
-async function frAccNotify(id){try{const R=API.room||(API.room=await FA_SRV.use("room"));const c=await R.join("fa-u-"+id);await c.emit("m",{t:"fra",ts:Date.now()});window.setTimeout(()=>{try{c.leave()}catch(e){__ce(e)}},1500)}catch(e){__ce(e)}}
+async function frNotifyPeer(nick,o0){try{await frLoad(true);const nw=FR.list.filter(x=>x.rel=="out"&&!(o0||[]).includes(x.id)),f=String(nick)[0]=="#"?(nw.length==1?nw[0]:null):FR.list.find(x=>x.nick.toLowerCase()===String(nick).toLowerCase()&&x.rel=="out");if(!f)return;API.room=API.room||await FA_SRV.use("room");await API.room.haber(f.id)}catch(e){__ce(e)}}
+async function frAccNotify(id){try{API.room=API.room||await FA_SRV.use("room");await API.room.haber(id)}catch(e){__ce(e)}}
 async function frPollIn(){try{blkSync();if(!SBX()||!INV)return;if(OL.on||menu().style.display=="none")return;const l=await frLoad();Object.keys(FRSEEN).forEach(k=>{if(!l.some(f=>f.id===k&&f.rel=="in"))delete FRSEEN[k]});l.filter(f=>f.rel=="in").forEach(f=>frIncoming(f))}catch(e){__ce(e)}}
 // istek ve kabuller kişisel kanaldan anında gelir (frq, fra); bu yoklama yedektir
 LOOP(()=>{agAcik()&&frPollIn()},60000);window.setTimeout(frPollIn,4000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)window.setTimeout(frPollIn,1200)});
-// davet dinleyici
-function invStop(){const i=INV;INV=null;if(i){try{i.rm.leave()}catch(e){__ce(e)}}}
-async function invStart(){if(INV||!SBX())return;try{const s=await SBX().session();if(!s)return;const R=await FA_SRV.use("room");if(!R)return;const rm=await R.join("fa-u-"+s.user.id);INV={rm,id:s.user.id};rm.on("m",invMsg)}catch(e){INV=null}}
-async function invReply(id,ok,why){try{const R=await FA_SRV.use("room");const c=await R.join("fa-u-"+id);await c.emit("m",{t:"invr",ok,why:why||"",ts:Date.now()});window.setTimeout(()=>{try{c.leave()}catch(e){__ce(e)}},1200)}catch(e){__ce(e)}}
+// kişisel bildirimler (davet, davet yanıtı, arkadaşlık): kanala yalnızca sunucu yazar, gönderenin kimliğini de o koyar
+function invStop(){const i=INV;INV=null;if(i&&i.rm){try{i.rm.leave()}catch(e){__ce(e)}}}
+async function invStart(){if(INV||!SBX())return;const me=INV={};try{const s=await SBX().session();if(!s){if(INV===me)INV=null;return}me.id=s.user.id;const R=await FA_SRV.use("room");const rm=R&&await R.kisi(invMsg);if(INV!==me){rm&&rm.leave();return}if(!rm){INV=null;return}INV={rm,id:rm.id}}catch(e){if(INV===me)INV=null}}
+const invReply=(oda,ok,why)=>FA_SRV.use("room").then(R=>R.yanit(oda,ok,why)).catch(e=>__ce(e));
 const inBusy=()=>menu().style.display=="none"||OL.on;
-async function invMsg(m){const d=m.data;if(!d||m.isMe)return;
- if(d.t=="fra"){if(!m.by||Date.now()-(+d.ts||0)>120000)return;const l=await frLoad(true);const f=l.find(x=>x.id===m.by&&x.rel=="friend");if(f)NTF({ic:"ok",t:f.nick+" ile arkadaş oldunuz",s:"Arkadaşlık isteğin kabul edildi",snd:"ok"});return}
- if(d.t=="frq"){if(!m.by||Date.now()-(+d.ts||0)>120000)return;const l=await frLoad(true);frIncoming(l.find(x=>x.id===m.by&&x.rel=="in"),true);return}
- if(d.t=="inv"){if(!m.by||Date.now()-(+d.ts||0)>120000)return;await frLoad(true);const f=FR.list.find(x=>x.id===m.by&&x.rel=="friend");if(!f)return;const code=String(d.code||"");if(!/^[a-z0-9]{5}$/.test(code))return;
-  if(inBusy())return invReply(f.id,false,"oyunda");invModal(f,code,String(d.pw||"").slice(0,12))}
- else if(d.t=="invr"){await frLoad();const f=FR.list.find(x=>x.id===m.by);NTF({ic:d.ok?"ok":"no",t:(f?f.nick:"Arkadaşın")+(d.ok?" daveti kabul etti":d.why=="oyunda"?" şu an oyunda":" davetini reddetti"),snd:d.ok?"ok":"tikla"})}}
-function invModal(f,code,pw){if(INVM)try{INVM()}catch(e){__ce(e)}
- INVM=NTF({key:"inv",ic:"inv",t:f.nick+" seni oyuna davet ediyor",s:"Oda "+code.toUpperCase(),ms:60000,btns:[{l:"Reddet",fn:()=>{INVM=null;invReply(f.id,false,"")}},{l:"Kabul Et",c:"ok",fn:()=>{INVM=null;invReply(f.id,true,"");RES={c:code,pw};open()}}]})}
+async function invMsg(d){if(!d||typeof d.by!="string")return;
+ if(d.t=="fra"){const l=await frLoad(true);const f=l.find(x=>x.id===d.by&&x.rel=="friend");if(f)NTF({ic:"ok",t:f.nick+" ile arkadaş oldunuz",s:"Arkadaşlık isteğin kabul edildi",snd:"ok"});return}
+ if(d.t=="frq"){const l=await frLoad(true);frIncoming(l.find(x=>x.id===d.by&&x.rel=="in"),true);return}
+ if(d.t=="inv"){await frLoad(true);const f=FR.list.find(x=>x.id===d.by&&x.rel=="friend");if(!f)return;const code=String(d.code||"");if(!/^[a-z0-9]{5}$/.test(code))return;
+  if(inBusy())return invReply(d.oda,false,"busy");invModal(f,code,d.oda)}
+ else if(d.t=="invr"){await frLoad();const f=FR.list.find(x=>x.id===d.by);NTF({ic:d.ok?"ok":"no",t:(f?f.nick:"Arkadaşın")+(d.ok?" daveti kabul etti":d.why=="busy"?" şu an oyunda":" davetini reddetti"),snd:d.ok?"ok":"tikla"})}}
+function invModal(f,code,oda){if(INVM)try{INVM()}catch(e){__ce(e)}
+ INVM=NTF({key:"inv",ic:"inv",t:f.nick+" seni oyuna davet ediyor",s:"Oda "+code.toUpperCase(),ms:60000,btns:[{l:"Reddet",fn:()=>{INVM=null;invReply(oda,false,"red")}},{l:"Kabul Et",c:"ok",fn:()=>{INVM=null;invReply(oda,true);RES={c:code,pw:""};open()}}]})}
 // oyun içi "+ arkadaş ekle"
 function frMarks(){const bar=$("bar");if(!bar||!OL.on||!SBX())return;frLoad();
  [...bar.children].forEach(c=>{const k=+c.dataset.k,n=String(NM[k]||"");let x=c.querySelector(".frb");const known=FR.list.some(f=>f.nick.toLowerCase()===n.toLowerCase());
@@ -1835,7 +1844,7 @@ const api={
  async logout(){qStop();LKU=null;invStop();FR={list:[],t:0};WAL={g:null,own:[],eq:{},u:null,t:0};try{localStorage.removeItem("fa_wal")}catch(e){__ce(e)}try{await window.FA_SRV.__supa.signOut()}catch(e){__ce(e)}ME.id=null;ME.admin=false;try{localStorage.setItem("fa_adm","");localStorage.removeItem("fa_sess");localStorage.removeItem("fa_nick")}catch(e){__ce(e)}showMenu()},
  /* iki oyuncu aynı soruyu yanıtlarken ikinci çağrı izleyene yeniden gönderilmez */
  sqb(p,t,q,vs){if(!OL.on||OL.g||!H||!H.started||api.sqQ===q&&performance.now()-api.sqT<6000)return null;api.sqQ=q;api.sqT=performance.now();const ex=[p].concat(api.sqx||[]);RS().forEach(s=>OL.rem[s]&&!ex.includes(s)&&rseen(s,q[0]));
-  api.sqE=ex;api.sqL={t,p,vs};if(!ex.includes(0))specQ(t,q,p,vs);RS().forEach(s=>OL.rem[s]&&!ex.includes(s)&&send(s,{t:"sq",a:[t,q,pq(p,s),vsMap(vs,s)]}));
+  api.sqE=ex;api.sqL={t,p,vs};if(!ex.includes(0))specQ(t,q,p,vs);RS().forEach(s=>OL.rem[s]&&!ex.includes(s)&&send(s,{t:"sq",a:[t,qSade(q),pq(p,s),vsMap(vs,s)]}));
   return (ok,c,pp,op)=>{const pk=c!=null?[[pp,c]]:[];if(op&&op.pk!=null)pk.push([op.c,op.pk]);if(!ex.includes(0))specE(q[1],pk);RS().forEach(s=>OL.rem[s]&&!ex.includes(s)&&send(s,{t:"sqe",a:[q[1],pk.map(x=>[pq(x[0],s),x[1]])]}))}},
  sets(){return RS().map(s=>OL.rem[s]&&OL.rem[s].sn).filter(Boolean)},
  report(i,t,n){report(i,t,n)},
@@ -1853,8 +1862,9 @@ const api={
  tup(s){RS().forEach(x=>{if(x!==s&&OL.rem[x])send(x,{t:"timeUp",a:[]})})},
  s2(){if(room)room.emit("m",{t:"s2",id:SELID,s:++seq}).catch(()=>{})},
  mc(p,t,q,cb,opp,onpk,dfr,vs){rseen(p,q[0]);const own=!BNON&&!(vs&&vs.r=="g"&&vs.l.length>1);if(own)bn([p],"\u0002"+p+"\u0002 soruyu yanıtlıyor");
-  const id=AID+1;ask(p,{k:"mc",tt:t,q,dfr:dfr?1:0,jk:jkAv(p),df:t.includes("🛡")?1:0,vs:vsMap(vs,p),opp:opp?{c:pm(opp.c,p),ok:opp.ok,pk:opp.pk}:null},26000,v=>{if(own)bn(null);cb(v===true)});if(PEND[id])PEND[id].onpk=onpk},
- sab(s){send(s,{t:"sab"})},mjSend(k,v,x){if(room)room.emit("m",{t:"mj",k,v:v?1:0,x:x==null?null:x,s:++seq}).catch(()=>{})},arma(){RS().forEach(x=>OL.rem[x]&&send(x,{t:"arma",a:[don(ARMA,x)]}))},armSec(i){if(room)room.emit("m",{t:"arm",i,s:++seq}).catch(()=>{})},hdSec(k){if(room)room.emit("m",{t:"hd",k,s:++seq}).catch(()=>{})},hdYol(s,k){const e=(s+2)%4;if(!M4ON||elim[s]||turn!=e||ph!="war"||!targets(e).includes(k))return;if(e==0)hdGos(k);else if(OL.rem[e])send(e,{t:"hd",a:[k]})},jlSend(jl){if(room)room.emit("m",{t:"jl",jl,s:++seq}).catch(()=>{})},jsOpen(T,s){RS().forEach(x=>(s==null||x===s)&&OL.rem[x]&&send(x,{t:"jsel",a:[T]}))},jsRd(rd){RS().forEach(x=>{if(!OL.rem[x])return;const a=rd.map(()=>0);rd.forEach((v,p)=>a[pq(p,x)]=v);send(x,{t:"jrd",a:[a]})})},jsGo(){RS().forEach(x=>OL.rem[x]&&send(x,{t:"jgo"}))},cjSend(v){if(room)room.emit("m",{t:"cj",v:v?1:0,s:++seq}).catch(()=>{})},chatSend(k,i){if(!room||!/^[peqf]$/.test(k))return;if(H&&!OL.g){RS().forEach(x=>{if(OL.rem[x])send(x,{t:"chat",a:[pq(0,x),k,i|0]})})}else room.emit("m",{t:"chat",k,i:i|0,s:++seq}).catch(()=>{})},
+  const id=AID+1,op=opp?(opp.m||[opp]).map(o=>({c:o.c,pk:String(o.pk)})):[];let E=null;ask(p,{k:"mc",tt:t,q:qSade(q),dfr:dfr?1:0,on:op.length,jk:jkAv(p),vs:vsMap(vs,p)},26000,()=>{if(own)bn(null);if(E&&!E.bit){E.bit=1;clearTimeout(E.sn)}cb(!!(E&&E.ok))});
+  E=PEND[id]||null;if(E){Object.assign(E,{k:"mc",q,opp:op,dfr:!!dfr,onpk,el:[],dbl:0,bit:0,ok:false});mcSn(E,id,22500)}},
+ sab(s){Object.values(PEND).forEach(E=>{if(E.k=="num"&&E.slot===s)E.son=Math.max(numMs(E)+3000,E.son-10000)});send(s,{t:"sab"})},mjSend(k,v,x){if(room)room.emit("m",{t:"mj",k,v:v?1:0,x:x==null?null:x,s:++seq}).catch(()=>{})},arma(){RS().forEach(x=>OL.rem[x]&&send(x,{t:"arma",a:[don(ARMA,x)]}))},armSec(i){if(room)room.emit("m",{t:"arm",i,s:++seq}).catch(()=>{})},hdSec(k){if(room)room.emit("m",{t:"hd",k,s:++seq}).catch(()=>{})},hdYol(s,k){const e=(s+2)%4;if(!M4ON||elim[s]||turn!=e||ph!="war"||!targets(e).includes(k))return;if(e==0)hdGos(k);else if(OL.rem[e])send(e,{t:"hd",a:[k]})},jlSend(jl){if(room)room.emit("m",{t:"jl",jl,s:++seq}).catch(()=>{})},jsOpen(T,s){RS().forEach(x=>(s==null||x===s)&&OL.rem[x]&&send(x,{t:"jsel",a:[T]}))},jsRd(rd){RS().forEach(x=>{if(!OL.rem[x])return;const a=rd.map(()=>0);rd.forEach((v,p)=>a[pq(p,x)]=v);send(x,{t:"jrd",a:[a]})})},jsGo(){RS().forEach(x=>OL.rem[x]&&send(x,{t:"jgo"}))},cjSend(v){if(room)room.emit("m",{t:"cj",v:v?1:0,s:++seq}).catch(()=>{})},chatSend(k,i){if(!room||!/^[peqf]$/.test(k))return;if(H&&!OL.g){RS().forEach(x=>{if(OL.rem[x])send(x,{t:"chat",a:[pq(0,x),k,i|0]})})}else room.emit("m",{t:"chat",k,i:i|0,s:++seq}).catch(()=>{})},
  catAsk(p,cb){ask(p,{k:"cat"},13000,v=>cb(typeof v=="string"&&CE[v]?v:null))},
  // harita bilgisi önce gider (flush): sonra gelirse konuğun seçim göstergesini siliyordu (v6.51)
  selw(p,T,l,m){OLH.selwEnd();flush();const sl=RS().filter(x=>x!=p&&OL.rem[x]);sl.forEach(x=>send(x,{t:"selw",a:[pm(p,x),T,l||null,m||""]}));SWS=sl},
@@ -1864,17 +1874,16 @@ const api={
  exq(o,sr){RS().forEach(G=>{if(OL.rem[G]){const m={};Object.keys(o).forEach(p=>m[pm(+p,G)]=o[p]);send(G,{t:"exq",a:[m,(sr||[]).map(p=>pm(+p,G))]})}})},
  rank(a,rows,al){RS().forEach(G=>{if(OL.rem[G])send(G,{t:"rank",a:[a,rows.map(r=>[pq(r[0],G),r[1],r[2],r[3]]),al|0]})})},
  psBegin(l){PSS=l.map(w=>[w,false]);psSend()},
- ps(w){if(!PSS)return;const e=PSS.find(x=>x[0]==w);if(e&&!e[1]){e[1]=true;psSend()}OLH.spyChk()},qswap(p){const D=DFR;if(!D||!D.ps.includes(p))return;const q=D.q,nq=d1(Q,asked,CATM.get(q[0]))||d1(Q,asked),hu=x=>x==0||isRem(x),pk={};D.q=nq;D.ps.forEach(x=>{if(!hu(x)){const o=D.pk[x];pk[x]=o===q[1]?nq[1]:rnd(nq.slice(2))[0]}});D.pk=pk;clearTimeout(D.tm);D.t0=performance.now();D.T=22000;D.tm=window.setTimeout(dreveal,22000);SPYW=null;PSS=D.ps.map(w=>[w,false]);psSend();Object.keys(PEND).forEach(id=>{const pe=PEND[id];if(pe&&pe.to&&D.ps.includes(pe.slot)){clearTimeout(pe.tm);pe.T=performance.now()-pe.t0+26000;pe.tm=window.setTimeout(pe.to,26000)}});D.ps.forEach(x=>{if(!hu(x))gt(()=>OLH.ps(x),botTime(x)+600)});D.ps.forEach(x=>{if(x==0)window.QSWAP&&QSWAP(nq);else if(OL.rem[x])send(x,{t:"qsw",a:[nq]})});const L=api.sqL;if(L){const ii=L.t.indexOf('<span class="qq">'),nt=(ii<0?"":L.t.slice(0,ii))+'<span class="qq">'+nq[0]+'</span>';api.sqL.t=nt;[0].concat(RS()).forEach(s=>{if(D.ps.includes(s))return;if(s==0)specQ(nt,nq,L.p,L.vs);else if(OL.rem[s])send(s,{t:"sq",a:[nt,nq,pq(L.p,s),vsMap(L.vs,s)]})})}},spyArm(p){if(!DFR||!DFR.ps.includes(p))return;SPYW={p,sn:new Set()};OLH.spyChk()},spyChk(){const W=SPYW;if(!W||!DFR||!PSS){return}PSS.filter(x=>x[1]&&x[0]!==W.p&&DFR.pk[x[0]]!=null&&!W.sn.has(x[0])).forEach(e=>{W.sn.add(e[0]);const w=e[0],pk=DFR.pk[w];if(W.p===0)window.SPYF&&SPYF(w,pk);else if(OL.rem[W.p])send(W.p,{t:"spy",a:[pq(w,W.p),pk]})});if(W.sn.size>=DFR.ps.filter(x=>x!==W.p).length)SPYW=null},
+ ps(w){if(!PSS)return;const e=PSS.find(x=>x[0]==w);if(e&&!e[1]){e[1]=true;psSend()}OLH.spyChk()},qswap(p){const D=DFR;if(!D||!D.ps.includes(p))return;const q=D.q,nq=d1(Q,asked,CATM.get(q[0]))||d1(Q,asked),hu=x=>x==0||isRem(x),pk={};D.q=nq;D.ps.forEach(x=>{if(!hu(x)){const o=D.pk[x];pk[x]=o===q[1]?nq[1]:rnd(nq.slice(2))[0]}});D.pk=pk;clearTimeout(D.tm);D.t0=performance.now();D.T=22000;D.tm=window.setTimeout(dreveal,22000);SPYW=null;PSS=D.ps.map(w=>[w,false]);psSend();Object.keys(PEND).forEach(id=>{const pe=PEND[id];if(pe&&pe.to&&D.ps.includes(pe.slot)){clearTimeout(pe.tm);pe.T=performance.now()-pe.t0+26000;pe.tm=window.setTimeout(pe.to,26000)}});D.ps.forEach(x=>{if(!hu(x))gt(()=>OLH.ps(x),botTime(x)+600)});Object.values(PEND).forEach(E=>{if(E.k=="mc"&&D.ps.includes(E.slot)){E.q=nq;E.bit=0;E.ok=false;E.el=[];E.dbl=0}});D.ps.forEach(x=>{if(x==0)window.QSWAP&&QSWAP(nq);else if(OL.rem[x])send(x,{t:"qsw",a:[qSade(nq)]})});sqYeni(nq,D.ps)},spyArm(p){if(!DFR||!DFR.ps.includes(p))return;SPYW={p,sn:new Set()};OLH.spyChk()},spyChk(){const W=SPYW;if(!W||!DFR||!PSS){return}PSS.filter(x=>x[1]&&x[0]!==W.p&&DFR.pk[x[0]]!=null&&!W.sn.has(x[0])).forEach(e=>{W.sn.add(e[0]);const w=e[0],pk=DFR.pk[w];if(W.p===0)window.SPYF&&SPYF(w,pk);else if(OL.rem[W.p])send(W.p,{t:"spy",a:[pq(w,W.p),pk]})});if(W.sn.size>=DFR.ps.filter(x=>x!==W.p).length)SPYW=null},
  psEnd(){if(PSS){PSS=null;psSend()}},
  dfrBegin(L,q,pre){SPYW=null;if(DFR)clearTimeout(DFR.tm);DFR={ps:L,q,pk:Object.assign({},pre||{}),t0:performance.now(),T:22000,tm:window.setTimeout(dreveal,22000)};OLH.psBegin(L)},
  dpick(p,c){if(!DFR)return;DFR.pk[p]=c===undefined?null:c;OLH.ps(p);if(DFR.ps.every(x=>DFR.pk[x]!==undefined))dreveal()},
  bek,
  elim(d){send(d,{t:"elim",a:[STS[d]||null]})},
- jk(s,k,id,x){jkUse(s,k,id,x)},
  // 50/50: elenen şıkları yalnızca izleyen takım arkadaşı görür
  sjk(p,k,x){const ex=api.sqE;if(ex)[0].concat(RS()).forEach(s=>{if(ex.includes(s)||!jkYol(s,p))return;if(s)send(s,{t:"sj",a:[k,x||null]});else specJ(k,x)})},
  jkb(s,p,k,g){send(s,{t:"jkBadge",a:[pq(p,s),k,g?1:0]})},
- jkx(p,id){const pe=PEND[id];if(pe&&pe.to){const el=performance.now()-pe.t0;pe.T+=10000;clearTimeout(pe.tm);pe.tm=window.setTimeout(pe.to,Math.max(100,pe.T-el))}
+ jkx(p,id){const pe=PEND[id];if(pe&&pe.to){const el=performance.now()-pe.t0;pe.T+=10000;if(pe.k=="num")pe.son+=10000;if(pe.k=="mc")mcSn(pe,id,Math.max(100,pe.T-3500-el));clearTimeout(pe.tm);pe.tm=window.setTimeout(pe.to,Math.max(100,pe.T-el))}
   if(DFR){const el=performance.now()-DFR.t0;DFR.T+=10000;clearTimeout(DFR.tm);DFR.tm=window.setTimeout(dreveal,Math.max(100,DFR.T-el))}
   const ex=[p].concat(api.sqx||[]);[0].concat(RS()).forEach(s=>{if(ex.includes(s))return;if(s==0)specExt();else if(OL.rem[s])send(s,{t:"sx"})})},
  duel(vw){RS().forEach(G=>{if(!OL.rem[G])return;const[v,ms,a,g,tb,bot,hw,L]=vw(G);send(G,{t:"duel",a:[v,ms,a,g,tb,pm(bot,G),hw,pm(L,G)]})})},
@@ -1882,7 +1891,7 @@ const api={
  pick(k){const br=JMODE=="bridge"&&GBR.includes(k)&&!(CURSEL&&CURSEL.includes(k));if(!CURSEL||(!CURSEL.includes(k)&&!br&&!(SELM=="atk"&&k===onK(0))))return;if(br)GMJ[17]=0;CURSEL=null;busy=true;stopSel();clr();ans(SELID,k)},
  leave,qStop
 };
-api.num=(p,t,cb,a,vs)=>{rseen(p,t);const gid=GID;const id=++AID,r=OL.rem[p];if(!r)return window.setTimeout(()=>gid===GID&&cb(null,20000),0);flush();const pe=PEND[id]={slot:p,gid,cb:(v,ms)=>cb(v==null||!isFinite(+v)?null:+v,ms==null?20000:ms)};pe.t0=performance.now();pe.T=24000;pe.to=()=>{if(PEND[id]){delete PEND[id];if(gid===GID)cb(null,20000)}};pe.tm=window.setTimeout(pe.to,24000);send(p,{t:"ask",id,k:"num",tt:t,a,jk:jkAv(p),vs:vsMap(vs,p)})};
+api.num=(p,t,cb,a,vs)=>{rseen(p,t);const gid=GID;const id=++AID,r=OL.rem[p];if(!r)return window.setTimeout(()=>gid===GID&&cb(null,20000),0);flush();const pe=PEND[id]={slot:p,gid,k:"num",a,son:20000,cb:(v,ms)=>cb(v==null||!isFinite(+v)?null:+v,ms==null?20000:ms)};pe.t0=performance.now();pe.T=24000;pe.to=()=>{if(PEND[id]){delete PEND[id];if(gid===GID)cb(null,20000)}};pe.tm=window.setTimeout(pe.to,24000);send(p,{t:"ask",id,k:"num",tt:t,jk:jkAv(p),vs:vsMap(vs,p)})};
 // ---------- guest ----------
 // konuğun elindeki harita jokerleri (a: 19'luk joker dizisi). Yeni harita jokeri buraya eklenmezse konukta düğmesi çıkmaz
 const gmjYaz=a=>{GCJ=a[7]?1:0;GMJ={};[10,11,12,16,17].forEach(k=>GMJ[k]=+!!a[k])};
@@ -1893,22 +1902,27 @@ function joinScreen0(msg){
  wire(b,[()=>{const c=$("cd").value.trim().toLowerCase();if(!/^[a-z0-9]{5}$/.test(c))return $("er").textContent="5 karakterlik kodu yaz.";joinRoom(c,$("pw").value.trim())},home])}
 // oturuma dönülemedi ya da eşleşme odası açılmadı (oda kodu ekranı açılmaz: misafirden Google hesabı isterdi)
 function odaYok(msg,f){const b=shell("Oturuma Devam Et","",bosD(BOI.ag,"Oyuna Bağlanılamadı",esc(msg))+(f?btn("↻","Tekrar Dene","","main"):"")+btn("‹","Menüye Dön"));wire(b,f?[f,back]:[back])}
-async function joinRoom(code,pw,rs){GV={df:1,bj:0};RSM=!!rs;if(!rs)sessSet(null);SESS={c:code,pw:pw||"",t:Date.now()};sessTut();
- const j=++JG;wire(rshell("Bağlanıyor",rs?"Oyununa dönülüyor":"Oda "+code.toUpperCase(),`<div class="rwt"><i class="rsp"></i><span>Odaya bağlanılıyor…</span></div>${btn("‹","Vazgeç")}`),[()=>{QJ=false;back()}]);
- let r1;try{r1=await API.room.join("fa-"+code)}catch(e){if(j!==JG)return;if(QJ){QJ=false;OL.auto=false;return quickMatch(QM4)}return rs?odaYok("İnternet bağlantını kontrol edip yeniden dene.",()=>joinRoom(code,pw,1)):joinScreen("Odaya bağlanılamadı.")}
- if(j!==JG){try{r1.leave()}catch(e){__ce(e)}return}room=r1;
- OL.on=true;OL.g=true;OL.G=0;hostPeer=null;myPeer=null;ALD=0;let tries=0;
- subs=[room.on("m",guestMsg),room.onPeers(ch=>{if(hostPeer&&ch.left.some(p=>p.peer===hostPeer))hostGone()})];
- const hi=()=>{if(hostPeer)return;if(++tries>(rs?14:QJ&&!ALD?3:7)){/* eşleşmede oda sahibi 4,5 sn içinde hiç cevap vermediyse yoktur */if(QJ)return qBos();clearInterval(hello);if(rs)sessSet(null);dropRoom();return rs?odaYok("Oyun sona ermiş ya da odada oyuncu kalmamış."):joinScreen("Oda bulunamadı veya ev sahibi yanıt vermedi.")}room.emit("m",{t:"hello",pw,sn:seenEnc(),v:VER,s:++seq}).catch(()=>{})};
+// sunucunun kabul etmediği giriş
+const ODH={yok:"Oda bulunamadı. Kodu kontrol edip yeniden dene.",cikti:"Oda bulunamadı. Kodu kontrol edip yeniden dene.",atildi:"Bu odadan çıkarıldın.",dolu:"Oda dolu.",basladi:"Oyun çoktan başladı.",sifre_gerek:"Bu oda şifreli. Oda şifresini de yaz.",sifre:"Oda şifresi yanlış.",cok_fazla:"Çok fazla deneme yaptın. Birkaç dakika sonra yeniden dene."},
+ surMsg=v=>"Sürümler eşleşmiyor (oda: v"+(v||"?")+", sen: v"+VER+"). Odaya katılan tüm oyuncuların oyunu güncel sürümde olduğundan emin olun.";
+// rs: oturuma dönüş ya da davet, r0: eşleşmenin kurduğu oda
+async function joinRoom(code,pw,rs,r0){GV=r0?{df:QDF,bj:QBJ}:{df:1,bj:0};RSM=!!rs;if(!rs)sessSet(null);SESS=r0?{c:r0.kod,pw:"",t:Date.now()}:{c:code,pw:pw||"",t:Date.now()};sessTut();
+ const j=++JG;wire(rshell("Bağlanıyor",rs?"Oyununa dönülüyor":r0?"Eşleşen oyuncularla":"Oda "+code.toUpperCase(),`<div class="rwt"><i class="rsp"></i><span>Odaya bağlanılıyor…</span></div>${btn("‹","Vazgeç")}`),[()=>{back()}]);
+ let r1=r0;if(!r0){try{r1=await API.room.gir(code,pw)}catch(e){__ce(e);if(j!==JG)return;return rs?odaYok("İnternet bağlantını kontrol edip yeniden dene.",()=>joinRoom(code,pw,1)):joinScreen("Odaya bağlanılamadı.")}
+  if(j!==JG){if(r1&&r1.kod)r1.cik();return}
+  if(!r1||!r1.kod){const h=r1&&r1.hata;sessSet(null);if(rs)return odaYok(h=="surum"?surMsg(r1.surum):h&&!["yok","cikti","basladi"].includes(h)?ODH[h]||"Katılamadın.":"Oyun sona ermiş ya da odada oyuncu kalmamış.");return joinScreen(h=="surum"?surMsg(r1.surum):ODH[h]||"Katılamadın.")}}
+ room=r1;if(r1.ev()&&r1.hal.durum=="lobi")return hostRoom(r1.hal.mod,pw||"",r1.hal.oto,r1);
+ OL.on=true;OL.g=true;OL.G=0;hostPeer=null;let tries=0;konukDinle();
+ const hi=()=>{if(hostPeer||room!==r1)return;if(++tries>(rs?14:7)){clearInterval(hello);if(r0){dropRoom();return quickMatch(QM4)}if(rs)sessSet(null);dropRoom();return rs?odaYok("Oyun sona ermiş ya da odada oyuncu kalmamış."):joinScreen("Ev sahibi yanıt vermedi. Biraz sonra yeniden dene.")}selam()};
  clearInterval(hello);hello=setInterval(hi,1500);hi()}
-const mine=()=>myPeer||((room&&room.peers&&room.peers().find(p=>p.isMe&&p.sameTab))||{}).peer;
-// eşleşmenin odası oyun başlamadan kapanırsa: oda 12 sn daha dinlenir, geç bağlanana kapandığı söylenir (yoksa cevap beklerken 11 sn kaybederdi)
-function odaTut(r){r.__t=1;const u=r.on("m",m=>{if(!m.isMe&&m.data&&m.data.t=="hello")r.emit("m",{t:"clo",to:m.peer,s:++seq}).catch(()=>{})});window.setTimeout(()=>{try{u();r.leave()}catch(e){__ce(e)}},12000)}
-// konuk: eşleşmenin odası kapanmış, sıraya dönülür. ALD: oda sahibi "aldım" dedi, kimlik denetimi sürüyor
-let ALD=0;
-function qBos(){QJ=false;clearInterval(hello);dropRoom();if(ME.id)quickMatch(QM4);else joinScreen("Oda bulunamadı veya ev sahibi yanıt vermedi.")}
-function dropRoom(){OL.auto=false;OL.st=false;clearInterval(hello);clearInterval(resync);subs.forEach(u=>{try{u()}catch(e){__ce(e)}});subs=[];if(room&&!room.__t){try{room.leave()}catch(e){__ce(e)}}room=null;M4ON=false;OL.on=false;OL.g=false;OL.G=0;OL.rem=[null,null,null];H=null;hostPeer=null;myPeer=null;CURSEL=null;lastJ="";showBn(null)}
-function leave(){RV=null;if(room){try{room.emit("m",OL.g?{t:"bye",s:++seq}:{t:"hbye",s:++seq}).catch(()=>{})}catch(e){__ce(e)}}Object.keys(PEND).forEach(id=>{clearTimeout(PEND[id].tm);delete PEND[id]});/* çıkan kişi artık ileti işlemez; oda, çıkış iletisi gittikten sonra kapanır */subs.forEach(u=>{try{u()}catch(e){__ce(e)}});subs=[];const r0=room;if(r0&&H&&H.auto&&!H.started)odaTut(r0);window.setTimeout(()=>{if(room===r0)dropRoom();else if(r0&&!r0.__t)try{r0.leave()}catch(e){__ce(e)}},150);OL.on=false;OL.g=false;if(window.__DF0!=null){DF=window.__DF0;window.__DF0=null}if(window.__BJ0!=null){BJ=window.__BJ0;window.__BJ0=null}}
+const selam=()=>{if(room&&OL.g&&!hostPeer)room.emit("m",{t:"hello",ot:room.ot,oy:GV,sn:seenEnc(),s:++seq}).catch(()=>{})};
+// konuk: yalnızca oda sahibinin iletileri işlenir; oda sahibi sunucuda değişirse oyun devredilir
+function konukDinle(){const r=room;subs.forEach(u=>{try{u()}catch(e){__ce(e)}});subs=[r.on("m",guestMsg),r.onPeers(ch=>{if(hostPeer&&ch.left.some(p=>p.peer===hostPeer))hostGone()}),r.onHal(x=>{if(room!==r||!OL.g)return;
+  if(x.hata){if(RV&&rvE())return rvOff();if(x.hata=="atildi"){sessSet(null);dropRoom(1);abortGame();return joinScreen(ODH.atildi)}return OL.st&&x.hata=="cikti"?rejoin(SESS?SESS.c:"",""):hostGone()}
+  if(x.hal.durum=="bitti"&&!OL.st)return hostGone();if(hostPeer&&r.sahip()!==hostPeer)hostGone();else if(MIG)DVR&&DVR()})]}
+// kal: üyelik sürer (aynı odaya hemen yeniden bağlanılacak)
+function dropRoom(kal){const r0=room;OL.auto=false;OL.st=false;clearInterval(hello);clearInterval(resync);subs.forEach(u=>{try{u()}catch(e){__ce(e)}});subs=[];if(r0){try{kal?r0.leave():r0.cik()}catch(e){__ce(e)}}room=null;MIG=false;DVR=null;M4ON=false;OL.on=false;OL.g=false;OL.G=0;OL.rem=[null,null,null];H=null;hostPeer=null;CURSEL=null;lastJ="";showBn(null)}
+function leave(){RV=null;if(room){try{room.emit("m",OL.g?{t:"bye",s:++seq}:{t:"hbye",s:++seq}).catch(()=>{})}catch(e){__ce(e)}}Object.keys(PEND).forEach(id=>{clearTimeout(PEND[id].tm);clearTimeout(PEND[id].sn);delete PEND[id]});/* çıkan kişi artık ileti işlemez; oda, çıkış iletisi gittikten sonra kapanır */subs.forEach(u=>{try{u()}catch(e){__ce(e)}});subs=[];const r0=room;window.setTimeout(()=>{if(room===r0)dropRoom();else if(r0)try{r0.cik()}catch(e){__ce(e)}},150);OL.on=false;OL.g=false;if(window.__DF0!=null){DF=window.__DF0;window.__DF0=null}if(window.__BJ0!=null){BJ=window.__BJ0;window.__BJ0=null}}
 function seatU(G){const U=[ME.id,null,null,null];if(H){RS().forEach(s=>{const sl=H.slots[s];if(sl&&sl.by&&!BOT[s])U[s]=sl.by});Object.keys(H.gone||{}).forEach(u=>{const g=H.gone[u];if(g&&RS().includes(g.s))U[g.s]=u})}return don(U,G)}
 function seatUid(k){if(k==0)return ME.id||(WAL&&WAL.u)||null;if(BOT[k])return null;if(H&&H.slots&&H.slots[k]&&H.slots[k].by)return H.slots[k].by;return GU[k]||null}
 async function blkSet(uid,nick,on){const i=BLK.findIndex(x=>x.id===uid),sb=SBX();
@@ -2053,15 +2067,19 @@ const vis=()=>{if(!b.classList.contains("on")&&!p.classList.contains("on")&&$("m
  b.classList.toggle("on",vok);if(!vok)close();else if(!YU.i){YU.i=1;yuzYuk()}};
 vis();LOOP(vis,250);{let until=0,run=false;const f=()=>{if(b.classList.contains("on"))posB();if(performance.now()<until)window.requestAnimationFrame(f);else run=false};window.__chTrack=ms=>{until=Math.max(until,performance.now()+ms);if(!run){run=true;window.requestAnimationFrame(f)}}}
 })();
+/* Oda sahibi gitti. Yeni sahibi sunucu belirler: çıkan sahibin yerine hemen, sesi kesilenin yerine 9 sn sonra isteyen üyeye verir.
+   DVR: sunucudaki bilgi her değiştiğinde ve 1,5 sn'de bir sorulur. Üyeler aynı anda istemesin diye numara sırasıyla dener. */
+let DVR=null;
 function migrate(){
- if(MIG)return;MIG=true;clearInterval(hello);hostPeer=null;
- if(M4ON){const G=OL.G,o0=(4-G)%4,oldNick=String(NM[o0]||"Oyuncu");RNK[o0]=oldNick;if(!elim[o0]){NM[o0]=bnm(o0);BOT[o0]=true}renderOrd();barNm();note("📡",oldNick.toLocaleUpperCase("tr")+" AYRILDI","Oyun devrediliyor","#8a8f98",2400);
-  const al=[1,2,3].filter(i=>i!=o0&&GU[i]&&!BOT[i]);if(!al.length||al.every(i=>(i+G)%4>G)){window.setTimeout(()=>{if(OL.g&&!hostPeer)becomeHost()},900);return}
-  let t=0;hello=setInterval(()=>{if(hostPeer){clearInterval(hello);return}if(!room||++t>9){clearInterval(hello);if(room&&OL.g)becomeHost();return}room.emit("m",{t:"hello",pw:SESS?SESS.pw:"",sn:seenEnc(),v:VER,s:++seq}).catch(()=>{})},1500);return}
- const G=OL.G,o0=(3-G)%3,ot=3-o0,otG=(ot+G)%3,alive=!!GU[ot]&&!BOT[ot],oldNick=String(NM[o0]||"Oyuncu").replace(/ \(Bot\)$/,"");
- RNK[o0]=oldNick;NM[o0]=bnm(o0);BOT[o0]=true;renderOrd();barNm();note("📡",oldNick.toLocaleUpperCase("tr")+" AYRILDI","Oyun devrediliyor","#8a8f98",2400);
- if(!alive||G<otG){window.setTimeout(()=>{if(OL.g&&!hostPeer)becomeHost()},900);return}
- let t=0;hello=setInterval(()=>{if(hostPeer){clearInterval(hello);return}if(!room||++t>9){clearInterval(hello);if(room&&OL.g)becomeHost();return}room.emit("m",{t:"hello",pw:SESS?SESS.pw:"",sn:seenEnc(),v:VER,s:++seq}).catch(()=>{})},1500)}
+ if(MIG)return;MIG=true;clearInterval(hello);const R=room,eski=hostPeer||R.sahip(),G=OL.G,K=M4ON?4:3,o0=(K-G)%K,ad=String(NM[o0]||"Oyuncu");hostPeer=null;R.ot=Math.random().toString(36).slice(2,10);/* yeni sahip bizi yeniden bağlanan sayar, oyunun hâlini baştan yollar */
+ RNK[o0]=ad;if(!M4ON||!elim[o0]){NM[o0]=bnm(o0);BOT[o0]=true}renderOrd();barNm();note("📡",ad.toLocaleUpperCase("tr")+" AYRILDI","Oyun devrediliyor","#8a8f98",2400);
+ const t0=performance.now(),sira=R.hal.uye.filter(u=>u.d=="var"&&String(u.n)!==eski).findIndex(u=>String(u.n)===R.peer);let son=0,ol=0;
+ DVR=()=>{if(room!==R||!OL.g||hostPeer){clearInterval(hello);DVR=null;return}
+  if(R.ev()){clearInterval(hello);DVR=null;const g=performance.now()-t0;window.setTimeout(()=>{if(room===R&&OL.g&&!hostPeer)becomeHost()},Math.max(0,900-g));return}
+  const g=performance.now()-t0;if(g>45000){clearInterval(hello);sessSet(null);dropRoom();abortGame();return odaYok("Oda sahibiyle bağlantı kurulamadı.")}
+  if(R.sahip()!==eski||g-ol>4500){ol=g;selam()}
+  if(R.sahip()===eski&&g>=Math.max(0,sira)*2500&&g-son>=1400){son=g;R.devral().then(()=>DVR&&DVR())}};
+ hello=setInterval(()=>DVR&&DVR(),1500);DVR()}
 // devralan kişi maç sayılarını son durum bilgisinden alır
 function stGeri(){stR();try{const g=window.STG;if(Array.isArray(g)&&g.length==STS.length)STS=STS.map((x,i)=>Object.assign(x,g[i]))}catch(e){__ce(e)}}
 function becomeHost(){
@@ -2069,19 +2087,19 @@ function becomeHost(){
  if(window.__DF0==null)window.__DF0=DF;if(window.__BJ0==null)window.__BJ0=BJ;[DF,BJ]=GZB;
  if(M4ON){const G=OL.G,o0=(4-G)%4;subs.forEach(u=>{try{u()}catch(e){__ce(e)}});
   OL.g=false;OL.G=0;OL.on=true;OL.st=false;OL.rem=[null,null,null,null];MIG=false;
-  H={code:SESS?SESS.c:"",mode:4,pw:SESS?SESS.pw:"",need:3,slots:{1:null,2:null,3:null},started:true,auto:OL.auto,gone:{},ep:HEP+1,pm:GPM?GPM.slice():[0,1,2]};
+  H={code:room.kod,mode:4,pw:SESS?SESS.pw:"",need:3,slots:{1:null,2:null,3:null},started:true,auto:OL.auto,gone:{},pm:GPM?GPM.slice():[0,1,2]};
   [1,2,3].forEach(i=>{if(GU[i]){H.gone[GU[i]]={s:i,nick:i==o0?(RNK[o0]||"Oyuncu"):String(NM[i]),el:elim[i]?1:0};if(i!=o0&&!BOT[i]&&!elim[i]){RNK[i]=NM[i];NM[i]=bnm(i);BOT[i]=true}}});barNm();
-  subs=[room.on("m",hostMsg),room.onPeers(ch=>ch.left.forEach(p=>peerLeft(p.peer)))];
+  hostDinle();
   stGeri();GID++;if(!jkRest())JK=JK0();TRP=trpRest();DBL2=[null,null,null,null];KUMA=[0,0,0,0];BRG=[0,0,0,0];DBX=null;KUM=null;CJ=0;ARM=[0,0,0,0];GCJ=1;BT=[0,0,0,0];SHD=[0,0,0,0];NOJ=0;EXPP=null;asked=[];nasked=[];busy=false;stopSel();clearInterval(window.QI);stopTick();
   document.querySelectorAll(".ovl,.atm,.atr,#pst,.fly").forEach(e=>e.remove());$("q").style.display="none";clr();showBn(null);
   puanYaz();renderOrd();draw();startResync();note("📡","OYUN SENDE","Oyuna devam ediyorsun","#3fb950",2600);gt(devral,2200);return}
  const G=OL.G,o0=(3-G)%3,ot=3-o0,mode=GMODE||2;
  subs.forEach(u=>{try{u()}catch(e){__ce(e)}});
  OL.g=false;OL.G=0;OL.on=true;OL.st=false;OL.rem=[null,null,null];MIG=false;
- H={code:SESS?SESS.c:"",mode,pw:SESS?SESS.pw:"",need:mode==2?1:2,slots:{1:null,2:null},started:true,auto:OL.auto,gone:{},ep:HEP+1,pm:GPM?[0,1,2].map(i=>GPM[(i+G)%3]):[0,1,2]};
+ H={code:room.kod,mode,pw:SESS?SESS.pw:"",need:mode==2?1:2,slots:{1:null,2:null},started:true,auto:OL.auto,gone:{},pm:GPM?[0,1,2].map(i=>GPM[(i+G)%3]):[0,1,2]};
  if(GU[o0])H.gone[GU[o0]]={s:o0,nick:RNK[o0]||String(NM[o0]).replace(/ \(Bot\)$/,"")};
  if(GU[ot]&&!BOT[ot]){const nk=String(NM[ot]).replace(/ \(Bot\)$/,"");H.gone[GU[ot]]={s:ot,nick:nk};BOT[ot]=true;RNK[ot]=nk;NM[ot]=bnm(ot);barNm()}
- subs=[room.on("m",hostMsg),room.onPeers(ch=>ch.left.forEach(p=>peerLeft(p.peer)))];
+ hostDinle();
  stGeri();GID++;if(!jkRest()){JK=JK0();JK[0]=jkArr(JLD());RS().forEach(p=>{if((BJ||M4)&&!(OL.on&&OL.rem&&OL.rem[p]))JK[p]=jkArr({mc:rnd([0,2,4]).slice(0,3),num:rnd(JNM.filter(k=>k!=18)).slice(0,2),map:[11]})})}TRP=trpRest();DBL2=[null,null,null,null];KUMA=[0,0,0,0];BRG=[0,0,0,0];DBX=null;KUM=null;CJ=0;ARM=[0,0,0,0];GCJ=1;BT=[0,0,0,0];SHD=[0,0,0,0];NOJ=0;EXPP=null;asked=[];nasked=[];busy=false;stopSel();clearInterval(window.QI);stopTick();
  document.querySelectorAll(".ovl,.atm,.atr,#pst,.fly").forEach(e=>e.remove());$("q").style.display="none";clr();showBn(null);
  puanYaz();renderOrd();draw();startResync();
@@ -2115,10 +2133,10 @@ function voteFx(vr,me){let tot=3000;try{const LB={d:["Kolay","Orta","Zor"],b:["H
    gt(()=>{let i=0,d=100;const tk=()=>{if(!el.isConnected)return;if(d<330){el.textContent=LB[k][r.t[i++%r.t.length]];sfx("tik_tak");d*=1.17;gt(tk,d)}else{el.className="fin";el.textContent=LB[k][r.v];em.textContent="Kura sonucu";sfx("ok")}};tk()},a+2100)}
   t0+=dur(r)});
  tot=t0+1500;gt(()=>{e.classList.add("out");gt(()=>e.remove(),400)},tot-400)}catch(x){__ce(x)}return tot}
-let RSM=false,MKU=0,GU=[null,null,null],GPM=null,GMODE=2,MIG=false,HEP=0,RJT=0;
+let RSM=false,MKU=0,GU=[null,null,null],GPM=null,GMODE=2,MIG=false,RJT=0;
 function jkRest(){const g=window.GJK;if(!Array.isArray(g))return false;JK=JK0();g.forEach((a,i)=>{if(Array.isArray(a)&&JK[i])JK[i]=a.slice(0,19)});return true}
 function trpRest(){const t={};(window.GTP||[]).forEach(x=>{if(Array.isArray(x))t[x[0]]=x[1]});return t}
-function rejoin(c,pw){if(!c||Date.now()-RJT<15000)return;RJT=Date.now();Object.keys(PEND).forEach(id=>{clearTimeout(PEND[id].tm);delete PEND[id]});dropRoom();abortGame();joinRoom(c,pw||"",1)}
+function rejoin(c,pw){if(!c||Date.now()-RJT<15000)return;RJT=Date.now();Object.keys(PEND).forEach(id=>{clearTimeout(PEND[id].tm);delete PEND[id]});dropRoom(1);abortGame();joinRoom(c,pw||"",1)}
 /* Bölge el değiştiren kopya, konuğun soru ya da sonuç ekranı hâlâ açıkken gelirse ekran kapanana dek (en çok 1,8 sn) bekler;
    arkasından gelenler de sırayla bekler ki harita ekran kapanmadan boyanmasın */
 let HLD=[],HLT=0;
@@ -2131,16 +2149,14 @@ function hldGo(){if(HLT)return;HLT=1;const r=room;harAc(z=>{HLT=0;const l=HLD;HL
 const sySay=o=>{if(!o||typeof o!="object")return null;const r={};Object.keys(o).forEach(k=>{r[k]=typeof o[k]=="boolean"?o[k]:Math.max(0,Math.min(1e6,+o[k]||0))});return r};
 function guestMsg(m){
  const d=m.data;if(!d)return;
- if(m.isMe&&m.sameTab){if(d.t=="hello")myPeer=m.peer;return}
- if(d.t=="hb"){if(RV){if(rvE()&&m.peer===hostPeer&&Array.isArray(d.hu)&&ME.id&&!d.hu.includes(ME.id))rvOff();return}if(OL.g&&OL.st&&SESS&&m.by!==ME.id){if(m.peer===hostPeer){HEP=d.ep|0;if(Array.isArray(d.hu)&&ME.id&&!d.hu.includes(ME.id))rejoin(SESS.c,SESS.pw)}else if((d.ep|0)>HEP)rejoin(SESS.c,SESS.pw)}return}
- if(hostPeer&&m.peer===hostPeer){LAN=0;if(d.t=="la")return}
- if(d.t=="hbye"){if(hostPeer&&m.peer===hostPeer)hostGone();return}/* oda sahibi çıktı: oyun beklemeden devredilir */
- if(d.to!==mine())return;
- if(d.t=="welcome"){if(hostPeer)return;if(d.v!==VER){clearInterval(hello);sessSet(null);dropRoom();return joinScreen("Sürümler eşleşmiyor (oda: v"+(d.v||"?")+", sen: v"+VER+"). Odaya katılan tüm oyuncuların oyunu güncel sürümde olduğundan emin olun.")}QJ=false;MIG=false;GMODE=d.mode||2;M4ON=GMODE==4;hostPeer=m.peer;clearInterval(hello);OL.G=d.slot;OL.g=true;OL.on=true;if(SESS)sessSet({c:SESS.c,pw:SESS.pw,t:Date.now()});if(OL.auto)odaDinle(hostPeer);waitScreen([]);return}
- if(d.t=="al"){ALD=1;return}
- if(d.t=="clo"){if(QJ&&!hostPeer)qBos();return}
- if(d.t=="deny"){const w=d.why,o=OL.auto||RSM;clearInterval(hello);sessSet(null);dropRoom();return o?odaYok(w||"Katılamadın."):joinScreen(w||"Katılamadın.")}
- if(m.peer!==hostPeer)return;
+ if(!room||m.peer!==room.sahip())return;/* yalnızca sunucunun bildirdiği oda sahibi */
+ if(d.t=="hi"){selam();return}
+ if(d.t=="hbye"){if(hostPeer)hostGone();return}/* oda sahibi çıktı: oyun beklemeden devredilir */
+ if(!hostPeer){if(d.t=="deny"){const w=String(d.why||"Katılamadın.").slice(0,160),o=OL.auto||RSM;clearInterval(hello);sessSet(null);dropRoom();return o?odaYok(w):joinScreen(w)}
+  if(d.t!="welcome")return;if(d.v!==VER){clearInterval(hello);sessSet(null);dropRoom();return joinScreen(surMsg(d.v))}MIG=false;DVR=null;GMODE=d.mode||2;M4ON=GMODE==4;hostPeer=m.peer;clearInterval(hello);OL.G=d.slot;OL.g=true;OL.on=true;if(SESS)sessSet({c:SESS.c,pw:SESS.pw,t:Date.now()});if(OL.auto)odaDinle(hostPeer);waitScreen([]);return}
+ LAN=0;if(d.t=="la"||d.t=="welcome"||d.t=="deny")return;
+ // oda sahibi bu telefonu maçta saymıyorsa (bağlantı kopmuş, yerine bot geçmiş) yeniden katılınır
+ if(d.t=="hb"){if(d.yok){if(RV&&rvE())rvOff();else if(OL.st&&SESS)rejoin(SESS.c,SESS.pw)}return}
  const a=d.a||[];
  {const w=MKU-performance.now();if(w>0&&!d.__d&&["ask","sq","watch","duel","sqn","sj","bk"].includes(d.t)){d.__d=1;window.setTimeout(()=>guestMsg(m),w+30);return}}
  if(!d.__h&&(HLD.length||hldMi(d))){HLD.push(m);hldGo();return}
@@ -2178,17 +2194,19 @@ function guestMsg(m){
   case"jkBadge":jkBadge(a[0],a[1],a[2]);break;
   case"goldAnim":goldAnim(a[0]);break;
   case"duelCue":duelCue(a[0],Array.isArray(a[1])?a[1].slice(0,4).map(x=>x|0):null);break;
-  case"sj":specJ(a[0],a[1]);break;case"qsw":window.QSWAP&&QSWAP(a[0]);break;case"spy":window.SPYF&&SPYF(a[0],a[1]);break;case"sab":window.NUMSAB&&NUMSAB();break;case"jsel":jsOpen({T:a[0]||60000,t0:Date.now(),onReady:jl=>{OLH.jlSend(jl);gmjYaz(jkArr(jl))}});break;case"jrd":jsPaintRd(a[0]);break;case"arma":armOku(a[0]);jsArma();armPan();break;case"hd":if(turn==0&&!busy)hdGos(a[0]|0);break;case"jgo":jsClose();girShow();break;
+  case"sj":specJ(a[0],a[1]);break;case"jr":if(d.id===SORU)window.JRF&&JRF(d.k|0,d.x);break;case"qsw":window.QSWAP&&QSWAP(a[0]);break;case"spy":window.SPYF&&SPYF(a[0],a[1]);break;case"sab":window.NUMSAB&&NUMSAB();break;case"jsel":jsOpen({T:a[0]||60000,t0:Date.now(),onReady:jl=>{OLH.jlSend(jl);gmjYaz(jkArr(jl))}});break;case"jrd":jsPaintRd(a[0]);break;case"arma":armOku(a[0]);jsArma();armPan();break;case"hd":if(turn==0&&!busy)hdGos(a[0]|0);break;case"jgo":jsClose();girShow();break;
   case"sqe":specE(a[0],a[1]);break;
-  case"rv":window.RVL&&window.RVL(a[0]);break;
+  case"rv":if(a[0]&&Array.isArray(a[0].picks))window.RVL?window.RVL(a[0]):window.RVG&&window.RVG(a[0]);break;
   case"ask":onAsk(d);break}}
 // ev sahibinden gelen arma listesi: dört tam sayı, -1 henüz seçilmedi
 const armOku=a=>{if(Array.isArray(a)&&a.length==4)ARMA=a.map(x=>Number.isInteger(x)&&x>=0&&x<ARS.length?x:-1)};
 function onAsk(d){
  if(d.k=="sel"){turn=0;busy=false;SELID=d.id;SELM=d.mode||"";CJQ=d.mode!="exp"?1:0;CURSEL=d.list;GBR=d.br||[];if(d.mode=="atk")GMJ[17]=GBR.length?1:0;hl(d.list);selTimer()}
  else if(d.k=="cat"){busy=true;CURSEL=null;GCJ=0;CJ=0;cjHide();catPick(c=>ans(d.id,c),10000)}
- else if(d.k=="mc"){busy=true;CURSEL=null;askMC(d.tt,d.q,ok=>{mstAdd(!!ok)/* kategori ustalığı: oda sahibi yalnızca kendi cevabını sayar, konuk kendininkini burada sayar */;ans(d.id,ok)},d.opp||null,(ok,c)=>{if(room)room.emit("m",{t:"pk",id:d.id,ok,c,s:++seq}).catch(()=>{})},!!d.dfr,{av:d.jk||[0,0,0,0,0,0,0],def:!!d.df,send:(k,x)=>{if(room)room.emit("m",{t:"jk",id:d.id,k,x,s:++seq}).catch(()=>{})}},d.vs||null)}
- else if(d.k=="num"){busy=true;CURSEL=null;askNum(d.tt,(v,ms)=>ans(d.id,v,ms),{av:d.jk||[0,0,0,0,0,0,0],a:d.a,send:k=>{if(room)room.emit("m",{t:"jk",id:d.id,k,s:++seq}).catch(()=>{})}},d.vs||null)}}
+ else if(d.k=="mc"||d.k=="num"){busy=true;CURSEL=null;SORU=d.id;const yol=o=>{if(room)room.emit("m",Object.assign({id:d.id,s:++seq},o)).catch(()=>{})},J={av:d.jk||[0,0,0,0,0,0,0],uz:1,on:d.on|0,send:k=>yol({t:"jk",k})};
+  if(d.k=="mc")askMC(d.tt,d.q,ok=>{mstAdd(!!ok)/* kategori ustalığı: oda sahibi yalnızca kendi cevabını sayar, konuk kendininkini burada sayar */;yol({t:"a"})},null,(ok,c)=>yol({t:"pk",c}),!!d.dfr,J,d.vs||null);
+  else askNum(d.tt,(v,ms,v2)=>yol({t:"a",v,v2}),J,d.vs||null);yol({t:"gr"})}}
+let SORU=0;
 // konuk: menü ya da maç sonu ekranı bulutların altında kapanır (d.jk: süren maça dönüş)
 function bulMenu(d){const m=$("menu");if(m.style.display=="none"&&"jk" in d)return;bulKap(()=>{m.style.display="none"})}
 function mirrorInit(d){GZB=[[0,1,2].includes(d.df)?d.df:1,d.bj===1?1:0];M4=M4ON=!!d.m4;if(d.G!=null)OL.G=d.G;setMap(M4?20:18);document.body.classList.toggle("t4",M4);RV=null;rvClr();if(SESS)sessSet({c:SESS.c,pw:SESS.pw,t:Date.now()});macSil();yikYuk();document.body.classList.add("ing");gmjYaz(d.jk||jkArr(JLD()));JK=JK0();window.GJK=null;window.GTP=null;GTRP=new Set(d.trp||[]);JMODE=null;KARM=0;DSEL=null;jsClose();CJ=0;OL.st=true;SUMD=null;GMS=null;MRS=null;GU=d.u||[null,null,null];if(d.mid){OL.mid=d.mid;mjoin(d.mid,GU)}GPM=d.pm;RPQ.length=0;GID++;showBn(null);$("bar").innerHTML="";document.body.classList.remove("endd");document.querySelectorAll(".ovl,.atm,.atr,#pst").forEach(e=>e.remove());

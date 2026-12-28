@@ -13,7 +13,7 @@ const GCID="627548957052-g89p14r7ols6kq17o1gmecfobnbme9cr.apps.googleusercontent
 let OAE=(()=>{try{const h=new URLSearchParams(location.hash.slice(1)),q=new URLSearchParams(location.search),g=q.get("gg");if(g==="1")localStorage.setItem("fa_gg","1");else if(g==="0")localStorage.removeItem("fa_gg");const c=h.get("error_code")||q.get("error_code")||h.get("error")||q.get("error");if(!c&&g==null)return null;history.replaceState(null,"",location.pathname+(c?"":location.hash));return c?{c,d:h.get("error_description")||q.get("error_description")||""}:null}catch(e){return null}})();
 window.__faST=FAST;window.faSetRem=v=>{try{localStorage.setItem("fa_rem",v?"1":"0")}catch(e){__ce(e)}};
 let sb=null;
-let TEK={};const OKUR=/\/rpc\/(my_(stats|pid|friends|blocks|wallet|xp)|get_(looks|levels)|shop_state|friend_board|is_admin|touch_seen|nick_free|season_board|player_(info|card))\b/;
+let TEK={};const OKUR=/\/rpc\/(my_(stats|pid|friends|blocks|wallet|xp)|get_(looks|levels)|shop_state|friend_board|is_admin|touch_seen|nick_free|season_board|player_(info|card)|oda_nabiz|es_ara)\b/;
 const agFetch=async(u,o)=>{const yaz=!!(o&&o.method&&o.method!=="GET"&&o.method!=="HEAD")&&!OKUR.test(String(u&&u.url||u));try{const r=await fetch(u,o);agSon(r.status<500&&r.status!==429);if((r.status===429||r.status>=500)&&/\/token\?grant_type=refresh_token/.test(String(u&&u.url||u)))throw new TypeError("Failed to fetch");/* geçici sunucu hatası oturumu kapatmasın: kitaplık bunu ağ hatası sayıp yeniden dener */return r}catch(e){if(!(o&&o.signal&&o.signal.aborted))agSon(false);throw e}finally{if(yaz)TEK={}}};
 const tek=(k,f)=>{const o=TEK[k],z=Date.now();if(o&&z-o.z<8000)return o.p;const n={z,p:f()};TEK[k]=n;const s=()=>{if(TEK[k]===n)delete TEK[k]};n.p.then(s,s);return n.p};
 const cli=()=>{if(sb)return sb;if(!window.supabase||!window.supabase.createClient)throw new Error("Sunucu kitaplığı yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.");sb=window.supabase.createClient(URL_,KEY,{auth:{storage:FAST,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},realtime:{heartbeatIntervalMs:15000,timeout:15000},global:{fetch:agFetch}});try{sb.auth.onAuthStateChange((ev,ses)=>{if(ev==="SIGNED_OUT")dustu();const u=ses&&ses.user?ses.user.id:null;if(window.__au!==undefined&&window.__au!==u){try{window.walReset&&window.walReset()}catch(e){__ce(e)}}const nw=u&&window.__au!==u;window.__au=u;if(nw)window.setTimeout(()=>window.lkPre&&window.lkPre(u),0)})}catch(e){__ce(e)}return sb};
@@ -202,26 +202,64 @@ const user={
  async me(){const s=await sess();if(!s)return null;let adm=false;try{adm=ok(await cli().rpc("is_admin"))===true}catch(e){__ce(e)}return{name:(s.user.user_metadata&&s.user.user_metadata.nick)||(gHas(s.user)?"":s.user.email)||"",isOwner:adm}},
  async profiles(ids){const o={};try{const a=ok(await cli().from("profiles").select("id,email").in("id",ids))||[];a.forEach(x=>o[x.id]={name:x.email})}catch(e){__ce(e)}return o}
 };
-// ---- room ----
-const rid=()=>Math.random().toString(36).slice(2,10);
-async function join(name){
- const c=cli(),peer=rid(),by=await uid(),H=[],P=[],seen={},pend={},GRACE=9000,oda={};
- const ch=c.channel(name,{config:{broadcast:{self:true,ack:false},presence:{key:peer}}});
- ch.on("broadcast",{event:"m"},({payload})=>{if(!payload)return;const me=payload.peer===peer,pr=typeof payload.peer=="string"?netSafe(payload.peer):null,byv=typeof payload.by=="string"?netSafe(payload.by):null,data=netSafe(payload.data);if(pr)seen[pr]=Date.now();H.forEach(f=>{try{f({data,peer:pr,by:byv,isMe:me,sameTab:me})}catch(e){console.error(e)}})});
- ch.on("presence",{event:"join"},({newPresences})=>{(newPresences||[]).forEach(p=>{if(pend[p.peer]){clearTimeout(pend[p.peer]);delete pend[p.peer];try{window.OLWAIT&&window.OLWAIT(p.peer,0)}catch(e){__ce(e)}}})});
- ch.on("presence",{event:"leave"},({leftPresences})=>{if(oda.__t)return;/* kapanmış, yalnızca cevap için açık tutulan oda */(leftPresences||[]).forEach(p=>{if(!p||!p.peer||p.peer===peer||pend[p.peer])return;const t0=Date.now();try{window.OLWAIT&&window.OLWAIT(p.peer,1)}catch(e){__ce(e)}pend[p.peer]=setTimeout(()=>{delete pend[p.peer];if(oda.__t)return;try{window.OLWAIT&&window.OLWAIT(p.peer,0)}catch(e){__ce(e)}if((seen[p.peer]||0)>t0)return;const left=[{peer:p.peer}];P.forEach(f=>{try{f({left,joined:[]})}catch(e){console.error(e)}})},GRACE)})});
- let joined=false;try{await new Promise((res,rej)=>{let done=false;const tm=setTimeout(()=>{if(!done){done=true;rej(new Error("zaman aşımı"))}},9000);ch.subscribe(st=>{if(done){if(st==="SUBSCRIBED"&&joined){try{ch.track({peer})}catch(e){__ce(e)}}return}if(st==="SUBSCRIBED"){done=true;clearTimeout(tm);res()}else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"||st==="CLOSED"){done=true;clearTimeout(tm);rej(new Error(st))}})})}catch(e){Object.keys(pend).forEach(k=>clearTimeout(pend[k]));try{c.removeChannel(ch)}catch(x){__ce(x)}throw e}joined=true;
- try{await ch.track({peer})}catch(e){__ce(e)}
- return Object.assign(oda,{
-  peer,
-  async emit(topic,data){const r=await ch.send({type:"broadcast",event:topic,payload:{data,peer,by}});if(r&&r!=="ok")throw new Error(String(r))},
-  on(topic,fn){H.push(fn);return()=>{const i=H.indexOf(fn);if(i>=0)H.splice(i,1)}},
-  onPeers(fn){P.push(fn);return()=>{const i=P.indexOf(fn);if(i>=0)P.splice(i,1)}},
-  presence(){},
-  leave(){Object.keys(pend).forEach(k=>clearTimeout(pend[k]));try{c.removeChannel(ch)}catch(e){__ce(e)}}
- })
-}
-const room={join};
+// ---- oda ----
+/* Odalar, üyeler, oda sahibi, şifre, eşleşme sırası ve davetler sunucuda tutulur (supabase-v310.sql).
+   Oda iletileri her gönderen-alıcı çifti için ayrı ve izinli bir kanaldan gider: oda:<oda>:<gönderen üye>:<alıcı üye>.
+   Kanala yalnızca adındaki gönderen yazabilir; iletinin kimden geldiği kanalın adından okunur, içeriğinden değil.
+   oda:<oda>:0:0 sunucu duyurusu, kisi:<hesap> kişiye özel bildirimdir; ikisine de yalnızca sunucu yazar.
+   OD: sunucuya açılan iki yol (rpc, kanal). Testler bunların yerine sahtesini koyar. */
+const rid=()=>Math.random().toString(36).slice(2,10),VER=(document.title.match(/v(\d+\.\d+)/)||[])[1]||"";
+let OTK=null;const jeton=async()=>{const s=await sess();if(!s)throw new Error("Giriş yapılmamış");if(OTK!==s.access_token){OTK=s.access_token;cli().realtime.setAuth(OTK)}return s};
+const OD={bek:9000,uid,
+ async rpc(f,a){const r=await cli().rpc(f,a||{});if(r.error)throw r.error;return r.data},
+ // sayfa kapanırken: yanıt beklenmez, istek sayfadan sonra da sürer
+ son(f,a){try{if(OTK)fetch(URL_+"/rest/v1/rpc/"+f,{method:"POST",keepalive:true,headers:{apikey:KEY,Authorization:"Bearer "+OTK,"Content-Type":"application/json"},body:JSON.stringify(a||{})}).catch(()=>{})}catch(e){__ce(e)}},
+ /* o.al(olay,içerik): gelen ileti. o.iz: bu kanalda kendi varlığını bildirir. o.var(anahtar,1|-1): karşı tarafın varlığı. */
+ async kanal(konu,o){await jeton();const c=cli(),ch=c.channel(konu,{config:{private:true,broadcast:{self:false,ack:false},presence:{enabled:!!(o.iz||o.var),key:o.iz||""}}});
+  if(o.al)ch.on("broadcast",{event:"*"},m=>o.al(m.event,m.payload));
+  if(o.var){ch.on("presence",{event:"join"},x=>o.var(String(x.key),1));ch.on("presence",{event:"leave"},x=>{const k=String(x.key);if(!(ch.presenceState()[k]||[]).length)o.var(k,-1)})}
+  const iz=()=>{if(o.iz)try{ch.track({n:o.iz})}catch(e){__ce(e)}};let acik=false;
+  try{await new Promise((res,rej)=>{let bitti=false;const tm=setTimeout(()=>{if(!bitti){bitti=true;rej(new Error("zaman aşımı"))}},9000);
+   ch.subscribe(st=>{if(st==="SUBSCRIBED"){acik=true;iz();o.ac&&o.ac()}else acik=false;if(bitti)return;if(st==="SUBSCRIBED"){bitti=true;clearTimeout(tm);res()}else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"||st==="CLOSED"){bitti=true;clearTimeout(tm);rej(new Error(st))}})})}catch(e){try{c.removeChannel(ch)}catch(x){__ce(x)}throw e}
+  return{hazir:()=>acik&&c.realtime.isConnected()&&ch.state==="joined",yolla:(ev,pl)=>ch.send({type:"broadcast",event:ev,payload:pl}),kapat(){try{c.removeChannel(ch)}catch(e){__ce(e)}}}}};
+/* Oda nesnesi. hal: sunucudaki son bilgi {id,kod,mod,oto,durum,sahip,ep,uye:[{n,u,ad,d}]}, ben: kendi üye numaram.
+   emit: oda sahibi "to" ile bir üyeye, "to" yoksa bütün üyelere; üye yalnızca oda sahibine yollar.
+   on: {data, peer (gönderenin üye numarası), by (gönderenin hesabı)}. onPeers: bağlantısı kopan üye. onHal: sunucudaki bilgi değişti ({hata} ise odada değilim). */
+function odaAc(hal0){let S=hal0;const ben=S.ben,peer=String(ben),H=[],P=[],D=[],K={},pend={};let kapali=false,basla=false,nt=0,dz=0,duy=null;
+ const uye=n=>S.uye.find(u=>String(u.n)===String(n)),ev=()=>S.sahip===ben,cagir=(L,x)=>L.slice().forEach(f=>{try{f(x)}catch(e){console.error(e)}}),
+  bekle=(m,a)=>{try{window.OLWAIT&&window.OLWAIT(m,a)}catch(e){__ce(e)}},sil=m=>{if(pend[m]){clearTimeout(pend[m]);delete pend[m];bekle(m,0)}},
+  gitti=m=>{sil(m);if(!kapali&&K[m])cagir(P,{left:[{peer:m}],joined:[]})},
+  varlik=(m,k,y,ms)=>{if(kapali||k!==m||!K[m])return;if(y>0){K[m].gor=1;sil(m);return}if(pend[m])return;if(ms===0)return gitti(m);bekle(m,1);const t0=Date.now();pend[m]=setTimeout(()=>{if((K[m]&&K[m].son||0)>t0)sil(m);else gitti(m)},OD.bek)},
+  bosalt=k=>{const g=Date.now();while(k.q.length&&k.yaz&&k.yaz.hazir()){const x=k.q.shift();if(g-x[0]<8000)k.yaz.yolla("m",x[1])}},
+  kapat=m=>{const k=K[m];if(!k)return;delete K[m];sil(m);k.bit=1;[k.yaz,k.oku].forEach(x=>x&&x.kapat())},
+  // karşı üyeyle iki kanal açılır: biri yalnızca benim yazdığım, biri yalnızca onun yazdığı
+  ac=m=>{if(K[m])return;const k=K[m]={q:[],son:0};
+   const dene=async(ad,konu,o)=>{for(let i=0;!kapali&&!k.bit;i++){try{const x=await OD.kanal(konu,o);if(kapali||k.bit)return x.kapat();k[ad]=x;return}catch(e){if(i>5)return __ce(e);await new Promise(r=>setTimeout(r,400+i*600))}}};
+   Promise.all([dene("oku","oda:"+S.id+":"+m+":"+ben,{al:(o,p)=>{if(kapali||k.bit||o!=="m")return;k.son=Date.now();const u=uye(m);cagir(H,{data:netSafe(p),peer:m,by:u?u.u:null})},var:(x,y,ms)=>varlik(m,x,y,ms)}),dene("yaz","oda:"+S.id+":"+ben+":"+m,{iz:peer,ac:()=>setTimeout(()=>bosalt(k),0)})]).then(()=>{if(kapali||k.bit)return;bosalt(k);if(ev())gonder(m,{t:"hi"})})},
+  gonder=(m,d)=>{const k=K[m];if(!k)return;if(k.yaz&&k.yaz.hazir()&&!k.q.length)k.yaz.yolla("m",d);else{k.q.push([Date.now(),d]);if(k.q.length>80)k.q.shift()}},
+  bagla=()=>{const L=ev()?S.uye.filter(u=>u.n!==ben&&u.d==="var").map(u=>String(u.n)):[String(S.sahip)];Object.keys(K).forEach(m=>L.includes(m)||kapat(m));L.forEach(ac)},
+  uygula=y=>{if(kapali||!y)return S;y=netSafe(y);if(y.hata){if(["yok","cikti","atildi"].includes(y.hata)){const e=S;S=Object.assign({},S,{durum:"bitti"});cagir(D,{hata:y.hata,eski:e})}return S}if(y.id!==S.id||y.ep<S.ep)return S;const e=S;S=y;bagla();if(JSON.stringify(e)!==JSON.stringify(y))cagir(D,{hal:y,eski:e});return S},
+  nabiz=async()=>{if(kapali)return;try{const y=await OD.rpc("oda_nabiz",{p_oda:S.id});uygula(y);if(basla&&ev()&&S.durum==="lobi")await OD.rpc("oda_basla",{p_oda:S.id})}catch(e){__ce(e)}},
+  dur=()=>{kapali=true;clearInterval(nt);clearTimeout(dz);Object.keys(pend).forEach(sil);Object.keys(K).forEach(kapat);if(duy)duy.kapat()};
+ nt=setInterval(nabiz,4000);bagla();
+ (async()=>{for(let i=0;!kapali&&i<6;i++){try{const x=await OD.kanal("oda:"+S.id+":0:0",{al:()=>{clearTimeout(dz);dz=setTimeout(nabiz,60)}});if(kapali)return x.kapat();duy=x;nabiz();return}catch(e){__ce(e);await new Promise(r=>setTimeout(r,800+i*800))}}})();
+ return{id:S.id,kod:S.kod,peer,ot:rid(),get hal(){return S},ev,sahip:()=>String(S.sahip),uye,nabiz,
+  async emit(t,d){if(kapali)return;if(ev()){const{to,...x}=d;if(to!=null)gonder(String(to),x);else Object.keys(K).forEach(m=>gonder(m,x))}else gonder(String(S.sahip),d)},
+  on(t,f){H.push(f);return()=>{const i=H.indexOf(f);if(i>=0)H.splice(i,1)}},onPeers(f){P.push(f);return()=>{const i=P.indexOf(f);if(i>=0)P.splice(i,1)}},onHal(f){D.push(f);return()=>{const i=D.indexOf(f);if(i>=0)D.splice(i,1)}},
+  basla(){basla=true;OD.rpc("oda_basla",{p_oda:S.id}).catch(__ce)},
+  async devral(){const e=S.ep;try{uygula(await OD.rpc("oda_devral",{p_oda:S.id,p_ep:e}))}catch(x){__ce(x)}return S},
+  leave:dur,cik(son){if(kapali)return;dur();if(son)OD.son("oda_cik",{p_oda:S.id});else OD.rpc("oda_cik",{p_oda:S.id}).catch(__ce)}}}
+const odaS=y=>y&&y.id?odaAc(netSafe(y)):netSafe(y);
+const room={
+ async ac(mod,sifre){return odaS(await OD.rpc("oda_ac",{p_mod:mod,p_surum:VER,p_sifre:sifre||null}))},
+ async gir(kod,sifre){return odaS(await OD.rpc("oda_gir",{p_kod:kod,p_surum:VER,p_sifre:sifre||null}))},
+ // eşleşme sırası: {bekle:[{u,ad,ok,y}]} ya da kurulan oda
+ async ara(mod,onay){return odaS(await OD.rpc("es_ara",{p_mod:mod,p_surum:VER,p_onay:!!onay}))},
+ araCik(son){if(son)OD.son("es_cik");else OD.rpc("es_cik").catch(__ce)},
+ davet:(oda,kim)=>OD.rpc("davet_gonder",{p_oda:oda,p_kime:kim}),
+ yanit:(oda,ok,neden)=>OD.rpc("davet_yanit",{p_oda:oda,p_kabul:!!ok,p_neden:neden||null}),
+ haber:kim=>OD.rpc("arkadas_haber",{p_kime:kim}),
+ async kisi(f){const u=await OD.uid(),x=await OD.kanal("kisi:"+u,{al:(o,p)=>{if(o==="k")f(netSafe(p))}});return{id:u,leave:()=>x.kapat()}}};
 const kick=async why=>{cikti();try{await cli().auth.signOut({scope:"local"})}catch(e){__ce(e)}wipe();try{showMenu()}catch(e){__ce(e)}try{tstShow(why==="blocked"?"Hesabın engellendi.":"Hesabın silindi, oyundan çıkarıldın.",5000)}catch(e){__ce(e)}};
 const blkUI=async(nick,uidv)=>{if(document.getElementById("blkov"))return;
  let sent=false;try{sent=localStorage.getItem("fa_blkmsg")===uidv}catch(e){__ce(e)}
@@ -240,7 +278,7 @@ let TCH=0;const touch=async()=>{try{if(document.visibilityState!=="visible"||nav
 const boot=()=>{touch();sess().then(async s=>{try{if(s){if(!localStorage.getItem("fa_nick"))nk(s.user);const v=await user.me();localStorage.setItem("fa_adm",v&&v.isOwner?"1":"");localStorage.setItem("fa_bkok",v&&v.isOwner?"1":"")}else if(!window.girVar()){localStorage.removeItem("fa_nick");localStorage.setItem("fa_adm","")}}catch(e){__ce(e)}try{if(typeof acctDraw==="function")acctDraw()}catch(e){__ce(e)}}).catch(()=>{});try{if(/type=recovery/.test(location.hash))window.__faRecovery=true;cli().auth.onAuthStateChange(ev=>{if(ev==="SIGNED_IN"||ev==="INITIAL_SESSION")window.setTimeout(blkChk,0);if(ev==="SIGNED_IN"||ev==="INITIAL_SESSION"||ev==="USER_UPDATED")window.setTimeout(()=>window.acChk&&window.acChk(),0);if(ev==="PASSWORD_RECOVERY"){window.__faRecovery=true;window.dispatchEvent(new Event("fa-recovery"))}})}catch(e){__ce(e)}};
 if(document.readyState==="complete")boot();else addEventListener("load",boot);
 window.gSeen=j=>{try{const n=j.google?"1":"";if(n!==localStorage.getItem("fa_gm")){localStorage.setItem("fa_gm",n);window.setTimeout(()=>{window.acChk&&window.acChk();window.acctDraw&&window.acctDraw()},0)}}catch(e){__ce(e)}};
-window.FA_SRV={__supa:SB,async use(n){if(n==="db")return db;if(n==="user")return user;if(n==="room")return room;return null}};
+window.FA_SRV={__supa:SB,__oda:OD,async use(n){if(n==="db")return db;if(n==="user")return user;if(n==="room")return room;return null}};
 try{if(typeof acctDraw==="function")acctDraw()}catch(e){__ce(e)}
 })();
 
