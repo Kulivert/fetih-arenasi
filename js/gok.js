@@ -92,7 +92,7 @@ function gkKur(){const c=document.createElement("canvas");c.className="anm-c";c.
  const T={};for(const v in GOK.R)T[v]=gkTex(gl,GOK.R[v]);GOK.R=null;
  Object.assign(GOK,{cv:c,gl,P,q,T,kb:gl.createBuffer(),H:gkTex(gl,GOK.hr[0]),I:gkTex(gl,GOK.hr[1]),U:gkTex(gl,0,{d:GOK.ud,w:GOK.ud.length/2,h:1}),en:0,boy:0,hz:1,yk:""});
  // telefon ekran kartını geri alırsa (arka planda uzun kalınca olur) durgun resme dönülür, sonra yeniden kurulur
- c.addEventListener("webglcontextlost",e=>{e.preventDefault();if(GOK.cv!==c)return;gkSus();const m=$("menu"),v=c.isConnected;Object.assign(GOK,{hz:0,cv:null,gl:null,b:null,T:{}});if(v){c.insertAdjacentHTML("beforebegin",gkHTML());gkZem().then(gkYaz,()=>0)}c.remove();if(++GOK.bz<4)window.setTimeout(()=>gkHaz().then(()=>{if(m.classList.contains("mm"))gkKoy()}),1500);else GOK.yok=1})}
+ c.addEventListener("webglcontextlost",e=>{e.preventDefault();if(GOK.cv!==c)return;gkSus();const v=c.isConnected;Object.assign(GOK,{hz:0,cv:null,gl:null,b:null,T:{}});if(v){c.insertAdjacentHTML("beforebegin",gkHTML());gkZem().then(gkYaz,()=>0)}c.remove();if(++GOK.bz<4)window.setTimeout(()=>gkHaz().then(gkKoy),1500);else GOK.yok=1})}
 // Ekran boyu değişince: tuval çözünürlüğü, güneşin yolu, kale resimleri ve kar taneleri
 const GKD2=[[1,60],[.72,60],[.52,60],[1,30],[.72,30],[.52,30],[0,0]]; // yavaş cihazda sırayla inilen basamaklar: [çözünürlük, saniyede kare]; sonuncusu durgun
 function gkBoy(){const e=GOK.cv.parentNode;if(!e)return 0;const w=e.clientWidth,h=e.clientHeight;if(!w||!h)return 0;const kt=GKD2[GOK.kd][0]||.72,dp=Math.min(window.devicePixelRatio||1,Math.sqrt(26e5/(w*h)))*kt;if(w===GOK.en&&h===GOK.boy&&dp===GOK.dp&&GOK.cv.width>1)return 1;
@@ -130,12 +130,14 @@ function gkCiz(kar){const gl=GOK.gl,P=GOK.P,t=GOK.sn*.0125%10;if(!gl||gl.isConte
  if(KIS&&kar){const s=P.kar,a=gl.getAttribLocation(s.p,"a"),b=gl.getAttribLocation(s.p,"b");gl.useProgram(s.p);gl.bindBuffer(gl.ARRAY_BUFFER,GOK.kb);gl.disableVertexAttribArray(0);gl.enableVertexAttribArray(a);gl.enableVertexAttribArray(b);gl.vertexAttribPointer(a,4,gl.FLOAT,false,32,0);gl.vertexAttribPointer(b,4,gl.FLOAT,false,32,16);gl.uniform3f(s.U.E,GOK.en,GOK.boy,GOK.dp);gl.uniform1f(s.U.t,GOK.sn);gl.drawArrays(gl.POINTS,0,GOK.kn);gl.disableVertexAttribArray(a);gl.disableVertexAttribArray(b)}
  GOK.say=(GOK.say||0)+1}
 // ---- akış ----
-const gkDrg=()=>document.body.matches(".low,.eco,.lite2")||GOK.kd>=6||matchMedia("(prefers-reduced-motion:reduce)").matches,gkGor=()=>{const m=$("menu");return!!(GOK.hz&&GOK.cv.isConnected&&!document.hidden&&m.classList.contains("mm")&&m.style.display=="flex"&&!document.querySelector("body>.srl"))};
+// tuvalin yeri: giriş ekranı açıksa orası, değilse menü. Giriş bitince (.son) aynı tuval menüye taşınır, arka plan değişmez
+const gkEv=()=>document.querySelector("#gir:not(.son,.gizli)>.gr-n")||$("menu");
+const gkDrg=()=>document.body.matches(".low,.eco,.lite2")||GOK.kd>=6||matchMedia("(prefers-reduced-motion:reduce)").matches,gkGor=()=>{const m=gkEv();return!!(GOK.hz&&GOK.cv.parentNode===m&&!document.hidden&&(m.id!="menu"||m.classList.contains("mm")&&m.style.display=="flex"&&!document.querySelector("body>.srl")))};
 function gkSus(){cancelAnimationFrame(GOK.raf);clearTimeout(GOK.zm);GOK.raf=GOK.zm=0;GOK.son=0}
 // menünün sürekli dönen küçük süslerini durdurur, sürdürür
 const gkSuz=v=>{if(v!==GOK.bk)document.documentElement.classList.toggle("gkd",GOK.bk=v)};
-// menünün önünü bir pencere ya da eğitim örtüyor mu: örtülüyken arka plan boşuna çizilmez, son karesi durur
-const gkOrtu=()=>{if(document.body.classList.contains("egm"))return true;const e=document.elementFromPoint(innerWidth/2,innerHeight/2);return!!e&&e!==document.body&&e!==document.documentElement&&!$("menu").contains(e)};
+// menünün (ya da giriş ekranının) önünü bir pencere ya da eğitim örtüyor mu: örtülüyken arka plan boşuna çizilmez, son karesi durur
+const gkOrtu=()=>{if(document.body.classList.contains("egm"))return true;const e=document.elementFromPoint(innerWidth/2,innerHeight/2),m=gkEv();return!!e&&e!==document.body&&e!==document.documentElement&&!(m.id=="menu"?m:m.parentNode).contains(e)};
 // Saniyede en çok 60 kare; 20 saniye dokunulmayan menüde 30 ve sürekli dönen küçük süsler bekler (html.gkd), yoksa onların kareleri de eklenir. Kareler yetişmiyorsa basamak basamak hafifler (GKD2).
 function gkKos(z){GOK.raf=0;if(!gkGor())return gkSus();if(gkDrg())return gkBas();
  if(z-GOK.oz>400){GOK.oz=z;if(gkOrtu()){gkSus();gkSuz(true);const m=GOK.cv.parentNode;if(m.clientWidth!==GOK.en||m.clientHeight!==GOK.boy)gkCiz(1);GOK.zm=setTimeout(gkBas,300);return}}
@@ -146,10 +148,10 @@ function gkBas(){gkSus();if(!gkGor())return;if(gkDrg()){gkCiz(0);GOK.zm=setTimeo
 // durgun sahne (ekran kartı hazır olana dek ya da hiç yoksa): resim, kaleler ve karartma
 const gkHTML=()=>GOK.hz&&GOK.cv?"":`<div class="anm-s${ANZ.s?" hz":""}" aria-hidden="true"><img alt="" ${ANZ.s?`src="${ANZ.s}"`:""}>${ANK.map(([k,x,y,w])=>`<i style="--x:${x*100}%;--y:${y*100}%;--w:${w}%"><img alt="" src="data:image/webp;base64,${IM3[k][0]}"></i>`).join("")}</div><div class="anm-k"></div>`;
 const gkGec=A=>document.documentElement.classList.toggle("gkg",A.g>.5);
-function gkYaz(){const s=document.querySelector("#menu .anm-s");if(!s)return;const A=gkAn(),r=A.r;s.firstChild.src=ANZ.s;gkGec(A);s.style.setProperty("--ks",`brightness(${(.35*(r[15]+r[18])+.65*(r[16]+r[19])).toFixed(2)}) saturate(${(1-.15*A.g).toFixed(2)})`);s.classList.add("hz");const k=s.nextElementSibling;k&&k.classList.contains("anm-k")&&k.classList.toggle("gc",A.g>.5)}
-// showMenu() her çizişte çağırır: hazırsa tuval aynı karede yerine konur, değilse durgun sahnenin üstünde yumuşakça belirir
-function gkKoy(){const m=$("menu"),s=m.querySelector(".anm-s");if(!m.classList.contains("mm"))return;
- if(GOK.hz&&GOK.cv){const c=GOK.cv,yum=s&&s.classList.contains("hz");c.classList.toggle("yum",!!yum);if(!c.isConnected||c.parentNode!==m)m.insertBefore(c,m.querySelector(".mh"));gkCiz(!gkDrg());gkBas();if(s){const k=s.nextElementSibling;const sil=()=>{s.remove();k&&k.classList.contains("anm-k")&&k.remove()};yum?setTimeout(sil,700):sil()}return}
+function gkYaz(){const s=gkEv().querySelector(".anm-s");if(!s)return;const A=gkAn(),r=A.r;s.firstChild.src=ANZ.s;gkGec(A);s.style.setProperty("--ks",`brightness(${(.35*(r[15]+r[18])+.65*(r[16]+r[19])).toFixed(2)}) saturate(${(1-.15*A.g).toFixed(2)})`);s.classList.add("hz");const k=s.nextElementSibling;k&&k.classList.contains("anm-k")&&k.classList.toggle("gc",A.g>.5)}
+// showMenu() her çizişte, girAc() açılışta çağırır: hazırsa tuval aynı karede yerine konur, değilse durgun sahnenin üstünde yumuşakça belirir
+function gkKoy(){const m=gkEv(),s=m.querySelector(".anm-s");if(m.id=="menu"&&!m.classList.contains("mm"))return;
+ if(GOK.hz&&GOK.cv){const c=GOK.cv,yum=s&&s.classList.contains("hz");c.classList.toggle("yum",!!yum);if(c.parentNode!==m){c.classList.toggle("dur",m.id=="menu"&&!!c.closest("#gir"));m.insertBefore(c,m.querySelector(".mh,.gr-d"))}gkCiz(!gkDrg());gkBas();if(s){const k=s.nextElementSibling;const sil=()=>{s.remove();k&&k.classList.contains("anm-k")&&k.remove()};yum?setTimeout(sil,700):sil()}return}
  gkZem().then(gkYaz,()=>{ANZ.s=ANZ.s||ANZ.z;gkYaz()});if(!GOK.yok)gkHaz().then(()=>{if(GOK.hz)gkKoy()})}
 try{const j=JSON.parse(localStorage.getItem("fa_gk")||"null");if(j&&Date.now()-j[1]<6048e5)GOK.kd=gkK(j[0]|0,0,6)}catch(e){__ce(e)}
 ["pointerdown","keydown","pointermove"].forEach(e=>addEventListener(e,()=>{GOK.dk=Date.now()},{passive:true,capture:true}));GOK.dk=Date.now();

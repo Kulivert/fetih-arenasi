@@ -1,5 +1,5 @@
 # Canlı menü arka planı (js/gok.js), maçın vakti ve kar şeritleri (v7.12). Gerçek ekran kartı yoktur, yazılımla çizilir: hız değil davranış denenir.
-# Kullanım: python3 -I tests/gok-testi.py [1 2 3 4]   (parçalar yan yana çalışabilir)
+# Kullanım: python3 -I tests/gok-testi.py [1 2 3 4 5]   (parçalar yan yana çalışabilir)
 import sys,os,functools,http.server,threading
 KOK=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 class Q(http.server.SimpleHTTPRequestHandler):
@@ -14,12 +14,12 @@ def bak(ad,ok,ek=''):
 SAAT="h=>{const n=gkGun(Date.now());GKS=n.b+h*36e5-Date.now()}"
 SAY="()=>GOK.say||0"
 class S:
-    def __init__(o,b,gl=1,ek='',gqs=1):
+    def __init__(o,b,gl=1,ek='',gqs=1,otr=1):
         o.c=b.new_context(viewport={'width':932,'height':430},has_touch=True,service_workers='block');o.g=g=o.c.new_page();o.er=[]
         g.on('pageerror',lambda e:o.er.append(str(e)[:200]));g.on('response',lambda r:o.er.append('%d %s'%(r.status,r.url[-60:])) if r.status>399 and '127.0.0.1' in r.url else 0)
         g.route('**/*',lambda r:r.fulfill(body='{"v":"1","apk":6}',content_type='application/json') if 'version.json' in r.request.url else r.continue_() if '127.0.0.1' in r.request.url else r.abort())
-        g.add_init_script("%slocalStorage.setItem('sb-test-auth-token','0123456789');localStorage.setItem('fa_nick','Deneme');localStorage.setItem('fa_egt','1');localStorage.setItem('fa_tk7','1');%s%s"%('window.__gkZor=1;' if gl else '',"localStorage.setItem('fa_gqs','1');" if gqs else '',ek))
-        g.goto(U);g.wait_for_function("()=>document.querySelector('#menu.mm .mi[data-k=new]')",timeout=30000)
+        g.add_init_script("%s%slocalStorage.setItem('fa_nick','Deneme');localStorage.setItem('fa_shopnews2','1');localStorage.setItem('fa_rn','9999');localStorage.setItem('fa_egt','1');localStorage.setItem('fa_tk7','1');%s%s"%('window.__gkZor=1;' if gl else '',"localStorage.setItem('sb-test-auth-token','0123456789');" if otr else '',"localStorage.setItem('fa_gqs','1');" if gqs else '',ek))
+        g.goto(U);g.wait_for_function("()=>document.querySelector('#menu.mm .mi[data-k=new]')" if otr else "()=>document.querySelector('#gir #grm')",timeout=30000)
     def bek(o,js,ms=15000):
         try:o.g.wait_for_function(js,timeout=ms);return True
         except Exception:return False
@@ -65,8 +65,17 @@ def p4(b): # maç
         bak(ad+': haritanın ışığı vakte uyuyor',x[0]==kat and x[1]==(kat>0),x);bak(ad+': kar oyuncu kartlarında, menü tuşunda ve sıra şeridinde',x[2]==x[4]==x[5]==(4 if m4 else 3) and x[3],x);bak(ad+': maçta tuval belleği bırakılıyor',x[6]==1,x)
         n=s.ciz(800);bak(ad+': maçta arka plan çizilmiyor, kar yağmıyor',n==0 and not g.evaluate("()=>{const c=document.querySelector('.anm-c');return !!(c&&c.offsetHeight)}"),n)
         g.evaluate("()=>showMenu()");bak(ad+': menüye dönünce arka plan geri geliyor',s.bek("()=>GOK.cv.width>300&&document.querySelector('#menu>.anm-c')",4000) and s.ciz()>3);s.son(ad)
+def p5(b): # açılış ve giriş ekranı
+    SA="{const d=Date.now.bind(Date),n=d(),g=Math.floor((n+108e5)/864e5)*864e5-108e5+%f*36e5-n;Date.now=()=>d()+g}window.__ara=0;{const f=()=>{const h=document.documentElement;if(h&&h.classList.contains('rdy')&&!document.getElementById('gir')&&!window.__bit)__ara++;requestAnimationFrame(f)};requestAnimationFrame(f)}"
+    for ad,sa,sn in (('gündüz',12,'acd'),('gün batımı',17.4,'acb'),('gece',22,'acn')):
+        s=S(b,ek=SA%sa,otr=0);g=s.g;x=g.evaluate("()=>[document.documentElement.className,__ara]");bak(ad+': açılış göğü vakte uyuyor, giriş ekranı gelmeden kalkmıyor',sn in x[0].split() and x[1]==0,x)
+        bak(ad+': giriş ekranında menünün canlı arka planı var',s.bek("()=>GOK.hz&&document.querySelector('#gir>.gr-n>.anm-c')&&!document.querySelector('#gir .anm-s')") and s.ciz()>5)
+        x=g.evaluate("""()=>{const c=GOK.cv,k=()=>{const r=c.getBoundingClientRect();return[r.x,r.y,r.width,r.height].map(Math.round).join()},a=k(),A=gkAn();window.__bit=1;localStorage.setItem('sb-test-auth-token','0123456789');const e=document.getElementById('gir');e.classList.add('son');showMenu();setTimeout(()=>e.remove(),750);
+         return[a===k(),GOK.cv===c&&c.parentNode===document.getElementById('menu'),c.getAnimations().length,A.a+A.b===gkAn().a+gkAn().b]}""");bak(ad+': girişten sonra aynı sahne yerinden oynamadan menüde kalıyor',x[0] and x[1] and x[2]==0 and x[3],x)
+        g.wait_for_timeout(900);bak(ad+': menüde çizim sürüyor',s.ciz()>5 and not g.evaluate("()=>!!document.getElementById('gir')"));s.son(ad)
+    s=S(b,0,"{const f=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return/webgl/.test(t)?null:f.call(this,t,...a)}}",otr=0);bak('ekran kartı yoksa girişte durgun sahne görünüyor',s.bek("()=>{const e=document.querySelector('#gir .anm-s.hz>img');return GOK.yok&&e&&e.naturalWidth>1000}"));s.son('kartsız giriş')
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/opt/pw-browsers/chromium',args=['--mute-audio','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
-    for k in [int(a) for a in sys.argv[1:] if a.isdigit()] or [1,2,3,4]:[p1,p2,p3,p4][k-1](b)
+    for k in [int(a) for a in sys.argv[1:] if a.isdigit()] or [1,2,3,4,5]:[p1,p2,p3,p4,p5][k-1](b)
     b.close()
 print('SONUÇ:','hepsi geçti' if not HT else '%d hata'%HT);sys.exit(1 if HT else 0)

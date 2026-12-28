@@ -23,7 +23,7 @@ def ac(b, n, sapma=(0, 0, 0, 0)):
     ctx.add_init_script("try{localStorage.setItem('sb-test-auth-token','0123456789');localStorage.setItem('fa_egt','1');localStorage.setItem('fa_tut','1')}catch(e){}")
     for (uid, nick), k in list(zip(U.items(), sapma))[:n]:
         p = ctx.new_page()
-        p.on("pageerror", lambda e, a=nick: bad("%s sayfa hatası: %s" % (a, e)))
+        p.on("pageerror", lambda e, a=nick: 'accounts.google.com' in (e.stack or '') or bad("%s sayfa hatası: %s" % (a, e)))
         p.goto(URL, wait_until="load"); p.wait_for_function("()=>window.FA_SRV&&typeof OLH!='undefined'&&document.getElementById('menu')", timeout=20000); p.wait_for_timeout(700)
         p.evaluate("()=>{document.querySelectorAll('.ovl,.coach,#tut,.updo,#gir').forEach(e=>e.remove())}")
         p.evaluate(MOCK, [uid, nick, U]); p.evaluate(AYRI, k); P.append(p)

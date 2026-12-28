@@ -109,7 +109,7 @@ def oyun(b, url, m4, sure, kopan=None):
     sayfalar = []
     for uid, nick in U.items():
         p = ctx.new_page()
-        p.on("pageerror", lambda e, n=nick: bad("%s sayfa hatası: %s" % (n, e)))
+        p.on("pageerror", lambda e, n=nick: 'accounts.google.com' in (e.stack or '') or bad("%s sayfa hatası: %s" % (n, e)))
         p.goto(url); p.wait_for_timeout(2500)
         p.evaluate("()=>document.querySelectorAll('.ovl,.coach,#tut,.updo').forEach(e=>e.remove())")
         p.evaluate(MOCK, [uid, nick, U])

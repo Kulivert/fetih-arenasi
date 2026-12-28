@@ -96,7 +96,7 @@ def game_test(b, url, m4):
     print("2. Botlu oyun: %s, %d sn" % (ad, SURE))
     ctx = b.new_context(viewport={"width": 851, "height": 393}, has_touch=True)
     p = ctx.new_page(); errs = []
-    p.on("pageerror", lambda e: errs.append(str(e)[:200]))
+    p.on("pageerror", lambda e: 'accounts.google.com' in (e.stack or '') or errs.append(str(e)[:200]))
     p.add_init_script(INIT)
     p.goto(url); p.wait_for_timeout(2500)
     p.evaluate(start_js(m4)); p.wait_for_timeout(1500)
@@ -131,7 +131,7 @@ def offline_test(b, url):
     print("3. Çevrimdışı açılış")
     ctx = b.new_context(viewport={"width": 851, "height": 393})
     p = ctx.new_page(); errs = []
-    p.on("pageerror", lambda e: errs.append(str(e)[:200]))
+    p.on("pageerror", lambda e: 'accounts.google.com' in (e.stack or '') or errs.append(str(e)[:200]))
     p.add_init_script(INIT)
     p.goto(url); p.wait_for_timeout(2500)
     p.evaluate("()=>navigator.serviceWorker.ready"); p.wait_for_timeout(2500)
@@ -161,7 +161,7 @@ def back_test(b, url):
     back = re.search(r'evaluateJavascript\("(\(function\(\)\{try\{var b=.*?\)\(\))"', java)[1]
     ctx = b.new_context(viewport={"width": 851, "height": 393}, has_touch=True, service_workers="block")
     p = ctx.new_page(); errs = []
-    p.on("pageerror", lambda e: errs.append(str(e)[:200]))
+    p.on("pageerror", lambda e: 'accounts.google.com' in (e.stack or '') or errs.append(str(e)[:200]))
     p.route(re.compile("^https://"), lambda r: r.abort())  # dış ağdaki betiklerin hatası sonucu bozmasın
     p.add_init_script(INIT)
     p.goto(url); p.wait_for_timeout(2500)
