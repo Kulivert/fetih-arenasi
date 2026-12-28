@@ -370,7 +370,7 @@ def devir(b):
             tik(1,2);tik(2,5);P[0].wait_for_timeout(500)
             e=P[1].evaluate("()=>{const e=window.__me;window.__cut=true;return e}");P[0].evaluate(AYR,e);P[0].wait_for_timeout(2500);P[1].evaluate("()=>{window.__cut=false}")
             P[1].wait_for_timeout(9000);E=[p.evaluate(SD) for p in P];bak('%s: seçim sürerken kopan konuk döndü, seçim ekranı kalan süreyle açık'%t,all(z['jsel'] and 20<z['sure']<56 and not z['bot'] for z in E),E)
-            e=P[0].evaluate("()=>window.__me");P[0].goto('about:blank');P[1].wait_for_timeout(800);[p.evaluate(AYR,e) for p in P[1:]];P[1].wait_for_timeout(9000);K3=P[1:]
+            e=P[0].evaluate("()=>window.__me");P[0].goto('about:blank');P[1].wait_for_timeout(800);[p.evaluate(AYR,e) for p in P[1:]];P[1].wait_for_timeout(14000);K3=P[1:]
             E=[p.evaluate(SD) for p in K3];bak('%s: seçim sürerken oda sahibi çıktı, kalanların seçim ekranı yeniden açıldı'%t,all(z['jsel'] and z['sure']>40 and z['bot']==1 for z in E) and sum(z['ev'] for z in E)==1,E)
             if m4:tik(3,7);K3[0].wait_for_timeout(400)
             for p in K3:p.evaluate("()=>{$('jrnd').click();$('jgo').click()}")

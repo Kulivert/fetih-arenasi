@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Online oyun isim testi: iki sekme (ev sahibi + misafir) sahte bir odada oynar.
 
-Gerçek Supabase kullanılmaz. Oda, veritabanı ve kullanıcı, BroadcastChannel ile
-sahtelenir. Denetlenen: düello başlığında aynı ismin iki tarafta görünmesi,
+Gerçek Supabase kullanılmaz: sunucu ve kanallar MOCK içinde sahtelenir, oyunun kendi oda kodu çalışır. Denetlenen: düello başlığında aynı ismin iki tarafta görünmesi,
 ekranda "undefined" yazısı ve sayfa hataları.
 
 Kullanım: python3 -I tests/online-testi.py [--hızlı] [--kopma: yalnızca bağlantı kopması senaryoları]
@@ -15,19 +14,56 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HATA = []
 
 MOCK = r"""([UID,NICK,USERS])=>{
- const rid=()=>Math.random().toString(36).slice(2,10);
- const room={async join(name){const peer=rid(),H=[],P=[],bc=new BroadcastChannel("r-"+name);window.__seen=new Set();window.__me=peer;
-  window.__left=()=>[...__seen].filter(x=>x!==peer).forEach(x=>P.forEach(f=>{try{f({left:[{peer:x}],joined:[]})}catch(e){console.error(e)}}));
-  bc.onmessage=e=>{if(window.__cut)return;const p=e.data;__seen.add(p.peer);const ns=x=>window.netSafe?netSafe(x):x;H.forEach(f=>{try{f({data:ns(p.data),peer:ns(p.peer),by:ns(p.by),isMe:false,sameTab:false})}catch(x){console.error(x)}})};
-  return{peer,async emit(t,data){if(!window.__cut)bc.postMessage({data,peer,by:UID});const d2=window.netSafe?netSafe(data):data;H.forEach(f=>{try{f({data:d2,peer,by:UID,isMe:true,sameTab:true})}catch(x){console.error(x)}})},
-   on(t,fn){H.push(fn);return()=>{const i=H.indexOf(fn);if(i>=0)H.splice(i,1)}},onPeers(fn){P.push(fn);return()=>{const i=P.indexOf(fn);if(i>=0)P.splice(i,1)}},presence(){},leave(){bc.close()}}}};
+ /* Sahte sunucu: supabase-v310.sql'deki oda işlemlerinin ve kanal izinlerinin aynısı. Bütün sekmeler tek kaydı (IndexedDB) paylaşır, kanallar BroadcastChannel'dır,
+    bağlı olan sekme kanalın kilidini tutar (sekme kapanınca karşı taraf ayrıldığını görür). Oyunun oda kodu (js/sunucu.js) olduğu gibi çalışır.
+    __cut: internet kesik. __gec: oda ve sıra isteklerine gecikme. __left(): __seen'deki üyeler için "bağlantı koptu", 9 sn beklemeden. */
+ const OD=window.FA_SRV.__oda,now=()=>performance.timeOrigin+new Event("x").timeStamp,rid=()=>Math.random().toString(36).slice(2,10),bek=ms=>new Promise(r=>setTimeout(r,ms));
+ const idb=new Promise((r,j)=>{const q=indexedDB.open("fa-sahte",1);q.onupgradeneeded=()=>q.result.createObjectStore("k");q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)});
+ const is=async f=>{const d=await idb;return new Promise((res,rej)=>{const t=d.transaction("k","readwrite"),o=t.objectStore("k"),g=o.get("s");let y;g.onsuccess=()=>{const s=g.result||{oda:{},sira:{},davet:{}};try{y=f(s);o.put(s,"s")}catch(e){rej(e);t.abort()}};t.oncomplete=()=>res(y)})};
+ const say=(konu,ev,pl)=>{const b=new BroadcastChannel("k-"+konu);b.postMessage({ev,pl});b.close()};
+ const hal=o=>({id:o.id,kod:o.kod,mod:o.mod,oto:o.oto,durum:o.durum,sahip:o.sahip,ep:o.ep,sifreli:!!o.sifre,uye:o.uye.map(u=>({n:u.n,u:u.u,ad:USERS[u.u]||"Oyuncu",d:u.d}))});
+ const ISL=S=>{const n=now(),duy=[],ben=o=>o.uye.find(u=>u.u===UID),d=o=>duy.push(o.id),odam=id=>S.oda[id],
+   sira=o=>{const L=o.uye.filter(u=>u.d=="var").sort((a,b)=>(b.nb>n-12e3)-(a.nb>n-12e3)||a.n-b.n);return L.length?L[0].n:0},
+   cik=(o,u)=>{u.d="cikti";const y=sira(o);if(!y||o.durum=="lobi"&&o.sahip==u.n)o.durum="bitti";else if(o.sahip==u.n){o.sahip=y;o.ep++}d(o)},
+   ayril=(uid,h)=>Object.values(S.oda).forEach(o=>{const u=o.uye.find(x=>x.u===uid&&x.d=="var");if(u&&o.durum!="bitti"&&o.id!==h)cik(o,u)}),
+   kur=(uid,mod,sur,sif,oto)=>{const o={id:crypto.randomUUID(),kod:rid().replace(/[^a-z2-9]|[ilo]/g,"a").padEnd(5,"k").slice(0,5),mod,surum:sur,sifre:sif,oto,durum:"lobi",sahip:1,ep:1,uye:[{n:1,u:uid,d:"var",nb:n}]};S.oda[o.id]=o;return o};
+  return{duy,
+   oda_ac(a){delete S.sira[UID];ayril(UID);return{...hal(kur(UID,a.p_mod,a.p_surum,a.p_sifre||"",false)),ben:1}},
+   oda_gir(a){const o=Object.values(S.oda).find(o=>o.kod===String(a.p_kod).toLowerCase()&&o.durum!="bitti");if(!o)return{hata:"yok"};if(o.surum!==a.p_surum)return{hata:"surum",surum:o.surum};let u=ben(o);
+    if(u){if(u.d=="atildi")return{hata:"atildi"};if(u.d=="cikti"&&o.durum=="lobi"&&o.uye.filter(x=>x.d=="var").length>=o.mod)return{hata:"dolu"};
+     if(o.durum=="oyun"&&o.sahip==u.n){const y=o.uye.find(x=>x.n!=u.n&&x.d=="var"&&x.nb>n-12e3);if(!y){o.durum="bitti";return{hata:"yok"}}o.sahip=y.n;o.ep++}u.d="var";u.nb=n}
+    else{if(o.durum!="lobi")return{hata:"basladi"};if(o.oto)return{hata:"yok"};if(o.sifre&&!S.davet[o.id+UID]){if(!a.p_sifre)return{hata:"sifre_gerek"};if(a.p_sifre!==o.sifre)return{hata:"sifre"}}
+     o.uye.forEach(x=>{if(x.d=="var"&&x.n!=o.sahip&&x.nb<n-2e4)x.d="cikti"});if(o.uye.filter(x=>x.d=="var").length>=o.mod)return{hata:"dolu"};u={n:Math.max(...o.uye.map(x=>x.n))+1,u:UID,d:"var",nb:n};o.uye.push(u)}
+    delete S.sira[UID];ayril(UID,o.id);d(o);return{...hal(o),ben:u.n}},
+   oda_nabiz(a){const o=odam(a.p_oda),u=o&&ben(o);if(!u||u.d!="var")return{hata:u?u.d:"yok"};u.nb=n;return{...hal(o),ben:u.n}},
+   oda_cik(a){const o=odam(a.p_oda),u=o&&ben(o);if(u&&u.d=="var")cik(o,u);return null},
+   oda_basla(a){const o=odam(a.p_oda),u=o&&ben(o);if(!u||o.durum!="lobi"||o.sahip!=u.n||u.d!="var")return false;o.durum="oyun";d(o);return true},
+   oda_devral(a){const o=odam(a.p_oda),u=o&&ben(o);if(!u||u.d!="var"||o.durum!="oyun")return{hata:"yok"};const s=o.uye.find(x=>x.n==o.sahip);if(o.ep===a.p_ep&&o.sahip!=u.n&&(s.d!="var"||s.nb<n-9e3)){o.sahip=u.n;o.ep++;u.nb=n;d(o)}return{...hal(o),ben:u.n}},
+   es_ara(a){const s=S.sira[UID];if(s&&s.oda){delete S.sira[UID];const o=odam(s.oda),u=o&&ben(o);if(u&&u.d=="var"&&o.durum!="bitti"&&s.mod==a.p_mod&&s.nb>n-3e4)return{...hal(o),ben:u.n}}
+    const e=S.sira[UID];S.sira[UID]={u:UID,mod:a.p_mod,surum:a.p_surum,ok:!!a.p_onay,nb:n,g:!e||e.nb<n-1e4||e.mod!=a.p_mod?n:e.g};
+    const g=Object.values(S.sira).filter(x=>x.mod==a.p_mod&&x.surum===a.p_surum&&!x.oda&&x.nb>n-7e3).sort((x,y)=>x.g-y.g).slice(0,a.p_mod),k=g.length,var_=g.some(x=>x.u===UID);
+    if(var_&&(k==a.p_mod||k>=2&&g.every(x=>x.ok))){g.forEach(x=>ayril(x.u));const o=kur(g[0].u,a.p_mod==4?4:k==3?3:2,a.p_surum,"",true);g.slice(1).forEach((x,i)=>o.uye.push({n:i+2,u:x.u,d:"var",nb:n}));g.forEach(x=>{if(x.u===UID)delete S.sira[UID];else{x.oda=o.id;x.nb=n}});return{...hal(o),ben:g.findIndex(x=>x.u===UID)+1}}
+    if(k<2)S.sira[UID].ok=false;return{bekle:(var_?g:[S.sira[UID]]).map(x=>({u:x.u,ad:USERS[x.u],ok:x.ok,y:Math.round(n-x.g)}))}},
+   es_cik(){delete S.sira[UID];return null},
+   davet_gonder(a){S.davet[a.p_oda+a.p_kime]=UID;const o=odam(a.p_oda);duy.push(["kisi:"+a.p_kime,"k",{t:"inv",by:UID,nick:NICK,oda:o.id,code:o.kod}]);return true},
+   davet_yanit(a){const g=S.davet[a.p_oda+UID];if(g)duy.push(["kisi:"+g,"k",{t:"invr",by:UID,nick:NICK,ok:!!a.p_kabul,why:a.p_neden||""}]);return null},
+   arkadas_haber(){return null},
+   izin(a){const m=/^oda:(.+):(\d+):(\d+)$/.exec(a.konu);if(a.konu==="kisi:"+UID)return{oku:1,yaz:0};if(!m)return{oku:0,yaz:0};const o=odam(m[1]),u=o&&ben(o);if(!u||u.d!="var"||o.durum=="bitti")return{oku:0,yaz:0};return{oku:u.n==m[2]||u.n==m[3]||m[2]+m[3]=="00",yaz:u.n==m[2]&&m[3]!="0"&&m[2]!=m[3]}}}};
+ const cag=async(f,a)=>{const[y,duy]=await is(S=>{const h=ISL(S);if(!h[f])throw new Error("bilinmeyen işlem "+f);const y=h[f](a||{}),L=h.duy.map(x=>Array.isArray(x)?x:["oda:"+x+":0:0","d",{ep:S.oda[x].ep,durum:S.oda[x].durum}]);return[y,L]});duy.forEach(x=>say(...x));if(y&&y.ben&&f!="oda_nabiz")window.__me=String(y.ben);return y};
+ window.__seen=new Set();const KN=window.__kn=new Set();window.__left=()=>KN.forEach(k=>{if(k.o.var&&__seen.has(k.g))k.o.var(k.g,-1,0)});
+ OD.uid=async()=>UID;OD.rpc=async(f,a)=>{if(window.__cut)throw new TypeError("Failed to fetch");if(window.__gec&&/es_ara|oda_gir|oda_ac/.test(f))await bek(__gec);return cag(f,a)};OD.son=(f,a)=>{window.__cut||cag(f,a).catch(()=>{})};
+ OD.kanal=async(konu,o)=>{if(window.__cut)throw new Error("ag");const iz=await cag("izin",{konu});if(!iz.oku)throw new Error("izin yok: "+konu);const bc=new BroadcastChannel("k-"+konu),g=konu.split(":")[2],k={o,g,konu};KN.add(k);if(o.var)__seen.add(g);let bit=0,birak=null;
+  const bakan=new Set(),izle=ad=>{if(bakan.has(ad))return;bakan.add(ad);o.var(g,1);navigator.locks.request(ad,()=>{if(!bit&&!window.__cut)o.var(g,-1)})},kilit="v-"+konu+"-"+rid();
+  bc.onmessage=e=>{if(bit||window.__cut)return;const p=e.data;if(p.ev=="?"){if(o.iz)bc.postMessage({ev:"+",pl:kilit})}else if(p.ev=="+"){if(o.var)izle(p.pl)}else o.al&&o.al(p.ev,p.pl)};
+  if(o.iz)await new Promise(r=>navigator.locks.request(kilit,()=>{r();return new Promise(b=>birak=b)}));if(o.iz)bc.postMessage({ev:"+",pl:kilit});if(o.var)bc.postMessage({ev:"?"});setTimeout(()=>o.ac&&o.ac(),0);
+  return{hazir:()=>true,yolla(ev,pl){if(!window.__cut&&iz.yaz){(window.__gid=window.__gid||[]).push([konu,pl]);if(__gid.length>4e3)__gid.shift();bc.postMessage({ev,pl})}},kapat(){if(bit)return;bit=1;KN.delete(k);birak&&birak();bc.close()}}};
  const D={"settings/main":{open:true,need:false}};
  Object.keys(USERS).forEach(u=>{D["players/"+u]={nick:USERS[u]};D["approved/"+u]={ok:true,nick:USERS[u]}});
  const snap=(id,d)=>({id,exists:d!=null,data:()=>d});
  const db={doc(p){return{async get(){return snap(p,D[p])},async set(d){D[p]=d},async update(d){D[p]=d},async delete(){delete D[p]},onSnapshot(cb){cb(snap(p,D[p]));return()=>{}}}},
   collection(){return{async get(){return{docs:[]}},onSnapshot(){return()=>{}}}}};
  const user={async id(){return UID},async me(){return{name:NICK,isOwner:false}},async profiles(){return{}}};
- window.FA_SRV.use=async n=>n=="db"?db:n=="user"?user:n=="room"?room:null;
+ const US=window.FA_SRV.use;window.FA_SRV.use=async n=>n=="db"?db:n=="user"?user:US(n);
  window.FA_SRV.__supa.session=async()=>({user:{id:UID,email:"x@x"}});
  const S=window.FA_SRV.__supa;window.__mj=[];window.__rp=[];S.matchJoin=async(mid,ids)=>{__mj.push([mid,ids]);return true};
  S.reportMatch=S.reportMatch4=async(mid,ids,gone)=>{__rp.push([mid,ids,gone]);return{applied:false}};S.matchResult=async()=>null;S.matchOpen=async()=>false;S.matchClose=async()=>null;
