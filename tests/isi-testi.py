@@ -94,7 +94,7 @@ class Sayfa(Mac):
         o.cd=b.new_browser_cdp_session();o.ev=[];o.bit=[];o.cd.on('Tracing.dataCollected',lambda e:o.ev.extend(e['value']));o.cd.on('Tracing.tracingComplete',lambda e:o.bit.append(1))
 def p5(b):
     # menüdeki parıltı 4 kez oynayıp biter (~20 sn); düğmeye gerçekten basılır
-    m=Sayfa(b);g=m.g;m.olc('ana menü',True,19000,25);g.evaluate("()=>[...document.querySelectorAll('#menu .mi')].find(x=>/^\\s*Seri/.test(x.innerText)).click()")
+    m=Sayfa(b);g=m.g;m.olc('ana menü, canlı arka planla, 20 sn dokunulmayınca',True,20500,34);g.evaluate("()=>[...document.querySelectorAll('#menu .mi')].find(x=>/^\\s*Seri/.test(x.innerText)).click()")
     m.olc('Seri sorusu',m.bek("()=>!!document.querySelector('.srl .sq-c')"),2500,15);m.olc('Seri sonucu',m.bek("()=>!!document.querySelector('.srl .sre')"),1500,3)
     g.evaluate("()=>document.querySelector('.srl .sg2').click()");g.wait_for_timeout(600);bak(g.evaluate("()=>{const m=$('menu');return !document.querySelector('.srl')&&getComputedStyle(m).visibility=='visible'&&m.getAnimations({subtree:true}).some(a=>a.playState=='running')}"),'Seri kapanınca menü geri gelir ve canlanır')
     g.wait_for_timeout(1500);g.evaluate("()=>[...document.querySelectorAll('#menu .mi')].find(x=>/^\\s*Eğitim/.test(x.innerText)).click()");m.olc('eğitim, komutan beklerken',m.bek("()=>!!document.querySelector('.eg-p.on')",15000),17000,35);g.evaluate("()=>document.querySelector('.eg-a').click()");m.bek("()=>!document.body.matches('.egm,.tutm')&&$('menu').style.display=='flex'",9000)

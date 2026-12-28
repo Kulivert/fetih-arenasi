@@ -1005,6 +1005,7 @@ body.low .ovl.gc *,body.low .ntc{animation:none}@media(prefers-reduced-motion:re
 /* düğme ve oyuncu kartlarının üstündeki kar: resim data/kis.js, gölgesi resmin içinde */
 .krs{position:absolute;left:-1.2%;width:102.4%;z-index:3;pointer-events:none;text-decoration:none;background:var(--kr) 0 0/100% 100% no-repeat}
 #menu.mm .mi[data-k="new"]>.krs{top:calc(-7.5*var(--m));height:calc(20.5*var(--m))}#menu.mm .mpl button>.krs{top:calc(-5*var(--m));height:calc(14.5*var(--m))}html.gkg #menu.mm .krs{filter:brightness(.86) saturate(1.15)}
+html.gkd #menu.mm .mi[data-k="new"]::before,html.gkd #menu.mm .pfa,html.gkd #menu.mm .pfa::before,html.gkd #menu.mm .pfa::after,html.gkd #menu.mm .pfa *{animation-play-state:paused!important}
 #go{position:relative}.sc>.krs,#go>.krs{top:calc(-5.5*var(--tu));height:calc(12*var(--tu));z-index:-1}.sc.hk>.krs{z-index:0}#go>.krs{height:calc(11.5*var(--tu));z-index:1}
 /* takım puanı kutusu ve mağazadaki günün fırsatları */
 #tkp:not(:empty)::after{--kr:var(--kr-mod1);content:"";position:absolute;left:-1.2%;width:102.4%;top:calc(-5.5*var(--tu));height:calc(12*var(--tu));pointer-events:none;background:var(--kr) 0 0/100% 100% no-repeat}

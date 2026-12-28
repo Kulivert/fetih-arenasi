@@ -132,11 +132,17 @@ function gkCiz(kar){const gl=GOK.gl,P=GOK.P,t=GOK.sn*.0125%10;if(!gl||gl.isConte
 // ---- akış ----
 const gkDrg=()=>document.body.matches(".low,.eco,.lite2")||GOK.kd>=6||matchMedia("(prefers-reduced-motion:reduce)").matches,gkGor=()=>{const m=$("menu");return!!(GOK.hz&&GOK.cv.isConnected&&!document.hidden&&m.classList.contains("mm")&&m.style.display=="flex"&&!document.querySelector("body>.srl"))};
 function gkSus(){cancelAnimationFrame(GOK.raf);clearTimeout(GOK.zm);GOK.raf=GOK.zm=0;GOK.son=0}
-// Saniyede en çok 60 kare; 1 dakika dokunulmayan menüde 30. Kareler yetişmiyorsa basamak basamak hafifler (GKD2).
-function gkKos(z){GOK.raf=0;if(!gkGor())return gkSus();if(gkDrg())return gkBas();GOK.raf=requestAnimationFrame(gkKos);if(gqOto.p)return; // ilk açılıştaki hız ölçümü sürerken çizilmez
- const fps=Math.min(GKD2[GOK.kd][1],Date.now()-GOK.dk>6e4||document.body.classList.contains("egm")?30:60),d=GOK.son?z-GOK.son:1e3/fps;if(d<1e3/fps-3)return;GOK.son=z;GOK.sn+=Math.min(d,100)/1e3;gkCiz(1);
+// menünün sürekli dönen küçük süslerini durdurur, sürdürür
+const gkSuz=v=>{if(v!==GOK.bk)document.documentElement.classList.toggle("gkd",GOK.bk=v)};
+// menünün önünü bir pencere ya da eğitim örtüyor mu: örtülüyken arka plan boşuna çizilmez, son karesi durur
+const gkOrtu=()=>{if(document.body.classList.contains("egm"))return true;const e=document.elementFromPoint(innerWidth/2,innerHeight/2);return!!e&&e!==document.body&&e!==document.documentElement&&!$("menu").contains(e)};
+// Saniyede en çok 60 kare; 20 saniye dokunulmayan menüde 30 ve sürekli dönen küçük süsler bekler (html.gkd), yoksa onların kareleri de eklenir. Kareler yetişmiyorsa basamak basamak hafifler (GKD2).
+function gkKos(z){GOK.raf=0;if(!gkGor())return gkSus();if(gkDrg())return gkBas();
+ if(z-GOK.oz>400){GOK.oz=z;if(gkOrtu()){gkSus();gkSuz(true);const m=GOK.cv.parentNode;if(m.clientWidth!==GOK.en||m.clientHeight!==GOK.boy)gkCiz(1);GOK.zm=setTimeout(gkBas,300);return}}
+ GOK.raf=requestAnimationFrame(gkKos);if(gqOto.p)return; // ilk açılıştaki hız ölçümü sürerken çizilmez
+ const bos=Date.now()-GOK.dk>2e4,fps=Math.min(GKD2[GOK.kd][1],bos?30:60),d=GOK.son?z-GOK.son:1e3/fps;gkSuz(bos);if(fps==30){const q=Math.floor((document.timeline.currentTime+1)*.03);if(q===GOK.iz)return;GOK.iz=q;}else if(d<1e3/fps-3)return;GOK.son=z;GOK.sn+=Math.min(d,100)/1e3;gkCiz(1);
  if(z-GOK.bs>2500&&d<250){GOK.ol.push(d);if(GOK.ol.length>=80){const m=GOK.ol.sort((a,b)=>a-b)[40];GOK.ol=[];const k=GOK.kd;if(fps==60&&k<3&&m>22){GOK.kd=k&&m>.85*GOK.om?3:k+1;GOK.om=m}else if(k>2&&m>44)GOK.kd++;if(k!==GOK.kd){GOK.bs=z;try{localStorage.setItem("fa_gk",JSON.stringify([GOK.kd,Date.now()]))}catch(e){__ce(e)}}}}}
-function gkBas(){gkSus();if(!gkGor())return;if(gkDrg()){gkCiz(0);GOK.zm=setTimeout(gkBas,6e4);return}GOK.bs=performance.now()+(GOK.bs?0:1500);GOK.ol=[];GOK.raf=requestAnimationFrame(gkKos)}
+function gkBas(){gkSus();if(!gkGor())return;if(gkDrg()){gkCiz(0);GOK.zm=setTimeout(gkBas,6e4);return}GOK.bs=performance.now()+(GOK.bs?0:1500);GOK.ol=[];GOK.oz=-1e3;GOK.raf=requestAnimationFrame(gkKos)}
 // durgun sahne (ekran kartı hazır olana dek ya da hiç yoksa): resim, kaleler ve karartma
 const gkHTML=()=>GOK.hz&&GOK.cv?"":`<div class="anm-s${ANZ.s?" hz":""}" aria-hidden="true"><img alt="" ${ANZ.s?`src="${ANZ.s}"`:""}>${ANK.map(([k,x,y,w])=>`<i style="--x:${x*100}%;--y:${y*100}%;--w:${w}%"><img alt="" src="data:image/webp;base64,${IM3[k][0]}"></i>`).join("")}</div><div class="anm-k"></div>`;
 const gkGec=A=>document.documentElement.classList.toggle("gkg",A.g>.5);
@@ -147,6 +153,7 @@ function gkKoy(){const m=$("menu"),s=m.querySelector(".anm-s");if(!m.classList.c
  gkZem().then(gkYaz,()=>{ANZ.s=ANZ.s||ANZ.z;gkYaz()});if(!GOK.yok)gkHaz().then(()=>{if(GOK.hz)gkKoy()})}
 try{const j=JSON.parse(localStorage.getItem("fa_gk")||"null");if(j&&Date.now()-j[1]<6048e5)GOK.kd=gkK(j[0]|0,0,6)}catch(e){__ce(e)}
 ["pointerdown","keydown","pointermove"].forEach(e=>addEventListener(e,()=>{GOK.dk=Date.now()},{passive:true,capture:true}));GOK.dk=Date.now();
+document.getElementById("menu").addEventListener("animationstart",e=>{if(/^(frO|anmPar)$/.test(e.animationName))izgO(e.target)});
 document.addEventListener("visibilitychange",()=>{document.hidden?gkSus():GOK.hz&&gkBas()});
 {let z=0;addEventListener("resize",()=>{clearTimeout(z);z=setTimeout(()=>{if(GOK.hz&&gkGor())gkBas()},150)})}
 // maçta tuvalin belleği bırakılır (çözünürlüğü menüye dönünce geri gelir)

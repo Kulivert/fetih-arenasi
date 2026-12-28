@@ -33,7 +33,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fetih Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b1a3c"><script async src="vendor/supabase/supabase.js?v=8596965fe9"></script><title>Fetih Arenası – v7.11 Beta</title>
-<link rel="stylesheet" href="css/oyun.css?v=11511cbff3"><script>function gen(S){
+<link rel="stylesheet" href="css/oyun.css?v=ef9fa4c3fd"><script>function gen(S){
  const R=(s=>()=>(s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296)(20261205);
  const waves=(cnt,m0,m1,ang,spr,ex)=>{const W=[];for(let i=0;i<cnt;i++){const th=ang+(R()+R()+R()-1.5)*spr,m=m0+R()*(m1-m0);let kx=Math.round(m*Math.cos(th)),ky=Math.round(m*Math.sin(th));if(!kx&&!ky)kx=1;W.push([kx,ky,Math.pow(Math.hypot(kx,ky),-ex),R()*6.2832])}return W};
  const field=(N,W)=>{const sx=new Float32Array(N*N),sy=new Float32Array(N*N),T=2*Math.PI/N;W.forEach(([kx,ky,a,ph])=>{const cx=new Float32Array(N),sn=new Float32Array(N),cy=new Float32Array(N),sy2=new Float32Array(N);for(let i=0;i<N;i++){cx[i]=Math.cos(T*kx*i);sn[i]=Math.sin(T*kx*i);cy[i]=Math.cos(T*ky*i+ph);sy2[i]=Math.sin(T*ky*i+ph)}for(let j=0;j<N;j++){const cj=cy[j],sj=sy2[j],o=j*N;for(let i=0;i<N;i++){const c=cx[i]*cj-sn[i]*sj;sx[o+i]+=a*kx*c;sy[o+i]+=a*ky*c}}});let q=0;for(let i=0;i<N*N;i++)q+=sx[i]*sx[i]+sy[i]*sy[i];q=Math.sqrt(q/(N*N));for(let i=0;i<N*N;i++){sx[i]/=q;sy[i]/=q}return[sx,sy]};
@@ -63,7 +63,7 @@
 <script src="data/img.js?v=2dd12c4502"></script>
 <script src="js/rakip.js?v=93d3febb8f"></script>
 <script src="data/kis.js?v=7dd92c5789"></script>
-<script src="js/gok.js?v=4e489e320e"></script>
+<script src="js/gok.js?v=36eaf0836b"></script>
 <script src="js/oyun.js?v=bc552a307d"></script>
 <script src="js/simgeler.js?v=937d443360"></script>
 <script src="js/sunucu.js?v=4b375b60b1"></script>
