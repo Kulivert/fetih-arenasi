@@ -1233,8 +1233,8 @@ window.gecBak=gecBak;window.setInterval(gecBak,15000);
 function mbGoster(r,place){if(r.gold!=null){WAL.g=+r.gold;WAL.t=Date.now();walSave();walMenu()}
  if(place){
   // altın ve TP her maç sonunda birlikte yazar, 0 ise nedeni de (kullanıcı istedi). Bilet bulunamadıysa (why yok/gec) ödül bilgisi yoktur
-  if(r.why!="yok"&&r.why!="gec"){const kis=r.why=="erken",g=+r.added||0,x=+r.xadd||0;walChip(g,g?"altın":kis?"altın · kısa maç":"altın · sınır doldu");
-   xpChip({xp:r.xm!=null?r.xm:r.xp,added:x,not:x?"":kis?"çok kısa maç":WAL.adm?"Normal modda verilir":"günlük sınır doldu"})}}else if(r.added>0)toast("Maç ödülün geldi: +"+r.added+" altın");
+  if(r.why!="yok"&&r.why!="gec"){const kis=r.why=="erken",g=+r.added||0,x=+r.xadd||0;walChip(g,g?"altın":kis?"altın · kısa maç":r.why?"altın · sonuç doğrulanamadı":"altın · sınır doldu");
+   xpChip({xp:r.xm!=null?r.xm:r.xp,added:x,not:x?"":kis?"çok kısa maç":r.why?"sonuç doğrulanamadı":WAL.adm?"Normal modda verilir":"günlük sınır doldu"})}}else if(r.added>0)toast("Maç ödülün geldi: +"+r.added+" altın");
  if(r.xp!=null)xpSet(r.xp);if(r.up)setTimeout(()=>lvUp(r.level,r.reward),1400);
  if(r.tg>0||r.tx>0)window.setTimeout(()=>toast((r.ta?"Tüm görevler tamam: +":"Görev ödülü: +")+r.tg+" altın"+(r.tx>0?" · +"+r.tx+" TP":"")),2600)}
 function walChip(add,note){const en=document.querySelector(".ovl.end .enb");if(!en||en.querySelector(".gnp"))return;const d=document.createElement("div");d.className="gnp";d.innerHTML=`<span class="gni">${GC(18)}</span><b>+0</b><small>${note||"altın kazandın"}</small>`;en.insertBefore(d,en.querySelector(".eb"));sfx("ok");const b=d.querySelector("b");const t0=performance.now();const tk=n=>{const k=Math.min(1,(n-t0)/900);b.textContent="+"+Math.round(add*k);if(k<1)requestAnimationFrame(tk)};requestAnimationFrame(tk)}

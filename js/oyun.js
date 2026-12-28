@@ -1071,6 +1071,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  711:["İyileştirme|Maç ödülleri ve kupa sonuçları daha sıkı denetleniyor."],
   710:["İyileştirme|Online odalar, eşleşme ve davetler yenilendi. Çevrimiçi oynamak için tüm oyuncuların güncel sürümde olması gerekir."],
   709:["Yenilik|Sezon 1: Anka çok yakında. Başlangıç günü ayrıca duyurulacak."],
   708:["Düzeltme|Joker değiştirirken joker kutularının bozulması giderildi.","Düzeltme|Küçük telefonlarda üst satırdaki kale arması doğru boyda görünüyor."],
