@@ -1001,13 +1001,22 @@ body.low .ovl.gc *,body.low .ntc{animation:none}@media(prefers-reduced-motion:re
 .anm-s>i{position:absolute;width:var(--w);transform:translate(-50%,-91%);left:var(--x);top:var(--y)}
 .anm-s>i::before{content:"";position:absolute;left:-14%;right:-14%;bottom:-7%;height:30%;background:radial-gradient(closest-side,#061018b8,#06101855 58%,#0000)}
 .anm-s>i>img{position:relative;display:block;width:100%}
-.anm-g{position:absolute;left:21.5%;top:27%;width:46%;height:46%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#fff3c999,#ffd98a3d 42%,#0000);animation:anmGun 8s steps(20) infinite}
-.anm-b{position:absolute;pointer-events:none;will-change:transform}
-.anm-b.b1{left:-12%;top:2%;width:46%;opacity:.8;animation:anmB1 70s steps(350) infinite alternate}
-.anm-b.b2{right:-14%;top:5%;width:44%;opacity:.72;animation:anmB2 84s steps(420) infinite alternate}
-.anm-b.b3{left:-20%;bottom:-6%;width:52%;opacity:.5;animation:anmB1 96s steps(480) infinite alternate}
-.anm-b.b4{right:-22%;bottom:-8%;width:54%;opacity:.46;animation:anmB2 110s steps(550) infinite alternate}
-.anm-k{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0a2a5a99 0,#0a2a5a33 11%,#0000 20%,#0000 62%,#04101f80 82%,#04101fd9 100%)}
+.anm-s{opacity:0}.anm-s.hz{opacity:1;transition:opacity .45s linear}.anm-s>i>img{filter:var(--ks,none)}
+/* düğme ve oyuncu kartlarının üstündeki kar: resim data/kis.js, gölgesi resmin içinde */
+.krs{position:absolute;left:-1.2%;width:102.4%;z-index:3;pointer-events:none;text-decoration:none;background:var(--kr) 0 0/100% 100% no-repeat}
+#menu.mm .mi[data-k="new"]>.krs{top:calc(-7.5*var(--m));height:calc(20.5*var(--m))}#menu.mm .mpl button>.krs{top:calc(-5*var(--m));height:calc(14.5*var(--m))}html.gkg #menu.mm .krs{filter:brightness(.86) saturate(1.15)}
+#go{position:relative}.sc>.krs,#go>.krs{top:calc(-5.5*var(--tu));height:calc(12*var(--tu));z-index:-1}.sc.hk>.krs{z-index:0}#go>.krs{height:calc(11.5*var(--tu));z-index:1}
+/* takım puanı kutusu ve mağazadaki günün fırsatları */
+#tkp:not(:empty)::after{--kr:var(--kr-mod1);content:"";position:absolute;left:-1.2%;width:102.4%;top:calc(-5.5*var(--tu));height:calc(12*var(--tu));pointer-events:none;background:var(--kr) 0 0/100% 100% no-repeat}
+.gfl:has(.krs){margin-top:6px}.gfk>.krs{top:-6px;height:17px}
+/* sıra şeridi: her okun düz üst kenarında, sırası gelen geniş parçada uzun şerit */
+#ord .oc>.krs,#ord .rd:not(:empty)::after{--kr:var(--kr-dug);left:calc(.5*var(--tu));width:calc(100% - 8.5*var(--tu));top:calc(-4*var(--tu));height:calc(9.5*var(--tu));z-index:1}
+#ord .oc.on>.krs{--kr:var(--kr-mod3);top:calc(-4.6*var(--tu));height:calc(10.5*var(--tu))}
+#ord .rd:not(:empty)::after{content:"";position:absolute;left:-1%;width:102%;pointer-events:none;background:var(--kr) 0 0/100% 100% no-repeat}
+/* canlı arka plan (js/gok.js); .yum: durgun sahnenin üstünde yumuşakça belirir */
+.anm-c{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none;transform-origin:50% 26%}
+@keyframes gkAc{from{opacity:0}}
+.anm-k{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0a254a2e 0,#0a254a14 13%,#0000 26%,#0000 60%,#06182ec0 88%,#06182e 100%)}.anm-k.gc{background:linear-gradient(180deg,#050d2444 0,#0000 20%,#0000 64%,#04101f80 84%,#04101fd9 100%)}
 /* başlık + sezon */
 #menu.mm>.mh{position:absolute;left:0;right:0;top:calc(var(--sit)*.6 + 9*var(--m));margin:0;flex:none;text-align:center;pointer-events:none}
 #menu.mm .mtt{display:inline-block;margin:0;padding:0 calc(6*var(--m));font:800 calc(43*var(--m))/1.22 FCz,Georgia,serif;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap;background:linear-gradient(180deg,#fff8dd 14%,#f9dd92 44%,#c98b2e 63%,#f6d27c 86%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 calc(1.5*var(--m)) 0 #5c390f) drop-shadow(0 calc(4*var(--m)) calc(8*var(--m)) #000a);pointer-events:auto}
@@ -1078,24 +1087,24 @@ body.low .ovl.gc *,body.low .ntc{animation:none}@media(prefers-reduced-motion:re
 #menu.mm .mver{display:block;position:absolute;left:var(--anl);right:auto;bottom:calc(64*var(--m) + var(--anb));margin:0;padding:0;border:0;background:none;font-size:calc(10*var(--m));font-weight:600;letter-spacing:.02em;color:#fff;opacity:.6;text-shadow:0 1px 2px #000;pointer-events:none}
 #menu.mm .mi[data-k="apk"]{position:absolute;left:var(--anl);bottom:calc(82*var(--m) + var(--anb));height:calc(28*var(--m));padding:0 calc(12*var(--m));border-radius:99px;display:flex;align-items:center;gap:calc(6*var(--m));background:#0a1d36e6;border:calc(1.2*var(--m)) solid #d9a94a88;color:#fff;font-size:calc(12*var(--m))}#menu.mm .mi[data-k="apk"] .ico{width:calc(16*var(--m));height:calc(16*var(--m));display:block}
 /* giriş ve döngü hareketleri */
-#menu.mm .anm-s{animation:anmSah 1.5s cubic-bezier(.2,.8,.2,1) backwards}
+#menu.mm :is(.anm-s,.anm-c){animation:anmSah 1.5s cubic-bezier(.2,.8,.2,1) backwards}#menu.mm .anm-c.yum{animation:gkAc .6s linear backwards}
 #menu.mm>.mh{animation:anmUst .7s cubic-bezier(.2,.9,.3,1) .1s backwards}
 #menu.mm .anm-z{animation:anmZ .6s ease .35s backwards}
 #menu.mm>.acc,#menu.mm .mi[data-k="set"]{animation:anmUst .55s ease .05s backwards}
 #menu.mm .anm-a{animation:anmAlt .6s cubic-bezier(.2,.9,.3,1) .1s backwards}
 #menu.mm .mpl{animation:anmAlt2 .55s cubic-bezier(.2,.9,.3,1) .3s backwards}
 #menu.mm .mi[data-k="new"]{animation:anmAlt2 .6s cubic-bezier(.2,1.3,.3,1) .4s backwards}
-#menu.mm.noan .anm-s,#menu.mm.noan>.mh,#menu.mm.noan .anm-z,#menu.mm.noan>.acc,#menu.mm.noan .mi,#menu.mm.noan .anm-a,#menu.mm.noan .mpl{animation:none!important}
-body.eco .anm-b,body.low .anm-b,body.eco .anm-g,body.low .anm-g,body.eco #menu.mm .mi[data-k="new"]::before,body.low #menu.mm .mi[data-k="new"]::before,body.eco .anm-p::after,body.low .anm-p::after{animation:none!important}
+#menu.mm.noan :is(.anm-s,.anm-c:not(.yum)),#menu.mm.noan>.mh,#menu.mm.noan .anm-z,#menu.mm.noan>.acc,#menu.mm.noan .mi,#menu.mm.noan .anm-a,#menu.mm.noan .mpl{animation:none!important}
+body.eco #menu.mm .mi[data-k="new"]::before,body.low #menu.mm .mi[data-k="new"]::before,body.eco .anm-p::after,body.low .anm-p::after{animation:none!important}
 @keyframes anmSah{from{transform:scale(1.1);opacity:0}}
 @keyframes anmUst{from{transform:translateY(calc(-26*var(--m)));opacity:0}}
 @keyframes anmZ{from{transform:translateX(-50%) scale(.86);opacity:0}}
 @keyframes anmAlt{from{transform:translateY(100%)}}
 @keyframes anmAlt2{from{transform:translateY(calc(34*var(--m)));opacity:0}}
-@keyframes anmGun{50%{opacity:.62;transform:translate(-50%,-50%) scale(1.06)}}
+
 @keyframes anmPar{0%,100%{opacity:.35;transform:scale(.97)}50%{opacity:1;transform:scale(1.04)}}
 @keyframes anmIsk{0%{transform:translateX(-160%) skewX(-18deg);animation-timing-function:steps(1)}55%{transform:translateX(-160%) skewX(-18deg);animation-timing-function:steps(48)}80%,100%{transform:translateX(480%) skewX(-18deg);animation-timing-function:steps(1)}}
-@keyframes anmB1{to{transform:translateX(22%)}}@keyframes anmB2{to{transform:translateX(-22%)}}
+
 @media (prefers-reduced-motion:reduce){#menu.mm *,#menu.mm{animation:none!important}}
 /* alt sayfalar (v6.28): ana menü sahnesi arkada, üstte altın çizgili başlık şeridi, lacivert-altın kartlar */
 #menu:not(.mm){--ush:calc(max(0px,var(--sit)*.5) + clamp(46px,calc(12.4*var(--vh)),58px));background:linear-gradient(180deg,#0a2145b8 0,#081c38d9 46%,#06152bf5 100%),var(--anz,none) 50% 22%/cover no-repeat,#0a2345;padding-top:calc(var(--ush) + 12px)!important;padding-bottom:max(14px,var(--sib))!important}
@@ -1147,7 +1156,7 @@ body.eco .anm-b,body.low .anm-b,body.eco .anm-g,body.low .anm-g,body.eco #menu.m
 .onl .oc .oz{position:absolute;inset:0;overflow:hidden;border-radius:16px;z-index:0}
 /* kart sahnesi ana menü sahnesinin aynısı: genişlik karta bağlı, kaleler hiçbir ekranda kenardan kesilmez */
 .onl .oc .oza{position:absolute;left:50%;top:57%;width:150%;aspect-ratio:2;transform:translate(-50%,-60%)}
-.onl .oc .zr{position:absolute;inset:0;background:var(--anz) 0 0/100% 100% no-repeat}
+.onl .oc .zr{position:absolute;inset:0;background:var(--anz0) 0 0/100% 100% no-repeat}
 .onl .oc .oz>.gl{position:absolute;inset:0;background:linear-gradient(180deg,#0a234a66 0,#0000 26%,#0000 48%,#04101fcc 84%,#04101ff0 100%)}
 .onl .oc .oza>img{position:absolute;transform:translate(-50%,-91%);filter:none}
 .onl .oc .oza>svg{position:absolute;left:49.8%;top:38%;transform:translate(-50%,-50%);overflow:visible;filter:none}
@@ -1452,12 +1461,12 @@ body.low .san-b i{animation-duration:3s}
 #gir.gkap{pointer-events:none;opacity:0;transition:opacity .5s linear}
 body.gruc #menu{z-index:41;background:none!important}body.gruc #menu,body.gruc #menu *{pointer-events:none!important}
 body.gruc #menu.mm :is(.mh,.anm-z,.acc,.mi,.anm-a,.anm-o,.mpl,.anm-s,.mver){animation:none!important}
-body.gruc #menu.mm :is(.anm-s,.anm-b,.anm-k,.mtt){opacity:0}
+body.gruc #menu.mm :is(.anm-s,.anm-c,.anm-k,.mtt){opacity:0}
 body.gruc #menu.mm :is(.anm-z,.acc,.mi[data-k="set"],.anm-o,.mi[data-k="new"],.mver){opacity:0}
 body.gruc #menu.mm .anm-a{translate:0 130%}body.gruc #menu.mm :is(.acc,.mi[data-k="set"]){translate:0 -26px}body.gruc #menu.mm .anm-z{translate:0 -12px}body.gruc #menu.mm .anm-o{translate:0 22px}body.gruc #menu.mm .mi[data-k="new"]{translate:0 56px}
 body.gru2 #menu.mm :is(.anm-z,.acc,.mi[data-k="set"],.anm-o,.mi[data-k="new"],.mver,.anm-a){opacity:1!important;translate:none!important;transition:opacity .4s ease,translate .55s cubic-bezier(.2,.9,.3,1)}/* geçiş yalnız inişte: kalkışta yazılırsa düğmeler giriş ekranının üstünde solarak görünür */body.gru2 #menu.mm .mver{opacity:.6!important}
 body.gru2 #menu.mm .anm-z{transition-delay:.12s}body.gru2 #menu.mm .anm-o{transition-delay:.2s}body.gru2 #menu.mm .mi[data-k="new"]{transition-delay:.28s}
-body.gru3 #menu.mm :is(.anm-s,.anm-b,.anm-k){opacity:1;transition:opacity .42s linear}body.gru3 #menu.mm .mtt{opacity:1}
+body.gru3 #menu.mm :is(.anm-s,.anm-c,.anm-k){opacity:1;transition:opacity .42s linear}body.gru3 #menu.mm .mtt{opacity:1}
 body:is(.gruc,.gruw) :is(.cfm,.ovl){visibility:hidden}
 #gir.son{pointer-events:none;animation:grSon .7s cubic-bezier(.4,0,.2,1) forwards}
 /* çıkıştan sonra gelen ekran bekletmez */
@@ -1543,8 +1552,8 @@ body:is(.gruc,.gruw) :is(.cfm,.ovl){visibility:hidden}
 #blt.ac>s{transition:opacity .2s}
 #blt.ac img{transition:transform 1s cubic-bezier(.52,0,.74,.5)}
 #blt.ac img.on{transition-duration:.86s}
-body.blk #menu.mm .anm-s{transform:scale(1.340);transform-origin:50% 26%;transition:transform .62s cubic-bezier(.2,.62,.35,1)}
-body.blk #menu.mm>:not(.anm-s,.anm-b,svg){opacity:0!important;transition:opacity .2s}
+body.blk #menu.mm :is(.anm-s,.anm-c){transform:scale(1.340);transform-origin:50% 26%;transition:transform .62s cubic-bezier(.2,.62,.35,1)}
+body.blk #menu.mm>:not(.anm-s,.anm-c,svg){opacity:0!important;transition:opacity .2s}
 #blt~.jsel{background:none}#blt~.jsel .jsw{transition:opacity .28s}#blt:not(.tam)~.jsel .jsw{opacity:0}
 #blt~.rkg{z-index:46;background:none}
 /* ---- Joker seçimi ve rakip tanıtımı: lacivert plaka, altın çerçeve ---- */
@@ -1923,8 +1932,8 @@ body:has(#q.qth) .wtb *{animation:none!important}
 /* ---- Takım Savaşı: renk tonları, armalar ---- */
 .t4 .sc{--px4:calc(6*var(--tu))}.t4 #top{gap:calc(7*var(--tu))}.t4 #bar{display:contents}.t4 #tkp{order:1}.t4 #bar .sc:nth-child(n+3){order:2}.t4 #go{order:3}.t4 .sc[data-k="0"]{flex-grow:1.24}
 /* 2v2 takım tabelası (oyun.js: tkpCiz). Oyuncu tacı 2v2'de çıkmaz: sırayı takım tabelası gösterir */
-#tkp{display:none}.t4 #tkp:not(:empty){flex:none;box-sizing:border-box;height:calc(45*var(--tu));display:flex;overflow:hidden;border-radius:calc(12*var(--tu));box-shadow:0 0 0 calc(1.4*var(--tu)) #e9c876,0 0 0 calc(2.6*var(--tu)) #50310c,0 calc(3*var(--tu)) calc(8*var(--tu)) #0009}
-#tkp>div{width:calc(57*var(--tu));display:grid;justify-items:center;align-content:center;gap:calc(3.5*var(--tu));background:linear-gradient(180deg,#ffffff30,#0000 46%,#0000003d),var(--c)}#tkp>div+div{box-shadow:-1px 0 0 #0a1a30}
+#tkp{display:none}.t4 #tkp:not(:empty){flex:none;box-sizing:border-box;height:calc(45*var(--tu));display:flex;position:relative;border-radius:calc(12*var(--tu));box-shadow:0 0 0 calc(1.4*var(--tu)) #e9c876,0 0 0 calc(2.6*var(--tu)) #50310c,0 calc(3*var(--tu)) calc(8*var(--tu)) #0009}
+#tkp>div{width:calc(57*var(--tu));display:grid;justify-items:center;align-content:center;gap:calc(3.5*var(--tu));background:linear-gradient(180deg,#ffffff30,#0000 46%,#0000003d),var(--c);border-radius:calc(12*var(--tu)) 0 0 calc(12*var(--tu))}#tkp>div+div{box-shadow:-1px 0 0 #0a1a30;border-radius:0 calc(12*var(--tu)) calc(12*var(--tu)) 0}
 #tkp b{font:800 calc(19*var(--tu))/1 FCz,Georgia,serif;font-variant-numeric:lining-nums;color:#fff3c9;text-shadow:0 1px 0 #3a2106,0 2px 5px #000b}#tkp b.uz{font-size:calc(16*var(--tu))}
 #tkp em{box-sizing:border-box;min-width:calc(24*var(--tu));padding:calc(2.4*var(--tu)) calc(7*var(--tu));border-radius:99px;text-align:center;font-style:normal;font-weight:800;font-size:calc(9.5*var(--tu));line-height:1;color:#dfe8f5;background:#0a1a30b8}#tkp .y1 em{color:#4a2a05;background:linear-gradient(180deg,#fff0b8,#f0b33a)}#tkp em.bump{animation:tkb .45s}@keyframes tkb{40%{transform:scale(1.35)}}
 .t4 .sc>i::before{display:none}
