@@ -270,7 +270,7 @@ let QG=0;const qGiz=()=>document.hidden&&matchMedia("(pointer:coarse)").matches,
 // sayfası kapanan haber verir: sıradayken sıradan, oyun başlamamış odada odadan çıkar (başlamış maçta verilmez, 9 sn içinde dönerse kaldığı yerden sürer)
 window.addEventListener("pagehide",()=>{if(QT)qBye(1);else if(room&&OL.on&&(OL.g?!OL.st:H&&!H.started))try{room.emit("m",{t:OL.g?"bye":"hbye",s:++seq}).catch(()=>{});room.cik(1)}catch(e){__ce(e)}});
 document.addEventListener("visibilitychange",()=>{if(!QT)return;if(qGiz())qBye(1);else if(!document.hidden)QTK&&QTK()});
-let QTK=null,JG=0;/* JG: odaya bağlanma sayacı, vazgeçilen bağlantı sonradan odayı açmasın */
+let QTK=null,CKB=null,JG=0;/* CKB: süren çıkış isteği; aynı odaya hemen dönülürse önce o biter, yoksa geç kalan çıkış yeni girişi siler *//* JG: odaya bağlanma sayacı, vazgeçilen bağlantı sonradan odayı açmasın */
 function qStop(){QG++;JG++;QTK=null;if(QT)qBye();clearInterval(QT);QT=0;clearInterval(QC);QC=0}
 async function quickMatch(m4){
  QM4=!!m4;QN=QM4?4:3;qStop();QDF=1;QOK=0;QBJ=0;const bas=Date.now(),g=QG;
@@ -1890,7 +1890,7 @@ const ODH={yok:"Oda bulunamadı. Kodu kontrol edip yeniden dene.",cikti:"Oda bul
 // rs: oturuma dönüş ya da davet, r0: eşleşmenin kurduğu oda
 async function joinRoom(code,pw,rs,r0){GV=r0?{df:QDF,bj:QBJ}:{df:1,bj:0};RSM=!!rs;if(!rs)sessSet(null);SESS=r0?{c:r0.kod,pw:"",t:Date.now()}:{c:code,pw:pw||"",t:Date.now()};sessTut();
  const j=++JG;wire(rshell("Bağlanıyor",rs?"Oyununa dönülüyor":r0?"Eşleşen oyuncularla":"Oda "+code.toUpperCase(),`<div class="rwt"><i class="rsp"></i><span>Odaya bağlanılıyor…</span></div>${btn("‹","Vazgeç")}`),[()=>{back()}]);
- let r1=r0;if(!r0){try{r1=await API.room.gir(code,pw)}catch(e){__ce(e);if(j!==JG)return;return rs?odaYok("İnternet bağlantını kontrol edip yeniden dene.",()=>joinRoom(code,pw,1)):joinScreen("Odaya bağlanılamadı.")}
+ let r1=r0;if(!r0){if(CKB)await Promise.race([CKB,new Promise(r=>window.setTimeout(r,3000))]);if(j!==JG)return;try{r1=await API.room.gir(code,pw)}catch(e){__ce(e);if(j!==JG)return;return rs?odaYok("İnternet bağlantını kontrol edip yeniden dene.",()=>joinRoom(code,pw,1)):joinScreen("Odaya bağlanılamadı.")}
   if(j!==JG){if(r1&&r1.kod)r1.cik();return}
   if(!r1||!r1.kod){const h=r1&&r1.hata;sessSet(null);if(rs)return odaYok(h=="surum"?surMsg(r1.surum):h&&!["yok","cikti","basladi"].includes(h)?ODH[h]||"Katılamadın.":"Oyun sona ermiş ya da odada oyuncu kalmamış.");return joinScreen(h=="surum"?surMsg(r1.surum):ODH[h]||"Katılamadın.")}}
  room=r1;if(r1.ev()&&r1.hal.durum=="lobi")return hostRoom(r1.hal.mod,pw||"",r1.hal.oto,r1);
@@ -1903,8 +1903,8 @@ function konukDinle(){const r=room;subs.forEach(u=>{try{u()}catch(e){__ce(e)}});
   if(x.hata){if(RV&&rvE())return rvOff();if(x.hata=="atildi"){sessSet(null);dropRoom(1);abortGame();return joinScreen(ODH.atildi)}return OL.st&&x.hata=="cikti"?rejoin(SESS?SESS.c:"",""):hostGone()}
   if(x.hal.durum=="bitti"&&!OL.st)return hostGone();if(hostPeer&&r.sahip()!==hostPeer)hostGone();else if(MIG)DVR&&DVR()})]}
 // kal: üyelik sürer (aynı odaya hemen yeniden bağlanılacak)
-function dropRoom(kal){const r0=room;OL.auto=false;OL.st=false;clearInterval(hello);clearInterval(resync);subs.forEach(u=>{try{u()}catch(e){__ce(e)}});subs=[];if(r0){try{kal?r0.leave():r0.cik()}catch(e){__ce(e)}}room=null;MIG=false;DVR=null;M4ON=false;OL.on=false;OL.g=false;OL.G=0;OL.rem=[null,null,null];H=null;hostPeer=null;CURSEL=null;lastJ="";showBn(null)}
-function leave(){RV=null;if(room){try{room.emit("m",OL.g?{t:"bye",s:++seq}:{t:"hbye",s:++seq}).catch(()=>{})}catch(e){__ce(e)}}Object.keys(PEND).forEach(id=>{clearTimeout(PEND[id].tm);clearTimeout(PEND[id].sn);delete PEND[id]});/* çıkan kişi artık ileti işlemez; oda, çıkış iletisi gittikten sonra kapanır */subs.forEach(u=>{try{u()}catch(e){__ce(e)}});subs=[];const r0=room;window.setTimeout(()=>{if(room===r0)dropRoom();else if(r0)try{r0.cik()}catch(e){__ce(e)}},150);OL.on=false;OL.g=false;if(window.__DF0!=null){DF=window.__DF0;window.__DF0=null}if(window.__BJ0!=null){BJ=window.__BJ0;window.__BJ0=null}}
+function dropRoom(kal){const r0=room;OL.auto=false;OL.st=false;clearInterval(hello);clearInterval(resync);subs.forEach(u=>{try{u()}catch(e){__ce(e)}});subs=[];if(r0){try{if(kal)r0.leave();else CKB=r0.cik()}catch(e){__ce(e)}}room=null;MIG=false;DVR=null;M4ON=false;OL.on=false;OL.g=false;OL.G=0;OL.rem=[null,null,null];H=null;hostPeer=null;CURSEL=null;lastJ="";showBn(null)}
+function leave(){RV=null;if(room){try{room.emit("m",OL.g?{t:"bye",s:++seq}:{t:"hbye",s:++seq}).catch(()=>{})}catch(e){__ce(e)}}Object.keys(PEND).forEach(id=>{clearTimeout(PEND[id].tm);clearTimeout(PEND[id].sn);delete PEND[id]});/* çıkan kişi artık ileti işlemez; oda, çıkış iletisi gittikten sonra kapanır */subs.forEach(u=>{try{u()}catch(e){__ce(e)}});subs=[];const r0=room;CKB=new Promise(ok=>window.setTimeout(()=>{CKB=null;if(room===r0)dropRoom();else if(r0)try{CKB=r0.cik()}catch(e){__ce(e)}ok(CKB)},150));OL.on=false;OL.g=false;if(window.__DF0!=null){DF=window.__DF0;window.__DF0=null}if(window.__BJ0!=null){BJ=window.__BJ0;window.__BJ0=null}}
 function seatU(G){const U=[ME.id,null,null,null];if(H){RS().forEach(s=>{const sl=H.slots[s];if(sl&&sl.by&&!BOT[s])U[s]=sl.by});Object.keys(H.gone||{}).forEach(u=>{const g=H.gone[u];if(g&&RS().includes(g.s))U[g.s]=u})}return don(U,G)}
 function seatUid(k){if(k==0)return ME.id||(WAL&&WAL.u)||null;if(BOT[k])return null;if(H&&H.slots&&H.slots[k]&&H.slots[k].by)return H.slots[k].by;return GU[k]||null}
 async function blkSet(uid,nick,on){const i=BLK.findIndex(x=>x.id===uid),sb=SBX();

@@ -251,7 +251,7 @@ function odaAc(hal0){let S=hal0;const ben=S.ben,peer=String(ben),H=[],P=[],D=[],
   on(t,f){H.push(f);return()=>{const i=H.indexOf(f);if(i>=0)H.splice(i,1)}},onPeers(f){P.push(f);return()=>{const i=P.indexOf(f);if(i>=0)P.splice(i,1)}},onHal(f){D.push(f);return()=>{const i=D.indexOf(f);if(i>=0)D.splice(i,1)}},
   basla(){basla=true;OD.rpc("oda_basla",{p_oda:S.id}).catch(__ce)},
   async devral(){const e=S.ep;try{uygula(await OD.rpc("oda_devral",{p_oda:S.id,p_ep:e}))}catch(x){__ce(x)}return S},
-  leave:dur,cik(son){if(kapali)return;dur();if(son)OD.son("oda_cik",{p_oda:S.id});else OD.rpc("oda_cik",{p_oda:S.id}).catch(__ce)}}}
+  leave:dur,cik(son){if(kapali)return;dur();if(son)OD.son("oda_cik",{p_oda:S.id});else return OD.rpc("oda_cik",{p_oda:S.id}).catch(__ce)}}}
 const odaS=y=>y&&y.id?odaAc(netSafe(y)):netSafe(y);
 const room={
  async ac(mod,sifre){return odaS(await OD.rpc("oda_ac",{p_mod:mod,p_surum:VER,p_sifre:sifre||null}))},

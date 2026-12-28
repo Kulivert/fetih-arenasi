@@ -11,7 +11,7 @@ if "--kok" in A:
 F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "online-testi.py")
 exec(open(F, encoding="utf-8").read().split("def oyun(")[0].replace("__file__", repr(F)))
 if KOK2: KOK = KOK2
-SEC = [int(x) for x in A if x.isdigit()] or list(range(1, 12))
+SEC = [int(x) for x in A if x.isdigit()] or list(range(1, 13))
 AYRI = """k=>{const s=window.__kay={},g=Storage.prototype.getItem,p=Storage.prototype.setItem,r=Storage.prototype.removeItem;
  Storage.prototype.getItem=function(a){return a=='fa_sess'?(s[a]??null):g.call(this,a)};Storage.prototype.setItem=function(a,v){a=='fa_sess'?s[a]=String(v):p.call(this,a,v)};Storage.prototype.removeItem=function(a){a=='fa_sess'?delete s[a]:r.call(this,a)};
  const d=Date.now.bind(Date);Date.now=()=>d()+k}"""
@@ -176,6 +176,17 @@ def s7(b):
         k.evaluate("()=>{OLH.open()}"); k.wait_for_selector('#menu [data-a="mk"]')
         k.evaluate("c=>OLH.join(c,'')", kod); k.wait_for_function("()=>OL.g&&OL.G>0", timeout=9000)
         h.evaluate("()=>showMenu()"); bekle(k, lambda x: "ayrıldı" in x["yazi"], 1000, "sahibi çıkınca konuğa bildirilir"); ctx.close()
+
+
+def s12(b):
+    "odadan çıkıp hemen aynı odaya dönen oyuncu odada kalır (çıkış isteği yavaş giderken de)"
+    for g in (0, 1200):
+        ctx, P = ac(b, 2); h, k = P; h.evaluate("()=>{OLH.open()}"); h.wait_for_selector('#menu [data-a="mk"]'); menu_hizli(h, "Oda Kur"); h.wait_for_timeout(500); menu_hizli(h, "3 Kişilik"); menu_hizli(h, "Odayı Aç"); h.wait_for_timeout(900)
+        kod = h.evaluate("()=>document.querySelector('#menu .code').textContent.trim().toLowerCase()")
+        k.evaluate("()=>{OLH.open()}"); k.wait_for_selector('#menu [data-a="mk"]'); k.evaluate("c=>OLH.join(c,'')", kod); k.wait_for_function("()=>OL.g&&OL.G>0", timeout=9000); k.wait_for_timeout(600)
+        k.evaluate("([g,c])=>{const O=FA_SRV.__oda,r=O.rpc;O.rpc=async(f,a)=>{if(f=='oda_cik')await new Promise(z=>window.setTimeout(z,g));return r(f,a)};showMenu();OLH.join(c,'')}", [g, kod])
+        k.wait_for_timeout(8000); x = d(k)
+        dogru(k.evaluate("()=>OL.on&&OL.g&&OL.G>0") and "Kapandı" not in x["yazi"], "çıkış %d ms gecikirken dönen oyuncu 8 sn sonra odada" % g); dogru("Berk" in d(h)["yazi"], "oda sahibi onu görüyor"); ctx.close()
 
 
 def s8(b):

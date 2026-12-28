@@ -1071,7 +1071,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
-  712:["Yeni|Kış teması eklendi: karlı dağlar, karlı kaleler ve ana menüde kar yağışı.","Yeni|Ana menü ve giriş ekranı artık Türkiye'nin gerçek saatine ve mevsimine göre aydınlanır.","Yeni|Akşam ve gece oynanan maçlarda harita günün vaktine uygun görünür.","İyileştirme|Grafik kalitesi ayarının yeni adı: Görsel Efektler."],
+  712:["Yeni|Kış teması eklendi: karlı dağlar, karlı kaleler ve ana menüde kar yağışı.","Yeni|Ana menü ve giriş ekranı artık Türkiye'nin gerçek saatine ve mevsimine göre aydınlanır.","Yeni|Akşam ve gece oynanan maçlarda harita günün vaktine uygun görünür.","İyileştirme|Grafik kalitesi ayarının yeni adı: Görsel Efektler.","Düzeltme|Odadan çıkıp hemen aynı odaya dönen oyuncunun odadan düşmesi giderildi."],
   711:["İyileştirme|Maç ödülleri ve kupa sonuçları daha sıkı denetleniyor."],
   710:["İyileştirme|Online odalar, eşleşme ve davetler yenilendi. Çevrimiçi oynamak için tüm oyuncuların güncel sürümde olması gerekir."],
   709:["Yenilik|Sezon 1: Anka çok yakında. Başlangıç günü ayrıca duyurulacak."],
