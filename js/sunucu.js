@@ -178,8 +178,11 @@ const docs={
   async del(id){const k=String(id).split("_");ok(await cli().from("reports").delete().eq("qid",+k[0]).eq("uid",k.slice(1).join("_")))}
  }
 };
+// E-posta yalnızca yönetici panelinde istenir. Asıl koruma sunucudaki satır iznidir: kişi yalnızca kendi satırını, yönetici hepsini görür.
+let YON=null;
+const yonMu=async()=>{const u=await uid();if(!YON||YON.u!==u||Date.now()-YON.z>60000){let a=false;try{a=ok(await cli().rpc("is_admin"))===true}catch(e){__ce(e)}YON={u,a,z:Date.now()}}return YON.a};
 const lists={
- players:async()=>{let r=await cli().from("profiles").select("id,nick,email,status,created_at,last_seen,play_secs");if(r.error)r=await cli().from("profiles").select("id,nick,email,status,created_at,last_seen");if(r.error)r=await cli().from("profiles").select("id,nick,email,status,created_at");const a=ok(r)||[];return a.map(x=>({id:x.id,d:{nick:x.nick,email:x.email,status:x.status,created:Date.parse(x.created_at)||0,last:Date.parse(x.last_seen)||0,play:+x.play_secs||0}}))},
+ players:async()=>{const T="id,nick,"+(await yonMu()?"email,":"")+"status,created_at";let r=await cli().from("profiles").select(T+",last_seen,play_secs");if(r.error)r=await cli().from("profiles").select(T+",last_seen");if(r.error)r=await cli().from("profiles").select(T);const a=ok(r)||[];return a.map(x=>({id:x.id,d:{nick:x.nick,email:x.email,status:x.status,created:Date.parse(x.created_at)||0,last:Date.parse(x.last_seen)||0,play:+x.play_secs||0}}))},
  approved:async()=>{const a=ok(await cli().from("profiles").select("id,nick,status"))||[];return a.map(x=>({id:x.id,d:{ok:x.status!=="blocked",nick:x.nick}}))},
  feedback:async()=>{const a=ok(await cli().from("feedback").select("id,nick,kind,msg,created_at").order("created_at",{ascending:false}))||[];return a.map(x=>({id:x.id,d:{n:x.nick,k:x.kind,t:x.msg,ts:Date.parse(x.created_at)||0}}))},
  reports:async()=>{const a=ok(await cli().from("reports").select("qid,uid,nick,q,note,created_at"))||[];return a.map(x=>({id:x.qid+"_"+x.uid,d:{i:x.qid,q:x.q,u:x.uid,n:x.nick,ts:Date.parse(x.created_at)||0,note:x.note||""}}))}
@@ -200,7 +203,7 @@ const db={
 const user={
  async id(){return await uid()},
  async me(){const s=await sess();if(!s)return null;let adm=false;try{adm=ok(await cli().rpc("is_admin"))===true}catch(e){__ce(e)}return{name:(s.user.user_metadata&&s.user.user_metadata.nick)||(gHas(s.user)?"":s.user.email)||"",isOwner:adm}},
- async profiles(ids){const o={};try{const a=ok(await cli().from("profiles").select("id,email").in("id",ids))||[];a.forEach(x=>o[x.id]={name:x.email})}catch(e){__ce(e)}return o}
+ async profiles(ids){const o={};try{const a=ok(await cli().from("profiles").select("id,nick").in("id",ids))||[];a.forEach(x=>o[x.id]={name:x.nick||""})}catch(e){__ce(e)}return o}
 };
 // ---- oda ----
 /* Odalar, üyeler, oda sahibi, şifre, eşleşme sırası ve davetler sunucuda tutulur (supabase-v310.sql).
