@@ -13,3 +13,4 @@ Henüz yayınlanmamış tasarımların kaynakları. Oyuna ve siteye etkisi yoktu
 - `m22/`: 2v2 haritası
 - `muzik/`, `zafer/`: ses düzenleme betikleri ve seçilen sesler (kaynak ve lisanslar oyundaki docs/zafer-muzikleri.md dosyasında)
 - `gtest/`, `egit/`, `vit/`, `ortam/`, `son_test/`, `kayma/`, `gnc/`: deneme ve ölçüm araçları
+- `kis/`: kış teması, canlı menü sahnesi ve tanıtım sitesi görselleri
