@@ -53,7 +53,7 @@ const GKP={
  // üstte ve altta yazıların okunması için hafif karartma
  ust:"float us(float y){return mix(y<.13?mix(.18,.08,y/.13):y<.26?mix(.08,0.,y/.13-1.):0.,max(0.,.27*(1.-y/.2)),gc);}vec3 uc(){return mix(vec3(.0392,.1451,.2902),vec3(.0196,.051,.1412),gc);}",
  alt:"vec3 ak(vec3 c,float y){float d=y<.6?0.:y<.88?(y-.6)*2.6786:.75+(y-.88)*2.0833,n=y<.64?0.:y<.84?(y-.64)*2.5:.5+(y-.84)*2.1875;return mix(c,mix(vec3(.0235,.0941,.1804),vec3(.0157,.0627,.1216),gc),mix(d,n,gc));}",
- yer:"uniform sampler2D A,B;uniform float w;void main(){vec3 c=mix(texture2D(A,s).rgb,texture2D(B,s).rgb,w);c=mix(c,uc(),us(e.y));gl_FragColor=vec4(ak(c,e.y),1.);}",
+ yer:"uniform sampler2D A,B;uniform float w;void main(){vec3 c=mix(texture2D(A,s).rgb,texture2D(B,s).rgb,w);c=mix(c,uc(),us(e.y));c=ak(c,e.y);gl_FragColor=vec4(mix(c,mix(vec3(.0235,.0941,.1804),vec3(.0157,.0627,.1216),gc),smoothstep(.9,.995,s.y)),1.);}", // sahnenin altı zemine erir: yüksek ekranda resim biter
  // gök: sahne, gök cismi, bulut (her satır kendi uzaklığının hızıyla kayar), ışıma. C: yer,yarıçap,görünürlük; L: ışıma güçleri; N ışıma, Z cisim rengi
  gok:`uniform sampler2D A,B,H,I,U;uniform float w,t,yp;uniform vec2 ub,gy;uniform vec3 g1,g2,ag,az,kk;uniform vec4 C[2],L[2];uniform vec3 N[2],Z[2];
 float hg(float c,float q){return(1.-q*q)/pow(1.+q*q-2.*q*c,1.5);}
