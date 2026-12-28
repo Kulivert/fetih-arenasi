@@ -344,7 +344,7 @@ def devir(b):
         def new_context(s,**k):
             x=b.new_context(**k);y=x.new_page
             def ac():
-                q=y();q.add_init_script("addEventListener('load',()=>{JK[0]=jkArr({mc:[0,2,4],num:[6,5],map:[11]})})");return q
+                q=y();q.add_init_script("if(self===top)addEventListener('load',()=>{JK[0]=jkArr({mc:[0,2,4],num:[6,5],map:[11]})})");return q
             x.new_page=ac;return x
     for m4 in(False,True):
         ads=AD if m4 else AD[:3];x,P=G['ac'](Eski(),m4,ads);h=P[0];hazirla(P);ad=h.evaluate("()=>NM.map((n,i)=>i?n:'Ali')");S=[P[AD.index(n)] for n in ad];t='2v2' if m4 else '3 kişi'

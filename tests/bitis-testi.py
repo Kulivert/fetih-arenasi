@@ -24,7 +24,8 @@ with sync_playwright() as pw:
     for w,h,Y in [(w,h,y) for w,h in ((932,430),(667,375),(568,320)) if w in EN for y in (0,1)]:
         c=b.new_context(viewport={'width':w,'height':h},has_touch=True,service_workers='block');p=c.new_page();er=[];p.on('pageerror',lambda e:er.append(str(e)[:300]))
         c.route('**/*',lambda r:r.fulfill(body='{"v":"1","apk":6,"google":1}',content_type='application/json') if 'version.json' in r.request.url else r.continue_() if '127.0.0.1' in r.request.url else r.abort())
-        p.add_init_script(g['INIT']+";try{localStorage.setItem('fa_tk7','1')}catch(e){}");p.goto(g['U']);p.wait_for_timeout(1500);p.evaluate(SAHTE);p.evaluate('y=>{window.__Y=y;SAHTE()}',Y);p.wait_for_timeout(2200)
+        # sahte sunucu oyunun ilk isteğinden önce takılır: gerçek istemciye giden bir oturum sorusu geç dönerse cüzdanı siler
+        p.add_init_script(g['INIT']+";try{localStorage.setItem('fa_tk7','1')}catch(e){};window.__Y=%d;if(self===top)addEventListener('DOMContentLoaded',()=>{(%s)();SAHTE()});"%(Y,SAHTE));p.goto(g['U']);p.wait_for_timeout(3700)
         for ad,m4,sc,r,yon,A,AY,T,TN in D:
             if yon!=Y:continue
             p.evaluate("([m,sc,r,y])=>{document.querySelectorAll('.ovl,.jsel,.cfm').forEach(e=>e.remove());M4REQ=!!m;M4ON=false;$('menu').style.display='none';TUT.on=false;DF=1;BJ=1;window.__R=r;window.__Y=y;SAHTE();start()}",[m4,sc,r,yon])
