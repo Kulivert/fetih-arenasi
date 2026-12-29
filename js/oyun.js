@@ -435,7 +435,9 @@ function dnGec(){dnOrt(1);clearTimeout(ODZ);ODZ=setTimeout(()=>dnOrt(),750)}
 function dnOrt(ac){try{const m=$("map"),K=[...document.querySelectorAll("#ter .tkz")];let v=false;if(K.length==4&&document.body.classList.contains("ing")){const t=odM(),[s,x,y]=ODT,W=PT()?innerHeight:innerWidth,H=PT()?innerWidth:innerHeight,
   // arazi yatık durur: ekrandaki biçimi yamuktur. Köşeleri #ter içindeki dört görünmez noktadan okunur, ekranın dört köşesi de içindeyse örtülüdür.
   Q=K.map(e=>{const r=e.getBoundingClientRect(),p=LC((r.left+r.right)/2,(r.top+r.bottom)/2);return[m.offsetLeft+x+(p[0]-m.offsetLeft-t.e)/t.a*s,m.offsetTop+y+(p[1]-m.offsetTop-t.f)/t.a*s]});
-  v=[[0,0],[W,0],[W,H],[0,H]].every(([a,b])=>Q.every((p,i)=>{const n=Q[(i+1)%4];return(n[0]-p[0])*(b-p[1])-(n[1]-p[1])*(a-p[0])>0}))}const h=document.documentElement.classList;if(!v)h.remove("ort");else if(!ac)h.add("ort")}catch(e){__ce(e)}}
+  v=[[0,0],[W,0],[W,H],[0,H]].every(([a,b])=>Q.every((p,i)=>{const n=Q[(i+1)%4];return(n[0]-p[0])*(b-p[1])-(n[1]-p[1])*(a-p[0])>0}))}const h=document.documentElement.classList;if(!v)h.remove("ort");else if(!ac)h.add("ort");if(!ac)pusG()}catch(e){__ce(e)}}
+// pusula yalnızca bütünüyle ekrana sığıyorsa görünür; dar ekranda tek başına "K" harfi kalıyordu
+function pusG(){const e=document.querySelector("#ter .pus");if(!e||ODK>=0||!document.body.classList.contains("ing"))return;const r=e.getBoundingClientRect();e.classList.toggle("gor",r.width>0&&r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight)}
 // son tur: ekran kenarı kızarır; müzik de her sırada duruma göre seçilir (musK)
 function sonTur(){const v=ph=="war"&&round>=ROUNDS;if(document.body.classList.contains("son")!=v){document.body.classList.toggle("son",v);let e=$("sonv");if(v&&!e){e=document.createElement("div");e.id="sonv";document.body.appendChild(e)}else if(!v&&e)e.remove()}if(MW=="game"&&MF<3){if(ph=="war"&&turn==0)IZL=0;musAc();window.muHaz&&window.muHaz()}}
 function sonAn(){MF=2;MVT=performance.now()+420;musAc();gcAc("gc-son",gcS([0],0,1.04,{c:"#b3262c",h:gcI("kum")+'<b class="gc-t">SON TUR</b>'})+'<div class="gc-o alt"><p>Bu turda tüm başkentlere sınır olmadan saldırılabilir</p></div>',2400);sfx("sira");gt(()=>sfx("kilic"),420)}
@@ -1071,6 +1073,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  713:["İyileştirme|Haritadaki kar artık yalnızca gerçekten yüksek dağlarda, daha az ve yumuşak görünür; bölge sınırları daha kolay seçilir.","İyileştirme|Şehir ışıkları maçta hava kararınca yanar.","Düzeltme|Haritada karın düz çizgiyle kesilmesi, kara sınırındaki ince deniz şeridi ve ekrana sığmayan ülke adları giderildi."],
   712:["Yeni|Kış teması eklendi: karlı dağlar, karlı kaleler ve ana menüde kar yağışı.","Yeni|Ana menü ve giriş ekranı artık Türkiye'nin gerçek saatine ve mevsimine göre aydınlanır.","Yeni|Akşam ve gece oynanan maçlarda harita günün vaktine uygun görünür.","İyileştirme|Grafik kalitesi ayarının yeni adı: Görsel Efektler.","Düzeltme|Odadan çıkıp hemen aynı odaya dönen oyuncunun odadan düşmesi giderildi."],
   711:["İyileştirme|Maç ödülleri ve kupa sonuçları daha sıkı denetleniyor."],
   710:["İyileştirme|Online odalar, eşleşme ve davetler yenilendi. Çevrimiçi oynamak için tüm oyuncuların güncel sürümde olması gerekir."],

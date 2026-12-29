@@ -33,11 +33,11 @@ document.getElementById("go").insertAdjacentHTML("beforeend",krs("dug"));
 /* Maçın vakti maç başlarken bir kez belirlenir, maç boyunca değişmez: haritanın üstüne akşam/gece rengi ve şehir ışıkları biner, kaleler o ışıkta çizilir.
    g gece payı, b gün doğumu ya da batımı payı. Katmanlar durgundur, kare başına iş yapmaz. */
 let VKL=null;const macAn=()=>{const al=gkAn().al,g=gkY((-1-al)/8);return{g,b:gkY((9-al)/8)*(1-g)}},
- macGr=()=>{const{g,b}=macAn();return[...(g+b>.02?["mac_isik"]:[]),...(g>.5?["mac_gece"]:g+b>.35?["mac_aksam"]:[])]},
+ macGr=()=>{const{g,b}=macAn();return[...(g>.2?["mac_isik"]:[]),...(g>.5?["mac_gece"]:g+b>.35?["mac_aksam"]:[])]},
  macInd=()=>Promise.all(macGr().map(n=>new Promise(r=>window.FA_get(n,()=>r(),()=>r()))));
-function macVakit(){window.setTimeout(()=>{if(document.body.classList.contains("ing"))gkBirak()},2500);const{g,b}=macAn(),L=macGr(),K=FA_D[L[1]]||null,o=.2*b+.5*g,re=[[122,42,58],[8,19,56]],c=o?re[0].map((v,i)=>Math.round((v*.2*b+re[1][i]*.5*g)/o)):[0,0,0],N="http://www.w3.org/2000/svg",R=(t,p,q)=>{const e=document.createElementNS(N,t);for(const[k,v]of Object.entries({x:-240,y:-360,width:1480,height:920,preserveAspectRatio:"none",style:"pointer-events:none",...q}))e.setAttribute(k,v);p.appendChild(e);return e};
+function macVakit(){window.setTimeout(()=>{if(document.body.classList.contains("ing"))gkBirak();pusG()},2500);const{g,b}=macAn(),L=macGr(),K=FA_D[L[1]]||null,o=.2*b+.5*g,re=[[122,42,58],[8,19,56]],c=o?re[0].map((v,i)=>Math.round((v*.2*b+re[1][i]*.5*g)/o)):[0,0,0],N="http://www.w3.org/2000/svg",R=(t,p,q)=>{const e=document.createElementNS(N,t);for(const[k,v]of Object.entries({x:-240,y:-360,width:1480,height:920,preserveAspectRatio:"none",style:"pointer-events:none",...q}))e.setAttribute(k,v);p.appendChild(e);return e};
  const t=document.getElementById("ter"),e=t.querySelector(".mvk"),s=svg.querySelector(".mvk");if(e)e.remove();if(s)s.remove();
- if(o>.004){R("rect",t,{class:"mvk",fill:`rgb(${c})`,opacity:(o*.42).toFixed(3)});const G=document.createElementNS(N,"g");G.setAttribute("class","mvk");KAB.after(G);R("rect",G,{fill:`rgb(${c})`,opacity:(o*.74).toFixed(3)});if(FA_D.mac_isik)R("image",G,{href:"data:image/webp;base64,"+FA_D.mac_isik,opacity:(.3*b+g).toFixed(3)})}
+ if(o>.004){R("rect",t,{class:"mvk",fill:`rgb(${c})`,opacity:(o*.42).toFixed(3)});const G=document.createElementNS(N,"g");G.setAttribute("class","mvk");KAB.after(G);R("rect",G,{fill:`rgb(${c})`,opacity:(o*.74).toFixed(3)});if(FA_D.mac_isik&&g>.2)R("image",G,{href:"data:image/webp;base64,"+FA_D.mac_isik,opacity:((g-.2)/.8).toFixed(3)})}
  const y=VKL!==K;VKL=K;if(y&&svg.querySelector(".cas"))drawCas();
  if(L.some(n=>!FA_D[n]))macInd().then(()=>{if(L.every(n=>FA_D[n])&&document.body.classList.contains("ing"))macVakit()})}
 // ---- sahne resimleri ----
