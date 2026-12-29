@@ -228,23 +228,43 @@ const OD={bek:9000,uid,
 /* Oda nesnesi. hal: sunucudaki son bilgi {id,kod,mod,oto,durum,sahip,ep,uye:[{n,u,ad,d}]}, ben: kendi üye numaram.
    emit: oda sahibi "to" ile bir üyeye, "to" yoksa bütün üyelere; üye yalnızca oda sahibine yollar.
    on: {data, peer (gönderenin üye numarası), by (gönderenin hesabı)}. onPeers: bağlantısı kopan üye. onHal: sunucudaki bilgi değişti ({hata} ise odada değilim). */
-function odaAc(hal0){let S=hal0;const ben=S.ben,peer=String(ben),H=[],P=[],D=[],K={},pend={};let kapali=false,basla=false,nt=0,dz=0,duy=null;
+/* Oda iletileri (v7.17): her ileti karşıya bir kez ve gönderildiği sırayla ulaşır. Bağlantı kısa süre kopup dönünce arada kaybolan soru, cevap ya da bölge seçimi yeniden gönderilir.
+   İletiye eklenenler: _g gönderenin dizisi, _n ileti sırası, _b hâlâ onay bekleyen en eski sıra, _a karşıdan sırayla alınan son ileti (_h dizisinde), _z çıkış saati, _e karşıdan son alınan _z ve bekletildiği süre (gidiş dönüş bununla ölçülür), _d: arada eksik ileti var, hemen yeniden gönder. Onay, giden bir sonraki iletiyle ya da ONB ms sonra kendi başına gider.
+   SAYSIZ türler sayılmaz (kendileri zaten yinelenir). OMR ms'den eski ileti artık işe yaramaz, atılır. */
+const SAYSIZ=["la","hi","hello","hb"],OMR=20000,ONB=900;
+function odaAc(hal0){let S=hal0;const ben=S.ben,peer=String(ben),H=[],P=[],D=[],K={},pend={};let kapali=false,tz=0,basla=false,nt=0,dz=0,duy=null;
  const uye=n=>S.uye.find(u=>String(u.n)===String(n)),ev=()=>S.sahip===ben,cagir=(L,x)=>L.slice().forEach(f=>{try{f(x)}catch(e){console.error(e)}}),
   bekle=(m,a)=>{try{window.OLWAIT&&window.OLWAIT(m,a)}catch(e){__ce(e)}},sil=m=>{if(pend[m]){clearTimeout(pend[m]);delete pend[m];bekle(m,0)}},
   gitti=m=>{sil(m);if(!kapali&&K[m])cagir(P,{left:[{peer:m}],joined:[]})},
   varlik=(m,k,y,ms)=>{if(kapali||k!==m||!K[m])return;if(y>0){K[m].gor=1;sil(m);return}if(pend[m])return;if(ms===0)return gitti(m);bekle(m,1);const t0=Date.now();pend[m]=setTimeout(()=>{if((K[m]&&K[m].son||0)>t0)sil(m);else gitti(m)},OD.bek)},
-  bosalt=k=>{const g=Date.now();while(k.q.length&&k.yaz&&k.yaz.hazir()){const x=k.q.shift();if(g-x[0]<8000)k.yaz.yolla("m",x[1])}},
-  kapat=m=>{const k=K[m];if(!k)return;delete K[m];sil(m);k.bit=1;[k.yaz,k.oku].forEach(x=>x&&x.kapat())},
+  bosalt=k=>{const g=Date.now();while(k.q.length&&k.yaz&&k.yaz.hazir()){const x=k.q.shift();if(g-x[0]<8000)k.yaz.yolla("m",x[1])}k.gb.forEach(x=>x.s=0);akit(k)},
+  // sayılı iletiyi yola çıkarır; giden her iletiye son alınanın onayı eklenir
+  onay=k=>{const o={_a:k.an,_h:k.ag};if(k.ez){o._e=k.ez+Date.now()-k.eg;k.ez=0}if(k.ab.size)o._d=1;return o},cik=(k,x)=>{x.s=Date.now();clearTimeout(k.ot);k.ot=0;k.yaz.yolla("m",Object.assign({},x.d,{_g:k.gd,_n:x.n,_b:k.gb[0].n,_z:x.s},onay(k)))},
+  akit=k=>{if(k.yaz&&k.yaz.hazir())k.gb.forEach(x=>x.s||cik(k,x))},
+  onayla=(k,ms)=>{if(ms===0){clearTimeout(k.ot);k.ot=0}if(!k.ot)k.ot=setTimeout(()=>{k.ot=0;if(!kapali&&!k.bit&&k.yaz&&k.yaz.hazir())k.yaz.yolla("m",Object.assign({t:"_"},onay(k)))},ms)},
+  // onayı gelmeyenler: bekleme, ölçülen gidiş dönüş süresine göre belirlenir ve her denemede uzar
+  tekrar=()=>{const g=Date.now();Object.values(K).forEach(k=>{while(k.gb.length&&g-k.gb[0].t>OMR)k.gb.shift();if(!k.gb.length||!k.yaz||!k.yaz.hazir())return;const b=Math.max(1500,k.rt*2+ONB+300)*Math.min(2,1+k.dn);if(!k.gb[0].s||g-k.gb[0].s<b)return akit(k);k.dn++;k.gb.slice(0,20).forEach(x=>{if(!x.s||g-x.s>=b)cik(k,x)})})},
+  dagit=(m,k,p)=>{const u=uye(m);["_g","_n","_b","_a","_h","_z","_e","_d"].forEach(x=>delete p[x]);cagir(H,{data:p,peer:m,by:u?u.u:null})},
+  // gelen ileti: onayı işler, yineleneni atar, sırası gelmeyeni bekletir
+  geldi=(m,k,p)=>{if(!p||typeof p!="object")return;const tam=x=>Number.isSafeInteger(x)&&x>=0;
+   if(p._h===k.gd&&tam(p._a)){while(k.gb.length&&k.gb[0].n<=p._a){k.gb.shift();k.dn=0}if(tam(p._e)){const r=Math.min(6000,Math.max(0,Date.now()-p._e));k.rt=k.rt?k.rt*.7+r*.3:r}const x=k.gb[0];if(p._d&&x&&x.s&&Date.now()-x.s>Math.max(250,k.rt))cik(k,x)}
+   if(p.t==="_")return;if(!tam(p._n)||!tam(p._b)||p._b>p._n||typeof p._g!="string")return dagit(m,k,p);
+   if(tam(p._z)){k.ez=p._z;k.eg=Date.now()}if(p._g!==k.ag){k.ag=p._g;k.an=Math.max(0,p._b-1);k.ab.clear()}
+   if(p._n<=k.an)return onayla(k,0);if(k.ab.size<200)k.ab.set(p._n,p);
+   if(p._b-1>k.an){[...k.ab.keys()].filter(n=>n<p._b).sort((a,b)=>a-b).forEach(n=>{const x=k.ab.get(n);k.ab.delete(n);dagit(m,k,x)});k.an=p._b-1}
+   while(k.ab.has(k.an+1)&&!k.bit){const x=k.ab.get(k.an+1);k.ab.delete(++k.an);dagit(m,k,x)}
+   onayla(k,k.ab.size?0:ONB)},
+  kapat=m=>{const k=K[m];if(!k)return;delete K[m];sil(m);k.bit=1;clearTimeout(k.ot);[k.yaz,k.oku].forEach(x=>x&&x.kapat())},
   // karşı üyeyle iki kanal açılır: biri yalnızca benim yazdığım, biri yalnızca onun yazdığı
-  ac=m=>{if(K[m])return;const k=K[m]={q:[],son:0};
+  ac=m=>{if(K[m])return;const k=K[m]={q:[],son:0,gd:rid(),gn:0,gb:[],ag:"",an:0,ab:new Map(),ot:0,rt:0,dn:0,ez:0,eg:0};
    const dene=async(ad,konu,o)=>{for(let i=0;!kapali&&!k.bit;i++){try{const x=await OD.kanal(konu,o);if(kapali||k.bit)return x.kapat();k[ad]=x;return}catch(e){if(i>5)return __ce(e);await new Promise(r=>setTimeout(r,400+i*600))}}};
-   Promise.all([dene("oku","oda:"+S.id+":"+m+":"+ben,{al:(o,p)=>{if(kapali||k.bit||o!=="m")return;k.son=Date.now();const u=uye(m);cagir(H,{data:netSafe(p),peer:m,by:u?u.u:null})},var:(x,y,ms)=>varlik(m,x,y,ms)}),dene("yaz","oda:"+S.id+":"+ben+":"+m,{iz:peer,ac:()=>setTimeout(()=>bosalt(k),0)})]).then(()=>{if(kapali||k.bit)return;bosalt(k);if(ev())gonder(m,{t:"hi"})})},
-  gonder=(m,d)=>{const k=K[m];if(!k)return;if(k.yaz&&k.yaz.hazir()&&!k.q.length)k.yaz.yolla("m",d);else{k.q.push([Date.now(),d]);if(k.q.length>80)k.q.shift()}},
+   Promise.all([dene("oku","oda:"+S.id+":"+m+":"+ben,{al:(o,p)=>{if(kapali||k.bit||o!=="m")return;k.son=Date.now();geldi(m,k,netSafe(p))},var:(x,y,ms)=>varlik(m,x,y,ms)}),dene("yaz","oda:"+S.id+":"+ben+":"+m,{iz:peer,ac:()=>setTimeout(()=>bosalt(k),0)})]).then(()=>{if(kapali||k.bit)return;bosalt(k);if(ev())gonder(m,{t:"hi"})})},
+  gonder=(m,d)=>{const k=K[m];if(!k)return;if(!SAYSIZ.includes(d.t)){k.gb.push({n:++k.gn,t:Date.now(),s:0,d});return akit(k)}if(k.yaz&&k.yaz.hazir()&&!k.q.length)k.yaz.yolla("m",d);else{k.q.push([Date.now(),d]);if(k.q.length>80)k.q.shift()}},
   bagla=()=>{const L=ev()?S.uye.filter(u=>u.n!==ben&&u.d==="var").map(u=>String(u.n)):[String(S.sahip)];Object.keys(K).forEach(m=>L.includes(m)||kapat(m));L.forEach(ac)},
   uygula=y=>{if(kapali||!y)return S;y=netSafe(y);if(y.hata){if(["yok","cikti","atildi"].includes(y.hata)){const e=S;S=Object.assign({},S,{durum:"bitti"});cagir(D,{hata:y.hata,eski:e})}return S}if(y.id!==S.id||y.ep<S.ep)return S;const e=S;S=y;bagla();if(JSON.stringify(e)!==JSON.stringify(y))cagir(D,{hal:y,eski:e});return S},
   nabiz=async()=>{if(kapali)return;try{const y=await OD.rpc("oda_nabiz",{p_oda:S.id});uygula(y);if(basla&&ev()&&S.durum==="lobi")await OD.rpc("oda_basla",{p_oda:S.id})}catch(e){__ce(e)}},
-  dur=()=>{kapali=true;clearInterval(nt);clearTimeout(dz);Object.keys(pend).forEach(sil);Object.keys(K).forEach(kapat);if(duy)duy.kapat()};
- nt=setInterval(nabiz,4000);bagla();
+  dur=()=>{kapali=true;clearInterval(nt);clearInterval(tz);clearTimeout(dz);Object.keys(pend).forEach(sil);Object.keys(K).forEach(kapat);if(duy)duy.kapat()};
+ nt=setInterval(nabiz,4000);tz=setInterval(tekrar,300);bagla();
  (async()=>{for(let i=0;!kapali&&i<6;i++){try{const x=await OD.kanal("oda:"+S.id+":0:0",{al:()=>{clearTimeout(dz);dz=setTimeout(nabiz,60)}});if(kapali)return x.kapat();duy=x;nabiz();return}catch(e){__ce(e);await new Promise(r=>setTimeout(r,800+i*800))}}})();
  return{id:S.id,kod:S.kod,peer,ot:rid(),get hal(){return S},ev,sahip:()=>String(S.sahip),uye,nabiz,
   async emit(t,d){if(kapali)return;if(ev()){const{to,...x}=d;if(to!=null)gonder(String(to),x);else Object.keys(K).forEach(m=>gonder(m,x))}else gonder(String(S.sahip),d)},
