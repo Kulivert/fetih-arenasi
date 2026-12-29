@@ -1084,6 +1084,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  718:["Düzeltme|Gece haritasında İstanbul'un iki yakası arasındaki sınır belirginleştirildi."],
   717:["Düzeltme|Online maçta sorusu geç gelen oyuncunun cevabı ve bölge seçimi artık sayılıyor, süre soru ekranda görününce başlıyor.","Düzeltme|Bağlantı kısa süre kopunca arada kaybolan soru ve cevaplar yeniden gönderiliyor.","İyileştirme|Harita değişince yaşanan takılmalar giderildi, soru zayıf telefonlarda daha çabuk açılıyor.","Yeni|Saldırıda bölge seçme süresi dolunca sıra boşa geçmiyor, rastgele bir bölgeye saldırılıyor."],
   716:["Düzeltme|Çift Şans jokerinde ilk cevabın doğru ya da yanlış olduğu artık beklemeden gösteriliyor.","Düzeltme|Joker bildirimi, soru ekranındaki bilgi yazısının üstünü kapatmıyor."],
   715:["Düzeltme|Hesaptan çıkınca \"Giriş yapılıyor\" yazısının dönmeye devam etmesi giderildi.","Düzeltme|Haritada komşu ülkelere taşan adlar yerine alındı.","Yeni|Eksik komşu ülkelerin adları eklendi; Kıbrıs, KKTC ve Güney Kıbrıs olarak ayrıldı."],
