@@ -17,16 +17,11 @@ Oda ve sunucu sahtedir (tests/online-testi.py içindeki MOCK); gecikme, kopma ve
 import os,sys,re
 KOK=next((a[6:] for a in sys.argv[1:] if a.startswith('--kok=')),os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BOL=['sikli','ortak','sayi','secim','harita','kopma','kayip','bos','cizim'];SEC=[a for a in sys.argv[1:] if not a.startswith('--')] or BOL;assert all(x in BOL for x in SEC),BOL
-F=KOK+'/tests/online-testi.py';sys.argv=[sys.argv[0]];exec(open(F,encoding='utf-8').read().split('def oyun(')[0].replace('__file__',repr(F)))
+F=os.path.join(os.path.dirname(os.path.abspath(__file__)),'online-testi.py');_k=KOK;sys.argv=[sys.argv[0]];exec(open(F,encoding='utf-8').read().split('def oyun(')[0].replace('__file__',repr(F)))
 HATA=[]
 def bak(ad,ok,ek=''):
     print('TAMAM ' if ok else 'HATA  ',ad,'' if ok else ek,flush=True);ok or HATA.append(ad)
-# kanal: __GEC tek yön gecikme (ms, sıra bozulmaz), __KAY kayıp olasılığı, __cut tam kopma
-a='yolla(ev,pl){if(!window.__cut&&iz.yaz){';assert MOCK.count(a)==1
-MOCK=MOCK.replace(a,'yolla(ev,pl){if(window.__SAY)__SAY.push(pl&&pl.t);if(window.__KAY&&Math.random()<__KAY)return;if(window.__GEC&&!window.__ic){const t=Math.max(window.__ot||0,Date.now()+__GEC);window.__ot=t;setTimeout(()=>{window.__ic=1;try{this.yolla(ev,pl)}finally{window.__ic=0}},t-Date.now());return}if(!window.__cut&&iz.yaz){')
-a='bc.onmessage=e=>{if(bit||window.__cut)return;const p=e.data;';assert MOCK.count(a)==1
-MOCK=MOCK.replace(a,'const G=e=>{if(bit||window.__cut)return;const p=e.data;');i=MOCK.index('const G=e=>');j=MOCK.index('o.al&&o.al(p.ev,p.pl)};',i)+len('o.al&&o.al(p.ev,p.pl)};')
-MOCK=MOCK[:j]+'bc.onmessage=e=>{if(!window.__GEC||e.data.ev=="?"||e.data.ev=="+")return G(e);const t=Math.max(window.__it||0,Date.now()+__GEC);window.__it=t;setTimeout(()=>G(e),t-Date.now())};'+MOCK[j:]
+KOK=_k;MOCK=yavas(MOCK)
 U={'u-a':'Ali','u-b':'Berk','u-c':'Cem'};Q1=["Deneme sorusu hangisidir?","Doğru şık","Yanlış bir","Aykırı iki","Zor üç"]
 AC="t=>{const q=document.querySelector('#q');return q&&q.style.display!='none'&&!window.__spk&&!!document.querySelector(t)}"
 BAS="s=>{const b=[...document.querySelectorAll('#qa button')].find(b=>b.dataset.a==s&&!b.disabled);if(b)b.click();return !!b}"
@@ -89,7 +84,7 @@ def kopma(pw,u):
 def kayip(pw,u):
     b,h,a,c=kur(pw,u)
     # görünür ileti yerine sayaç: "bk" iletisi konukta "hz" ile yanıtlanır; ikisi de sayılı gider
-    for p in(h,c):p.evaluate("()=>{window.__KAY=.33;window.__al=[]}")
+    for p in(h,c):p.evaluate("()=>{window.__KAY=.2;window.__al=[]}")
     c.evaluate("()=>{window.__g=[];window.CHATSHOW=(w,k,i)=>{window.__g.push(i)}}");h.evaluate("()=>{window.__g=[];window.CHATSHOW=(w,k,i)=>{window.__g.push(i)}}")
     h.evaluate("()=>{let i=0;const t=setInterval(()=>{OLH.chatSend('p',i++);if(i>=60)clearInterval(t)},60)}");c.evaluate("()=>{let i=0;const t=setInterval(()=>{OLH.chatSend('e',i++);if(i>=60)clearInterval(t)},60)}")
     for ad,p in(('oda sahibinden konuğa',c),('konuktan oda sahibine',h)):

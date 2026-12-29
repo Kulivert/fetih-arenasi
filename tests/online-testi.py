@@ -85,6 +85,15 @@ def bad(m):
     HATA.append(m); print("  HATA:", m)
 
 
+def yavas(M):
+    """MOCK'un bağlantısı bozulabilen hali. Sayfada: __GEC tek yön gecikme (ms, sıra bozulmaz), __KAY kayıp olasılığı, __cut tam kopma, __SAY giden ileti türleri"""
+    a = "yolla(ev,pl){if(!window.__cut&&iz.yaz){"; assert M.count(a) == 1
+    M = M.replace(a, "yolla(ev,pl){if(window.__SAY)__SAY.push(pl&&pl.t);if(window.__KAY&&!window.__ic&&Math.random()<__KAY)return;if(window.__GEC&&!window.__ic){const t=Math.max(window.__ot||0,Date.now()+__GEC);window.__ot=t;setTimeout(()=>{window.__ic=1;try{this.yolla(ev,pl)}finally{window.__ic=0}},t-Date.now());return}if(!window.__cut&&iz.yaz){")
+    a = "bc.onmessage=e=>{if(bit||window.__cut)return;const p=e.data;"; assert M.count(a) == 1
+    M = M.replace(a, "const G=e=>{if(bit||window.__cut)return;const p=e.data;"); i = M.index("const G=e=>"); s = "o.al&&o.al(p.ev,p.pl)};"; j = M.index(s, i) + len(s)
+    return M[:j] + "bc.onmessage=e=>{const oz=e.data.ev!='?'&&e.data.ev!='+';if(oz&&window.__KAY&&Math.random()<__KAY)return;if(!window.__GEC||!oz)return G(e);const t=Math.max(window.__it||0,Date.now()+__GEC);window.__it=t;setTimeout(()=>G(e),t-Date.now())};" + M[j:]
+
+
 def serve():
     class H(SimpleHTTPRequestHandler):
         def log_message(self, *a):

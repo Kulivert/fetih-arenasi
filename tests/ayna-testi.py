@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Ayna testi: bütün maçı üç ya da dört gerçek oyuncuyla kendiliğinden oynatır, ekranları birbiriyle karşılaştırır.
 
-Kullanım: python3 -I tests/ayna-testi.py [3|4] [esit] [uyku]
+Kullanım: python3 -I tests/ayna-testi.py [3|4] [esit] [uyku] [yavas]
   3, 4   oyuncu sayısı (4: takım savaşı, varsayılan)
   esit   maç eşitlikle biter, altın soru sorulur
   uyku   bir oyuncu hiç cevap vermez, süresi dolar
+  yavas  bir oyuncunun bağlantısı baştan sona yavaştır (tek yön 0,6 sn), iletilerinin yirmide biri kaybolur ve her 40 sn'de bir 3 sn kopar (v7.17)
 Aradığı: oda sahibinde görülen ya da duyulan bir olayın konuklarda eksik, fazla ya da başkasının adıyla çıkması.
   - herkeste aynı sayıda: saldırı ve savunma işareti, fetih, kart, bildirim, bayrak, sıra ve soru sesi
   - hiçbir ekranda "undefined", "null", "NaN" ya da çözülmemiş oyuncu işareti yok
@@ -12,9 +13,11 @@ Aradığı: oda sahibinde görülen ya da duyulan bir olayın konuklarda eksik, 
 Oyun saati dört kat hızlıdır, bir maç 2-3 dakika sürer. Oda ve sunucu sahtedir (tests/online-testi.py içindeki MOCK).
 """
 import collections,json,os,sys,time
-K=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));A=sys.argv[1:];assert all(x in('3','4','esit','uyku') for x in A),__doc__
-M4='3' not in A;ESIT='esit' in A;UYKU='uyku' in A;HIZ=4;sys.argv=[sys.argv[0],'0']
+K=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));A=sys.argv[1:];assert all(x in('3','4','esit','uyku','yavas') for x in A),__doc__
+M4='3' not in A;ESIT='esit' in A;UYKU='uyku' in A;YAVAS='yavas' in A;HIZ=4;sys.argv=[sys.argv[0],'0']
 T=open(K+'/tests/sira-testi.py',encoding='utf-8').read();G={'__file__':K+'/tests/sira-testi.py'};exec(T[:T.index('def S8(')],G);HATA=G['HATA']
+if YAVAS:
+    o=open(K+'/tests/online-testi.py',encoding='utf-8').read();i=o.index('def yavas(');exec(o[i:o.index('def serve(',i)]);G['MOCK']=yavas(G['MOCK'])
 AD=['Ali','Berkcan','Cem','DenizAslantepe'][:4 if M4 else 3]
 # herkeste aynı sayıda olması gerekenler (kişiye özel sesler dışarıda: kendi cevabı, zafer, yenilgi)
 ORTAK_SES=('bayrak','sira','soru_ac','kilic','savunma','baskent','puan_say')
@@ -49,8 +52,11 @@ with G['sync_playwright']() as pw:
         for p in P[1:]:p.wait_for_function("()=>document.querySelector('.jsel')",timeout=9000)
         ad=P[0].evaluate("a=>NM.map((n,i)=>i?n:a)",AD[0])
         for i,a in enumerate(ad):P[AD.index(a)].evaluate(KAYIT,UYKU and i==len(ad)-1)
+    # oyun saati hızlı: değerler oyun saatine göredir
+    BOZ="()=>{window.__GEC=600;window.__KAY=.05;setInterval(()=>{window.__cut=1;setTimeout(()=>{window.__cut=0},3000)},40000)}"
     x,P=G['ac'](Hizli(b),M4,AD,kayit);h=P[0];ad=h.evaluate("a=>NM.map((n,i)=>i?n:a)",AD[0]);S=[P[AD.index(a)] for a in ad]
     if ESIT:h.evaluate(ESITLE)
+    if YAVAS:S[-1].evaluate(BOZ)
     t0=time.time();bitti=False
     while time.time()-t0<400 and not bitti:
         h.wait_for_timeout(1000);bitti=all(p.evaluate("()=>!!document.querySelector('.ovl.end')") for p in P)
