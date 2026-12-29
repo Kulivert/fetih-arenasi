@@ -62,7 +62,7 @@ def p4(b): # maç
     for ad,sa,kat,m4 in (('gündüz',12.5,0,False),('gece',22,2,True)):
         s=S(b);g=s.g;s.bek("()=>GOK.hz");g.evaluate(SAAT,sa);bak(ad+': maç başlıyor',s.mac(m4));g.wait_for_timeout(3200)
         x=g.evaluate("()=>[document.querySelectorAll('.mvk').length,!!VKL,document.querySelectorAll('#bar .sc>.krs').length,!!document.querySelector('#go>.krs'),document.querySelectorAll('#ord .oc>.krs').length,NM.length,GOK.cv.width]")
-        bak(ad+': haritanın ışığı vakte uyuyor',x[0]==kat and x[1]==(kat>0),x);bak(ad+': kar oyuncu kartlarında, menü tuşunda ve sıra şeridinde',x[2]==x[4]==x[5]==(4 if m4 else 3) and x[3],x);bak(ad+': maçta tuval belleği bırakılıyor',x[6]==1,x)
+        bak(ad+': haritanın ışığı vakte uyuyor',x[0]==kat and x[1]==(kat>0),x);bak(ad+': oyuncu kartlarında, menü tuşunda ve sıra şeridinde kar yok',x[5]==(4 if m4 else 3) and not x[2] and not x[3] and not x[4],x);bak(ad+': maçta tuval belleği bırakılıyor',x[6]==1,x)
         n=s.ciz(800);bak(ad+': maçta arka plan çizilmiyor, kar yağmıyor',n==0 and not g.evaluate("()=>{const c=document.querySelector('.anm-c');return !!(c&&c.offsetHeight)}"),n)
         g.evaluate("()=>showMenu()");bak(ad+': menüye dönünce arka plan geri geliyor',s.bek("()=>GOK.cv.width>300&&document.querySelector('#menu>.anm-c')",4000) and s.ciz()>3);s.son(ad)
 def p5(b): # açılış ve giriş ekranı

@@ -28,18 +28,18 @@ def mac(g,m4,saat=12):
         g.wait_for_timeout(300)
     g.wait_for_timeout(3000);g.evaluate("()=>{window.__pause&&__pause();document.querySelectorAll('.ovl').forEach(e=>e.remove());$('q').style.display='none';document.body.classList.remove('qo');ph='war';round=2;turn=0;draw();glow()}");g.wait_for_timeout(700)
 R="r=>[r.left,r.top,r.right,r.bottom].map(Math.round)"
-def yerler(g):  # ad kutuları, sıra şeridi, pusula, kartların karı ve yazıları (ekran pikseli)
+def yerler(g):  # ad kutuları, sıra şeridi, pusula, maçtaki kar şeritlerinin sayısı (ekran pikseli)
     K=[(a,x-(len(a)*.66*s+(len(a)-1)*ls)/2,y-s*.72,len(a)*.66*s+(len(a)-1)*ls,s*.72) for a,x,y,s,r,ls in ADL]
     return g.evaluate("""K=>{const R=%s,E=(x,y,w,h)=>{const e=document.createElementNS('http://www.w3.org/2000/svg','rect');for(const[k,v]of Object.entries({x,y,width:w,height:h,fill:'none'}))e.setAttribute(k,v);$('ter').appendChild(e);const q=R(e.getBoundingClientRect());e.remove();return q},P=document.querySelector('#ter .pus');
       return{ad:Object.fromEntries(K.map(([a,...k])=>[a,E(...k)])),ord:R($('ord').getBoundingClientRect()),pus:P&&getComputedStyle(P).visibility=='visible'?R(P.getBoundingClientRect()):null,ek:[innerWidth,innerHeight],
-      kar:[...document.querySelectorAll('#bar .sc')].map(s=>{const k=s.querySelector('.krs'),w=document.createTreeWalker(s,4),T=[];for(let n;n=w.nextNode();)if(n.data.trim()){const r=document.createRange();r.selectNodeContents(n);const q=r.getBoundingClientRect();if(q.height)T.push(q.top+q.height*.12)}return[k?k.getBoundingClientRect().bottom:0,Math.min(...T)]})}}"""%R,K)
+      kar:document.querySelectorAll('#top .krs,#bar .krs,#go .krs,#ord .krs,#tkp .krs').length+[...document.querySelectorAll('#tkp,#ord .rd')].filter(e=>/url/.test(getComputedStyle(e,'::after').backgroundImage)).length}}"""%R,K)
 def p1(b):  # katmanların kendisi
     g=sayfa(b,932,430)
     r=g.evaluate("""async()=>{const oku=async(h)=>{const i=new Image();i.src=h;await i.decode();const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);return{w:c.width,h:c.height,d:x.getImageData(0,0,c.width,c.height).data}};
       const I=document.querySelectorAll('#ter>image'),k=await oku(KAB.getAttribute('href')),t=await oku(I[1].getAttribute('href')),c=await oku(I[0].getAttribute('href')),p=(m,x0,y0,W,H,x,y)=>{const i=Math.round((x-x0)/W*m.w),j=Math.round((y-y0)/H*m.h),o=[0,0,0,0];let n=0;for(let a=-2;a<3;a++)for(let b=-2;b<3;b++){const q=((j+b)*m.w+i+a)*4;for(let z=0;z<4;z++)o[z]+=m.d[q+z];n++}return o.map(v=>Math.round(v/n))};
       let ken=0,dis=0,kar=0,kr=0;for(let y=0;y<k.h;y++)for(let x=0;x<k.w;x++){const q=(y*k.w+x)*4,A=k.d[q+3];if((!x||!y||x==k.w-1||y==k.h-1)&&A>ken)ken=A;const T=t.d[(Math.min(t.h-1,Math.round(y/k.h*t.h))*t.w+Math.min(t.w-1,Math.round(x/k.w*t.w)))*4+3];if(T>200)kr++;const K=A>110&&k.d[q]+k.d[q+1]+k.d[q+2]>555;if(K){if(T<40)dis++;else kar++}}
       const Kb=(x,y)=>p(k,-20,-16,1040,456,x,y),C=(x,y)=>p(c,-240,-360,1480,920,x,y);return{ken,dis,oran:kar/kr*100,dag:{'Ağrı':Kb(931,170),'Erciyes':Kb(510,241),'Kaçkar':Kb(781,99),'Cilo':Kb(916,304)},alcak:{'Rodos':Kb(154,381),'Van Gölü':Kb(864,237),'Karacadağ':Kb(718,291),'Konya Ovası':Kb(420,280),'Harran':Kb(690,330)},sinir:{'Bulgaristan':C(85,29.4),'Gürcistan':C(845,55)}}}""")
-    bak('kar katmanı kenarda kesilmiyor',r['ken']<8,r['ken']);bak('kar Türkiye dışına taşmıyor',r['dis']<40,r['dis']);bak('kar az: Türkiye topraklarının yüzde 1-6 arası',1<r['oran']<6,r['oran'])
+    bak('kar katmanı kenarda kesilmiyor',r['ken']<8,r['ken']);bak('kar Türkiye dışına taşmıyor',r['dis']<40,r['dis']);bak('kar ölçülü: Türkiye topraklarının yüzde 4-9 arası',4<r['oran']<9,r['oran'])
     for a,v in r['dag'].items():bak(a+' karlı',v[3]>110 and sum(v[:3])>450,v)
     for a,v in r['alcak'].items():bak(a+' karsız',not(v[3]>70 and sum(v[:3])>450),v)
     for a,v in r['sinir'].items():bak(a+' sınırında arada deniz görünmüyor',v[2]-v[0]<25,v)
@@ -49,7 +49,7 @@ def telefon(b,m4):
         g=sayfa(b,en,boy,cep);mac(g,m4);r=yerler(g);ad='%dx%d%s'%(en,boy,' 2v2' if m4 else '');o=r['ord']
         for a in('SURİYE','IRAK'):
             k=r['ad'][a];bak('%s: %s yazısı bütünüyle görünüyor'%(ad,a),k[2]<=o[0]+2 or k[3]<=o[1]-2,(k,o))
-        bak(ad+': pusula yarım kalmıyor',not r['pus'] or(r['pus'][3]<=r['ek'][1] and r['pus'][0]>=0),(r['pus'],r['ek']));bak(ad+': kartların karı yazılara değmiyor',len(r['kar'])>=3 and all(k<=t for k,t in r['kar']),r['kar']);g.context.close()
+        bak(ad+': pusula yarım kalmıyor',not r['pus'] or(r['pus'][3]<=r['ek'][1] and r['pus'][0]>=0),(r['pus'],r['ek']));bak(ad+': kartlarda, menü tuşunda, puan kutusunda ve sıra şeridinde kar yok',r['kar']==0,r['kar']);g.context.close()
 def p2(b):telefon(b,False)
 def p3(b):telefon(b,True)
 def p4(b):  # tablet ve ışıklar

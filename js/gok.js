@@ -26,10 +26,9 @@ const gkGun=t=>{const g=Math.floor((t+108e5)/864e5);if(gkGun.g!==g){const b=g*86
 const gkAn=(t=gkS())=>{const n=gkGun(t),sa=(t-n.b)/36e5,og=(n.d+n.s)/2,al=gunY(t),K=sa>og?GKB:GKD;let i=0;while(i<4&&al<K[i+1][0])i++;const w=gkK((K[i][0]-al)/(K[i][0]-K[i+1][0]),0,1),a=K[i][1],b=K[i+1][1],A=GKV[a],B=GKV[b],r=A.map((q,j)=>q+(B[j]-q)*w);
  return{t,sa,og,al,a,b,w,r,g:r[23],yk:w<.5?a:b,sr:(K[i+2]||K[i+1])[1],p:(sa-og)/((n.s-n.d)/2),sb:sa<og,gc:((sa-n.s+24)%24)/(24-n.s+n.d)}};
 const GOK={cv:null,gl:null,hz:0,yok:0,bz:0,S:{},T:{},son:0,sn:Date.now()/1e3%800,kd:0,ol:[],dk:0};
-// ---- düğme ve kartların üstündeki kar (data/kis.js), maçın vakti ----
+// ---- menü düğmelerinin üstündeki kar (data/kis.js), maçın vakti ----
 {const K=FA_D.kis,r=document.documentElement.style;if(KIS&&K)for(const k in K)r.setProperty("--kr-"+k,`url("${anB(K[k])}")`);FA_D.kis={}}
 const krs=k=>KIS?`<s class="krs" style="--kr:var(--kr-${k})"></s>`:"";
-document.getElementById("go").insertAdjacentHTML("beforeend",krs("dug"));
 /* Maçın vakti maç başlarken bir kez belirlenir, maç boyunca değişmez: haritanın üstüne akşam/gece rengi ve şehir ışıkları biner, kaleler o ışıkta çizilir.
    g gece payı, b gün doğumu ya da batımı payı. Katmanlar durgundur, kare başına iş yapmaz. */
 let VKL=null;const macAn=()=>{const al=gkAn().al,g=gkY((-1-al)/8);return{g,b:gkY((9-al)/8)*(1-g)}},

@@ -73,7 +73,7 @@ def goller(z,k,mn_):
 def golciz(c,g,k):
     d=EDT(g>.5)/k;w=ramp(1-np.exp(-d/5),[(0,'#5cc4cc'),(.4,'#2f93b4'),(1,'#1c6a96')]);c=mix(c,w,g);return mix(c,np.array([38,58,60],np.float32),np.exp(-((EDT(g<.5)/k-.5)/.6)**2)*.35*(1-g))
 KIS=1  # 1: yüksek dağlarda kar. Kış bitince 0 yapılıp dosya yeniden üretilir.
-def kar(z,k,x0,bat=1880,dog=2380):
+def kar(z,k,x0,bat=1480,dog=2180):
     # Kar yalnızca gerçek yüksekliğe göre durur; sınır doğuda daha yüksektir, çünkü orada ovalar da yüksektir. Kenarı yumuşaktır, küçük parçalar atılır.
     x=(x0+(np.arange(z.shape[1])+.5)/k)[None];L=bat+(dog-bat)*np.clip((x-430)/330,0,1);y=G(z,.62*k);q=np.clip((y-L+(y-G(z,9*k))*.30)/820,0,1)**.8
     l,n=label(q>.2);c=np.bincount(l.ravel());b=np.isin(l,np.where(c>26*k*k)[0])&(l>0);return G(q*np.clip(G(b.astype(np.float32),1.3*k)*2.2,0,1),.42*k)

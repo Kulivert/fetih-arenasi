@@ -1002,18 +1002,12 @@ body.low .ovl.gc *,body.low .ntc{animation:none}@media(prefers-reduced-motion:re
 .anm-s>i::before{content:"";position:absolute;left:-14%;right:-14%;bottom:-7%;height:30%;background:radial-gradient(closest-side,#061018b8,#06101855 58%,#0000)}
 .anm-s>i>img{position:relative;display:block;width:100%}
 .anm-s{opacity:0}.anm-s.hz{opacity:1;transition:opacity .45s linear}.anm-s>i>img{filter:var(--ks,none)}
-/* düğme ve oyuncu kartlarının üstündeki kar: resim data/kis.js, gölgesi resmin içinde */
+/* menü düğmelerinin üstündeki kar: resim data/kis.js, gölgesi resmin içinde. Maç içinde şerit yoktur (kullanıcı kaldırttı, v7.14) */
 .krs{position:absolute;left:-1.2%;width:102.4%;z-index:3;pointer-events:none;text-decoration:none;background:var(--kr) 0 0/100% 100% no-repeat}
 #menu.mm .mi[data-k="new"]>.krs{top:calc(-7.5*var(--m));height:calc(20.5*var(--m))}#menu.mm .mpl button>.krs{top:calc(-5*var(--m));height:calc(14.5*var(--m))}html.gkg #menu.mm .krs{filter:brightness(.86) saturate(1.15)}
 html.gkd #menu.mm .mi[data-k="new"]::before,html.gkd #menu.mm .pfa,html.gkd #menu.mm .pfa::before,html.gkd #menu.mm .pfa::after,html.gkd #menu.mm .pfa *{animation-play-state:paused!important}
-#go{position:relative}.sc>.krs,#go>.krs{top:calc(-6*var(--tu));height:calc(9*var(--tu));z-index:-1}.sc.hk>.krs{z-index:0}#go>.krs{z-index:1}
-/* takım puanı kutusu ve mağazadaki günün fırsatları */
-#tkp:not(:empty)::after{--kr:var(--kr-mod1);content:"";position:absolute;left:-1.2%;width:102.4%;top:calc(-6*var(--tu));height:calc(9*var(--tu));pointer-events:none;background:var(--kr) 0 0/100% 100% no-repeat}
+/* mağazadaki günün fırsatları */
 .gfl:has(.krs){margin-top:6px}.gfk>.krs{top:-6px;height:17px}
-/* sıra şeridi: her okun düz üst kenarında, sırası gelen geniş parçada uzun şerit */
-#ord .oc>.krs,#ord .rd:not(:empty)::after{--kr:var(--kr-dug);left:calc(.5*var(--tu));width:calc(100% - 8.5*var(--tu));top:calc(-4.5*var(--tu));height:calc(7.5*var(--tu));z-index:1}
-#ord .oc.on>.krs{--kr:var(--kr-mod3);top:calc(-5*var(--tu));height:calc(8.5*var(--tu))}
-#ord .rd:not(:empty)::after{content:"";position:absolute;left:-1%;width:102%;pointer-events:none;background:var(--kr) 0 0/100% 100% no-repeat}
 /* canlı arka plan (js/gok.js); .yum: durgun sahnenin üstünde yumuşakça belirir */
 .anm-c{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none;transform-origin:50% 26%}
 @keyframes gkAc{from{opacity:0}}
