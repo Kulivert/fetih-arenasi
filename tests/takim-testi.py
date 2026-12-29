@@ -113,7 +113,7 @@ def dene(b,o):
     x.close()
 KURJ="""o=>{GID++;stopSel();clearInterval(window.QI);stopTick();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());$('q').style.display='none';exqDraw({});
  ph='war';round=2;elim=OWN().map(()=>false);const n=M4?4:3;ord=OWN();RG.forEach((r,i)=>{r.o=i%n;r.cap=i<n;r.v=200;r.hz=0;r.hp=i<n?3:0;r.sh=0;r.km=0});oi=o;turn=ord[o];JK.forEach(a=>a.fill(1));busy=true;renderOrd();draw();glow();OLH.snap()}"""
-ROZ="()=>{window.__rz=[];const o=window.jkPop;window.jkPop=function(p,k){const z=o.apply(this,arguments),e=document.querySelector('.jkps');__rz.push([k,e?e.lastChild.innerText.replace(/\\s+/g,' ').trim():'']);return z}}"
+ROZ="()=>{window.__rz=[];const o=window.jkPop;window.jkPop=function(p,k){const z=o.apply(this,arguments),e=document.querySelector('.jkps');__rz.push([k,e&&e.lastChild?e.lastChild.innerText.replace(/\\s+/g,' ').trim():'',p]);return z}}"
 BAS="s=>{const b=[...document.querySelectorAll('.sq-js .sq-j')].find(b=>b.title==s);if(b)b.click();return !!b}"
 ARM="()=>{const r=document.querySelector('.arp');return r?{al:[...r.querySelectorAll('button')].map((b,i)=>b.classList.contains('al')?i:-1).filter(i=>i>=0),on:[...r.querySelectorAll('button')].findIndex(b=>b.classList.contains('on')),y:r.querySelector('span').textContent}:null}"
 def arma(b):
@@ -230,14 +230,20 @@ def gorunum(b):
 def gorunum1(b,m4):
     n=4 if m4 else 3;x,P=G['ac'](b,m4,AD[:n]);h=P[0];hazirla(P);ad=h.evaluate("()=>NM.map((n,i)=>i?n:'Ali')");S=[P[AD.index(q)] for q in ad]
     for p in S:p.evaluate("()=>{OJL.length=0}");p.evaluate(ROZ)
-    JD={int(k):v for k,v in h.evaluate("()=>{const r={};for(const k in JKD)r[k]=[JKD[k].n,JKD[k].s];return r}").items()};yol=lambda s,p:s==p or m4 and s%2==p%2;AL="()=>__rz.map(z=>[[].concat(z[0]).join('+'),z[1]])"
+    JD={int(k):v for k,v in h.evaluate("()=>{const r={};for(const k in JKD)r[k]=[JKD[k].n,JKD[k].s];return r}").items()};yol=lambda s,p:s==p or m4 and s%2==p%2;AL="()=>__rz.map(z=>{const h=[...document.querySelectorAll('#q .sq-hn')].pop(),r=h&&h.getBoundingClientRect();return[[].concat(z[0]).join('+'),z[1]||(z[2]==0&&r&&r.width&&+getComputedStyle(h).opacity>.9?'yazı: '+h.textContent.trim():'')]})"
+    # kendi jokerinin bilgi yazısı varsa rozet yerine o yazı görünür (v7.16)
+    YAZI={2:'yazı: İlk cevabın yanlışsa bir şık daha seçebilirsin',8:'yazı: Casus bekliyor · Rakiplerin seçimi gösterilecek'}
     for tur,L in(('saldırı',(0,2,4,8,9)),('düello',(6,5,13,18)),('yarış',(0,8,2))):
         for z,k in enumerate(L):
             o=z%n;[p.evaluate("()=>{GID++;clearInterval(window.QI);stopTick();$('q').style.display='none';$('q').innerHTML=''}") for p in S];h.evaluate(KURJ,o);d=h.evaluate("()=>(turn+1)%NM.length");kim=[o,d][z%2] if tur!='yarış' else o;ce=[o,d] if tur!='yarış' else list(range(n))
             h.evaluate({'saldırı':"d=>{const t=d,k=RG.findIndex((r,i)=>i>4&&r.o==t);setTimeout(()=>once(k,turn,t,()=>{}),200)}",'düello':"d=>{const t=d,k=RG.findIndex((r,i)=>i>4&&r.o==t);setTimeout(()=>duel(k,true,true,turn,t,()=>{}),200)}",'yarış':"()=>setTimeout(()=>groupMC(M4?[0,2,1,3]:[0,1,2],d1(Q,asked),()=>{}),200)"}[tur],d)
             for i in ce:S[i].wait_for_function("t=>$('q').style.display=='flex'&&(t?$('np'):$('qa'))",arg=tur=='düello',timeout=9000)
-            h.wait_for_timeout(600);[p.evaluate("()=>{__rz.length=0}") for p in S];bas=S[kim].evaluate(BAS,JD[k][1]);h.wait_for_timeout(550);A=[p.evaluate(AL) for p in S]
-            nm='%s · %s (%s, %s kullandı)'%('2v2' if m4 else '3 kişi',JD[k][0],tur,ad[kim]);yz=lambda i:'Joker kullandın '+JD[k][0] if i==kim else ad[kim]+' joker kullandı '+JD[k][0]
+            h.wait_for_timeout(600);[p.evaluate("()=>{__rz.length=0}") for p in S];bas=S[kim].evaluate(BAS,JD[k][1]);h.wait_for_timeout(550)
+            if k in YAZI:
+                try:S[kim].wait_for_function("()=>{const h=[...document.querySelectorAll('#q .sq-hn')].pop();return h&&+getComputedStyle(h).opacity>.9}",timeout=4000)# dört ekran birlikte çalışınca belirmesi uzar
+                except Exception:pass
+            A=[p.evaluate(AL) for p in S]
+            nm='%s · %s (%s, %s kullandı)'%('2v2' if m4 else '3 kişi',JD[k][0],tur,ad[kim]);yz=lambda i:YAZI.get(k,'Joker kullandın '+JD[k][0]) if i==kim else ad[kim]+' joker kullandı '+JD[k][0]
             bak('görünüm: %s: soru sürerken doğru ekranlarda'%nm,bas and all((len(e)==1 and e[0][1].endswith(yz(i))) if yol(i,kim) or KIM[k]=='hemen' else not e for i,e in enumerate(A)),A)
             if k==0:
                 E=[p.evaluate("()=>document.querySelectorAll('#qa .el').length") for p in S];bak('görünüm: %s: elenen şıkları yalnızca %s görüyor'%(nm,'takımı' if m4 and kim in ce and tur!='yarış' else 'kendisi'),E==[2 if i==kim or i not in ce and yol(i,kim) else 0 for i in range(n)],E)

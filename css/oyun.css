@@ -927,8 +927,8 @@ body:has(#q.qth) .wtb{opacity:0;animation:none}body:has(#menu.mm[style*=flex]) #
 @media(hover:hover){.sq-cs:not(.spec) .sq-c:not(:disabled):hover{border-color:color-mix(in srgb,var(--g) 75%,transparent)!important}}
 :is(#q,.srl) .sq-c:disabled{cursor:default}:is(#q,.srl) .sq-c.dim{opacity:.42}:is(#q,.srl) .sq-c.el{opacity:.2}
 :is(#q,.srl) .sq-c.lock{border-color:var(--g);background:linear-gradient(180deg,#e9cf9440,#e9cf941f),#0b1226e6;box-shadow:inset 0 0 0 1px var(--g),0 8px 20px #0006}.sq-c.lock em{background:var(--g);color:#241a08}
-:is(#q,.srl) .sq-c.good{opacity:1;background:linear-gradient(180deg,#36b968,#1c8445);border-color:#a6f2c0;box-shadow:inset 0 1px 0 #ffffff6b,0 0 26px #2fbf6b80}:is(#q,.srl) .sq-c.bad{opacity:1;background:linear-gradient(180deg,#a5323b,#6d1c25);border-color:#ff9da2}.sq-c.good em,.sq-c.bad em{color:#fff;border-color:#ffffff8c;background:#0000002e}
-.sq-c.good{animation:sqok .4s ease-out}@keyframes sqok{40%{transform:scale(1.02)}}
+:is(#q,.srl) .sq-c:is(.good,.ilkd){opacity:1;background:linear-gradient(180deg,#36b968,#1c8445);border-color:#a6f2c0;box-shadow:inset 0 1px 0 #ffffff6b,0 0 26px #2fbf6b80}:is(#q,.srl) .sq-c.bad{opacity:1;background:linear-gradient(180deg,#a5323b,#6d1c25);border-color:#ff9da2}.sq-c.good em,.sq-c.ilkd em,.sq-c.bad em{color:#fff;border-color:#ffffff8c;background:#0000002e}
+.sq-c:is(.good,.ilkd){animation:sqok .4s ease-out}@keyframes sqok{40%{transform:scale(1.02)}}
 .sq-pk{flex:none;display:inline-flex;align-items:center;gap:calc(8*var(--u));margin-left:auto}.sq-pk .sq-a{width:calc(27*var(--u));height:calc(27*var(--u));box-shadow:0 0 0 calc(2*var(--u)) var(--c),0 2px 8px #0008;animation:sqpop .28s ease-out both}.sq-pk .sq-a .pfa{font-size:calc(12*var(--u))!important}
 .sq-pk.spyg{position:static;transform:none;gap:calc(6*var(--u))}.sq-pk.spyg>svg{width:calc(18*var(--u));height:calc(18*var(--u));fill:var(--g)}
 .sq-cs.spec .sq-c{opacity:.72;cursor:default}.sq-cs.spec .sq-c.shk{animation:shk .42s}
@@ -959,7 +959,7 @@ body.ing #q.sq-fm:not(.qth){background:#06121fa6}#q.sq-fm{align-items:center;jus
 .sq-fs .so{font-size:calc(18*var(--f));font-weight:700;color:#3d241094;text-align:right;white-space:nowrap}.sq-fs .so.iy{color:#1d5e3c}
 .sq-fr .sq-us{position:absolute;top:calc(89*var(--f));right:calc(117*var(--f));transform:translate(50%,-50%);z-index:2}#q .sq-fr .sq-u{margin:0;color:#5a3a1ed9}
 body.low .sq-hn,body.low .sq-pk .sq-a,body.low .vm{animation:none}
-@media(prefers-reduced-motion:reduce){.sq-fr,.sq-fs,.sq-hn,.vm,.sq-pk .sq-a,.tm.lo,.sq-c.good{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.sq-fr,.sq-fs,.sq-hn,.vm,.sq-pk .sq-a,.tm.lo,.sq-c:is(.good,.ilkd){animation:none!important}}
 /* ---- geçiş ekranları: Sancak teması. Birim --u soru ekranıyla aynıdır. Kumaş görseli data/kart.js içindedir (tools/ferman/sancak.py), menü göründükten sonra iner (html.krt) ---- */
 .ovl.gc{--g:#e9cf94;--u:clamp(.7px,min(calc(var(--vh)*.2564),calc(var(--vw)*.1185)),1.7px);z-index:60;display:block;color:#fff;background:radial-gradient(90% 100% at 50% 45%,#060d1a8c,#03070fe0);animation:ntI calc(var(--t)*.07) linear both,ntO calc(var(--t)*.1) linear calc(var(--t)*.9) forwards}
 
