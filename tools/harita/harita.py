@@ -118,7 +118,7 @@ def indir():
     if L:open('l.txt','w').write('\n'.join(L));subprocess.run(['curl','-sSL','--globoff','--parallel','--parallel-max','16','-K','l.txt'],check=True)
 def maske():
     s=open(KOK+'/js/oyun.js',encoding='utf-8').read();i=s.index('const P=[');ps=re.findall(r'\{n:"([^"]+)",d:"([^"]+)"',s[i:])[:83];y=json.load(open(KOK+'/tools/harita/komsu.json'));SP=''.join(d for _,d in ps);ND=y['ND']
-    json.dump({'NBB':y['NBB'],'ND':ND},open('yol.json','w'))
+    json.dump({'NBB':y['NBB'],'KBR':y['KBR'],'ND':ND},open('yol.json','w'))
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         b=p.chromium.launch(executable_path='/opt/pw-browsers/chromium',args=['--no-sandbox'])
@@ -149,8 +149,9 @@ def adlar():
         def f(u):
             q=min(max(L[-1]/2+u,0),L[-1]*.9999);i=next(i for i in range(200)if L[i+1]>q);t=(q-L[i])/(L[i+1]-L[i]);a,b=P[i],P[i+1];return a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,math.atan2(b[1]-a[1],b[0]-a[0])
         return f
-    ul=[('BULGARİSTAN',40,26,8.5,-2,2),('YUNANİSTAN',-84,96,10,-62,3),('GÜRCİSTAN',938,58,8.5,14,1.8),('ERMENİSTAN',962,102,6.6,34,.9),('AZERBAYCAN',1078,96,9,24,1.6),('İRAN',1050,262,17,0,8),('IRAK',893,347,11,0,5),('SURİYE',607,374,11.5,-3,4),('ROMANYA',40,-136,12,0,4),('UKRAYNA',330,-226,14,0,8),('RUSYA',850,-120,16,10,9),('KIBRIS',430,452,7,-14,1.6)]
-    A=''.join(yaz(CZ,t,s,ls,duz(x,y,r))for t,x,y,s,r,ls in ul)
+    # yerler hesaplanmıştır: her ad kendi ülkesinin sınırları içindedir (ulke.json, tests/harita-testi.py denetler)
+    ul=[('BULGARİSTAN',55.6,-3.1,10.5,0,2.1),('KOSOVA',-174.6,-8.6,7.5,0,0.9),('KKTC',426,438.4,6.4,0,0.6),('GÜNEY KIBRIS',392.8,457,6,0,0.55),('ROMANYA',30.8,-146,13,0,4.5),('RUSYA',945,-35,12.5,0,6.2),('GÜRCİSTAN',908.6,36.9,10,0,2),('AZERBAYCAN',1070,111.5,10,0,1.3),('İRAN',970,238,12,0,5.4),('IRAK',878.1,341.1,12,0,5.4),('SURİYE',616.5,377.1,12,0,4.2),('LÜBNAN',541.6,490.2,6,0,0.6),('YUNANİSTAN',30,80.5,8,0,2.4),('UKRAYNA',444,-300,14,0,5.6),('SIRBİSTAN',-136,-50.5,10,0,2.2),('KUZEY',-121.7,41.7,7.5,0,0.9),('MAKEDONYA',-121.7,50.9,7.5,0,0.9),('ARNAVUTLUK',-207,112,6.5,0,0.8),('ERMENİSTAN',943.6,112.3,8,5,0.8)]
+    A,AK=[''.join(yaz(CZ,t,s,ls,duz(x,y,r))for t,x,y,s,r,ls in ul if(s<8.1)==k)for k in(0,1)]
     D=yaz(CG,'Karadeniz',26,13,egri(330,30,482,-10,634,30))+yaz(CG,'Akdeniz',16,3.2,egri(236,404,296,396,352,384))+yaz(CG,'Ege Denizi',14,2.4,egri(52,330,30,262,44,186))
     def pus(x,y,r):
         o=f'<g transform="translate({x},{y})" stroke="#0b2c49" stroke-width=".5" opacity=".9"><circle r="{r*.74}" fill="none" stroke="#f3e3b4" stroke-opacity=".55" stroke-width=".9"/><circle r="{r*.62}" fill="none" stroke="#f3e3b4" stroke-opacity=".35" stroke-width=".5" stroke-dasharray="1.2 2.2"/>'
@@ -163,7 +164,7 @@ def adlar():
     <path d="M-15 5L15 4Q16 1 19 0Q18 10 10 12.500L-9 12.500Q-14 11 -15 5Z" fill="#6b4425"/><path d="M-15 5L15 4L14.500 6.500L-14.300 7.500Z" fill="#a8713d"/><path d="M-1 4V-22M-10 5V-13M9 4V-14" stroke="#4a2f1a" stroke-width="1.1"/>
     <path d="M-1 -20Q10 -12 -1 1Q3 -9 -1 -20Z" fill="#fff4d8"/><path d="M-1 -20Q10 -12 -1 1L-1 -20Z" fill="#efe0b8"/><path d="M-10 -12Q-1 -6 -10 2Z" fill="#f7e8c4"/><path d="M9 -13Q17 -7 9 2Z" fill="#f7e8c4"/><path d="M-1 -22L-8 -24.500L-1 -26Z" fill="#d8412f"/></g>'''
     P=pus(176,448,20).replace(re.search(r'<text y=.*?</text>',pus(176,448,20))[0],'');K=yaz(CZ,'K',8.5,0,duz(176,426,0))
-    v=f'''<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path id="nbb" d="{Y['NBB']}" stroke="#10181a" stroke-opacity=".38" stroke-width="2.4"/><path d="{Y['NBB']}" stroke="#efe6c8" stroke-opacity=".5" stroke-width=".9" stroke-dasharray="5 3"/></g><g class="ad"><g paint-order="stroke"><path d="{A}" fill="#f4ead0" fill-opacity=".62" stroke="#0d1a1c" stroke-opacity=".34" stroke-width="1.4"/><path d="{D}" fill="#e4f6f7" fill-opacity=".8" stroke="#08243f" stroke-opacity=".45" stroke-width="1.4"/></g><g class="pus"><path paint-order="stroke" d="{K}" fill="#fff3cf" stroke="#0b2c49" stroke-width="1.2"/>{P}</g>{gemi(612,56,.62)}{gemi(745,66,.46,-1)}{gemi(500,384,.5)}{gemi(74,258,.40,-1)}</g>'''
+    v=f'''<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path id="nbb" d="{Y['NBB']}" stroke="#10181a" stroke-opacity=".38" stroke-width="2.4"/><path d="{Y['NBB']}" stroke="#efe6c8" stroke-opacity=".5" stroke-width=".9" stroke-dasharray="5 3"/><path d="{Y['KBR']}" stroke="#10181a" stroke-opacity=".38" stroke-width="1.7"/><path d="{Y['KBR']}" stroke="#efe6c8" stroke-opacity=".6" stroke-width=".7" stroke-dasharray="3 1.8"/></g><g class="ad"><g paint-order="stroke"><path d="{A}" fill="#f4ead0" fill-opacity=".62" stroke="#0d1a1c" stroke-opacity=".34" stroke-width="1.4"/><path d="{AK}" fill="#f8f0da" fill-opacity=".82" stroke="#0d1a1c" stroke-opacity=".42" stroke-width="1.2"/><path d="{D}" fill="#e4f6f7" fill-opacity=".8" stroke="#08243f" stroke-opacity=".45" stroke-width="1.4"/></g><g class="pus"><path paint-order="stroke" d="{K}" fill="#fff3cf" stroke="#0b2c49" stroke-width="1.2"/>{P}</g>{gemi(612,56,.62)}{gemi(745,66,.46,-1)}{gemi(500,384,.5)}{gemi(74,258,.40,-1)}</g>'''
     v=re.sub(r'\s*\n\s*','',v);v=re.sub(r'(\d+\.\d{2})\d+',r'\1',v);open('vek.svg','w').write(v)
 if __name__=='__main__':
     os.makedirs(sys.argv[1],exist_ok=True);os.chdir(sys.argv[1]);indir();maske()

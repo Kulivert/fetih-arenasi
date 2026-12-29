@@ -119,8 +119,10 @@ function girAc(o){o=o||{};const m=$("menu");if(GR.e){if(o.msg)grEr(o.msg);return
  const om=o.msg||(window.__otk?"Oturumun kapandı. Yeniden giriş yap.":"");window.__otk=0;grAdim(bk?"yuk":"sec",om);if(bk)setTimeout(()=>{if(GR.e===e&&e.dataset.s=="yuk"&&!GR.b&&!$("gacv"))grAdim("sec")},9000);
  document.documentElement.classList.add("rdy");music("menu");setTimeout(chkUpd,300);setTimeout(()=>{if(GR.e===e)try{gqOto()}catch(x){__ce(x)}},4200)}
 window.girAc=girAc;
+// çıkış yapıldı: giriş ekranı zaten açıksa (ad seçimi, bekleme) "Giriş yapılıyor" yazısında kalmaz, yarım kalan giriş bırakılır ve seçeneklere dönülür
+window.girSec=()=>{if(!GR.e||GR.b||GR.e.dataset.s!="yuk")return;acDone(false);gOff();GR.e.classList.remove("adk");grAdim("sec")};
 // oturum açıldı ve ad tamam: hazırlıkları bitir, ilk hesapta eğitime, değilse menüye geç
-async function girTamam(){const e=GR.e;if(!e||GR.b)return;GR.b=1;grAdim("yuk");const bek=(p,t)=>Promise.race([p,new Promise(r=>setTimeout(r,t))]);
+async function girTamam(){const e=GR.e;if(!e||GR.b)return;GR.b=1;try{sessionStorage.removeItem("fa_gd")}catch(x){__ce(x)}grAdim("yuk");const bek=(p,t)=>Promise.race([p,new Promise(r=>setTimeout(r,t))]);
  try{await bek((async()=>{const us=await window.FA_SRV.use("user"),v=await us.me();localStorage.setItem("fa_adm",v&&v.isOwner?"1":"");localStorage.setItem("fa_bkok",v&&v.isOwner?"1":"")})(),4000);await bek(window.lkPre(window.__au),1500)}catch(x){__ce(x)}
  const q=GR.r;GR.r=[];GR.e=null;e.classList.add("son");if(q.length)q.forEach(f=>f(true));else if(egtLazim())egtAc(1);else showMenu();
  const s=$("menu").querySelector(".anm-s");if(s)s.classList.add("dur");setTimeout(()=>e.remove(),750)}
@@ -1823,7 +1825,7 @@ const api={
    try{await SB.setPassword(a);api.account()}catch(e){er.textContent=String(e&&e.message||e)}},()=>forgot(em),()=>api.account()])},
  // Ayarlar > Hesaptan Çıkış Yap (v6.45): misafire hesabına dönemeyeceği söylenir
  async cikis(){const SB=window.FA_SRV&&window.FA_SRV.__supa;if(!SB||!SB.session)return fbToast("Bağlantı kurulamadı. Biraz sonra yeniden dene.");let s=null;try{s=await SB.session()}catch(e){__ce(e);return fbToast("Bağlantı kurulamadı. Biraz sonra yeniden dene.")}if(!s)return api.login(0);if(document.querySelector(".cfm"))return;const gu=!!(SB.isGuestEmail&&SB.isGuestEmail(s.user.email||""))&&!(SB.gHas&&SB.gHas(s.user));gu&&!SB.guestOwn(s.user)?gOutWarn():cikSor(gu?SB.guestSaved():"")},
- async logout(){qStop();LKU=null;invStop();FR={list:[],t:0};WAL={g:null,own:[],eq:{},u:null,t:0};try{localStorage.removeItem("fa_wal")}catch(e){__ce(e)}try{await window.FA_SRV.__supa.signOut()}catch(e){__ce(e)}ME.id=null;ME.admin=false;try{localStorage.setItem("fa_adm","");localStorage.removeItem("fa_sess");localStorage.removeItem("fa_nick")}catch(e){__ce(e)}showMenu()},
+ async logout(){qStop();LKU=null;invStop();FR={list:[],t:0};WAL={g:null,own:[],eq:{},u:null,t:0};try{localStorage.removeItem("fa_wal")}catch(e){__ce(e)}try{await window.FA_SRV.__supa.signOut()}catch(e){__ce(e)}ME.id=null;ME.admin=false;try{localStorage.setItem("fa_adm","");localStorage.removeItem("fa_sess");localStorage.removeItem("fa_nick")}catch(e){__ce(e)}showMenu();girSec()},
  /* iki oyuncu aynı soruyu yanıtlarken ikinci çağrı izleyene yeniden gönderilmez */
  sqb(p,t,q,vs){if(!OL.on||OL.g||!H||!H.started||api.sqQ===q&&performance.now()-api.sqT<6000)return null;api.sqQ=q;api.sqT=performance.now();const ex=[p].concat(api.sqx||[]);RS().forEach(s=>OL.rem[s]&&!ex.includes(s)&&rseen(s,q[0]));
   api.sqE=ex;api.sqL={t,p,vs};if(!ex.includes(0))specQ(t,q,p,vs);RS().forEach(s=>OL.rem[s]&&!ex.includes(s)&&send(s,{t:"sq",a:[t,qSade(q),pq(p,s),vsMap(vs,s)]}));
