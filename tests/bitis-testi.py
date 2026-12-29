@@ -17,7 +17,7 @@ D=[('normal',0,[3600,3500,1200],{'gold':500,'added':42,'xp':462,'xm':462,'xadd':
  ('çok kısa maç',0,[3600,3500,1200],{'gold':500,'added':0,'xp':300,'why':'erken'},0,'+0','altın · kısa maç','+0 TP','çok kısa maç'),
  ('takım savaşı',1,[3600,0,3500,0],{'gold':500,'added':60,'xp':462,'xm':462,'xadd':87},0,'+60','altın','+87 TP',None)]
 # sunucu yerine geçen nesne: bilet açar, maç kapanınca denemenin yanıtını döner
-SAHTE="""()=>{window.SAHTE=()=>{const S={friends:{},session:async()=>({user:{id:'u1'}}),goldEarn:async()=>null,matchOpen:async()=>'t1',matchClose:async()=>window.__R,wallet:async()=>({gold:458,admin:!!window.__Y,owned:[],equipped:{}})};
+SAHTE="""()=>{window.SAHTE=()=>{const S={friends:{},msgMine:async()=>[],friendBoard:async()=>({rows:[]}),session:async()=>({user:{id:'u1'}}),goldEarn:async()=>null,matchOpen:async()=>'t1',matchClose:async()=>window.__R,wallet:async()=>({gold:458,admin:!!window.__Y,owned:[],equipped:{}})};
  window.FA_SRV=Object.assign(window.FA_SRV||{},{__supa:new Proxy(S,{get:(o,k)=>k in o?o[k]:typeof k=='string'&&k!='then'?async()=>null:undefined})})}}"""
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/opt/pw-browsers/chromium',args=['--mute-audio'])
