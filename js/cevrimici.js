@@ -375,13 +375,13 @@ async function hostMsg(m){
 if(d.t=="vote"){const s=H&&RS().find(x=>H.slots[x]&&H.slots[x].peer===m.peer);if(s){H.vv=H.vv||{};H.vv[s]={df:[0,1,2].includes(d.df)?d.df:1,bj:d.bj===1?1:0}}return}
 const pe=()=>{const p=PEND[d.id],r=p&&OL.rem[p.slot];return p&&r&&r.peer===m.peer&&p.gid===GID?p:null};
 if(d.t=="jk"){const p=pe();if(p&&Number.isInteger(d.k))jkAl(p,d.id,d.k);return}
-if(d.t=="gr"){const p=pe();if(p&&p.al==null)p.al=performance.now()-p.t0;return}
+if(d.t=="gr"){const p=pe();if(p&&p.al==null)srGel(p,d.id);return}
 if(d.t=="mj"){const s=RS().find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(!s)return;const x=typeof d.x=="number"?d.x:null;if(d.k==12)KUMA[s]=d.v?1:0;else if(d.k==11)DBL2[s]=x;else if(d.k==10&&x!=null)trapSet(s,x);else if(d.k==16&&x!=null)shlSet(s,x);return}if(d.t=="arm"){const s=RS().find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(s&&window.JSR&&typeof d.i=="number")armAl(s,d.i);return}if(d.t=="hd"){const s=RS().find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(s&&typeof d.k=="number")OLH.hdYol(s,d.k);return}
 if(d.t=="jl"){const s=RS().find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(s&&window.JSR)JSR(s,jlOk(d.jl));return}if(d.t=="chat"){const s=RS().find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(s&&/^[peqf]$/.test(d.k)&&window.CHATSHOW){CHATSHOW(s,d.k,+d.i);RS().forEach(x=>{if(x!=s&&OL.rem[x])send(x,{t:"chat",a:[pq(s,x),d.k,d.i|0]})})}return}if(d.t=="cj"){const s=RS().find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(s&&JK[s]&&JK[s][7])ARM[s]=d.v?1:0;return}
 if(d.t=="rvi"){const s=RS().find(x=>OL.rem[x]&&OL.rem[x].peer===m.peer);if(s&&RV)rvAdd(s);return}
 if(d.t=="s2"){const p=PEND[d.id],r=p&&OL.rem[p.slot];if(p&&r&&r.peer===m.peer&&p.gid===GID&&p.s2)p.s2();return}
-if(d.t=="pk"){const p=pe();if(p&&p.k=="mc")mcSec(p,d.id,d.c);return}
- if(d.t=="a"){const p=pe();if(!p)return;if(p.k=="num")return numAl(p,d.id,d.v,d.v2);if(p.k=="mc"&&!p.bit)mcBit(p,d.id,null);
+if(d.t=="pk"){const p=pe();if(p&&d.c!=null)SKS[p.slot]=0;if(p&&p.k=="mc")mcSec(p,d.id,d.c);return}
+ if(d.t=="a"){const p=pe();if(!p)return;if(p.k=="num"){if(d.v!=null)SKS[p.slot]=0;return numAl(p,d.id,d.v,d.v2)}if(p.k=="mc"&&!p.bit)mcBit(p,d.id,null);
   clearTimeout(p.tm);delete PEND[d.id];const v=d.v;p.cb(typeof v=="number"&&isFinite(v)?v:typeof v=="string"?v.slice(0,40):undefined);return}
  if(d.t=="bye")peerLeft(m.peer)}
 /* ---------- soruların değerlendirilmesi (oda sahibinde) ----------
@@ -396,9 +396,15 @@ function mcBit(E,id,c){if(E.bit)return;E.bit=1;E.ok=c!=null&&c===String(E.q[1]);
  if(!E.dfr)send(E.slot,{t:"rv",id,a:[{a:String(E.q[1]),picks:(c!=null?[[0,c]]:[]).concat(E.opp.map(o=>[pm(o.c,E.slot),o.pk]))}]});
  E.onpk&&E.onpk(E.ok,c)}
 const mcSn=(E,id,ms)=>{clearTimeout(E.sn);if(!E.dfr)E.sn=window.setTimeout(()=>{if(PEND[id]===E)mcBit(E,id,null)},ms)};
+/* Süre, soru ya da bölge seçimi karşı ekranda görününce başlar (v7.17): telefon "gr" ile haber verir, yolda ve ekran açılırken geçen süre (en çok GEC ms) sınırlara eklenir.
+   Eskiden süre gönderildiği anda başlıyordu: sorusu geç gelen oyuncunun ekranında zaman varken verdiği cevap sayılmıyordu. ek: eklenen süre. Şıklı soruda T'ye iki kez eklenir, çünkü sonuç da aynı yoldan gidip gelir. */
+const GEC=10000,srKur=(E,id)=>{const el=performance.now()-E.t0;clearTimeout(E.tm);E.tm=window.setTimeout(E.to,Math.max(100,E.T-el));if(E.k=="mc")mcSn(E,id,Math.max(100,E.T-3500-(E.ek|0)-el))};
+function srGel(E,id){E.al=performance.now()-E.t0;const ek=E.ek=Math.round(Math.min(E.al,GEC)),D=DFR;E.T+=E.k=="mc"?2*ek:ek;srKur(E,id);
+ if(E.k=="mc"&&E.dfr&&D&&D.ps.includes(E.slot)&&ek>D.ek){D.T+=ek-D.ek;D.ek=ek;clearTimeout(D.tm);D.tm=window.setTimeout(dreveal,Math.max(100,D.T-(performance.now()-D.t0)))}
+ if(E.k=="sel"&&ek>1500&&E.gs)E.gs()/* öbür ekranlardaki sayaç da baştan başlar */}
 /* sayı sorusunda süre: sorunun gönderilmesinden cevabın gelmesine kadar geçen süreden, yolda ve ekran açılırken geçen kısım (en çok 700 ms) düşülür */
 const numMs=E=>Math.max(0,performance.now()-E.t0-Math.min(E.al||0,700));
-function numAl(E,id,v,v2){const s=x=>typeof x=="number"&&isFinite(x)?x:null,a=+E.a;let ms=numMs(E);v=s(v);v2=s(v2);if(E.iki&&v!=null&&v2!=null&&Math.abs(v2-a)<Math.abs(v-a))v=v2;if(ms>E.son+2500)v=null;
+function numAl(E,id,v,v2){const s=x=>typeof x=="number"&&isFinite(x)?x:null,a=+E.a;let ms=numMs(E);v=s(v);v2=s(v2);if(E.iki&&v!=null&&v2!=null&&Math.abs(v2-a)<Math.abs(v-a))v=v2;if(ms-Math.max(0,(E.ek|0)-700)>E.son+2500)v=null;
  clearTimeout(E.tm);delete PEND[id];E.cb(v,Math.min(ms,E.son))}
 const JKMC=[0,1,2,3,4,8,9],JKNM=[1,5,6,13,14,15,18];
 function jkAl(E,id,k){const p=E.slot;if(E.bit||E.k=="mc"&&!JKMC.includes(k)||E.k=="num"&&!JKNM.includes(k)||E.k!="mc"&&E.k!="num")return;if(E.k=="mc"&&k==8&&!E.dfr&&!E.opp.length)return;
@@ -407,7 +413,7 @@ function jkAl(E,id,k){const p=E.slot;if(E.bit||E.k=="mc"&&!JKMC.includes(k)||E.k
  if(k==0){E.el.push(...x);yan(x)}else if(k==2)E.dbl=1;else if(k==4){yan(String(E.q[1]));mcBit(E,id,String(E.q[1]))}else if(k==8&&!E.dfr)E.opp.forEach(o=>send(p,{t:"spy",a:[pm(o.c,p),o.pk]}));else if(k==9&&!E.dfr)mcDeg(E,id)}
 // tek kişinin yanıtladığı soruda "soru değiştir": yeni soru, botun yeni cevabı ve yeni süre
 function mcDeg(E,id){const o=E.q,nq=d1(Q,asked,CATM.get(o[0]))||d1(Q,asked);E.q=nq;E.el=[];E.dbl=0;E.opp=E.opp.map(x=>({c:x.c,pk:x.pk===String(o[1])?String(nq[1]):String(rnd(nq.slice(2))[0])}));
- clearTimeout(E.tm);E.T=performance.now()-E.t0+26000;E.tm=window.setTimeout(E.to,26000);mcSn(E,id,22500);send(E.slot,{t:"qsw",a:[qSade(nq)]});sqYeni(nq,[E.slot])}
+ E.T=performance.now()-E.t0+26000+2*(E.ek|0);srKur(E,id);send(E.slot,{t:"qsw",a:[qSade(nq)]});sqYeni(nq,[E.slot])}
 // soru değişince izleyenlerin ekranı da değişir
 function sqYeni(nq,ps){const L=api.sqL;if(!L||!api.sqE||!api.sqE.includes(ps[0]))return;const ii=L.t.indexOf('<span class="qq">'),nt=(ii<0?"":L.t.slice(0,ii))+'<span class="qq">'+nq[0]+'</span>';L.t=nt;api.sqQ=nq;[0].concat(RS()).forEach(s=>{if(api.sqE.includes(s))return;if(s==0)specQ(nt,nq,L.p,L.vs);else if(OL.rem[s])send(s,{t:"sq",a:[nt,qSade(nq),pq(L.p,s),vsMap(L.vs,s)]})})}
 /* Odaya giren üye "hello" yollar: koltuğu, maç sürüyorsa kendi yeri verilir. Üyeliği, adı, şifreyi ve sürümü sunucu denetlemiştir. d.ot: üyenin bu bağlantısı (aynı bağlantının yinelenen isteğine yalnızca yanıt verilir). */
@@ -447,7 +453,7 @@ function rvOpen(){RV=OL.on?{ok:[],all:OL.g?null:[0].concat(RS().filter(s=>OL.rem
 function rvSend(){if(RV&&!OL.g)RS().forEach(k=>OL.rem[k]&&send(k,{t:"rvs",a:[RV.ok.map(x=>pq(x,k)),RV.all.map(x=>pq(x,k)),RV.gone.map(([x,n,m])=>[pq(x,k),n,m]),RV.go]}))}
 function rvDraw(){const e=rvE();if(!e||!RV)return;const b=e.querySelector(".b1"),no=rvNo(),me=RV.ok.includes(0),k=RV.ok.length,n=RV.all?RV.all.length:0;
  b.disabled=!no&&!!(me||RV.go);b.textContent=no?"Rövanş":RV.go?"Başlıyor…":me?"Bekleniyor"+(n?` ${k}/${n}`:""):"Rövanş"+(k&&n?` ${k}/${n}`:"");b.classList.toggle("ist",!no&&!me&&k>0);b.classList.toggle("yok",!!no);b.setAttribute("aria-disabled",no?"true":"false");
- e.querySelectorAll(".mskv[data-p]").forEach(v=>{const p=+v.dataset.p,g=RV.gone.some(x=>x[0]==p&&!x[2]),c=g?"rvg":RV.ok.includes(p)&&!no?"rvk":"";let i=v.querySelector(".rvp");if(!c){if(i)i.remove();return}
+ e.querySelectorAll(".mskv[data-p]").forEach(v=>{const p=+v.dataset.p,g=RV.gone.some(x=>x[0]==p&&!x[2]),c=g?"rvg":RV.ok.includes(p)&&!no?"rvk":"";let i=v.querySelector(".rvp");v.classList.toggle("ayrl",g);if(!c){if(i)i.remove();return}
   if(!i){i=document.createElement("i");v.appendChild(i)}if(i.dataset.c!=c){i.dataset.c=c;i.className="rvp "+c;i.textContent=g?"Ayrıldı":"Rövanş"}})}
 // ev sahibi: s koltuğu kabul etti
 function rvAdd(s){if(!RV||RV.go||rvNo()||!RV.all.includes(s)||RV.ok.includes(s))return;RV.ok.push(s);if(s)rvOn(rvN(s));
@@ -466,8 +472,8 @@ const RNK={},bnm=s=>rkYer(NM[s],NM);
 const nmFor=G=>don(NM,G).map((n,i)=>i==0?"Sen":(i+G)%KN()==0?ME.nick:n),botFor=G=>don(BOT,G),nmM=G=>({t:"nm",a:[nmFor(G),botFor(G),seatU(G)]}),
  // maç başlangıcı ve maça dönüş iletisi (ton: 2v2 renk tonları)
  initM=G=>({t:"init",a:[{m4:M4ON?1:0,G,df:DF,bj:BJ,pm:H.pm||[0,1,2],nm:nmFor(G),bot:botFor(G),ton:M4ON?don(TON,G):null,arma:M4ON?don(ARMA,G):null,ord:ord.map(x=>pm(x,G)),u:seatU(G),mid:OL.mid}]});
-function startResync(){clearInterval(resync);resync=setInterval(()=>{if(OL.on&&!OL.g&&H&&H.started){dirty=true;flush();rvSend();if(room)room.hal.uye.forEach(u=>{const p=String(u.n);if(p!==room.peer&&u.d=="var")room.emit("m",{t:"hb",to:p,yok:RS().some(x=>OL.rem[x]&&OL.rem[x].peer===p)?0:1,s:++seq}).catch(()=>{})})}},4000)}
-const send=(slot,o)=>{const r=OL.rem[slot];if(!r||!room)return;room.emit("m",Object.assign({s:++seq,to:r.peer},o)).catch(()=>{})};
+function startResync(){clearInterval(resync);let n=0;resync=setInterval(()=>{if(OL.on&&!OL.g&&H&&H.started){if(++n%3==0)SNJ={};dirty=true;flush();rvSend();if(room)room.hal.uye.forEach(u=>{const p=String(u.n);if(p!==room.peer&&u.d=="var")room.emit("m",{t:"hb",to:p,yok:RS().some(x=>OL.rem[x]&&OL.rem[x].peer===p)?0:1,s:++seq}).catch(()=>{})})}},4000)}
+const send=(slot,o)=>{const r=OL.rem[slot];if(!r||!room)return;if(o.t=="init"||o.t=="nm")SNJ[slot]="";room.emit("m",Object.assign({s:++seq,to:r.peer},o)).catch(()=>{})};
 const ev=(t,a)=>RS().forEach(s=>OL.rem[s]&&send(s,{t,a:MA[t]?MA[t](a,s):a}));
 const MA={
  note:(a,G)=>[a[0],a[1],mapTok(a[2],G),a[3],a[4]],
@@ -490,9 +496,11 @@ function bek(ms,f){flush();const g=GID,t0=performance.now(),L=RS().filter(x=>OL.
   if(!son&&(e.length||h<Math.max(t0,...B.map(x=>W.w[x]))+ms))return void window.setTimeout(bak,30);
   L.forEach(x=>{if(OL.rem[x]&&!W.w[x])OL.rem[x].kac=(OL.rem[x].kac|0)+1});if(BKW===W)BKW=null;f()};bak()}
 function snap(){if(!OL.on||OL.g||!H||!H.started)return;dirty=true;if(!dTm)dTm=setTimeout(()=>{dTm=null;flush()},40)}
+/* SNJ: her koltuğa en son giden harita bilgisi. Değişmediyse yeniden gönderilmez (iletiler artık kaybolmuyor); ad listesi ya da maç baştan gidince ve 12 sn'de bir yine de gönderilir. */
+let SNJ={};
 function flush(){if(!dirty)return;dirty=false;if(dTm){clearTimeout(dTm);dTm=null}
  RS().forEach(G=>{if(!OL.rem[G])return;const L=x=>pm(x,G),A=a=>don(a,G);
-  send(G,{t:"snap",a:[{st:A(STS),ph,round,oi,turn:L(turn),ord:ord.map(L),elim:A(elim),bonus:A(bonus),lr,R:RG.map(r=>[L(r.o),r.cap?1:0,r.hp||0,r.v||0,L(r.ruin),r.km?1:0,r.sh?1:0,r.hz?1:0]),jk:A(JK),trp:Object.keys(TRP).map(k=>[+k,L(TRP[k])]),dn:[TDN,TDK,RB0],ar:M4ON?A(ARMA):0}]})})}
+  const m={t:"snap",a:[{st:A(STS),ph,round,oi,turn:L(turn),ord:ord.map(L),elim:A(elim),bonus:A(bonus),lr,R:RG.map(r=>[L(r.o),r.cap?1:0,r.hp||0,r.v||0,L(r.ruin),r.km?1:0,r.sh?1:0,r.hz?1:0]),jk:A(JK),trp:Object.keys(TRP).map(k=>[+k,L(TRP[k])]),dn:[TDN,TDK,RB0],ar:M4ON?A(ARMA):0}]},j=JSON.stringify(m);if(SNJ[G]!==j){send(G,m);SNJ[G]=j}})}
 function ask(slot,pl,T,cb){flush();const r=OL.rem[slot],gid=GID;if(!r){window.setTimeout(()=>gid===GID&&cb(undefined),0);return}
  const id=++AID,p=PEND[id]={slot,cb,gid};p.t0=performance.now();p.T=T;p.to=()=>{if(PEND[id]){delete PEND[id];if(gid===GID)cb(undefined)}};p.tm=window.setTimeout(p.to,T);send(slot,Object.assign({t:"ask",id},pl))}
 function bn(ex,text){BNON=text!=null;
@@ -1841,7 +1849,7 @@ const api={
  rvi(){if(!RV)return;if(rvNo())return rvOut();if(RV.go||RV.ok.includes(0))return;if(!OL.g)return rvAdd(0);RV.ok.push(0);rvAsk();rvDraw()},
  sel(p,list,mode){const sd=p,T=15000,br=mode=="atk"&&JK[sd]&&JK[sd][17]?brList(p):[],id=AID+1,gs=()=>{selTimer(T,NM[p],p);specHl(list,p,mode);OLH.selw(p,T,list,mode)};gs();
   ask(sd,{k:"sel",list,mode,T,br},T+2500,v=>{if(typeof v=="number"&&(list.includes(v)||br.includes(v)||mode=="atk"&&v===onK(p))){if(br.includes(v)&&!list.includes(v))BRG[sd]=1;act(p,v)}else{clr();busy=true;sfx("sure_doldu");timeUp();OLH.tup(sd);gt(selSkip,1600)}});
-  const e=PEND[id];if(e&&mode=="atk"&&JK[sd]&&JK[sd][11])e.s2=()=>{e.s2=null;clearTimeout(e.tm);e.T=performance.now()-e.t0+T+2500;e.tm=window.setTimeout(e.to,T+2500);gs()}},
+  const e=PEND[id];if(e){e.k="sel";e.gs=gs}if(e&&mode=="atk"&&JK[sd]&&JK[sd][11])e.s2=()=>{e.s2=null;e.T=performance.now()-e.t0+T+2500+(e.ek|0);srKur(e,id);gs()}},
  // seçim süresi doldu: süresi dolan koltuk (s) kartı kendi gösterir, diğerlerine buradan gider. Soruda süresi dolanın kartı yalnız kendisinde çıkar
  tup(s){RS().forEach(x=>{if(x!==s&&OL.rem[x])send(x,{t:"timeUp",a:[]})})},
  s2(){if(room)room.emit("m",{t:"s2",id:SELID,s:++seq}).catch(()=>{})},
@@ -1858,16 +1866,16 @@ const api={
  exq(o,sr){RS().forEach(G=>{if(OL.rem[G]){const m={};Object.keys(o).forEach(p=>m[pm(+p,G)]=o[p]);send(G,{t:"exq",a:[m,(sr||[]).map(p=>pm(+p,G))]})}})},
  rank(a,rows,al){RS().forEach(G=>{if(OL.rem[G])send(G,{t:"rank",a:[a,rows.map(r=>[pq(r[0],G),r[1],r[2],r[3]]),al|0]})})},
  psBegin(l){PSS=l.map(w=>[w,false]);psSend()},
- ps(w){if(!PSS)return;const e=PSS.find(x=>x[0]==w);if(e&&!e[1]){e[1]=true;psSend()}OLH.spyChk()},qswap(p){const D=DFR;if(!D||!D.ps.includes(p))return;const q=D.q,nq=d1(Q,asked,CATM.get(q[0]))||d1(Q,asked),hu=x=>x==0||isRem(x),pk={};D.q=nq;D.ps.forEach(x=>{if(!hu(x)){const o=D.pk[x];pk[x]=o===q[1]?nq[1]:rnd(nq.slice(2))[0]}});D.pk=pk;clearTimeout(D.tm);D.t0=performance.now();D.T=22000;D.tm=window.setTimeout(dreveal,22000);SPYW=null;PSS=D.ps.map(w=>[w,false]);psSend();Object.keys(PEND).forEach(id=>{const pe=PEND[id];if(pe&&pe.to&&D.ps.includes(pe.slot)){clearTimeout(pe.tm);pe.T=performance.now()-pe.t0+26000;pe.tm=window.setTimeout(pe.to,26000)}});D.ps.forEach(x=>{if(!hu(x))gt(()=>OLH.ps(x),botTime(x)+600)});Object.values(PEND).forEach(E=>{if(E.k=="mc"&&D.ps.includes(E.slot)){E.q=nq;E.bit=0;E.ok=false;E.el=[];E.dbl=0}});D.ps.forEach(x=>{if(x==0)window.QSWAP&&QSWAP(nq);else if(OL.rem[x])send(x,{t:"qsw",a:[qSade(nq)]})});sqYeni(nq,D.ps)},spyArm(p){if(!DFR||!DFR.ps.includes(p))return;SPYW={p,sn:new Set()};OLH.spyChk()},spyChk(){const W=SPYW;if(!W||!DFR||!PSS){return}PSS.filter(x=>x[1]&&x[0]!==W.p&&DFR.pk[x[0]]!=null&&!W.sn.has(x[0])).forEach(e=>{W.sn.add(e[0]);const w=e[0],pk=DFR.pk[w];if(W.p===0)window.SPYF&&SPYF(w,pk);else if(OL.rem[W.p])send(W.p,{t:"spy",a:[pq(w,W.p),pk]})});if(W.sn.size>=DFR.ps.filter(x=>x!==W.p).length)SPYW=null},
+ ps(w){if(!PSS)return;const e=PSS.find(x=>x[0]==w);if(e&&!e[1]){e[1]=true;psSend()}OLH.spyChk()},qswap(p){const D=DFR;if(!D||!D.ps.includes(p))return;const q=D.q,nq=d1(Q,asked,CATM.get(q[0]))||d1(Q,asked),hu=x=>x==0||isRem(x),pk={};D.q=nq;D.ps.forEach(x=>{if(!hu(x)){const o=D.pk[x];pk[x]=o===q[1]?nq[1]:rnd(nq.slice(2))[0]}});D.pk=pk;clearTimeout(D.tm);D.t0=performance.now();D.T=22000+D.ek;D.tm=window.setTimeout(dreveal,D.T);SPYW=null;PSS=D.ps.map(w=>[w,false]);psSend();Object.keys(PEND).forEach(id=>{const pe=PEND[id];if(pe&&pe.to&&D.ps.includes(pe.slot)){clearTimeout(pe.tm);pe.T=performance.now()-pe.t0+26000+2*(pe.ek|0);srKur(pe,id)}});D.ps.forEach(x=>{if(!hu(x))gt(()=>OLH.ps(x),botTime(x)+600)});Object.values(PEND).forEach(E=>{if(E.k=="mc"&&D.ps.includes(E.slot)){E.q=nq;E.bit=0;E.ok=false;E.el=[];E.dbl=0}});D.ps.forEach(x=>{if(x==0)window.QSWAP&&QSWAP(nq);else if(OL.rem[x])send(x,{t:"qsw",a:[qSade(nq)]})});sqYeni(nq,D.ps)},spyArm(p){if(!DFR||!DFR.ps.includes(p))return;SPYW={p,sn:new Set()};OLH.spyChk()},spyChk(){const W=SPYW;if(!W||!DFR||!PSS){return}PSS.filter(x=>x[1]&&x[0]!==W.p&&DFR.pk[x[0]]!=null&&!W.sn.has(x[0])).forEach(e=>{W.sn.add(e[0]);const w=e[0],pk=DFR.pk[w];if(W.p===0)window.SPYF&&SPYF(w,pk);else if(OL.rem[W.p])send(W.p,{t:"spy",a:[pq(w,W.p),pk]})});if(W.sn.size>=DFR.ps.filter(x=>x!==W.p).length)SPYW=null},
  psEnd(){if(PSS){PSS=null;psSend()}},
- dfrBegin(L,q,pre){SPYW=null;if(DFR)clearTimeout(DFR.tm);DFR={ps:L,q,pk:Object.assign({},pre||{}),t0:performance.now(),T:22000,tm:window.setTimeout(dreveal,22000)};OLH.psBegin(L)},
+ dfrBegin(L,q,pre){SPYW=null;if(DFR)clearTimeout(DFR.tm);DFR={ps:L,q,pk:Object.assign({},pre||{}),t0:performance.now(),T:22000,ek:0,tm:window.setTimeout(dreveal,22000)};OLH.psBegin(L)},
  dpick(p,c){if(!DFR)return;DFR.pk[p]=c===undefined?null:c;OLH.ps(p);if(DFR.ps.every(x=>DFR.pk[x]!==undefined))dreveal()},
  bek,
  elim(d){send(d,{t:"elim",a:[STS[d]||null]})},
  // 50/50: elenen şıkları yalnızca izleyen takım arkadaşı görür
  sjk(p,k,x){const ex=api.sqE;if(ex)[0].concat(RS()).forEach(s=>{if(ex.includes(s)||!jkYol(s,p))return;if(s)send(s,{t:"sj",a:[k,x||null]});else specJ(k,x)})},
  jkb(s,p,k,g){send(s,{t:"jkBadge",a:[pq(p,s),k,g?1:0]})},
- jkx(p,id){const pe=PEND[id];if(pe&&pe.to){const el=performance.now()-pe.t0;pe.T+=10000;if(pe.k=="num")pe.son+=10000;if(pe.k=="mc")mcSn(pe,id,Math.max(100,pe.T-3500-el));clearTimeout(pe.tm);pe.tm=window.setTimeout(pe.to,Math.max(100,pe.T-el))}
+ jkx(p,id){const pe=PEND[id];if(pe&&pe.to){pe.T+=10000;if(pe.k=="num")pe.son+=10000;srKur(pe,id)}
   if(DFR){const el=performance.now()-DFR.t0;DFR.T+=10000;clearTimeout(DFR.tm);DFR.tm=window.setTimeout(dreveal,Math.max(100,DFR.T-el))}
   const ex=[p].concat(api.sqx||[]);[0].concat(RS()).forEach(s=>{if(ex.includes(s))return;if(s==0)specExt();else if(OL.rem[s])send(s,{t:"sx"})})},
  duel(vw){RS().forEach(G=>{if(!OL.rem[G])return;const[v,ms,a,g,tb,bot,hw,L]=vw(G);send(G,{t:"duel",a:[v,ms,a,g,tb,pm(bot,G),hw,pm(L,G)]})})},
@@ -2185,7 +2193,7 @@ function guestMsg(m){
 // ev sahibinden gelen arma listesi: dört tam sayı, -1 henüz seçilmedi
 const armOku=a=>{if(Array.isArray(a)&&a.length==4)ARMA=a.map(x=>Number.isInteger(x)&&x>=0&&x<ARS.length?x:-1)};
 function onAsk(d){
- if(d.k=="sel"){turn=0;busy=false;SELID=d.id;SELM=d.mode||"";CJQ=d.mode!="exp"?1:0;CURSEL=d.list;GBR=d.br||[];if(d.mode=="atk")GMJ[17]=GBR.length?1:0;hl(d.list);selTimer()}
+ if(d.k=="sel"){turn=0;busy=false;SELID=d.id;SELM=d.mode||"";CJQ=d.mode!="exp"?1:0;CURSEL=d.list;GBR=d.br||[];if(d.mode=="atk")GMJ[17]=GBR.length?1:0;hl(d.list);selTimer();if(room)room.emit("m",{t:"gr",id:d.id,s:++seq}).catch(()=>{})}
  else if(d.k=="cat"){busy=true;CURSEL=null;GCJ=0;CJ=0;cjHide();catPick(c=>ans(d.id,c),10000)}
  else if(d.k=="mc"||d.k=="num"){busy=true;CURSEL=null;SORU=d.id;const yol=o=>{if(room)room.emit("m",Object.assign({id:d.id,s:++seq},o)).catch(()=>{})},J={av:d.jk||[0,0,0,0,0,0,0],uz:1,on:d.on|0,send:k=>yol({t:"jk",k})};
   if(d.k=="mc")askMC(d.tt,d.q,ok=>{mstAdd(!!ok)/* kategori ustalığı: oda sahibi yalnızca kendi cevabını sayar, konuk kendininkini burada sayar */;yol({t:"a"})},null,(ok,c)=>yol({t:"pk",c}),!!d.dfr,J,d.vs||null);
@@ -2198,7 +2206,7 @@ function mirrorInit(d){GZB=[[0,1,2].includes(d.df)?d.df:1,d.bj===1?1:0];M4=M4ON=
  stopSel();clearInterval(window.QI);stopTick();document.querySelectorAll(".fly").forEach(e=>e.remove());macMus();bulMenu(d);
  prevSc=NM.map(()=>0);lr=-1;SH=NM.map(()=>0);TK=[];RG.forEach(r=>{r.o=-1;r.cap=false;r.v=0;r.hp=0;r.ruin=-1;r.km=0;r.sh=0;r.hz=0});elim=NM.map(()=>false);bonus=NM.map(()=>0);GOLD=0;sg="";
  ord=d.ord;renderOrd();oi=0;ph="setup";round=1;busy=true;asked=[];nasked=[];$("q").style.display="none";CURSEL=null;lastJ="";draw0()}
-function applySnap(d){const j=JSON.stringify(d);if(j===lastJ)return;lastJ=j;const swk=(SPECSEL||CURSEL&&!busy)&&d.ph===ph&&d.oi===oi&&d.turn===turn?1:0;try{if(d.st&&d.st.length==(M4?4:3))window.STG=d.st}catch(e){__ce(e)}const old=RG.map(r=>r.o);
+function applySnap(d){const j=JSON.stringify(d);if(j===lastJ)return;lastJ=j;const swk=(SPECSEL?d.oi===oi:CURSEL&&!busy/* kendi seçimi sürerken gelen harita bilgisi sayacı ve seçilebilir bölgeleri kapatmaz */)&&d.ph===ph&&d.turn===turn?1:0;try{if(d.st&&d.st.length==(M4?4:3))window.STG=d.st}catch(e){__ce(e)}const old=RG.map(r=>r.o);
  if(d.turn!=0)cjHide();const phO=ph;ph=d.ph;round=d.round;oi=d.oi;turn=d.turn;ord=d.ord;elim=d.elim;bonus=d.bonus;if(d.ar)armOku(d.ar);armPan();lr=d.lr;if(d.jk)window.GJK=d.jk;if(d.trp)window.GTP=d.trp;{const x=Array.isArray(d.dn)?d.dn:[0,-1,0];TDN=x[0]|0;TDK=x[1]==null?-1:x[1]|0;RB0=x[2]|0}
  RG.forEach((r,k)=>{const x=d.R[k];r.o=x[0];r.cap=!!x[1];r.hp=x[2];r.v=x[3];r.ruin=x[4];r.km=x[5]?1:0;r.sh=x[6]?1:0;r.hz=x[7]?1:0});
  SWK=swk;try{draw()}finally{SWK=0}
