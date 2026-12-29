@@ -87,9 +87,9 @@ let LBK=null;
 const lback=()=>{const f=LBK;LBK=null;(f||back)()};
 function needLogin(fb,bk){if(offNow()){tstShow(NETMSG,2600);return Promise.resolve(false)}LBK=bk||null;return needLogin0(fb).finally(()=>{LBK=null})}
 // ===== GİRİŞ EKRANI (v6.28) =====
-// Oturumu olmayan oyuncu arayüze ulaşamaz: showMenu() oturum yoksa girAc()'ı çağırır. Sahne data/giris.js'te (üretimi tasarim-yedek dalında: giris/).
+// Oturumu olmayan oyuncu arayüze ulaşamaz: showMenu() oturum yoksa girAc()'ı çağırır. Arka plan menününkiyle aynıdır ve o anki günün vaktini gösterir (gok.js, gkEv); girişten sonra yerinde kalır.
 // Adımlar (data-s): sec = Google / misafir, ad = misafir adı, yuk = bekleme. Ölçü birimi --m, stiller css/oyun.css sonunda.
-const GR={e:null,r:[],b:0,oyn:0,z:null},
+const GR={e:null,r:[],b:0,oyn:0},
  GRK=RIC('<circle cx="12" cy="8" r="3.600"/><path d="M4.800 20c.4-4 3.300-6.200 7.200-6.200s6.800 2.200 7.200 6.200"/>'),
  GRH=t=>[...t].map((c,i)=>`<span style="--i:${i}">${c}</span>`).join(""),
  grLi=()=>`<p class="gr-t">Devam ederek <a href="${PRIVU}" target="_blank" rel="noopener">Gizlilik Politikası</a>’nı okuduğunu kabul edersin.</p>`,
@@ -103,7 +103,7 @@ function grAdim(s,msg){const a=grHe();if(!a)return;const SB=window.FA_SRV.__supa
  const on=(id,f)=>{const b=$(id);if(b)b.onclick=ev=>{ev.preventDefault();sfx("tikla");f()}},mes=v=>{a.classList.toggle("mes",!!v)};
  on("grx",()=>grAdim("sec"));
  on("gsb",async()=>{if(offNow())return grEr(NETMSG);const er=$("er");mes(1);try{sessionStorage.setItem("fa_gd",String(Date.now()))}catch(x){__ce(x)}try{await gGo(er,ok=>{if(ok)girTamam()})}finally{mes(0)}});
- on("grp",()=>{e.classList.add("gizli");supaLogin0(0).then(ok=>{if(ok==="unut"){GR.e=null;e.remove();return}e.classList.remove("gizli");if(ok)girTamam();else $("menu").style.display="none"})});
+ on("grp",()=>{e.classList.add("gizli");supaLogin0(0).then(ok=>{if(ok==="unut"){GR.e=null;e.remove();return}e.classList.remove("gizli");if(ok)girTamam();else{$("menu").style.display="none";gkKoy()}})});
  on("grm",async()=>{if(offNow())return grEr(NETMSG);if(!SB.guestSaved())return grAdim("ad");mes(1);grEr("Bağlanıyor…");try{window.faSetRem(true);if(await SB.guestResume())return girTamam();grAdim("ad")}catch(x){__ce(x);grAdim(SB.guestSaved()?"sec":"ad",String(x&&x.message||x))}finally{mes(0)}});
  const f=a.querySelector("form");if(f)f.onsubmit=async ev=>{ev.preventDefault();if(a.classList.contains("mes"))return;const v=$("nk").value.trim();if(nkMsg(v))return grEr(nkMsg(v));if(window.nkBad(v))return grEr("Bu kullanıcı adı alınamaz.");
   if(offNow())return grEr(NETMSG);sfx("tikla");mes(1);try{document.activeElement.blur()}catch(x){__ce(x)}grEr("Hesabın hazırlanıyor…");window.faSetRem(true);
@@ -111,37 +111,19 @@ function grAdim(s,msg){const a=grHe();if(!a)return;const SB=window.FA_SRV.__supa
  if(f&&matchMedia("(pointer:fine)").matches)setTimeout(()=>{const x=$("nk");x&&x.focus()},60)}
 function girAc(o){o=o||{};const m=$("menu");if(GR.e){if(o.msg)grEr(o.msg);return}GR.b=0;closeKb();gOff();if(m){m.style.display="none";m.className="";m.innerHTML=""}
  let bk=0;try{bk=/access_token=|[?&]code=/.test(location.hash+location.search)||Date.now()-(+sessionStorage.getItem("fa_gd")||0)<9e4;sessionStorage.removeItem("fa_gd")}catch(x){__ce(x)}
- const e=document.createElement("div"),W=k=>"data:image/webp;base64,"+IM3[k][0].split(",").pop();e.id="gir";if(GR.oyn||window.__gqo)e.className="hiz";GR.oyn=1;
- e.innerHTML=`<div class="gr-n" aria-hidden="true"><div class="gr-s"><img class="gr-z" alt=""><i class="gr-h"></i>${[["g",50,57.2,8.6],["b",13.09,64.62,12],["r",85.99,63.2,12]].map(([k,x,y,w],i)=>`<i class="gr-k k${i}" style="--x:${x}%;--y:${y}%;--w:${w}%"><u></u><img alt="" src="${W(k)}"></i>`).join("")}</div><img class="gr-c c1" alt="" src="${ANZ.b0}"><img class="gr-c c2" alt="" src="${ANZ.b1}"><div class="gr-p">${"<i></i>".repeat(9)}</div><div class="gr-d"></div></div>
+ const e=document.createElement("div");e.id="gir";if(GR.oyn||window.__gqo)e.className="hiz";GR.oyn=1;
+ e.innerHTML=`<div class="gr-n" aria-hidden="true">${gkHTML()}<div class="gr-d"></div></div>
 <div class="gr-l"><svg viewBox="-34 -34 68 68" aria-hidden="true">${GCD}${GCI.kilic}</svg><h1 aria-label="Fetih Arenası"><b aria-hidden="true">${GRH("FETİH")}</b> <b aria-hidden="true">${GRH("ARENASI")}</b></h1><hr></div><div class="gr-a"></div><div class="mver">${document.title.replace(/^.*[–-]\s*/,"")}</div>`;
  const kb=v=>{if(matchMedia("(pointer:coarse)").matches)e.classList.toggle("kb",v)};let kt=0;e.addEventListener("focusin",ev=>{if(ev.target.matches("input")){clearTimeout(kt);kb(true)}});e.addEventListener("focusout",()=>{clearTimeout(kt);kt=setTimeout(()=>kb(false),180)});
- document.body.appendChild(e);GR.e=e;const z=e.querySelector(".gr-z"),koy=u=>{z.onload=()=>e.classList.add("hz");z.src=u};if(GR.z)koy(GR.z);else window.FA_get("giris",D=>{GR.z=GR.z||anB(D.z);if(GR.e===e)koy(GR.z)});
- const om=o.msg||(window.__otk?"Oturumun kapandı. Yeniden giriş yap.":"");window.__otk=0;girFilm();grAdim(bk?"yuk":"sec",om);if(bk)setTimeout(()=>{if(GR.e===e&&e.dataset.s=="yuk"&&!GR.b&&!$("gacv"))grAdim("sec")},9000);
+ document.body.appendChild(e);GR.e=e;gkKoy();
+ const om=o.msg||(window.__otk?"Oturumun kapandı. Yeniden giriş yap.":"");window.__otk=0;grAdim(bk?"yuk":"sec",om);if(bk)setTimeout(()=>{if(GR.e===e&&e.dataset.s=="yuk"&&!GR.b&&!$("gacv"))grAdim("sec")},9000);
  document.documentElement.classList.add("rdy");music("menu");setTimeout(chkUpd,300);setTimeout(()=>{if(GR.e===e)try{gqOto()}catch(x){__ce(x)}},4200)}
 window.girAc=girAc;
 // oturum açıldı ve ad tamam: hazırlıkları bitir, ilk hesapta eğitime, değilse menüye geç
 async function girTamam(){const e=GR.e;if(!e||GR.b)return;GR.b=1;grAdim("yuk");const bek=(p,t)=>Promise.race([p,new Promise(r=>setTimeout(r,t))]);
  try{await bek((async()=>{const us=await window.FA_SRV.use("user"),v=await us.me();localStorage.setItem("fa_adm",v&&v.isOwner?"1":"");localStorage.setItem("fa_bkok",v&&v.isOwner?"1":"")})(),4000);await bek(window.lkPre(window.__au),1500)}catch(x){__ce(x)}
- const q=GR.r;GR.r=[];const v=q.length?null:await girHaz();GR.e=null;if(q.length)q.forEach(f=>f(true));else if(egtLazim())egtAc(1);else showMenu();
- if(v&&girUc(e,v))return;e.classList.add("son");setTimeout(()=>e.remove(),750)}
-// Girişten menüye uçuş (GRU=0 kapatır): gün doğumundaki sahneden öğlendeki menü sahnesine giden kısa film. Filmin ilk ve son karesi iki sahneyle birebir aynıdır (üretimi tasarim-yedek dalında: gecis2/).
-// Yalnızca giriş yapınca oynar. Film inmediyse, oynatılamıyorsa ya da düşük grafikte yumuşak solma kullanılır.
-const GRU=1;
-function girFilm(){if(!GRU||GR.f||document.body.matches(".low,.eco,.lite")||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
- GR.f=new Promise(r=>{setTimeout(()=>window.FA_get("gecis",D=>{const v=document.createElement("video");v.muted=v.defaultMuted=v.playsInline=true;["muted","playsinline","disablepictureinpicture","disableremoteplayback"].forEach(k=>v.setAttribute(k,""));v.preload="auto";v.onerror=()=>r(null);v.onloadeddata=()=>r(v);v.className="gr-v";
-  v.src=URL.createObjectURL(new Blob([Uint8Array.from(atob(D.m),c=>c.charCodeAt(0))],{type:"video/mp4"}));v.load();setTimeout(()=>r(v),2500)}),900)})}
-// filmi başlatmayı dener; gerçekten oynamaya başlarsa öğeyi, olmazsa null verir
-async function girHaz(){if(!GR.f||document.body.matches(".low,.eco,.lite"))return null;const v=await Promise.race([GR.f,new Promise(r=>setTimeout(()=>r(null),1600))]);if(!v)return null;
- try{v.currentTime=0;await Promise.race([v.play(),new Promise((_,r)=>setTimeout(()=>r(0),900))]);v.pause();v.currentTime=0;return v}catch(x){return null}}
-// uçuş: film #gir içinde oynar, menü onun üstünde durur (body.gruc); menünün sahnesi gizlidir, düğmeleri iniş sırasında yerine oturur (body.gru2)
-function girUc(e,v){const B=document.body.classList,m=$("menu"),s=m.querySelector(".anm-s"),g=e.querySelector(".gr-s"),t=m.querySelector(".mtt"),l=e.querySelector(".gr-l"),h=l&&l.querySelector("h1");if(!s||!g||!g.offsetWidth)return false;
- g.appendChild(v);let bit=0;const S=Math.max(1.5,v.duration||3),son=()=>{if(bit)return;bit=1;clearInterval(z);$("menu").classList.add("noan");B.add("gru2","gru3");setTimeout(()=>{e.remove();B.remove("gruc","gru2","gru3");B.add("gruw");setTimeout(()=>B.remove("gruw"),900);try{URL.revokeObjectURL(v.src)}catch(x){__ce(x)}GR.f=null},480)};
- B.add("gruc");e.style.setProperty("--ucs",S+"s");const k=s.offsetWidth/g.offsetWidth;
- const git=()=>{if(git.b)return;git.b=1;e.classList.add("uc");g.style.transform=`translate(${s.offsetLeft-g.offsetLeft}px,${s.offsetTop-g.offsetTop}px) scale(${k})`;setTimeout(()=>B.contains("gruc")&&B.add("gru2"),(S-1)*1000);
-  if(h&&t&&t.offsetWidth){const q=parseFloat(getComputedStyle(t).fontSize)/parseFloat(getComputedStyle(h).fontSize),y=t.offsetParent.offsetTop+t.offsetTop+t.offsetHeight/2,b=h.offsetTop+h.offsetHeight/2;l.style.transform=`translateY(${y-l.offsetTop-q*b}px) scale(${q})`}else l.style.opacity=0};
- // ilk film karesi ekrana geldiğinde görünür olsun: önce sahne, sonra uçuş (yanıp sönme olmaz)
- v.onended=son;v.onerror=son;const z=setInterval(()=>{if(!git.b&&v.currentTime>0)git();if(v.currentTime>S-.06)son()},40);setTimeout(son,S*1000+1500);e.addEventListener("click",()=>{if(git.b)son()});
- v.play().then(()=>{if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(git)}).catch(son);return true}
+ const q=GR.r;GR.r=[];GR.e=null;e.classList.add("son");if(q.length)q.forEach(f=>f(true));else if(egtLazim())egtAc(1);else showMenu();
+ const s=$("menu").querySelector(".anm-s");if(s)s.classList.add("dur");setTimeout(()=>e.remove(),750)}
 // eski çağrılar: giriş isteyen her yer aynı ekranı açar
 function supaLogin(){return new Promise(r=>{GR.r.push(r);girAc()})}
 function needLogin0(){if(window.girVar()){tstShow(NETMSG,2600);return Promise.resolve(false)}return supaLogin()}
@@ -288,7 +270,7 @@ let QG=0;const qGiz=()=>document.hidden&&matchMedia("(pointer:coarse)").matches,
 // sayfası kapanan haber verir: sıradayken sıradan, oyun başlamamış odada odadan çıkar (başlamış maçta verilmez, 9 sn içinde dönerse kaldığı yerden sürer)
 window.addEventListener("pagehide",()=>{if(QT)qBye(1);else if(room&&OL.on&&(OL.g?!OL.st:H&&!H.started))try{room.emit("m",{t:OL.g?"bye":"hbye",s:++seq}).catch(()=>{});room.cik(1)}catch(e){__ce(e)}});
 document.addEventListener("visibilitychange",()=>{if(!QT)return;if(qGiz())qBye(1);else if(!document.hidden)QTK&&QTK()});
-let QTK=null,JG=0;/* JG: odaya bağlanma sayacı, vazgeçilen bağlantı sonradan odayı açmasın */
+let QTK=null,CKB=null,JG=0;/* CKB: süren çıkış isteği; aynı odaya hemen dönülürse önce o biter, yoksa geç kalan çıkış yeni girişi siler *//* JG: odaya bağlanma sayacı, vazgeçilen bağlantı sonradan odayı açmasın */
 function qStop(){QG++;JG++;QTK=null;if(QT)qBye();clearInterval(QT);QT=0;clearInterval(QC);QC=0}
 async function quickMatch(m4){
  QM4=!!m4;QN=QM4?4:3;qStop();QDF=1;QOK=0;QBJ=0;const bas=Date.now(),g=QG;
@@ -1351,7 +1333,7 @@ function stCard(x,eq){const n=stN(x),ow=WAL.own.includes(x.rw);
  return`<div class="stw${ow?" own":""}" data-sid="${x.id}"><div class="stt"><b>${x.n}</b><small>${ow?"Tamamlandı":n+" / "+x.it.length+" parça"}</small></div><div class="stp" style="--n:${x.it.length}">${x.it.map(i=>{const it=SHOP.find(y=>y[0]==i),o=WAL.own.includes(i);return`<button type="button" class="stk${rrC(i)}${o?" ok":""}" data-pc="${i}">${stPc(it)}<b>${it[2]}</b><em>${ITT[it[1]]}</em>${o||SZI.includes(i)&&szSt()!="acik"?"":`<u>${GC(10)}${tn(prOf(it))}</u>`}</button>`}).join("")}</div>${isKt(x)?ktCol(x,ow,eq):`<div class="str"><span class="stf">${stPv(x,52)}</span>${ow?"":`<b>${SHOP.find(y=>y[0]==x.rw)[2]}</b><small>Ödül çerçevesi</small>`}${ow?stUb(x,eq):""}</div>`}${stBtn(x)}</div>`}
 const szTx=()=>szSt()=="once"?szBl(CAT.sf)?"Çok yakında":`Sezonun başlamasına ${cdH(CAT.sf)}`:`Sezonun bitmesine ${cdH(CAT.st)}`;
 function onHTML(eq){const D=CAT.u===WAL.u&&catNow()<CAT.de?CAT.dl.map(d=>[d,SHOP.find(x=>x[0]==d[0])]).filter(x=>x[1]):[];
- return(D.length?`<div class="shcat">Günün Fırsatı<span class="gfs">Kalan süre ${cdH(CAT.de)}</span></div><div class="gfl">${D.map(([d,it])=>`<div class="gfk${rrC(it[0])}" data-id="${it[0]}"><u>%${d[1]}</u>${shopPrev(it)}<b>${unT(it[0])||it[2]}</b>${rrT(it[0])}${shBtn(it,eq)}</div>`).join("")}</div>`:"")
+ return(D.length?`<div class="shcat">Günün Fırsatı<span class="gfs">Kalan süre ${cdH(CAT.de)}</span></div><div class="gfl">${D.map(([d,it],i)=>`<div class="gfk${rrC(it[0])}" data-id="${it[0]}"><u>%${d[1]}</u>${shopPrev(it)}<b>${unT(it[0])||it[2]}</b>${rrT(it[0])}${shBtn(it,eq)}${krs("mod"+(i%3+1))}</div>`).join("")}</div>`:"")
  +(szSt()!="bitti"?`<button type="button" class="szb" data-go="sz"><span class="szi">${avH({a:15,p:null,f:"fr_anka"},62)}</span><span class="szt"><small>Sezon 1 Koleksiyonu</small><b>Anka</b><span>${szTx()}</span></span><i>›</i></button>`:"")
  +`<div class="shcat">Setler</div>${stVis().filter(x=>x.id!="anka").map(x=>`<button type="button" class="stc${isKt(x)?" hk":""}" data-go="st" data-st="${x.id}">${isKt(x)?ktH(x.rw):""}<span class="stf">${stPv(x,46)}</span><span><b>${x.n}</b><span class="stb4">${x.it.map((_,i)=>`<i class="${i<stN(x)?"on":""}"></i>`).join("")}</span></span><em>${stN(x)}/${x.it.length}</em></button>`).join("")}`}
 const szHTML=eq=>`<div class="szh"><span class="szi">${avH({a:15,p:null,f:"fr_anka"},74)}</span><div><small>Sezon 1 Koleksiyonu</small><b>Anka</b><span>${szTx()}</span></div></div>${SZI.filter(shVis).map(i=>shCard(SHOP.find(x=>x[0]==i),eq,1)).join("")}${stCard(SZS,eq)}`;
@@ -1908,7 +1890,7 @@ const ODH={yok:"Oda bulunamadı. Kodu kontrol edip yeniden dene.",cikti:"Oda bul
 // rs: oturuma dönüş ya da davet, r0: eşleşmenin kurduğu oda
 async function joinRoom(code,pw,rs,r0){GV=r0?{df:QDF,bj:QBJ}:{df:1,bj:0};RSM=!!rs;if(!rs)sessSet(null);SESS=r0?{c:r0.kod,pw:"",t:Date.now()}:{c:code,pw:pw||"",t:Date.now()};sessTut();
  const j=++JG;wire(rshell("Bağlanıyor",rs?"Oyununa dönülüyor":r0?"Eşleşen oyuncularla":"Oda "+code.toUpperCase(),`<div class="rwt"><i class="rsp"></i><span>Odaya bağlanılıyor…</span></div>${btn("‹","Vazgeç")}`),[()=>{back()}]);
- let r1=r0;if(!r0){try{r1=await API.room.gir(code,pw)}catch(e){__ce(e);if(j!==JG)return;return rs?odaYok("İnternet bağlantını kontrol edip yeniden dene.",()=>joinRoom(code,pw,1)):joinScreen("Odaya bağlanılamadı.")}
+ let r1=r0;if(!r0){if(CKB)await Promise.race([CKB,new Promise(r=>window.setTimeout(r,3000))]);if(j!==JG)return;try{r1=await API.room.gir(code,pw)}catch(e){__ce(e);if(j!==JG)return;return rs?odaYok("İnternet bağlantını kontrol edip yeniden dene.",()=>joinRoom(code,pw,1)):joinScreen("Odaya bağlanılamadı.")}
   if(j!==JG){if(r1&&r1.kod)r1.cik();return}
   if(!r1||!r1.kod){const h=r1&&r1.hata;sessSet(null);if(rs)return odaYok(h=="surum"?surMsg(r1.surum):h&&!["yok","cikti","basladi"].includes(h)?ODH[h]||"Katılamadın.":"Oyun sona ermiş ya da odada oyuncu kalmamış.");return joinScreen(h=="surum"?surMsg(r1.surum):ODH[h]||"Katılamadın.")}}
  room=r1;if(r1.ev()&&r1.hal.durum=="lobi")return hostRoom(r1.hal.mod,pw||"",r1.hal.oto,r1);
@@ -1921,8 +1903,8 @@ function konukDinle(){const r=room;subs.forEach(u=>{try{u()}catch(e){__ce(e)}});
   if(x.hata){if(RV&&rvE())return rvOff();if(x.hata=="atildi"){sessSet(null);dropRoom(1);abortGame();return joinScreen(ODH.atildi)}return OL.st&&x.hata=="cikti"?rejoin(SESS?SESS.c:"",""):hostGone()}
   if(x.hal.durum=="bitti"&&!OL.st)return hostGone();if(hostPeer&&r.sahip()!==hostPeer)hostGone();else if(MIG)DVR&&DVR()})]}
 // kal: üyelik sürer (aynı odaya hemen yeniden bağlanılacak)
-function dropRoom(kal){const r0=room;OL.auto=false;OL.st=false;clearInterval(hello);clearInterval(resync);subs.forEach(u=>{try{u()}catch(e){__ce(e)}});subs=[];if(r0){try{kal?r0.leave():r0.cik()}catch(e){__ce(e)}}room=null;MIG=false;DVR=null;M4ON=false;OL.on=false;OL.g=false;OL.G=0;OL.rem=[null,null,null];H=null;hostPeer=null;CURSEL=null;lastJ="";showBn(null)}
-function leave(){RV=null;if(room){try{room.emit("m",OL.g?{t:"bye",s:++seq}:{t:"hbye",s:++seq}).catch(()=>{})}catch(e){__ce(e)}}Object.keys(PEND).forEach(id=>{clearTimeout(PEND[id].tm);clearTimeout(PEND[id].sn);delete PEND[id]});/* çıkan kişi artık ileti işlemez; oda, çıkış iletisi gittikten sonra kapanır */subs.forEach(u=>{try{u()}catch(e){__ce(e)}});subs=[];const r0=room;window.setTimeout(()=>{if(room===r0)dropRoom();else if(r0)try{r0.cik()}catch(e){__ce(e)}},150);OL.on=false;OL.g=false;if(window.__DF0!=null){DF=window.__DF0;window.__DF0=null}if(window.__BJ0!=null){BJ=window.__BJ0;window.__BJ0=null}}
+function dropRoom(kal){const r0=room;OL.auto=false;OL.st=false;clearInterval(hello);clearInterval(resync);subs.forEach(u=>{try{u()}catch(e){__ce(e)}});subs=[];if(r0){try{if(kal)r0.leave();else CKB=r0.cik()}catch(e){__ce(e)}}room=null;MIG=false;DVR=null;M4ON=false;OL.on=false;OL.g=false;OL.G=0;OL.rem=[null,null,null];H=null;hostPeer=null;CURSEL=null;lastJ="";showBn(null)}
+function leave(){RV=null;if(room){try{room.emit("m",OL.g?{t:"bye",s:++seq}:{t:"hbye",s:++seq}).catch(()=>{})}catch(e){__ce(e)}}Object.keys(PEND).forEach(id=>{clearTimeout(PEND[id].tm);clearTimeout(PEND[id].sn);delete PEND[id]});/* çıkan kişi artık ileti işlemez; oda, çıkış iletisi gittikten sonra kapanır */subs.forEach(u=>{try{u()}catch(e){__ce(e)}});subs=[];const r0=room;CKB=new Promise(ok=>window.setTimeout(()=>{CKB=null;if(room===r0)dropRoom();else if(r0)try{CKB=r0.cik()}catch(e){__ce(e)}ok(CKB)},150));OL.on=false;OL.g=false;if(window.__DF0!=null){DF=window.__DF0;window.__DF0=null}if(window.__BJ0!=null){BJ=window.__BJ0;window.__BJ0=null}}
 function seatU(G){const U=[ME.id,null,null,null];if(H){RS().forEach(s=>{const sl=H.slots[s];if(sl&&sl.by&&!BOT[s])U[s]=sl.by});Object.keys(H.gone||{}).forEach(u=>{const g=H.gone[u];if(g&&RS().includes(g.s))U[g.s]=u})}return don(U,G)}
 function seatUid(k){if(k==0)return ME.id||(WAL&&WAL.u)||null;if(BOT[k])return null;if(H&&H.slots&&H.slots[k]&&H.slots[k].by)return H.slots[k].by;return GU[k]||null}
 async function blkSet(uid,nick,on){const i=BLK.findIndex(x=>x.id===uid),sb=SBX();
@@ -2209,7 +2191,7 @@ function onAsk(d){
 let SORU=0;
 // konuk: menü ya da maç sonu ekranı bulutların altında kapanır (d.jk: süren maça dönüş)
 function bulMenu(d){const m=$("menu");if(m.style.display=="none"&&"jk" in d)return;bulKap(()=>{m.style.display="none"})}
-function mirrorInit(d){GZB=[[0,1,2].includes(d.df)?d.df:1,d.bj===1?1:0];M4=M4ON=!!d.m4;if(d.G!=null)OL.G=d.G;setMap(M4?20:18);document.body.classList.toggle("t4",M4);RV=null;rvClr();if(SESS)sessSet({c:SESS.c,pw:SESS.pw,t:Date.now()});macSil();yikYuk();document.body.classList.add("ing");gmjYaz(d.jk||jkArr(JLD()));JK=JK0();window.GJK=null;window.GTP=null;GTRP=new Set(d.trp||[]);JMODE=null;KARM=0;DSEL=null;jsClose();CJ=0;OL.st=true;SUMD=null;GMS=null;MRS=null;GU=d.u||[null,null,null];if(d.mid){OL.mid=d.mid;mjoin(d.mid,GU)}GPM=d.pm;RPQ.length=0;GID++;showBn(null);$("bar").innerHTML="";document.body.classList.remove("endd");document.querySelectorAll(".ovl,.atm,.atr,#pst").forEach(e=>e.remove());
+function mirrorInit(d){GZB=[[0,1,2].includes(d.df)?d.df:1,d.bj===1?1:0];M4=M4ON=!!d.m4;if(d.G!=null)OL.G=d.G;setMap(M4?20:18);document.body.classList.toggle("t4",M4);RV=null;rvClr();if(SESS)sessSet({c:SESS.c,pw:SESS.pw,t:Date.now()});macSil();yikYuk();document.body.classList.add("ing");macVakit();gmjYaz(d.jk||jkArr(JLD()));JK=JK0();window.GJK=null;window.GTP=null;GTRP=new Set(d.trp||[]);JMODE=null;KARM=0;DSEL=null;jsClose();CJ=0;OL.st=true;SUMD=null;GMS=null;MRS=null;GU=d.u||[null,null,null];if(d.mid){OL.mid=d.mid;mjoin(d.mid,GU)}GPM=d.pm;RPQ.length=0;GID++;showBn(null);$("bar").innerHTML="";document.body.classList.remove("endd");document.querySelectorAll(".ovl,.atm,.atr,#pst").forEach(e=>e.remove());
  const LP_=(window.PMN&&window.PMN.length>=3)?window.PMN.slice():(window.__LPM||[0,1,2]);window.__LPM=LP_;window.PMN=null;if(M4)TON=Array.isArray(d.ton)&&d.ton.length==4?d.ton.map(x=>x?1:0):[0,0,1,1];ARMA=[-1,-1,-1,-1];armOku(d.arma);renkKur(LP_);NM=d.nm.map((n,i)=>i?String(n==null?"Oyuncu":n):"Sen");BOT=d.bot.map(x=>!!x);
  stopSel();clearInterval(window.QI);stopTick();document.querySelectorAll(".fly").forEach(e=>e.remove());macMus();bulMenu(d);
  prevSc=NM.map(()=>0);lr=-1;SH=NM.map(()=>0);TK=[];RG.forEach(r=>{r.o=-1;r.cap=false;r.v=0;r.hp=0;r.ruin=-1;r.km=0;r.sh=0;r.hz=0});elim=NM.map(()=>false);bonus=NM.map(()=>0);GOLD=0;sg="";

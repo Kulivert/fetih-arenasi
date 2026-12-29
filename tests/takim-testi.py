@@ -255,7 +255,7 @@ def gorunum1(b,m4):
 # botun jokeri: soru açılırken söylenmez, cevaplar açılınca görünür
 def gorunumBot(b):
     for m4 in(False,True):
-        p=b.new_context(viewport={'width':932,'height':430}).new_page();E=[];p.on('pageerror',lambda e:E.append(str(e)[:200]));p.add_init_script("localStorage.setItem('fa_egt','1');localStorage.setItem('fa_tut','1')")
+        p=b.new_context(viewport={'width':932,'height':430}).new_page();E=[];p.on('pageerror',lambda e:'accounts.google.com' in (e.stack or '') or E.append(str(e)[:200]));p.add_init_script("localStorage.setItem('fa_egt','1');localStorage.setItem('fa_tut','1')")
         p.goto(G['U']);p.wait_for_timeout(1500);p.evaluate("()=>document.querySelectorAll('#gir,#egt,.updo,.coach').forEach(e=>e.remove())");p.evaluate(BASLA,m4);p.wait_for_function("()=>!document.querySelector('.jsel')&&RG.some(r=>r.cap)",timeout=15000);p.wait_for_timeout(500);p.evaluate(ROZ)
         # bot soruyu bilemez ve joker kullanır; öbür rastgele seçimler olduğu gibi kalır
         p.evaluate("()=>{const r=Math.random;Math.random=()=>{const s=new Error().stack.split('\\n').slice(1,4).join();return /\\bbp\\b|\\bbq\\b/.test(s)?.999:/\\bbjG\\b|\\bbgJ\\b/.test(s)?.1:r()}}")
@@ -325,7 +325,7 @@ def yer(b):
 def bot(b):
     # botlu maç: bot seçerken ve kalesini onarırken de sıra göstergesi çıkar (süresiz), işaret uçarken kapanır
     for m4 in(False,True):
-        p=b.new_context(viewport={'width':932,'height':430}).new_page();E=[];p.on('pageerror',lambda e:E.append(str(e)[:200]));p.add_init_script("localStorage.setItem('fa_egt','1');localStorage.setItem('fa_tut','1')")
+        p=b.new_context(viewport={'width':932,'height':430}).new_page();E=[];p.on('pageerror',lambda e:'accounts.google.com' in (e.stack or '') or E.append(str(e)[:200]));p.add_init_script("localStorage.setItem('fa_egt','1');localStorage.setItem('fa_tut','1')")
         p.goto(G['U']);p.wait_for_timeout(1500);p.evaluate("()=>document.querySelectorAll('#gir,#egt,.updo,.coach').forEach(e=>e.remove())");p.evaluate(BASLA,m4);p.wait_for_function("()=>!document.querySelector('.jsel')&&RG.some(r=>r.cap)",timeout=15000);p.wait_for_timeout(500);p.evaluate(SKZ)
         for o,on in((1,0),(1,1),(0,0)):
             p.evaluate("([o,on])=>{__sk.length=0;GID++;stopSel();clearInterval(window.QI);document.querySelectorAll('.ovl,.jsel,.atm,.atr,.ntc').forEach(e=>e.remove());$('q').style.display='none';exqDraw({});elim=OWN().map(()=>false);const n=M4?4:3;ord=OWN();ph='war';round=2;RG.forEach((r,i)=>{r.o=i%n;r.cap=i<n;r.v=200;r.hz=0;r.hp=i<n?3-on:0;r.sh=0;r.km=0});busy=false;oi=o;turn=ord[o];renderOrd();draw();const R=Math.random;if(on)Math.random=()=>.05;step();Math.random=R}",[o,on])
@@ -344,7 +344,7 @@ def devir(b):
         def new_context(s,**k):
             x=b.new_context(**k);y=x.new_page
             def ac():
-                q=y();q.add_init_script("addEventListener('load',()=>{JK[0]=jkArr({mc:[0,2,4],num:[6,5],map:[11]})})");return q
+                q=y();q.add_init_script("if(self===top)addEventListener('load',()=>{JK[0]=jkArr({mc:[0,2,4],num:[6,5],map:[11]})})");return q
             x.new_page=ac;return x
     for m4 in(False,True):
         ads=AD if m4 else AD[:3];x,P=G['ac'](Eski(),m4,ads);h=P[0];hazirla(P);ad=h.evaluate("()=>NM.map((n,i)=>i?n:'Ali')");S=[P[AD.index(n)] for n in ad];t='2v2' if m4 else '3 kişi'

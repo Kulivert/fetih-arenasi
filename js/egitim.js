@@ -68,7 +68,7 @@ function startTut(){if(!EG.e)egtBas(0)}
 // yeni hesapta menünün yerine açılır: önce menü sahnesi düğmesiz görünür, sonra rehber gelir
 function egtAc(){EG.sah=1;document.body.classList.add("egm");try{showMenu()}finally{EG.sah=0}egtBas(1)}
 function egtBas(zor){if(EG.e)return;document.body.classList.add("egm");egKur(zor);
- const git=()=>{if(!EG.e)return;if($("gir")||document.body.classList.contains("gruc"))return window.setTimeout(git,120);egAkis1().catch(egHata)};window.setTimeout(git,zor?500:350)}
+ const git=()=>{if(!EG.e)return;if($("gir"))return window.setTimeout(git,120);egAkis1().catch(egHata)};window.setTimeout(git,zor?500:350)}
 // beklenmedik hata oyuncuyu eğitimde kilitlemesin
 function egHata(x){__ce(x);egBit()}
 function egBit(){try{localStorage.setItem("fa_egt","1");localStorage.setItem("fa_tut","1")}catch(x){__ce(x)}bulKap(()=>showMenu())}

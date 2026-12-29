@@ -35,7 +35,7 @@ with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/opt/pw-browsers/chromium',args=['--mute-audio'])
     for w,h in ((932,430),(667,375),(568,320)):
         if w not in EN:continue
-        c=b.new_context(viewport={'width':w,'height':h},device_scale_factor=2 if RES else 1,has_touch=True,service_workers='block');p=c.new_page();er=[];p.on('pageerror',lambda e:er.append((str(e)+' '+(e.stack or ''))[:600]))
+        c=b.new_context(viewport={'width':w,'height':h},device_scale_factor=2 if RES else 1,has_touch=True,service_workers='block');p=c.new_page();er=[];p.on('pageerror',lambda e:'accounts.google.com' in (e.stack or '') or er.append((str(e)+' '+(e.stack or ''))[:600]))
         c.route('**/*',lambda r:r.fulfill(body='{"v":"1","apk":6,"google":1}',content_type='application/json') if 'version.json' in r.request.url else r.fulfill(body=IC,content_type='text/javascript; charset=utf-8') if '/js/cevrimici.js' in r.request.url else r.continue_() if '127.0.0.1' in r.request.url else r.abort())
         p.add_init_script(g['INIT']+";try{localStorage.setItem('fa_tk7','1')}catch(e){}");p.goto(g['U']);p.wait_for_timeout(1500)
         for no,(ad,sz,sf,st,tur) in enumerate(D):

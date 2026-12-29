@@ -24,11 +24,13 @@ with sync_playwright() as pw:
     for w,h,Y in [(w,h,y) for w,h in ((932,430),(667,375),(568,320)) if w in EN for y in (0,1)]:
         c=b.new_context(viewport={'width':w,'height':h},has_touch=True,service_workers='block');p=c.new_page();er=[];p.on('pageerror',lambda e:er.append(str(e)[:300]))
         c.route('**/*',lambda r:r.fulfill(body='{"v":"1","apk":6,"google":1}',content_type='application/json') if 'version.json' in r.request.url else r.continue_() if '127.0.0.1' in r.request.url else r.abort())
-        p.add_init_script(g['INIT']+";try{localStorage.setItem('fa_tk7','1')}catch(e){}");p.goto(g['U']);p.wait_for_timeout(1500);p.evaluate(SAHTE);p.evaluate('y=>{window.__Y=y;SAHTE()}',Y);p.wait_for_timeout(2200)
+        # sahte sunucu oyunun ilk isteğinden önce takılır: gerçek istemciye giden bir oturum sorusu geç dönerse cüzdanı siler
+        p.add_init_script(g['INIT']+";try{localStorage.setItem('fa_tk7','1')}catch(e){};window.__Y=%d;if(self===top)addEventListener('DOMContentLoaded',()=>{(%s)();SAHTE()});"%(Y,SAHTE));p.goto(g['U']);p.wait_for_timeout(3700)
         for ad,m4,sc,r,yon,A,AY,T,TN in D:
             if yon!=Y:continue
             p.evaluate("([m,sc,r,y])=>{document.querySelectorAll('.ovl,.jsel,.cfm').forEach(e=>e.remove());M4REQ=!!m;M4ON=false;$('menu').style.display='none';TUT.on=false;DF=1;BJ=1;window.__R=r;window.__Y=y;SAHTE();start()}",[m4,sc,r,yon])
             p.wait_for_selector('.jsel .jtl',timeout=8000)
+            if yon:p.wait_for_function("()=>walD()=='∞'",timeout=8000) # maç bitmeden cüzdan gelmiş olmalı
             p.evaluate("""([m,sc])=>{GID++;stopSel();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());ph='war';round=6;const n=m?4:3;elim=OWN().map((p,i)=>!sc[i]);RG.forEach((r,i)=>{r.cap=false;r.hp=0;r.v=0;r.o=i<n?(sc[i]?i:0):0});bonus=OWN().map(()=>0);sc.forEach((v,i)=>{if(v)RG[i].v=v});draw();
              MAC.q=19;MAC.ok=10;showEnd(0,m?TSC(0):SC(0),false)}""",[m4,sc]);p.wait_for_timeout(2300)
             y=p.evaluate("""()=>{const E=document.querySelector('.ovl.end'),q=s=>E.querySelector(s),R=e=>e.getBoundingClientRect(),K=[...E.querySelectorAll('.msks')].map(k=>{const b=k.querySelector('.mskb'),i=k.querySelector('i'),s=k.querySelector('strong'),a=R(b),c=R(i);return[+k.className.match(/msk(\\d)/)[1],s?s.textContent:'',i.offsetWidth>0?i.textContent:'',c.top>=a.top-1&&c.bottom<=a.bottom+3]}),g=q('.gnp'),x=q('.xpn'),t=[...E.querySelectorAll('.gnp,.xpn,.gnp *,.xpn *,.eb button')].filter(e=>e.scrollWidth>e.clientWidth+1&&e.clientWidth&&getComputedStyle(e).display!='inline').map(e=>e.className+':'+e.textContent.slice(0,30));

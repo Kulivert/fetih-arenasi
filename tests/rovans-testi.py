@@ -11,7 +11,7 @@ DUR="()=>{const e=document.querySelector('.ovl.end');return{end:!!e,b:e?e.queryS
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path="/usr/bin/google-chrome") if os.path.exists("/usr/bin/google-chrome") else pw.chromium.launch();ctx=b.new_context(viewport={"width":932,"height":430});U={"u-ev":"Ali","u-e":"Emre","u-c":"Can"};P={}
     for uid,nick in U.items():
-        p=ctx.new_page();p.add_init_script("localStorage.setItem('fa_set',JSON.stringify({s:1,m:1,d:1,l:0,g:0,b:0}));localStorage.setItem('fa_gqs','1')");p.on("pageerror",lambda e,n=nick:ok(False,n+" sayfa hatası: "+str(e)[:200]));p.goto(url);P[nick]=p
+        p=ctx.new_page();p.add_init_script("localStorage.setItem('fa_set',JSON.stringify({s:1,m:1,d:1,l:0,g:0,b:0}));localStorage.setItem('fa_gqs','1')");p.on("pageerror",lambda e,n=nick:'accounts.google.com' in (e.stack or '') or ok(False,n+" sayfa hatası: "+str(e)[:200]));p.goto(url);P[nick]=p
     P['Ali'].wait_for_timeout(2500)
     for (uid,nick) in U.items():
         p=P[nick];p.evaluate("()=>document.querySelectorAll('.ovl,.coach,#tut,.updo').forEach(e=>e.remove())");p.evaluate(MOCK,[uid,nick,U]);p.evaluate("()=>OLH.open()")

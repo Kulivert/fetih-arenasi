@@ -19,7 +19,7 @@ JOK=lambda p,k:p.evaluate("k=>{window.WOWN=()=>true;const b=[...document.querySe
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/opt/pw-browsers/chromium' if os.path.isfile('/opt/pw-browsers/chromium') else None,args=['--no-sandbox']);x=b.new_context(viewport={'width':900,'height':430});P=[]
     for u,n in U.items():
-        p=x.new_page();p.on('pageerror',lambda e,n=n:bad(n+' sayfa hatası: '+str(e)));p.goto(URL);p.wait_for_timeout(1500);p.evaluate("()=>document.querySelectorAll('.ovl,.coach,#tut,.updo,#gir').forEach(e=>e.remove())");p.evaluate(MOCK,[u,n,U]);P.append(p)
+        p=x.new_page();p.on('pageerror',lambda e,n=n:'accounts.google.com' in (e.stack or '') or bad(n+' sayfa hatası: '+str(e)));p.goto(URL);p.wait_for_timeout(1500);p.evaluate("()=>document.querySelectorAll('.ovl,.coach,#tut,.updo,#gir').forEach(e=>e.remove())");p.evaluate(MOCK,[u,n,U]);P.append(p)
     h,g,c=P;T=lambda p,t:p.evaluate("t=>{const x=[...document.querySelectorAll('#menu button')].find(x=>x.offsetParent&&x.innerText.includes(t));x&&x.click();return !!x}",t)
     print('[oda kurma ve katılma]')
     h.evaluate("()=>OLH.open()");h.wait_for_timeout(700);T(h,'Oda Kur');h.wait_for_timeout(600);h.evaluate("()=>{const e=document.querySelector('#menu input');if(e){e.value='gizli7';e.dispatchEvent(new Event('input',{bubbles:true}))}}");T(h,'Odayı Aç');h.wait_for_timeout(900);kod=h.evaluate("()=>document.querySelector('#menu .code').textContent.trim().toLowerCase()")

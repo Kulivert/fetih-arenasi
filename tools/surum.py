@@ -144,7 +144,7 @@ def lint():
 
 
 # gerektiğinde inen dosyalar önceden yüklenmez: giriş filmi yalnızca giriş yapana, zafer müziği yalnızca onu takana lazım
-TEMBEL = {"data/gecis.js"} | {"data/" + f for f in os.listdir(os.path.join(ROOT, "data")) if f.startswith("mu_")}
+TEMBEL = {"data/" + f for f in os.listdir(os.path.join(ROOT, "data")) if f.startswith(("mu_", "gk_", "mac_gece", "mac_aksam", "mac_isik"))}
 
 
 def write_sw(ver, size, assets):

@@ -34,7 +34,7 @@ s=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=K));threadin
 KANCA=J.replace('window.nkBad=nkBad;','window.nkBad=nkBad;window.__ad={girAc:()=>{girAc();grAdim("ad")},google:()=>gNickOv({id:"g1"},""),kayit:()=>register(""),degis:()=>api.changeNick("u0","Kartal")};',1)
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/opt/pw-browsers/chromium',args=['--no-sandbox'])
-    p=b.new_context(viewport={'width':844,'height':390},service_workers='block',device_scale_factor=2 if RES else 1).new_page();ER=[];p.on('pageerror',lambda e:ER.append(str(e)[:200]))
+    p=b.new_context(viewport={'width':844,'height':390},service_workers='block',device_scale_factor=2 if RES else 1).new_page();ER=[];p.on('pageerror',lambda e:'accounts.google.com' in (e.stack or '') or ER.append(str(e)[:200]))
     p.route('**/js/cevrimici.js*',lambda r:r.fulfill(body=KANCA,content_type='application/javascript; charset=utf-8'))
     p.route(re.compile(r'supabase\.co/'),lambda r:r.abort()) # canlı sunucuya hiçbir istek gitmez
     p.goto(U);p.wait_for_timeout(1500)

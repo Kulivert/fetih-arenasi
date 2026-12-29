@@ -15,7 +15,7 @@ s=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=K));threadin
 IZ="""()=>{window.__t0=performance.now();window.__iz=[];const w=(n,f)=>{const o=window[n];window[n]=function(...a){const r0=[Math.round(performance.now()-__t0)];try{r0.push(n,...f(a))}catch(e){}const r=o.apply(this,a);__iz.push(r0);return r}};
  const T=()=>[round,NM&&!M4?String(NM[ord[oi]]):'yuva'+oi+'/ad '+String(NM[ord[oi]])];w('step0',a=>T());w('showEnd',a=>['kazanan',a[0]===0?'Sen':a[0]]);w('elimScreen',a=>[])}"""
 KUR="""([tur,oyn,hed])=>{// oyn: hamleyi yapan yuva, hed: başkenti düşen yuva, sıra: oyn sondan bir önce, hed son
- GID++;stopSel();clearInterval(window.QI);stopTick();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());$('q').style.display='none';
+ window.__iz&&(__iz.length=0);/* maçın kendi başlangıcı kayda girmesin */GID++;stopSel();clearInterval(window.QI);stopTick();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());$('q').style.display='none';
  ph='war';round=tur;ord=[3-oyn-hed,oyn,hed];oi=1;turn=oyn;elim=[false,false,false];RG.forEach((r,i)=>{r.o=i%3;r.cap=false;r.v=200;r.hz=0;r.hp=0});RG[0].cap=RG[1].cap=RG[2].cap=true;renderOrd();busy=true;draw();OLH.snap();
  window.__go=k=>{turn=ord[oi];fin(k)(1)}}"""
 def ac(b,m4,ads,sec=None,iki=0):# sec: joker ekranı açıkken çağrılır (sayfalar); iki: iki kişi + bot odası (oylanan seviye Zor, bot jokeri açık)
@@ -24,7 +24,7 @@ def ac(b,m4,ads,sec=None,iki=0):# sec: joker ekranı açıkken çağrılır (say
         c=open(K+'/js/cevrimici.js',encoding='utf-8').read();a='H={code:room.kod,mode,pw,';assert c.count(a)==1;c=c.replace(a,'mode=2;H={df:2,bj:1,vv:{1:{df:2,bj:1}},code:room.kod,mode,pw,');x.route('**/js/cevrimici.js*',lambda r:r.fulfill(body=c,content_type='text/javascript'))
     US={'u%d'%i:a for i,a in enumerate(ads)};P=[]
     for u,a in US.items():
-        p=x.new_page();p.on('pageerror',lambda e,a=a:HATA.append('%s sayfa hatası: %s | %s'%(a,str(e)[:200],' '.join((getattr(e,'stack','') or '').split())[-500:])));p.goto(U);p.wait_for_timeout(1300);p.evaluate("()=>document.querySelectorAll('.ovl,.coach,#tut,.updo').forEach(e=>e.remove())");p.evaluate(MOCK,[u,a,US]);p.evaluate('()=>OLH.open()');P.append(p)
+        p=x.new_page();p.on('pageerror',lambda e,a=a:'accounts.google.com' in (e.stack or '') or HATA.append('%s sayfa hatası: %s | %s'%(a,str(e)[:200],' '.join((getattr(e,'stack','') or '').split())[-500:])));p.goto(U);p.wait_for_timeout(1300);p.evaluate("()=>document.querySelectorAll('.ovl,.coach,#tut,.updo').forEach(e=>e.remove())");p.evaluate(MOCK,[u,a,US]);p.evaluate('()=>OLH.open()');P.append(p)
     h=P[0];h.wait_for_timeout(900)
     for m in('Oda Kur','Takım Savaşı' if m4 else '3 Kişilik','Odayı Aç'):
         assert h.evaluate("t=>{const x=[...document.querySelectorAll('#menu button')].find(x=>x.offsetParent&&x.innerText.toLocaleUpperCase('tr').includes(t.toLocaleUpperCase('tr')));if(x)x.click();return !!x}",m),m

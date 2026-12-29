@@ -54,7 +54,13 @@ def mac(b,m4):
 def bot(b):
     x,P=G['ac'](b,False,AD[:3]);h=P[0];h.evaluate("()=>{try{OLH.leave()}catch(e){}}");h.wait_for_timeout(500)
     h.evaluate("()=>{M4REQ=false;document.querySelectorAll('.ovl').forEach(e=>e.remove());$('menu').style.display='none';start();setTimeout(()=>{jsClose&&jsClose()},50)}");h.wait_for_timeout(600)
-    h.evaluate(KAYIT);h.evaluate(YAVAS);h.evaluate(BAS,3);h.wait_for_function("()=>oi>=1",timeout=45000);h.evaluate("()=>{__bil=1}");h.wait_for_function("()=>round>2",timeout=70000);h.wait_for_timeout(500)
+    # haritada kale yok: kalesi düşen oyuncuda ELENDİN ekranı açılır ve botlu maç seçim yapılana kadar durur (kale düşmesinin denemesi sira-testi 8)
+    h.evaluate(KAYIT);h.evaluate(YAVAS);h.evaluate("n=>{("+BAS+")(n);RG.forEach(r=>{r.cap=false;r.hp=0})}",3);h.wait_for_function("()=>oi>=1",timeout=45000);h.evaluate("()=>{__bil=1}")
+    # takılırsa ne zaman nerede durduğu yazılır (her değişiklik: saniye, tur, sıra, soru ekranı)
+    h.evaluate("()=>{window.__iz=[];const t0=performance.now();let o='';setInterval(()=>{const q=$('q'),y=[round,oi,turn,ph,busy,q.style.display,q.innerText.replace(/\\s+/g,' ').slice(0,70),[...document.querySelectorAll('.ovl,.cfm')].map(e=>e.className).join()].join(' ; ');if(y!=o){o=y;__iz.push(Math.round((performance.now()-t0)/1000)+' '+y)}},200)}")
+    try:h.wait_for_function("()=>round>2",timeout=70000)
+    except Exception:return bak('bot: maç ilerliyor',False,h.evaluate("()=>__iz.slice(-12)"))
+    h.wait_for_timeout(500)
     r=h.evaluate("()=>[OL.on,__ih,__ha]");bak('bot: yavaş telefonda soru açıkken harita değişmiyor',not r[0] and not r[1] and len(r[2])>=2,r);x.close()
 def kopuk(b):
     x,P=G['ac'](b,False,AD[:3]);h=P[0];h.evaluate(BAS,3);h.wait_for_timeout(1500);[p.evaluate("()=>{$('q').style.display='none'}") for p in P]
