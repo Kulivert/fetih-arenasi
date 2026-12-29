@@ -448,7 +448,7 @@ function pusG(){const e=document.querySelector("#ter .pus");if(!e||ODK>=0||!docu
 // son tur: ekran kenarı kızarır; müzik de her sırada duruma göre seçilir (musK)
 function sonTur(){const v=ph=="war"&&round>=ROUNDS;if(document.body.classList.contains("son")!=v){document.body.classList.toggle("son",v);let e=$("sonv");if(v&&!e){e=document.createElement("div");e.id="sonv";document.body.appendChild(e)}else if(!v&&e)e.remove()}if(MW=="game"&&MF<3){if(ph=="war"&&turn==0)IZL=0;musAc();window.muHaz&&window.muHaz()}}
 function sonAn(){MF=2;MVT=performance.now()+420;musAc();gcAc("gc-son",gcS([0],0,1.04,{c:"#b3262c",h:gcI("kum")+'<b class="gc-t">SON TUR</b>'})+'<div class="gc-o alt"><p>Bu turda tüm başkentlere sınır olmadan saldırılabilir</p></div>',2400);sfx("sira");gt(()=>sfx("kilic"),420)}
-/* Harita işaretleri (v7.20): data/isaret.js'teki üç boyutlu çizimler. Kılıç, çekiç, sancak, kalkan ve madalyon ayrı resimlerdir, hareketi css verir (.isr).
+/* Harita işaretleri (v7.20): data/isaret.js'teki üç boyutlu çizimler. Kılıç, çekiç, sancak ve kalkanı kullanıcı seçti, ayrı resimlerdir, hareketi css verir (.isr).
    Takım rengi: "_b" resmi gri ton + maskedir, renkle çarpılıp asıl resmin üstüne konur; renk başına bir kez hazırlanır (ISB). Resim inmemişse eski düz işaret çıkar. */
 let ISG=null;const ISB={},isrKur=async D=>{const G={};await Promise.all(Object.keys(D).map(async k=>{const i=new Image;i.src=anB(D[k]);await i.decode();G[k]=i}));ISG=G},
  isrB=(k,c)=>{const n=k+c,A=ISG[k];let q=ISB[n];if(!q){q=ISB[n]=document.createElement("canvas");q.width=A.width;q.height=A.height;const x=q.getContext("2d"),B=ISG[k+"_b"];x.drawImage(B,0,0);x.globalCompositeOperation="multiply";x.fillStyle=c;x.fillRect(0,0,q.width,q.height);x.globalCompositeOperation="destination-in";x.drawImage(B,0,0);x.globalCompositeOperation="destination-over";x.drawImage(A,0,0)}
@@ -457,9 +457,10 @@ let ISG=null;const ISB={},isrKur=async D=>{const G={};await Promise.all(Object.k
  isr=(t,c,y)=>{const e=document.createElement("div"),K=(k,h,s="")=>{const b=document.createElement("b");b.className=k;b.innerHTML=s;h&&b.prepend(h);e.appendChild(b);return b},R=k=>{const i=new Image;i.src=ISG[k].src;i.alt="";return i};e.className="isr "+t;e.setAttribute("aria-hidden","true");
   if(t=="bayrak"||t=="dik"){K("is-gl");K("is-tz",R("toz"));K("is-sn").appendChild(document.createElement("i")).appendChild(isrB("sancak",c))}
   else if(t=="kalkan"){K("is-gl");K("is-kk",isrB("kalkan",c),"<u><s></s></u>");K("is-kl a",R("kilic"));K("is-kl b",R("kilic"));K("is-kv",R("kivilcim"))}
-  else{K("is-gl");K("is-md",isrB("madalyon",c));if(t=="cekic"){K("is-ck",R("cekic"));K("is-kv",R("kivilcim"));K("is-kv iki",R("kivilcim"))}else{K("is-kl a",R("kilic"));K("is-kl b",R("kilic"));K("is-kv",R("kivilcim"))}}
-   // en üstteki bölgelerde sancak oyuncu panellerini örtmesin diye küçülür
-  if(y&&(t=="bayrak"||t=="dik")){const r=$("top").getBoundingClientRect(),f=(y-Math.max(LC(r.left,r.top)[1],LC(r.right,r.bottom)[1])+2)/((t=="dik"?12.6:14.5)*Math.min(16,Math.max(8.5,Math.min(innerWidth,innerHeight)*.022)));if(f<1)e.style.setProperty("--k",Math.max(.5,f).toFixed(2))}
+  else if(t=="cekic"){K("is-gl");K("is-ck",isrB("cekic",c));K("is-kv",R("kivilcim"));K("is-kv iki",R("kivilcim"))}
+  else{K("is-gl");K("is-tz",R("toz"));K("is-kc",isrB("kilic",c));K("is-kv",R("kivilcim"))}
+  // en üstteki bölgelerde sancak ve kılıç oyuncu panellerini örtmesin diye küçülür
+  if(y&&t!="cekic"&&t!="kalkan"){const r=$("top").getBoundingClientRect(),f=(y-Math.max(LC(r.left,r.top)[1],LC(r.right,r.bottom)[1])+2)/((t=="dik"?7.8:9)*Math.min(16,Math.max(8.5,Math.min(innerWidth,innerHeight)*.022)));if(f<1)e.style.setProperty("--k",Math.max(.5,f).toFixed(2))}
   return e};
 // fetih: bayrak dikilir, dalga yayılır (satın alınan fetih efekti varsa onun yerine o oynar)
 function fetihAn(k){const p=scr(k),e=document.createElement("div");e.className="fta";e.style.cssText=`left:${p[0]}px;top:${p[1]}px;--c:${cv(COL[RG[k].o])}`;e.innerHTML="<i></i><i></i>";ISG&&e.appendChild(isr("dik",cv(COL[RG[k].o]),p[1]));document.body.appendChild(e);gt(()=>e.remove(),1500)}
