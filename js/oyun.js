@@ -37,7 +37,9 @@ const JKD={"0": {"n": "50/50", "s": "İki yanlış şıkkı eler.", "l": "Dört 
 let NOJ=0;const jkAv=p=>NOJ?Array(19).fill(0):JK[p].slice();
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});let TSX=0,TSY=0;document.addEventListener('touchstart',e=>{const q=e.touches&&e.touches[0];if(q){TSX=q.clientX;TSY=q.clientY}},{passive:true,capture:true});document.addEventListener('touchmove',e=>{if(!e.cancelable)return;const q=e.touches&&e.touches[0];if(q&&e.touches.length===1&&Math.abs(q.clientX-TSX)<14&&Math.abs(q.clientY-TSY)<14)return;let t=e.target;while(t&&t!==document.body&&t.nodeType===1){if(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;const o=getComputedStyle(t).overflowY;if((o==='auto'||o==='scroll')&&t.scrollHeight>t.clientHeight+1)return;t=t.parentNode}e.preventDefault()},{passive:false});document.documentElement.style.touchAction='manipulation';
 const $=id=>document.getElementById(id),svg=$("svg"),S="http://www.w3.org/2000/svg";
-const cv=k=>getComputedStyle(document.documentElement).getPropertyValue(k);
+/* Renk değişkeni okuma. getComputedStyle bekleyen bütün biçim değişikliklerini o anda hesaplatır; harita çizilirken her bölgede bir kez okununca
+   zayıf telefon saniyelerce donuyordu (v7.17). Değişen renkler (--k0-3, --rc) kök öğenin kendi biçiminde durur ve oradan okunur, sabitler bir kez okunup saklanır. */
+const CVS={},cv=k=>document.documentElement.style.getPropertyValue(k)||CVS[k]||(CVS[k]=getComputedStyle(document.documentElement).getPropertyValue(k));
 const xe=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 /* Online mesaj temizleyici: diğer oyunculardan gelen her metin buradan geçer (sunucu.js join).
    Yalnızca birkaç biçim etiketi ve simge SVG'si kalır. Öznitelik değerinde tırnak, eşittir, <, > ve & bulunamaz:
@@ -903,6 +905,10 @@ const stF=(p,ms)=>{const t=STS[p];if(t&&ms>0&&(!t.fast||ms<t.fast))t.fast=Math.r
    Ekran kapanmıyorsa beklemeyi keser: sonuç ekranını (5 sn) kapatır, cevaplanan soruya (1,8 sn) dokunmaz. s: maç numarasına bakma (konuk kuyruğu). */
 const HARB=120,qAc=()=>!["","none"].includes($("q").style.display),qSon=()=>qAc()&&($("q").classList.contains("sq-fm")||!!$("q").querySelector("#qa.rv,#qa .good"));
 // QKP: ekran kapandı ama harita henüz çizilmedi
+/* Açık ekranların durumu body sınıflarında tutulur: d-mn menü, d-mm ana menü, d-qa soru ekranı, d-fm ferman, d-th kapanan soru (.qth), d-st sıra yazısı, d-sr Seri Modu.
+   CSS'te bunların yerine :has(...[style*=...]) yazma: tarayıcı o zaman sayfadaki her stil değişikliğinde (sayaç rakamı, bölge rengi) bütün sayfayı yeniden hesaplar (v7.17). */
+{const E=["menu","q","st"].map($),yaz=()=>{const[m,q,t]=E,f=e=>e.style.display=="flex",c=document.body.classList,k=(n,v)=>c.contains(n)!==v&&c.toggle(n,v);k("d-mn",f(m));k("d-mm",f(m)&&m.classList.contains("mm"));k("d-qa",q.style.display!="none");k("d-fm",f(q)&&q.classList.contains("sq-fm"));k("d-th",q.classList.contains("qth"));k("d-st",f(t))},sr=()=>document.body.classList.toggle("d-sr",!!document.querySelector("body>.srl"));
+ const o=new MutationObserver(yaz);E.forEach(e=>o.observe(e,{attributes:true,attributeFilter:["style","class"]}));yaz();new MutationObserver(sr).observe(document.body,{childList:true})}
 let QKP=0;new MutationObserver(()=>{if(qAc()){QKP=1}else if(QKP==1){QKP=2;window.requestAnimationFrame(()=>window.requestAnimationFrame(()=>window.setTimeout(()=>{if(QKP==2)QKP=0},HARB)));window.setTimeout(()=>{if(QKP==2)QKP=0},1500)}}).observe($("q"),{attributes:true,attributeFilter:["style"]});
 function harAc(f,s){const g=GID,t0=performance.now();let b=0;
  const son=z=>{if(b)return;b=1;if(s||g===GID)f(z)},ciz=()=>{if(document.hidden)return son();window.requestAnimationFrame(()=>window.requestAnimationFrame(()=>window.setTimeout(()=>b||(qAc()?bak():son()),HARB)));window.setTimeout(()=>qAc()||son(),1500)},

@@ -447,7 +447,7 @@ function rvOpen(){RV=OL.on?{ok:[],all:OL.g?null:[0].concat(RS().filter(s=>OL.rem
 function rvSend(){if(RV&&!OL.g)RS().forEach(k=>OL.rem[k]&&send(k,{t:"rvs",a:[RV.ok.map(x=>pq(x,k)),RV.all.map(x=>pq(x,k)),RV.gone.map(([x,n,m])=>[pq(x,k),n,m]),RV.go]}))}
 function rvDraw(){const e=rvE();if(!e||!RV)return;const b=e.querySelector(".b1"),no=rvNo(),me=RV.ok.includes(0),k=RV.ok.length,n=RV.all?RV.all.length:0;
  b.disabled=!no&&!!(me||RV.go);b.textContent=no?"Rövanş":RV.go?"Başlıyor…":me?"Bekleniyor"+(n?` ${k}/${n}`:""):"Rövanş"+(k&&n?` ${k}/${n}`:"");b.classList.toggle("ist",!no&&!me&&k>0);b.classList.toggle("yok",!!no);b.setAttribute("aria-disabled",no?"true":"false");
- e.querySelectorAll(".mskv[data-p]").forEach(v=>{const p=+v.dataset.p,g=RV.gone.some(x=>x[0]==p&&!x[2]),c=g?"rvg":RV.ok.includes(p)&&!no?"rvk":"";let i=v.querySelector(".rvp");if(!c){if(i)i.remove();return}
+ e.querySelectorAll(".mskv[data-p]").forEach(v=>{const p=+v.dataset.p,g=RV.gone.some(x=>x[0]==p&&!x[2]),c=g?"rvg":RV.ok.includes(p)&&!no?"rvk":"";let i=v.querySelector(".rvp");v.classList.toggle("ayrl",g);if(!c){if(i)i.remove();return}
   if(!i){i=document.createElement("i");v.appendChild(i)}if(i.dataset.c!=c){i.dataset.c=c;i.className="rvp "+c;i.textContent=g?"Ayrıldı":"Rövanş"}})}
 // ev sahibi: s koltuğu kabul etti
 function rvAdd(s){if(!RV||RV.go||rvNo()||!RV.all.includes(s)||RV.ok.includes(s))return;RV.ok.push(s);if(s)rvOn(rvN(s));
