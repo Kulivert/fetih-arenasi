@@ -1,6 +1,6 @@
 # Maç haritasının görünüşü (v7.13): kar nerede durur, komşu adları ve pusula ekranda nasıl kalır, şehir ışıkları ne zaman yanar.
 # Kullanım: python3 -I tests/harita-testi.py [1 2 3 4]   (parçalar yan yana çalışabilir, ~40 sn)
-import sys,os,re,functools,http.server,threading
+import sys,os,re,functools,http.server,threading,json,math
 KOK=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
@@ -12,7 +12,15 @@ def bak(ad,ok,ek=''):
     if ok:print('TAMAM',ad,flush=True)
     else:HT+=1;print('HATA ',ad,str(ek)[:500],flush=True)
 # komşu adlarının yeri harita.py'den okunur: (ad, x, y, yazı boyu, açı, harf arası)
-ADL=[(a,*map(float,k.split(','))) for a,k in re.findall(r"\('([A-ZİÜ]+)',([-\d.,]+)\)",re.search(r'ul=\[(.*?)\]\n',open(KOK+'/tools/harita/harita.py',encoding='utf-8').read())[1])]
+ADL=[(a,*map(float,k.split(','))) for a,k in re.findall(r"\('([A-ZİÜ ]+)',([-\d.,]+)\)",re.search(r'ul=\[(.*?)\]\n',open(KOK+'/tools/harita/harita.py',encoding='utf-8').read())[1])]
+ULK=json.load(open(KOK+'/tests/ulke-sinirlari.json',encoding='utf-8')) # Natural Earth (kamu malı) sınırlarının sade hâli, harita biriminde
+def cerceve(a,x,y,s,r,ls):  # yazının çevresindeki noktalar
+    w=len(a)*.68*s+(len(a)-1)*ls;c,n=math.cos(math.radians(r)),math.sin(math.radians(r));return[(x+u*c-v*n,y+u*n+v*c) for v in(-.36*s,.36*s) for u in[w*(i/24-.5) for i in range(25)]]
+def icinde(P,x,y):
+    o=False
+    for(a,b),(c,e)in zip(P,P[1:]+P[:1]):
+        if(b>y)!=(e>y) and x<(c-a)*(y-b)/(e-b)+a:o=not o
+    return o
 def sayfa(b,en,boy,cep=0):
     c=b.new_context(viewport={'width':en,'height':boy},has_touch=True,service_workers='block');g=c.new_page()
     g.route('**/*',lambda r:r.fulfill(body='{"v":"1","apk":6}',content_type='application/json') if 'version.json' in r.request.url else r.continue_() if '127.0.0.1' in r.request.url else r.abort())
@@ -35,14 +43,19 @@ def yerler(g):  # ad kutuları, sıra şeridi, pusula, maçtaki kar şeritlerini
       kar:document.querySelectorAll('#top .krs,#bar .krs,#go .krs,#ord .krs,#tkp .krs').length+[...document.querySelectorAll('#tkp,#ord .rd')].filter(e=>/url/.test(getComputedStyle(e,'::after').backgroundImage)).length}}"""%R,K)
 def p1(b):  # katmanların kendisi
     g=sayfa(b,932,430)
-    r=g.evaluate("""async()=>{const oku=async(h)=>{const i=new Image();i.src=h;await i.decode();const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);return{w:c.width,h:c.height,d:x.getImageData(0,0,c.width,c.height).data}};
+    r=g.evaluate("""async ADL=>{const oku=async(h)=>{const i=new Image();i.src=h;await i.decode();const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);return{w:c.width,h:c.height,d:x.getImageData(0,0,c.width,c.height).data}};
       const I=document.querySelectorAll('#ter>image'),k=await oku(KAB.getAttribute('href')),t=await oku(I[1].getAttribute('href')),c=await oku(I[0].getAttribute('href')),p=(m,x0,y0,W,H,x,y)=>{const i=Math.round((x-x0)/W*m.w),j=Math.round((y-y0)/H*m.h),o=[0,0,0,0];let n=0;for(let a=-2;a<3;a++)for(let b=-2;b<3;b++){const q=((j+b)*m.w+i+a)*4;for(let z=0;z<4;z++)o[z]+=m.d[q+z];n++}return o.map(v=>Math.round(v/n))};
       let ken=0,dis=0,kar=0,kr=0;for(let y=0;y<k.h;y++)for(let x=0;x<k.w;x++){const q=(y*k.w+x)*4,A=k.d[q+3];if((!x||!y||x==k.w-1||y==k.h-1)&&A>ken)ken=A;const T=t.d[(Math.min(t.h-1,Math.round(y/k.h*t.h))*t.w+Math.min(t.w-1,Math.round(x/k.w*t.w)))*4+3];if(T>200)kr++;const K=A>110&&k.d[q]+k.d[q+1]+k.d[q+2]>555;if(K){if(T<40)dis++;else kar++}}
-      const Kb=(x,y)=>p(k,-20,-16,1040,456,x,y),C=(x,y)=>p(c,-240,-360,1480,920,x,y);return{ken,dis,oran:kar/kr*100,dag:{'Ağrı':Kb(931,170),'Erciyes':Kb(510,241),'Kaçkar':Kb(781,99),'Cilo':Kb(916,304)},alcak:{'Rodos':Kb(154,381),'Van Gölü':Kb(864,237),'Karacadağ':Kb(718,291),'Konya Ovası':Kb(420,280),'Harran':Kb(690,330)},sinir:{'Bulgaristan':C(85,29.4),'Gürcistan':C(845,55)}}}""")
+      const Kb=(x,y)=>p(k,-20,-16,1040,456,x,y),C=(x,y)=>p(c,-240,-360,1480,920,x,y);return{su:ADL.map(([a,N])=>[a,N.filter(([x,y])=>{const v=C(x,y);return v[2]-v[0]>45}).length]),ken,dis,oran:kar/kr*100,dag:{'Ağrı':Kb(931,170),'Erciyes':Kb(510,241),'Kaçkar':Kb(781,99),'Cilo':Kb(916,304)},alcak:{'Rodos':Kb(154,381),'Van Gölü':Kb(864,237),'Karacadağ':Kb(718,291),'Konya Ovası':Kb(420,280),'Harran':Kb(690,330)},sinir:{'Bulgaristan':C(85,29.4),'Gürcistan':C(845,55)}}}""",[[k[0],cerceve(*k)] for k in ADL])
     bak('kar katmanı kenarda kesilmiyor',r['ken']<8,r['ken']);bak('kar Türkiye dışına taşmıyor',r['dis']<40,r['dis']);bak('kar ölçülü: Türkiye topraklarının yüzde 4-9 arası',4<r['oran']<9,r['oran'])
     for a,v in r['dag'].items():bak(a+' karlı',v[3]>110 and sum(v[:3])>450,v)
     for a,v in r['alcak'].items():bak(a+' karsız',not(v[3]>70 and sum(v[:3])>450),v)
     for a,v in r['sinir'].items():bak(a+' sınırında arada deniz görünmüyor',v[2]-v[0]<25,v)
+    # her ülke adı kendi sınırlarının içinde, denize ve komşuya taşmaz (v7.15, kullanıcı istedi)
+    su=dict(r['su']);bak('beklenen ülkelerin hepsinin adı var',set(ULK)==set(k[0] for k in ADL),set(ULK)^set(k[0] for k in ADL))
+    for k in ADL:
+        n=[p for p in cerceve(*k) if not icinde(ULK[k[0]],*p)] if k[0] in ULK else[0];bak(k[0]+' yazısı kendi ülkesinin içinde',not n and not su[k[0]],(len(n),n[:2],'denizde',su[k[0]]))
+    bak("Kıbrıs'ı ayıran çizgi haritada",g.evaluate("()=>[...document.querySelectorAll('#ter path[stroke-dasharray]')].some(e=>{const q=e.getBBox();return q.x>375&&q.x<385&&q.width>55&&q.width<70&&q.y>435&&q.height<15})"))
     g.context.close()
 def telefon(b,m4):
     for en,boy,cep in((932,430,1),(844,390,1),(667,375,0)):

@@ -1073,6 +1073,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  715:["Düzeltme|Hesaptan çıkınca \"Giriş yapılıyor\" yazısının dönmeye devam etmesi giderildi.","Düzeltme|Haritada komşu ülkelere taşan adlar yerine alındı.","Yeni|Eksik komşu ülkelerin adları eklendi; Kıbrıs, KKTC ve Güney Kıbrıs olarak ayrıldı."],
   714:["İyileştirme|Maçta oyuncu kartlarının, menü tuşunun ve sıra şeridinin üstündeki kar kaldırıldı.","İyileştirme|Haritadaki dağlarda kar biraz artırıldı."],
   713:["İyileştirme|Haritadaki kar artık yalnızca gerçekten yüksek dağlarda, daha az ve yumuşak görünür; bölge sınırları daha kolay seçilir.","İyileştirme|Şehir ışıkları maçta hava kararınca yanar.","Düzeltme|Haritada karın düz çizgiyle kesilmesi, kara sınırındaki ince deniz şeridi ve ekrana sığmayan ülke adları giderildi."],
   712:["Yeni|Kış teması eklendi: karlı dağlar, karlı kaleler ve ana menüde kar yağışı.","Yeni|Ana menü ve giriş ekranı artık Türkiye'nin gerçek saatine ve mevsimine göre aydınlanır.","Yeni|Akşam ve gece oynanan maçlarda harita günün vaktine uygun görünür.","İyileştirme|Grafik kalitesi ayarının yeni adı: Görsel Efektler.","Düzeltme|Odadan çıkıp hemen aynı odaya dönen oyuncunun odadan düşmesi giderildi."],
