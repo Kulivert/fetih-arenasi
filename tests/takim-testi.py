@@ -113,7 +113,7 @@ def dene(b,o):
     x.close()
 KURJ="""o=>{GID++;stopSel();clearInterval(window.QI);stopTick();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());$('q').style.display='none';exqDraw({});
  ph='war';round=2;elim=OWN().map(()=>false);const n=M4?4:3;ord=OWN();RG.forEach((r,i)=>{r.o=i%n;r.cap=i<n;r.v=200;r.hz=0;r.hp=i<n?3:0;r.sh=0;r.km=0});oi=o;turn=ord[o];JK.forEach(a=>a.fill(1));busy=true;renderOrd();draw();glow();OLH.snap()}"""
-ROZ="()=>{window.__rz=[];const o=window.jkPop;window.jkPop=function(p,k){const z=o.apply(this,arguments),e=document.querySelector('.jkps');__rz.push([k,e?e.lastChild.innerText.replace(/\\s+/g,' ').trim():'']);return z}}"
+ROZ="()=>{window.__rz=[];const o=window.jkPop;window.jkPop=function(p,k){const z=o.apply(this,arguments),e=document.querySelector('.jkps');__rz.push([k,e&&e.lastChild?e.lastChild.innerText.replace(/\\s+/g,' ').trim():p==0&&document.querySelector('#q .sq-hn')?'Joker kullandın '+JKD[[].concat(k)[0]].n+' (yazı)':'']);return z}}"
 BAS="s=>{const b=[...document.querySelectorAll('.sq-js .sq-j')].find(b=>b.title==s);if(b)b.click();return !!b}"
 ARM="()=>{const r=document.querySelector('.arp');return r?{al:[...r.querySelectorAll('button')].map((b,i)=>b.classList.contains('al')?i:-1).filter(i=>i>=0),on:[...r.querySelectorAll('button')].findIndex(b=>b.classList.contains('on')),y:r.querySelector('span').textContent}:null}"
 def arma(b):
