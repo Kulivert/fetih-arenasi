@@ -6,7 +6,7 @@ body{background:none;box-sizing:border-box;padding:calc(6px + var(--sit)) max(8p
 
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,#1d7399,#0f4a6e 60%,#0b3a58)}body::after{content:"";position:fixed;top:0;bottom:0;right:0;left:-360px;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24'%3E%3Cpath d='M0 12.0 Q30.0 0 60.0 12.0 T120 12.0' fill='none' stroke='white' stroke-opacity='0.2' stroke-width='2'/%3E%3C/svg%3E") 0 0/120px 24px repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='36'%3E%3Cpath d='M0 18.0 Q45.0 0 90.0 18.0 T180 18.0' fill='none' stroke='white' stroke-opacity='0.14' stroke-width='2'/%3E%3C/svg%3E") 40px 12px/180px 36px repeat;animation:wv 40s linear infinite;will-change:transform}@keyframes wv{to{transform:translateX(360px)}}
 #map{flex:1;min-height:0;display:grid;grid-template:100%/100%;place-items:center;background:transparent;border-radius:10px;perspective:900px;overflow:visible}#svg{overflow:visible}.nb0,.shw{will-change:transform}
-svg{overflow:visible;display:block;width:100%;max-height:100%}#map>svg{grid-area:1/1}#ter{pointer-events:none}body:not(.ing) #ter .ad{display:none}#svg,#ter{transform:rotateX(24deg) scale(1.12);transform-origin:50% 60%;will-change:transform}
+svg{overflow:visible;display:block;width:100%;max-height:100%}#map>svg{grid-area:1/1}#ter{pointer-events:none}body:not(.ing) #ter .ad{display:none}#ter .pus{visibility:hidden}#ter .pus.pgz{visibility:visible}#svg,#ter{transform:rotateX(24deg) scale(1.12);transform-origin:50% 60%;will-change:transform}
 .t rect{fill:var(--n);transition:fill .5s;stroke:var(--bg);stroke-width:2;rx:5}
 .t text{font-size:8px;fill:#fff;pointer-events:none;text-anchor:middle;font-weight:600}
 .t.can rect{stroke:var(--fg);stroke-dasharray:3 2;cursor:pointer}
@@ -1006,13 +1006,13 @@ body.low .ovl.gc *,body.low .ntc{animation:none}@media(prefers-reduced-motion:re
 .krs{position:absolute;left:-1.2%;width:102.4%;z-index:3;pointer-events:none;text-decoration:none;background:var(--kr) 0 0/100% 100% no-repeat}
 #menu.mm .mi[data-k="new"]>.krs{top:calc(-7.5*var(--m));height:calc(20.5*var(--m))}#menu.mm .mpl button>.krs{top:calc(-5*var(--m));height:calc(14.5*var(--m))}html.gkg #menu.mm .krs{filter:brightness(.86) saturate(1.15)}
 html.gkd #menu.mm .mi[data-k="new"]::before,html.gkd #menu.mm .pfa,html.gkd #menu.mm .pfa::before,html.gkd #menu.mm .pfa::after,html.gkd #menu.mm .pfa *{animation-play-state:paused!important}
-#go{position:relative}.sc>.krs,#go>.krs{top:calc(-5.5*var(--tu));height:calc(12*var(--tu));z-index:-1}.sc.hk>.krs{z-index:0}#go>.krs{height:calc(11.5*var(--tu));z-index:1}
+#go{position:relative}.sc>.krs,#go>.krs{top:calc(-6*var(--tu));height:calc(9*var(--tu));z-index:-1}.sc.hk>.krs{z-index:0}#go>.krs{z-index:1}
 /* takım puanı kutusu ve mağazadaki günün fırsatları */
-#tkp:not(:empty)::after{--kr:var(--kr-mod1);content:"";position:absolute;left:-1.2%;width:102.4%;top:calc(-5.5*var(--tu));height:calc(12*var(--tu));pointer-events:none;background:var(--kr) 0 0/100% 100% no-repeat}
+#tkp:not(:empty)::after{--kr:var(--kr-mod1);content:"";position:absolute;left:-1.2%;width:102.4%;top:calc(-6*var(--tu));height:calc(9*var(--tu));pointer-events:none;background:var(--kr) 0 0/100% 100% no-repeat}
 .gfl:has(.krs){margin-top:6px}.gfk>.krs{top:-6px;height:17px}
 /* sıra şeridi: her okun düz üst kenarında, sırası gelen geniş parçada uzun şerit */
-#ord .oc>.krs,#ord .rd:not(:empty)::after{--kr:var(--kr-dug);left:calc(.5*var(--tu));width:calc(100% - 8.5*var(--tu));top:calc(-4*var(--tu));height:calc(9.5*var(--tu));z-index:1}
-#ord .oc.on>.krs{--kr:var(--kr-mod3);top:calc(-4.6*var(--tu));height:calc(10.5*var(--tu))}
+#ord .oc>.krs,#ord .rd:not(:empty)::after{--kr:var(--kr-dug);left:calc(.5*var(--tu));width:calc(100% - 8.5*var(--tu));top:calc(-4.5*var(--tu));height:calc(7.5*var(--tu));z-index:1}
+#ord .oc.on>.krs{--kr:var(--kr-mod3);top:calc(-5*var(--tu));height:calc(8.5*var(--tu))}
 #ord .rd:not(:empty)::after{content:"";position:absolute;left:-1%;width:102%;pointer-events:none;background:var(--kr) 0 0/100% 100% no-repeat}
 /* canlı arka plan (js/gok.js); .yum: durgun sahnenin üstünde yumuşakça belirir */
 .anm-c{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none;transform-origin:50% 26%}

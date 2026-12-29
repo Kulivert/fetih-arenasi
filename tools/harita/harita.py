@@ -6,7 +6,7 @@
 import math,os,sys,re,json,glob,base64,subprocess,numpy as np
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
-from scipy.ndimage import gaussian_filter as G,distance_transform_edt as EDT,map_coordinates,label
+from scipy.ndimage import gaussian_filter as G,distance_transform_edt as EDT,map_coordinates,label,binary_closing,binary_dilation
 KOK=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HIZA=[45.51796, 0.91047, 18.19293, 0.91167]
 B=(-240,-360,1240,560,1.6);T=(-20,-16,1020,440,2.2)
@@ -72,11 +72,18 @@ def goller(z,k,mn_):
     f=(mx(z,5)-mn(z,5)<.6)&(z>3);f=binary_opening(f,iterations=2);l,n=label(f);c=np.bincount(l.ravel());f=np.isin(l,np.where(c>mn_)[0])&(l>0);return np.clip((G(binary_dilation(f,iterations=2).astype(np.float32),1.1)-.5)*2.2+.5,0,1)
 def golciz(c,g,k):
     d=EDT(g>.5)/k;w=ramp(1-np.exp(-d/5),[(0,'#5cc4cc'),(.4,'#2f93b4'),(1,'#1c6a96')]);c=mix(c,w,g);return mix(c,np.array([38,58,60],np.float32),np.exp(-((EDT(g<.5)/k-.5)/.6)**2)*.35*(1-g))
+KIS=1  # 1: yüksek dağlarda kar. Kış bitince 0 yapılıp dosya yeniden üretilir.
+def kar(z,k,x0,bat=1880,dog=2380):
+    # Kar yalnızca gerçek yüksekliğe göre durur; sınır doğuda daha yüksektir, çünkü orada ovalar da yüksektir. Kenarı yumuşaktır, küçük parçalar atılır.
+    x=(x0+(np.arange(z.shape[1])+.5)/k)[None];L=bat+(dog-bat)*np.clip((x-430)/330,0,1);y=G(z,.62*k);q=np.clip((y-L+(y-G(z,9*k))*.30)/820,0,1)**.8
+    l,n=label(q>.2);c=np.bincount(l.ravel());b=np.isin(l,np.where(c>26*k*k)[0])&(l>0);return G(q*np.clip(G(b.astype(np.float32),1.3*k)*2.2,0,1),.42*k)
 def cevre():
-    z=np.load('b2.npy');tr=msk('m2_tr.png');nd=np.load('nd2.npy');k=1.6;land=np.clip(tr+nd,0,1)
+    z=np.load('b2.npy');tr=msk('m2_tr.png');nd=np.load('nd2.npy');k=1.6;bos=binary_closing(np.pad(tr+nd>.5,9),iterations=int(4*k))[9:-9,9:-9]&(tr+nd<=.5)&(z>4);nd=np.maximum(nd,np.clip(G(binary_dilation(bos,iterations=2).astype(np.float32),.8)*1.6,0,1)*(1-tr))  # kara sınırında arada deniz kalmasın
+    land=np.clip(tr+nd,0,1)
     s=deniz(z,land,k,z.shape);h=rel(np.maximum(z,0),M/k,1.25);h=1+(h-1)*1.25;ik=iklim(z.shape,B,k,z,1-land)
     n=kara(np.maximum(z,0),h,ik);n=n+(nz(z.shape,[(1.4,.5),(5,.5)])*3.2)[...,None];n=golciz(n,goller(z,k,90)*nd,k)
     g=n.mean(-1,keepdims=True);n=n*.66+g*.34;n=n*np.array([.60,.64,.62],np.float32)+np.array([8,14,18],np.float32)
+    if KIS:q=kar(z,k,B[0])*(1-goller(z,k,90));n=mix(n,ramp(np.clip(h,.3,1.35),[(.3,'#566479'),(.85,'#8d9db3'),(1.35,'#c3cedd')]),np.clip(q*1.25,0,.8))  # komşularda soluk
     ed=EDT(nd>.5)/k;dd=EDT(land<.5)/k;n=mix(n,np.array([214,206,170],np.float32),np.exp(-(EDT(land>.5)/k/.8)**2)*.30)
     c=mix(s,n,nd);t2=G(np.roll(tr,(16,6),(0,1)),13);c=mix(c,np.array([3,12,26],np.float32),np.clip(t2*.85,0,.72))
     # dışa doğru koyulaşma
@@ -94,7 +101,9 @@ def turkiye():
     # kabartma: renklerin üstüne binen gölge ve ışık
     h=1+(h-1)*(1-gl*.9);d=np.clip(1-h,0,1);l=np.clip(h-1,0,1);A=np.where(d>0,np.clip(d*1.02,0,.8),np.clip(l*.62,0,.55))*tr
     R=np.where((d>0)[...,None],np.array([14,20,44],np.float32),np.array([255,247,224],np.float32))
-    im=np.dstack([R,A*255]).clip(0,255).astype(np.uint8);im=Image.fromarray(im);im.resize((int(im.width*.8),int(im.height*.8)),Image.LANCZOS).save('g/kabartma.webp',quality=25,alpha_quality=30,method=6)
+    if KIS:
+        o=kar(z,k,T[0])*(1-gl)*np.clip(G(tr,1.2)*2-1,0,1)*1.25;o=np.clip(o,0,.9);b=G(h,.6);kr=ramp(np.clip(b,.3,1.6),[(.3,'#6f8bbd'),(.75,'#a9bfe0'),(1,'#d6e2f3'),(1.3,'#f4f8fe'),(1.6,'#ffffff')]);n=o+A*(1-o);R=(kr*o[...,None]+R*(A*(1-o))[...,None])/np.maximum(n,1e-3)[...,None];A=n
+    im=np.dstack([R,A*255]).clip(0,255).astype(np.uint8);im=Image.fromarray(im);im.resize((int(im.width*.8),int(im.height*.8)),Image.LANCZOS).save('g/kabartma.webp',quality=36,alpha_quality=36,method=6)
 def indir():
     os.makedirs('dem',exist_ok=True);os.makedirs('font',exist_ok=True);os.makedirs('g',exist_ok=True);L=[]
     tx=lambda lon,z:(lon+180)/360*2**z
@@ -140,7 +149,7 @@ def adlar():
         def f(u):
             q=min(max(L[-1]/2+u,0),L[-1]*.9999);i=next(i for i in range(200)if L[i+1]>q);t=(q-L[i])/(L[i+1]-L[i]);a,b=P[i],P[i+1];return a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,math.atan2(b[1]-a[1],b[0]-a[0])
         return f
-    ul=[('BULGARİSTAN',40,26,8.5,-2,2),('YUNANİSTAN',-84,96,10,-62,3),('GÜRCİSTAN',938,58,8.5,14,1.8),('ERMENİSTAN',962,102,6.6,34,.9),('AZERBAYCAN',1078,96,9,24,1.6),('İRAN',1050,262,17,0,8),('IRAK',905,392,15,0,8),('SURİYE',664,372,13,-3,6),('ROMANYA',40,-136,12,0,4),('UKRAYNA',330,-226,14,0,8),('RUSYA',850,-120,16,10,9),('KIBRIS',430,452,7,-14,1.6)]
+    ul=[('BULGARİSTAN',40,26,8.5,-2,2),('YUNANİSTAN',-84,96,10,-62,3),('GÜRCİSTAN',938,58,8.5,14,1.8),('ERMENİSTAN',962,102,6.6,34,.9),('AZERBAYCAN',1078,96,9,24,1.6),('İRAN',1050,262,17,0,8),('IRAK',893,347,11,0,5),('SURİYE',607,374,11.5,-3,4),('ROMANYA',40,-136,12,0,4),('UKRAYNA',330,-226,14,0,8),('RUSYA',850,-120,16,10,9),('KIBRIS',430,452,7,-14,1.6)]
     A=''.join(yaz(CZ,t,s,ls,duz(x,y,r))for t,x,y,s,r,ls in ul)
     D=yaz(CG,'Karadeniz',26,13,egri(330,30,482,-10,634,30))+yaz(CG,'Akdeniz',16,3.2,egri(236,404,296,396,352,384))+yaz(CG,'Ege Denizi',14,2.4,egri(52,330,30,262,44,186))
     def pus(x,y,r):
@@ -154,7 +163,7 @@ def adlar():
     <path d="M-15 5L15 4Q16 1 19 0Q18 10 10 12.500L-9 12.500Q-14 11 -15 5Z" fill="#6b4425"/><path d="M-15 5L15 4L14.500 6.500L-14.300 7.500Z" fill="#a8713d"/><path d="M-1 4V-22M-10 5V-13M9 4V-14" stroke="#4a2f1a" stroke-width="1.1"/>
     <path d="M-1 -20Q10 -12 -1 1Q3 -9 -1 -20Z" fill="#fff4d8"/><path d="M-1 -20Q10 -12 -1 1L-1 -20Z" fill="#efe0b8"/><path d="M-10 -12Q-1 -6 -10 2Z" fill="#f7e8c4"/><path d="M9 -13Q17 -7 9 2Z" fill="#f7e8c4"/><path d="M-1 -22L-8 -24.500L-1 -26Z" fill="#d8412f"/></g>'''
     P=pus(176,448,20).replace(re.search(r'<text y=.*?</text>',pus(176,448,20))[0],'');K=yaz(CZ,'K',8.5,0,duz(176,426,0))
-    v=f'''<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path id="nbb" d="{Y['NBB']}" stroke="#10181a" stroke-opacity=".38" stroke-width="2.4"/><path d="{Y['NBB']}" stroke="#efe6c8" stroke-opacity=".5" stroke-width=".9" stroke-dasharray="5 3"/></g><g class="ad"><g paint-order="stroke"><path d="{A}" fill="#f4ead0" fill-opacity=".62" stroke="#0d1a1c" stroke-opacity=".34" stroke-width="1.4"/><path d="{D}" fill="#e4f6f7" fill-opacity=".8" stroke="#08243f" stroke-opacity=".45" stroke-width="1.4"/><path d="{K}" fill="#fff3cf" stroke="#0b2c49" stroke-width="1.2"/></g>{P}{gemi(612,56,.62)}{gemi(745,66,.46,-1)}{gemi(470,420,.5)}{gemi(74,258,.40,-1)}</g>'''
+    v=f'''<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path id="nbb" d="{Y['NBB']}" stroke="#10181a" stroke-opacity=".38" stroke-width="2.4"/><path d="{Y['NBB']}" stroke="#efe6c8" stroke-opacity=".5" stroke-width=".9" stroke-dasharray="5 3"/></g><g class="ad"><g paint-order="stroke"><path d="{A}" fill="#f4ead0" fill-opacity=".62" stroke="#0d1a1c" stroke-opacity=".34" stroke-width="1.4"/><path d="{D}" fill="#e4f6f7" fill-opacity=".8" stroke="#08243f" stroke-opacity=".45" stroke-width="1.4"/></g><g class="pus"><path paint-order="stroke" d="{K}" fill="#fff3cf" stroke="#0b2c49" stroke-width="1.2"/>{P}</g>{gemi(612,56,.62)}{gemi(745,66,.46,-1)}{gemi(500,384,.5)}{gemi(74,258,.40,-1)}</g>'''
     v=re.sub(r'\s*\n\s*','',v);v=re.sub(r'(\d+\.\d{2})\d+',r'\1',v);open('vek.svg','w').write(v)
 if __name__=='__main__':
     os.makedirs(sys.argv[1],exist_ok=True);os.chdir(sys.argv[1]);indir();maske()
