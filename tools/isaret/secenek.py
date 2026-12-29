@@ -154,9 +154,10 @@ def bayrak2(): # asma sancak, 12 karede salınır
     bez(280,360,nok,yer)
     for i in range(23):
         x=(i/22-.5)*W*.985;v=(H-.45*abs(2*abs(x)/W-.5)*2)/H;p=nok(x/W+.5,v);kure((p[0],p[1],p[2]-.035),.034,'altin',(1,1,1.5))
-def bayrak3(): # üçgen flama, mızraklı
+def bayrak3(): # üçgen flama, mızraklı; 12 karede dalgalanır
+    ph=2*PI*max(KARE,0)/12
     direk(-1.35,1.12,'mizrak');W,H=2.25,1.25
-    def nok(u,v):a=.22*u**.8;k=2*PI*1.35*u+.9*v+.5;h=(1-u)*H+.02*u;return(.05+W*u*(1-.05*u),a*S(k)+.04*u*S(2*k+1),1.05-H*.5+(.5-v)*h-.10*u*u+.06*u*S(k+.8))
+    def nok(u,v):a=.22*u**.8;k=2*PI*1.35*u+.9*v+.5-ph;h=(1-u)*H+.02*u;return(.05+W*u*(1-.05*u),a*S(k)+.04*u*S(2*k+1),1.05-H*.5+(.5-v)*h-.10*u*u+.06*u*S(k+.8))
     def yer(u,v):
         h=(1-u)*H;d=min(v,1-v)*h
         if d<.075 or (.115<d<.14 and u<.80) or u<.03:return 1
@@ -236,4 +237,5 @@ for o in bpy.data.objects:
 EN=(max(X)-min(X))*1.03;YK=(max(Z)-min(Z))*1.03;ox=(max(X)+min(X))/2;oz=(max(Z)+min(Z))/2/math.cos(q8)
 
 if AD=='bayrak2':EN,YK,ox,oz=2.06,3.5,0,.17
+if AD=='bayrak3':EN,YK,ox,oz=2.66,3.5,1.07,.19
 BY0=BOY;BOY=round(BOY*min(1,1.25*YK/EN))''',1);exec(son)
