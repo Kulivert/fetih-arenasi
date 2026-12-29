@@ -44,7 +44,9 @@ with sync_playwright() as pw:
     for p in P:p.evaluate("()=>{const q=document.querySelector('#q');if(q)q.style.display='none'}")
     h.wait_for_timeout(1500)
     print('[şıklı soru]')
-    a=sor(h,g);bak('soru paketinde şıklar alfabetik, doğru cevap işareti yok',a and a['q'][1:]==sorted(Q[1:]) and set(a)<={'t','id','k','tt','q','dfr','on','jk','vs','to','s'},a)
+    a=sor(h,g);bak('soru paketinde şıklar alfabetik, doğru cevap işareti yok',a and a['q'][1:]==sorted(Q[1:]) and {k for k in a if k[0]!='_'}<={'t','id','k','tt','q','dfr','on','jk','vs','to','s'},a)
+    # ileti katmanının alanları (v7.17, sunucu.js odaAc): yalnızca sıra numarası, saat ve rastgele dizi adı
+    z={k:v for k,v in (a or {}).items() if k[0]=='_'};bak('iletiye eklenen sıra ve onay alanları soruya dair bilgi taşımıyor',set(z)<={'_g','_n','_b','_z','_a','_h','_e','_d'} and all(re.fullmatch(r'[a-z0-9]{0,12}',str(v)) if k in('_g','_h') else type(v) is int for k,v in z.items()),z)
     g.evaluate(TIK,Q[1]);bak('doğru şık doğru sayılıyor',bitti(h) is True)
     sor(h,g);g.evaluate(TIK,Q[2]);bak('yanlış şık yanlış sayılıyor',bitti(h) is False);bak('konuk doğru cevabı soru kapanınca görüyor',h.evaluate("()=>__gid.some(x=>x[1].t=='rv'&&x[1].a[0].a=='Doğru şık')"))
     a=sor(h,g)
