@@ -14,6 +14,7 @@ class H(SimpleHTTPRequestHandler):
 s=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=K));threading.Thread(target=s.serve_forever,daemon=True).start();U='http://127.0.0.1:%d/index.html'%s.server_address[1]
 IZ="""()=>{window.__t0=performance.now();window.__iz=[];const w=(n,f)=>{const o=window[n];window[n]=function(...a){const r0=[Math.round(performance.now()-__t0)];try{r0.push(n,...f(a))}catch(e){}const r=o.apply(this,a);__iz.push(r0);return r}};
  const T=()=>[round,NM&&!M4?String(NM[ord[oi]]):'yuva'+oi+'/ad '+String(NM[ord[oi]])];w('step0',a=>T());w('showEnd',a=>['kazanan',a[0]===0?'Sen':a[0]]);w('elimScreen',a=>[])}"""
+SON=5 # ROUNDS (js/oyun.js)
 KUR="""([tur,oyn,hed])=>{// oyn: hamleyi yapan yuva, hed: başkenti düşen yuva, sıra: oyn sondan bir önce, hed son
  window.__iz&&(__iz.length=0);/* maçın kendi başlangıcı kayda girmesin */GID++;stopSel();clearInterval(window.QI);stopTick();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());$('q').style.display='none';
  ph='war';round=tur;ord=[3-oyn-hed,oyn,hed];oi=1;turn=oyn;elim=[false,false,false];RG.forEach((r,i)=>{r.o=i%3;r.cap=false;r.v=200;r.hz=0;r.hp=0});RG[0].cap=RG[1].cap=RG[2].cap=true;renderOrd();busy=true;draw();OLH.snap();
@@ -91,22 +92,22 @@ def S(b,n):
     A=['Ali','Berk','Cem','Deniz']
     if n in('1','2','3','4','5','6'):
         x,P=ac(b,False,A[:3]);h=P[0]
-        if n=='1':ad='son tur, ev sahibi eleniyor, Menüye Dön';h.evaluate(KUR,[6,2,0]);[p.evaluate('()=>{__t0=performance.now()}') for p in P];h.wait_for_timeout(300);h.evaluate('()=>__go(0)');h.wait_for_timeout(9000);cik(P,"()=>{const e=document.querySelector('.ovl.el .b2');e?e.click():showMenu()}");h.wait_for_timeout(9000)
-        if n=='2':ad='son tur, ev sahibi eleniyor, hiçbir şeye basmıyor';h.evaluate(KUR,[6,2,0]);h.wait_for_timeout(300);h.evaluate('()=>__go(0)');h.wait_for_timeout(15500)
+        if n=='1':ad='son tur, ev sahibi eleniyor, Menüye Dön';h.evaluate(KUR,[SON,2,0]);[p.evaluate('()=>{__t0=performance.now()}') for p in P];h.wait_for_timeout(300);h.evaluate('()=>__go(0)');h.wait_for_timeout(9000);cik(P,"()=>{const e=document.querySelector('.ovl.el .b2');e?e.click():showMenu()}");h.wait_for_timeout(9000)
+        if n=='2':ad='son tur, ev sahibi eleniyor, hiçbir şeye basmıyor';h.evaluate(KUR,[SON,2,0]);h.wait_for_timeout(300);h.evaluate('()=>__go(0)');h.wait_for_timeout(15500)
         if n=='3':ad='3. tur, ev sahibi eleniyor, hiçbir şeye basmıyor (sıra Berk)';h.evaluate(KUR,[3,2,0]);h.wait_for_timeout(300);h.evaluate('()=>__go(0)');h.wait_for_timeout(14500)
-        if n=='4':ad='son tur, misafir Berk eleniyor';h.evaluate(KUR,[6,2,1]);h.wait_for_timeout(300);h.evaluate('()=>__go(1)');h.wait_for_timeout(13500)
+        if n=='4':ad='son tur, misafir Berk eleniyor';h.evaluate(KUR,[SON,2,1]);h.wait_for_timeout(300);h.evaluate('()=>__go(1)');h.wait_for_timeout(13500)
         if n=='5':ad='3. tur, Cem bölge aldıktan hemen sonra ev sahibi çıkıyor (sıra Ali botu ya da Berk, Cem DEĞİL)';h.evaluate(KUR,[3,2,0]);h.wait_for_timeout(300);h.evaluate('()=>__go(3)');h.wait_for_timeout(500);cik(P,'()=>showMenu()');h.wait_for_timeout(9000)
-        if n=='6':ad='son tur, kale yıkılırken ev sahibi çıkıyor (maç bitmeli, kale Cemin)';h.evaluate(KUR,[6,2,0]);h.wait_for_timeout(300);h.evaluate('()=>__go(0)');h.wait_for_timeout(500);cik(P,'()=>showMenu()');h.wait_for_timeout(16500)
+        if n=='6':ad='son tur, kale yıkılırken ev sahibi çıkıyor (maç bitmeli, kale Cemin)';h.evaluate(KUR,[SON,2,0]);h.wait_for_timeout(300);h.evaluate('()=>__go(0)');h.wait_for_timeout(500);cik(P,'()=>showMenu()');h.wait_for_timeout(16500)
     else:
         x,P=ac(b,True,A);h=P[0];ad='2v2 son tur, Cem oynarken ev sahibi çıkıyor (sonra yalnız sıradaki son oyuncu oynamalı)'
-        h.evaluate("""()=>{GID++;stopSel();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());ph='war';round=6;oi=2;turn=ord[2];RG.forEach((r,i)=>{r.o=i%4;r.cap=i<4;r.v=200;r.hz=0;r.hp=i<4?3:0});renderOrd();draw();OLH.snap();gt(step,300)}""");h.wait_for_timeout(1500);BKL=P[1].evaluate("()=>[NM[ord[2]],NM[ord[3]]]");cik(P,'()=>showMenu()');h.wait_for_timeout(5000)
+        h.evaluate("""()=>{GID++;stopSel();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());ph='war';round=ROUNDS;oi=2;turn=ord[2];RG.forEach((r,i)=>{r.o=i%4;r.cap=i<4;r.v=200;r.hz=0;r.hp=i<4?3:0});renderOrd();draw();OLH.snap();gt(step,300)}""");h.wait_for_timeout(1500);BKL=P[1].evaluate("()=>[NM[ord[2]],NM[ord[3]]]");cik(P,'()=>showMenu()');h.wait_for_timeout(5000)
         # yeni ev sahibinde turu hızla ilerlet
         for i in range(5):
             for p in P[1:]:p.evaluate("()=>{if(OL.on&&!OL.g&&ph=='war'){stopSel();GID++;document.querySelectorAll('.ovl').forEach(e=>e.remove());adv()}}")
             h.wait_for_timeout(900)
     goster(n+' '+ad,P,A);D=[p.evaluate("()=>({iz:__iz,round,end:!!document.querySelector('.ovl.end'),host:OL.on&&!OL.g})") for p in P];x.close()
     st=[z for d in D for z in d['iz'] if len(z)>1 and z[1]=='step0'];kalan=D[1:] if n in '1567' else D
-    if n in '1246' and any(z[2]<=6 for z in st):HATA.append(n+': son tur bittiği hâlde birine yeni hak verildi: %s'%st)
+    if n in '1246' and any(z[2]<=SON for z in st):HATA.append(n+': son tur bittiği hâlde birine yeni hak verildi: %s'%st)
     if n in '12467' and not all(d['end'] for d in kalan):HATA.append(n+': maç bitmedi')
     if n in '1246' and any(z[1]=='elimScreen' for d in kalan for z in d['iz'] if len(z)>1):HATA.append(n+': maç biterken ELENDİN ekranı açıldı')
     if n=='3' and not any(z[2:]==[4,'Berk'] for z in st):HATA.append('3: elenen ev sahibi düğmeye basmadan sıra geçmedi: %s'%st)
