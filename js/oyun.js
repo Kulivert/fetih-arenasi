@@ -462,7 +462,7 @@ let ISG=null;const ISB={},isrKur=async D=>{const G={};await Promise.all(Object.k
   else if(t=="cekic"){K("is-hd");K("is-gl");K("is-ck",isrB("cekic",c));K("is-kv",R("kivilcim"))}
   else{K("is-hd");K("is-gl");K("is-tz",R("toz"));K("is-iz");K("is-kc",isrB("kilic",c));K("is-kv",R("kivilcim"))}
   // en üstteki bölgelerde sancak ve kılıç oyuncu panellerini örtmesin diye küçülür
-  if(y&&t!="cekic"&&t!="kalkan"){const r=$("top").getBoundingClientRect(),f=(y-Math.max(LC(r.left,r.top)[1],LC(r.right,r.bottom)[1])+2)/((t=="dik"?7.8:9)*Math.min(16,Math.max(8.5,Math.min(innerWidth,innerHeight)*.022)));if(f<1)e.style.setProperty("--k",Math.max(.5,f).toFixed(2))}
+  if(y&&t!="cekic"&&t!="kalkan"){const r=$("top").getBoundingClientRect(),f=(y-Math.max(LC(r.left,r.top)[1],LC(r.right,r.bottom)[1])+2)/((t=="kilic"?document.body.classList.contains("odk")?10.6:9:t=="dik"?6.4:7.4)*Math.min(16,Math.max(8.5,Math.min(innerWidth,innerHeight)*.022)));if(f<1)e.style.setProperty("--k",Math.max(.5,f).toFixed(2))}
   return e};
 // fetih: bayrak dikilir, dalga yayılır (satın alınan fetih efekti varsa onun yerine o oynar)
 function fetihAn(k){const p=scr(k),e=document.createElement("div");e.className="fta";e.style.cssText=`left:${p[0]}px;top:${p[1]}px;--c:${cv(COL[RG[k].o])}`;e.innerHTML="<i></i><i></i>";ISG&&e.appendChild(isr("dik",cv(COL[RG[k].o]),p[1]));document.body.appendChild(e);gt(()=>e.remove(),1500)}
