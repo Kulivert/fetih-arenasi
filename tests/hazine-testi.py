@@ -14,16 +14,16 @@ def bak(ad,ok,ek=''):
     print('TAMAM' if ok else 'HATA ',ad,'' if ok else json.dumps(ek,ensure_ascii=False)[:700],flush=True)
     if not ok:HATA.append(ad)
 KUR="""m4=>{document.querySelectorAll('.updo,.cfm,.gwc,.nwb,#gir,.nws').forEach(e=>e.remove());TUT.on=false;M4REQ=m4;M4ON=false;$('menu').style.display='none';DF=1;start();GID++;document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());JK.forEach(a=>a.fill(0));
- window.__kur=()=>{const n=OWN().length;elim=NM.map(()=>false);bonus=OWN().map(()=>(Math.random()*4|0)*100);ph='war';round=2;ord=OWN();oi=0;GOLD=0;RG.forEach((r,i)=>{r.o=Math.random()*n|0;r.cap=false;r.ruin=-1;r.km=Math.random()<.06?1:0;r.v=Math.random()<.3?400:200;r.hp=0;r.sh=0;r.hz=0});
+ window.__kur=()=>{GID++;const n=OWN().length;elim=NM.map(()=>false);bonus=OWN().map(()=>(Math.random()*4|0)*100);ph='war';round=2;ord=OWN();oi=0;GOLD=0;RG.forEach((r,i)=>{r.o=Math.random()*n|0;r.cap=false;r.ruin=-1;r.km=Math.random()<.06?1:0;r.v=Math.random()<.3?400:200;r.hp=0;r.sh=0;r.hz=0});
   OWN().forEach(p=>{const k=RG.findIndex((r,i)=>!r.cap&&i%n==p);RG[k].cap=true;RG[k].o=p;RG[k].km=0;RG[k].v=1000;RG[k].hp=3});const a=RG.map((r,i)=>i).filter(i=>!RG[i].cap&&!RG[i].km);RG[a[Math.random()*a.length|0]].hz=1}}"""
-COK="""()=>{const d=draw,x=sfx;draw=()=>{};sfx=()=>{};const Y=[],yan=p=>M4?p&1:p;let g=0,ko=0;
+COK="""()=>{const d=draw,x=sfx,fx=fetihAn;draw=()=>{};sfx=()=>{};fetihAn=()=>{};/* yüzlerce fetih canlandırması aynı anda birikmesin */const Y=[],yan=p=>M4?p&1:p;let g=0,ko=0;
  for(let n=0;n<400;n++){__kur();const k=RG.findIndex(r=>r.hz),L=OWN().filter(p=>!dost(p,RG[k].o));turn=L[Math.random()*L.length|0];const s0=SC(turn);take(k);const h=RG.map((r,i)=>i).filter(i=>RG[i].hz),s1=SC(turn);
   if(s1-s0!=600)Y.push(['ilk alışta 600 değil',s1-s0]);if(h.length!=1||h[0]==k)Y.push(['sandık yer değiştirmedi',k,h]);const j=h[0];if(j==null)continue;if(RG[j].cap||RG[j].ruin>=0||RG[j].km)Y.push(['sandık uygunsuz yerde',j]);
   const T=M4?[0,1]:OWN(),sc=T.map(M4?TSC:SC),mn=Math.min(...sc),ge=T.filter((t,i)=>sc[i]==mn);
   if(ge.some(t=>yan(RG[j].o)!=t&&[...RN[j]].some(i=>yan(RG[i].o)==t)))g++;if([...RN[k]].includes(j))ko++;
   // aynı bölge geri alınınca hazine puanı yok
   const o=OWN().find(p=>!dost(p,RG[k].o));RG[k].hz=0;turn=o;const a=SC(o);take(k);if(SC(o)-a!=400)Y.push(['geri alışta 400 değil',SC(o)-a])}
- draw=d;sfx=x;return{Y:Y.slice(0,4),g,ko}}"""
+ draw=d;sfx=x;fetihAn=fx;GID++;return{Y:Y.slice(0,4),g,ko}}"""
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/opt/pw-browsers/chromium',args=['--mute-audio'])
     for m4 in ((False,True) if 'kural' in A else ()):
@@ -39,7 +39,7 @@ with sync_playwright() as p:
         g.wait_for_timeout(1700);g.wait_for_function("()=>{const e=document.querySelector('.hzy');return e&&getComputedStyle(e).opacity=='1'}",timeout=9000);r=g.evaluate("()=>({n:__n,st:window.__st,f:SC(__t)-__s,k:__k,h:RG.findIndex(r=>r.hz),c:HZG&&HZG.k,say:document.querySelectorAll('.hzg').length,op:getComputedStyle(document.querySelector('.hzy')).opacity})")
         bak(ad+': hamle sonunda +600, bildirim çıkar, sandık yeni yerinde çizilir, oyun ilerler',r['n']==['HAZİNE ALINDI'] and r['st']==1 and r['f']==600 and r['h']!=r['k'] and r['c']==r['h'] and r['say']==1 and r['op']=='1',r)
         # Çifte Saldırı: sandık birazdan alınacak ikinci bölgeye konmaz
-        r=g.evaluate("""()=>{const d=draw,x=sfx,n=note;draw=()=>{};sfx=()=>{};note=()=>{};let y=0;for(let i=0;i<200;i++){__kur();const k=RG.findIndex(r=>r.hz),j=RG.findIndex((r,q)=>q!=k&&!r.cap);RG[j].o=RG[k].o;turn=OWN().find(p=>!dost(p,RG[k].o));HZX=j;take(k);HZX=-1;if(RG[j].hz)y++}draw=d;sfx=x;note=n;return y}""")
+        r=g.evaluate("""()=>{const d=draw,x=sfx,n=note,fx=fetihAn;draw=()=>{};sfx=()=>{};note=()=>{};fetihAn=()=>{};let y=0;for(let i=0;i<200;i++){__kur();const k=RG.findIndex(r=>r.hz),j=RG.findIndex((r,q)=>q!=k&&!r.cap);RG[j].o=RG[k].o;turn=OWN().find(p=>!dost(p,RG[k].o));HZX=j;take(k);HZX=-1;if(RG[j].hz)y++}draw=d;sfx=x;note=n;fetihAn=fx;GID++;return y}""")
         bak(ad+': Çifte Saldırı aynı anda iki hazine kazandırmaz',r==0,r);bak(ad+': sayfa hatası yok',not SH,SH);g.close()
     if 'online' in A:
         # online 2v2: dört ekranda da aynı sandık, aynı puan ve bildirim; ev sahibi tam o anda çıkarsa devralan doğru yerden sürdürür
