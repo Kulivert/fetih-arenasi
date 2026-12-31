@@ -1157,27 +1157,42 @@ async function walEarn(kind,amt,key){const sb=SBX();if(!sb||!sb.goldEarn||!(amt>
  try{const r=await sb.goldEarn(kind,Math.round(amt),key||null);if(r&&r.gold!=null){WAL.g=+r.gold;WAL.t=Date.now();walSave();walMenu()}return r}catch(e){return null}}
 async function walPen(amt){if(WAL.adm)return null;const sb=SBX();if(!sb||!sb.goldPenalty)return null;try{const r=await sb.goldPenalty(Math.round(amt));if(r&&r.gold!=null){WAL.g=+r.gold;WAL.t=Date.now();walSave();walMenu()}return r}catch(e){return null}}
 window.walPen=walPen;
-let DLG="",DLB=0;
+let DLG="",DLB=0,DLP=0;
 async function dlgLogin(){if(DLB||WAL.adm||DLG&&DLG===window.__au||navigator.onLine===false)return;DLB=1;let u="";try{const sb=SBX();if(!sb||!sb.dailyLogin)return;let s=null;try{s=await sb.session()}catch(e){__ce(e)}u=s&&s.user&&s.user.id||"";if(!u||DLG===u)return;
  if(sb.wallet&&(WAL.adm==null||WAL.u!==u))await walLoad(true);if(WAL.adm)return;   // yönetici modunda cüzdan dondurulur (v274), ödül normal modda alınır
- DLG=u;const r=await sb.dailyLogin();if(!r)return;if(r.gold!=null){WAL.g=+r.gold;WAL.t=Date.now();walSave();walMenu()}if(!r.claimed)return;
+ DLG=u;const r=await sb.dailyLogin();if(!r)return;if(r.gold!=null){WAL.g=+r.gold;WAL.t=Date.now();walSave();walMenu()}if(!r.claimed)return;DLP=1;
  let n=0;const go=()=>{if($("menu").style.display!=="flex"&&++n<80)return setTimeout(go,1500);dlgShow(r)};setTimeout(go,900)}catch(e){if(u){const x=u;setTimeout(()=>{if(DLG===x)DLG=""},60000)}try{window.__rp&&window.__rp("GİRİŞ ÖDÜLÜ",e&&e.message||e,"daily_login",null,2)}catch(x){__ce(x)}}finally{DLB=0}}
 window.setInterval(()=>{try{if(!document.hidden&&$("menu").style.display==="flex")dlgLogin()}catch(e){__ce(e)}},2500);
 // pencere ölçü birimi (--q) kadar piksel: css ile büyüyen pencerelerin içindeki hazır çizimler için
 const pcU=n=>Math.round(n*Math.max(.74,Math.min(1.55,innerHeight/430,innerWidth/760)));
-function dlgShow(r){const R=r.rewards||[10,15,20,25,30,35,50],p=r.pos||1,e=document.createElement("div");e.className="ovl nws";
+function dlgShow(r){DLP=0;const R=r.rewards||[10,15,20,25,30,35,50],p=r.pos||1,e=document.createElement("div");e.className="ovl nws";
  e.innerHTML=`<div class="nwb gun"><small class="nwk">Günlük Giriş Ödülü</small><div class="dgr">${R.map((a,i)=>`<div class="dgc${i+1<p?" dn":i+1==p?" nw":""}${i==6?" bg":""}" style="--i:${i}"><small>${i+1}. gün</small><span>${i==6?`<svg viewBox="-17 -15 34 29" aria-hidden="true">${HZS}</svg>`:GC(pcU(29))}</span><b>${a}</b>${i+1<p?'<i><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>':""}</div>`).join("")}</div><div class="nwa"><b class="nwt">${GC(pcU(31))}+${r.added} altın</b><button class="nw1">Tamam</button></div></div>`;
  document.body.appendChild(e);try{sfx("badge")}catch(x){__ce(x)}
- const cg=document.querySelector("#abg b"),fin=r.gold!=null?+r.gold:WAL.g,old=(fin!=null&&!WAL.adm)?fin-(r.added||0):null;if(cg&&old!=null)cg.textContent=old;let cl=0;
- e.querySelector(".nw1").onclick=()=>{if(cl)return;cl=1;sfx("tikla");const tg=document.querySelector("#abg"),src=e.querySelector(".nwt");
+ const cg=document.querySelector("#abg b"),fin=r.gold!=null?+r.gold:WAL.g;if(cg&&fin!=null&&!WAL.adm)cg.textContent=fin-(r.added||0);let cl=0;
+ e.querySelector(".nw1").onclick=()=>{if(cl)return;cl=1;sfx("tikla");altUc(e,e.querySelector(".nwt"),r.added,fin)}}
+// ödül penceresini kapatır, altınları src öğesinden menüdeki altın sayacına uçurur
+function altUc(e,src,add,fin){const tg=document.querySelector("#abg"),cg=document.querySelector("#abg b"),old=(fin!=null&&!WAL.adm)?fin-(add||0):null;
   if(!tg||!src||document.body.classList.contains("low")||!e.animate){e.remove();walMenu();return}
-  const sr=src.getBoundingClientRect(),tr=tg.getBoundingClientRect(),N=Math.min(14,4+Math.round((r.added||10)/5)),per=(r.added||0)/N;let got=0;
+  const sr=src.getBoundingClientRect(),tr=tg.getBoundingClientRect(),N=Math.min(14,4+Math.round((add||10)/5)),per=(add||0)/N;let got=0;
   e.style.transition="opacity .5s ease .2s";e.style.opacity="0";window.setTimeout(()=>e.classList.add("gd"),620); // altınlar uçarken görünmeyen pencere dokunuşu yutmasın
   for(let i=0;i<N;i++){const c=document.createElement("div");c.innerHTML=GC(26);c.style.cssText="position:fixed;z-index:120;left:0;top:0;pointer-events:none;will-change:transform";document.body.appendChild(c);
    const sx=sr.left+sr.width/2-13+(Math.random()-.5)*90,sy=sr.top+sr.height/2-13+(Math.random()-.5)*24,ex=tr.left+tr.width*.3,ey=tr.top+tr.height/2-13,mx=(sx+ex)/2+(Math.random()-.5)*120,my=Math.min(sy,ey)-30-Math.random()*50;
    const an=c.animate([{transform:`translate(${sx}px,${sy}px) scale(1)`,opacity:1},{transform:`translate(${mx}px,${my}px) scale(1.15)`,opacity:1,offset:.45},{transform:`translate(${ex}px,${ey}px) scale(.55)`,opacity:.9}],{duration:900+Math.random()*250,delay:i*70,easing:"cubic-bezier(.45,.05,.55,.95)",fill:"both"});
    an.onfinish=()=>{c.remove();got++;if(cg&&old!=null)cg.textContent=Math.min(fin,Math.round(old+per*got));try{sfx("tikla")}catch(x){__ce(x)}tg.animate([{transform:"scale(1)"},{transform:"scale(1.14)"},{transform:"scale(1)"}],{duration:160});if(got==N){walMenu();e.remove()}}}
-  setTimeout(()=>{if(e.isConnected){e.remove();walMenu()}},4500)}}
+  setTimeout(()=>{if(e.isConnected){e.remove();walMenu()}},4500)}
+// yeni yıl hediyesi (v312): düğmeye basınca sunucu verir; başka pencere açıkken bekler
+const YLS=Date.parse("2027-01-08T00:00:00+03:00");let YLU="",YLB=0;
+async function yilBak(){const m=$("menu"),bos=()=>m.style.display==="flex"&&m.classList.contains("mm")&&!document.querySelector(".ovl,.cfm,.updo,#gacv,#gnk,#gir,#eg,#bk,#blkov")&&!document.body.matches(".ing,.egm,.tutm");
+ if(YLB||Date.now()>YLS||!WAL.u||WAL.adm||YLU===WAL.u||DLB||DLP||DLG!==WAL.u||!bos()||!agAcik())return;const sb=SBX(),u=WAL.u;if(!sb||!sb.yilHediye)return;YLB=1;
+ try{if(localStorage.getItem("fa_yil27")===u){YLU=u;return}const r=await sb.yilHediye(false);if(!r||!r.var){YLU=u;return}if(WAL.u===u&&bos()){YLU=u;yilShow(+r.altin||0)}}catch(e){YLU=u;__ce(e)}finally{YLB=0}}
+window.setInterval(()=>{if(!document.hidden)yilBak()},2500);
+function yilShow(n){const u=WAL.u,e=document.createElement("div");e.className="ovl nws";
+ e.innerHTML=`<div class="nwb yil"><span class="yl-r"><i class="lvr"></i><img alt="" src="data:image/webp;base64,${IM3.o}"></span><div class="yl-y"><b class="yl-n">2027</b><b class="nwt">Fethi bol bir yıl dileriz</b><p>Bu yıl zafer senin olsun.</p><div class="nwa"><button class="nw1">${GC(pcU(30))}<b>+${n}</b></button></div><small>Hediyeni almak için dokun</small></div></div>`;
+ document.body.appendChild(e);try{sfx("badge")}catch(x){__ce(x)}
+ const y=e.querySelector(".nw1");y.onclick=async()=>{if(y.disabled)return;y.disabled=true;sfx("tikla");
+  try{const r=await SBX().yilHediye(true);try{localStorage.setItem("fa_yil27",u)}catch(x){__ce(x)}
+   if(r&&r.verildi&&r.gold!=null){WAL.g=+r.gold;WAL.t=Date.now();walSave();try{sfx("badge")}catch(x){__ce(x)}altUc(e,y,n,WAL.g)}else{e.remove();walLoad(true)}}
+  catch(x){y.disabled=false;toast("Bağlantı kurulamadı. Tekrar dene.")}}}
 window.dlgLogin=dlgLogin;window.dlgShow=dlgShow;
 async function walBuy(id){const sb=SBX(),it=SHOP.find(x=>x[0]==id);const r=await sb.shopBuy(id,CAT?prOf(it):null);walApply(r);if(r&&r.set)setTimeout(()=>setDone(r.set),500);return r}
 // --- kazanç kancaları

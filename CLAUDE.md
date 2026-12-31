@@ -240,6 +240,10 @@ Nasıl çalışır:
 - Misafir kendi vitrinini açabilir (v5.56'dan beri yanlışlıkla engelliydi). Başkasının vitrini ve Sıralama misafirde hâlâ `frAuth` ile Google ister.
 - Ödüller: `supabase-v292.sql` (kullanıcı çalıştırır). Tutarlar yalnızca sunucudaki `badge_prizes()` içinde. `badge_rewards()` listeyi ve alınanları verir, `claim_badges(kod, sezon)` öder (boş çağrı hepsini alır), kayıt `badge_claims` tablosunda. Yönetici modunda ödeme ve kayıt yapılmaz. Fonksiyon yoksa istemci ödülleri hiç göstermez. Lig atlama altını (`gold_earn('tier')`) ayrı sürer.
 
+## Yeni yıl hediyesi (v7.23, 1 Ocak 2027, kullanıcı istedi)
+- Ana menüde "2027 / Fethi bol bir yıl dileriz" penceresi çıkar (`yilBak`, `yilShow`), +1000 düğmesine basınca altını sunucu verir: `yil_hediyesi(al)` (`supabase-v312.sql`, kullanıcı çalıştırır). Hesap başına bir kez, kayıt `wallet_log` içinde `hediye:yil2027`. Yönetici modunda çıkmaz. 8 Ocak 2027 00.00'da kendiliğinden kapanır; sonra kod ve stil (`.yil`, `.yl-`) silinebilir. SQL çalışmadıysa pencere hiç çıkmaz.
+- Pencere, günlük ödül ve öbür pencereler kapanana kadar bekler. Uçan altınlar günlük ödülle ortaktır (`altUc`).
+
 ## Mağaza yenilemesi (v5.68, 22 Aralık 2026; telefonda ve gerçek sunucuda denenmedi)
 - Sunucu: `supabase-v295.sql` (kullanıcı çalıştırır). Katalog `shop_items` (fiyat, `min_level`, `rarity`, `from_at/to_at`), setler `shop_sets`, günlük fırsat `shop_deals`. İstemci `shop_state()` ile okur (`catLoad/catSet`, önbellek `fa_cat`). v295 çalıştırılmadan yeni ürün ve sekmeler gizlidir, eski fiyatlarla çalışır.
 - `shop_buy(item, expect)`: `expect` ekranda görülen fiyattır, uyuşmazsa satış yapılmaz. Eski sürüm `expect` göndermez ve "Oyunu kapatıp yeniden aç" uyarısı alır.
