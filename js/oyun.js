@@ -143,23 +143,15 @@ let JSD=0;// seçim ekranı açıkken oda sahibi çıktı
 function devral(){turn=ord[oi];if(JSD){JSD=0;return jkSelect(macBas)}if(ph=="war"){if(TDN==2&&RG[TDK]&&RG[TDK].cap&&RG[TDK].o>=0&&RG[TDK].o!=turn)return fin0(TDK)(1);if(TDN==1)return adv()}step()}
 let ord,oi,ph,nasked,elim=[false,false,false],bonus=[0,0,0],sg="",GOLD=0;
 let HZG=null;const HZP=200;
-/* Hazine bölgesi: maç başında başkentlere uzaklığı dengeli bir bölgeden seçilir. HZP ek puanı dağıtımda bölgenin değerine katılır (ilk alan 400).
-   Savaşta sandığı alan ek puanı kendi hanesine yazdırır (400 + 200), sandık hazGec ile başka bir bölgeye geçer: aynı bölge ikinci kez hazine puanı vermez. */
+/* Hazine bölgesi: her maçta yeri değişir, başkentlere uzaklığı dengeli bir bölgeden seçilir, HZP kadar ek puan verir (ilk alan 400, savaşta fetheden 600) */
 const HZS='<path d="M-13 -2Q-13 -11 -5 -11H5Q13 -11 13 -2Z" fill="#c9781f"/><path d="M-13 -2H13V10H-13Z" fill="#a85a14"/><path d="M-13 -2Q-13 -11 -5 -11H5Q13 -11 13 -2V10H-13Z" fill="none" stroke="#3b1c04" stroke-width="2.2" stroke-linejoin="round"/><path d="M-8.5 -10V10M8.5 -10V10" stroke="#ffd54a" stroke-width="2.6"/><path d="M-13 -2H13" stroke="#ffd54a" stroke-width="2.6"/><rect x="-3.4" y="-4.6" width="6.8" height="8" rx="1.6" fill="#ffe58a" stroke="#3b1c04" stroke-width="1.4"/><circle cy="-1" r="1.3" fill="#3b1c04"/>';
-const HZN=`<svg viewBox="-16 -14 32 27" width="34" height="30">${HZS}</svg>`;
 /* Hazine başkentlerin en ortasındaki bölgeye konur. İki ölçü birlikte tartılır: sınır komşuluğuyla kaç adım (rakip başkentin içinden geçilmez)
    ve haritadaki uzaklık. En yakınla en uzak oyuncu arasındaki adım farkı, başka seçenek varken 1'i geçmez. */
 function hazSec(){const c=RG.map((r,i)=>i).filter(i=>RG[i].cap),uz=(a,b)=>Math.hypot(LP[a][0]-LP[b][0],LP[a][1]-LP[b][1]);let t=0,n=0;RN.forEach((x,i)=>x.forEach(j=>{t+=uz(i,j);n++}));
  const u=c.map(s=>{const d={[s]:0},q=[s];while(q.length){const x=q.shift();RN[x].forEach(j=>{if(d[j]==null&&!RG[j].cap){d[j]=d[x]+1;q.push(j)}})}return d}),
   l=neut().map(k=>{const a=u.map(d=>d[k]==null?9:d[k]),g=c.map(s=>uz(s,k)*n/t),fa=Math.max(...a)-Math.min(...a),U=Math.max(...g);return[k,Math.max(0,fa-1)*99+fa+U-Math.min(...g)+U/2]});
- if(!c.length||!l.length)return false;const m=Math.min(...l.map(x=>x[1])),s=l.filter(x=>x[1]<m+1e-6);RG[s[Math.random()*s.length|0][0]].hz=1;draw();sfx("baskent");note(HZN,"HAZİNE BÖLGESİ","Sandığın durduğu bölge 200 ek puan kazandırır","#e0a526",2500);return true}
-/* Alınan sandık puanca geride olanın sınırındaki bir rakip bölgesine geçer. Kale, düşmüş kale ve kumar bölgesi seçilmez; başka yer varken eski yerin komşusu da seçilmez.
-   HZX: Çifte Saldırı'nın birazdan alınacak ikinci bölgesi, sandık oraya konmaz. */
-let HZX=-1;
-function hazGec(k){RG[k].hz=0;const T=M4?[0,1]:OWN(),yan=p=>M4?p&1:p,L=T.filter(t=>OWN().some(p=>!elim[p]&&yan(p)==t)),sc=t=>M4?TSC(t):SC(t),en=Math.min(...L.map(sc)),g=rnd(L.filter(t=>sc(t)==en))[0],
- bz=i=>RG[i].o>=0&&yan(RG[i].o)==g,A=RG.map((r,i)=>i).filter(i=>i!=k&&i!=HZX&&!RG[i].cap&&!(RG[i].ruin>=0)&&!RG[i].km),B=A.filter(i=>!bz(i)),C=B.filter(i=>[...RN[i]].some(bz)),uz=l=>l.filter(i=>![...RN[k]].includes(i)),
- l=[uz(C),C,uz(B),B,A].find(x=>x.length);if(l)RG[l[Math.random()*l.length|0]].hz=1}
-function hazCiz(){const k=RG.findIndex(r=>r.hz);if(HZG&&(HZG.k!=k||HZG.n!=RG.length||!HZG.isConnected)){HZG.remove();HZG=null}if(k<0||HZG)return;HZG=mk("g",{class:"hzg",transform:`translate(${LP[k][0]},${LP[k][1]-16}) scale(.92)`,style:"pointer-events:none"});HZG.k=k;HZG.n=RG.length;HZG.innerHTML=`<g${ph=="war"?' class="hzy"':""}><ellipse cy="11" rx="17" ry="4.5" fill="#0006"/>${HZS}</g>`}
+ if(!c.length||!l.length)return false;const m=Math.min(...l.map(x=>x[1])),s=l.filter(x=>x[1]<m+1e-6);RG[s[Math.random()*s.length|0][0]].hz=1;draw();sfx("baskent");note(`<svg viewBox="-16 -14 32 27" width="34" height="30">${HZS}</svg>`,"HAZİNE BÖLGESİ","Sandığın durduğu bölge 200 ek puan kazandırır","#e0a526",2500);return true}
+function hazCiz(){const k=RG.findIndex(r=>r.hz);if(HZG&&(HZG.k!=k||HZG.n!=RG.length||!HZG.isConnected)){HZG.remove();HZG=null}if(k<0||HZG)return;HZG=mk("g",{class:"hzg",transform:`translate(${LP[k][0]},${LP[k][1]-16}) scale(.92)`,style:"pointer-events:none"});HZG.k=k;HZG.n=RG.length;HZG.innerHTML='<ellipse cy="11" rx="17" ry="4.5" fill="#0006"/>'+HZS}
 // bot seçimi: hazine ve karakterin tarzı ağır basar; biraz da şans
 const botDeg=(p,k)=>Math.random()*2.4+(RG[k].hz?1.5:0)+(ph=="war"&&RG[k].cap?-.5:0)+rkDeg(p,k),botSec=(p,l)=>l.map(k=>[k,botDeg(p,k)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
 const SC=k=>RG.reduce((a,r)=>a+(r.o==k?r.v:0),0)+bonus[k];
@@ -259,7 +251,7 @@ function step0(first){draw();turn=ord[oi];TDN=0;TDK=-1;glow();OL.on&&!OL.g&&OLH.
     if(!RG[k].cap){if(J[11]&&Math.random()<.45){const o=t.filter(j=>j!==k&&!RG[j].cap&&RG[j].o===RG[k].o);if(o.length)DBL2[jp]=o[0]}if(J[12]&&own.length&&!(RG[k].v>=1000)&&Math.random()<.3)KUMA[jp]=1}
     return act(p,k)}
    battle(k,turn,def,fin(k))},900)},bk)}}
-const fin=k=>(w,dOk)=>{const X=DBX&&DBX.p==turn?DBX:null,KU=KUM&&KUM.p==turn&&KUM.k==k?KUM:null,def=RG[k].o,at=turn,hz=w&&RG[k].hz&&!RG[k].cap;DBX=null;KUM=null;HZX=X?X.k2:-1;fin0(k)(w,dOk);HZX=-1;if(hz&&!X&&!KU)gt(()=>note(HZN,"HAZİNE ALINDI","+"+HZP+" puan, sandık başka bölgeye geçti",cv(COL[at]),1700),350);if(!w&&X&&def>=0&&dOk!==false&&RG[X.k2].o===def)savunAn(X.k2);
+const fin=k=>(w,dOk)=>{const X=DBX&&DBX.p==turn?DBX:null,KU=KUM&&KUM.p==turn&&KUM.k==k?KUM:null,def=RG[k].o,at=turn;DBX=null;KUM=null;fin0(k)(w,dOk);if(!w&&X&&def>=0&&dOk!==false&&RG[X.k2].o===def)savunAn(X.k2);
  if(w&&X&&RG[X.k2].o===def&&!RG[X.k2].cap&&RG[X.k2].sh){RG[X.k2].sh=0;gt(()=>{draw();note(JSV(16),"KALKAN KIRILDI","İkinci bölgenin kalkanı kırıldı",cv(COL[at]),1700)},350)}else if(w&&X&&RG[X.k2].o===def&&!RG[X.k2].cap)gt(()=>{take(X.k2);note(JSV(11),"ÇİFTE SALDIRI","İkinci bölge de ele geçirildi",cv(COL[at]),1700)},350);
  if(KU){if(w){RG[k].v*=3;RG[k].km=1;draw();gt(()=>note(JSV(12),"KUMAR KAZANILDI","Alınan bölgenin değeri 3 katına çıktı",cv(COL[at]),1700),350)}
   else{const own=RG.map((r,j)=>j).filter(j=>RG[j].o===at&&!RG[j].cap);if(own.length){const j=own[Math.random()*own.length|0];RG[j].o=def>=0?def:-1;RG[j].sh=0;if(def<0)RG[j].v=0;TRP[j]=null;draw();gt(()=>note(JSV(12),"KUMAR KAYBEDİLDİ",def<0?"Bir bölge tarafsız kaldı":"Bir bölge \u0001"+def+"\u0001 oyuncusuna geçti",cv(COL[at]),1700),350)}}}};
@@ -599,7 +591,7 @@ const siraSil=()=>{const e=$("sck");if(e){e.id="";e.remove()}};
 function selTimer(T=15000,who,wp,keep){stopSel();if(!who&&!keep){SEL2=0;JMODE=null;DSEL=null;KARM=0;BRG[0]=0;if($("mjt"))mjShow()}const el=$("st"),kt=who?wp:0;el.style.display="flex";SPECSEL=who?1:0;el.style.top=ustY()+4+"px";el.innerHTML=siraYz(kt,wp)+(T?`<div class="trk"><i></i></div><span>${Math.ceil(T/1000)}</span>`:"");el.classList.toggle("gec",!keep&&siraKart(kt,wp));if(!T){el.dataset.b=1;return}tbRun(el.querySelector(".trk i"),T);const sp=el.lastChild,t0=performance.now();
  window.SI=setInterval(()=>{if(!who&&busy){stopSel();return}const r=Math.max(0,T-(performance.now()-t0));setTxt(sp,Math.ceil(r/1000));tmLo(el,r<=3000);if(r<=5960&&r>0)startTick();if(r<=0){if(who){stopSel();return}clr();busy=true;sfx("sure_doldu");timeUp();if(!who&&OL.on&&!OL.g)OLH.tup(0);gt(selSkip,1600)}},100);if(!who&&OL.on&&!OL.g)OLH.selw(0,T,HLL,HLM);HLL=null}
 function adv(){if(OL.g||ph=="over")return;let nr=0;do{oi=(oi+1)%ord.length;if(oi==RB0&&ph=="war"){round++;nr=1}}while(elim[ord[oi]]);TDN=0;TDK=-1;if(nr&&round==ROUNDS){busy=true;sonAn();gt(step,2600);return}step()}
-function take(k){TRP[k]=null;RG[k].sh=0;const pv=RG[k].v||0;sfx(RG[k].cap&&ph!="war"?"baskent":"take");lr=k;if(RG[k].cap&&ph!="war")RG[k].hp=3;RG[k].v=ph=="war"?(RG[k].cap||RG[k].ruin>=0?1000:400):RG[k].cap?1000:200;const hz=RG[k].hz;if(hz&&ph!="war")RG[k].v+=HZP;if(ph=="war"&&RG[k].cap&&RG[k].o>=0)RG[k].ruin=RG[k].o;if(ph=="war"&&turn>=0){const t=STS[turn];if(t)t.rg++}if(ph=="war"&&RG[k].km)RG[k].v=Math.max(RG[k].v,pv);RG[k].o=turn;if(ph=="war")RG[k].cap=false;if(hz&&ph=="war"){if(turn>=0)bonus[turn]+=HZP;hazGec(k)}draw()}
+function take(k){TRP[k]=null;RG[k].sh=0;const pv=RG[k].v||0;sfx(RG[k].cap&&ph!="war"?"baskent":"take");lr=k;if(RG[k].cap&&ph!="war")RG[k].hp=3;RG[k].v=ph=="war"?(RG[k].cap||RG[k].ruin>=0?1000:400):RG[k].cap?1000:200;if(RG[k].hz&&RG[k].v<1000)RG[k].v+=HZP;if(ph=="war"&&RG[k].cap&&RG[k].o>=0)RG[k].ruin=RG[k].o;if(ph=="war"&&turn>=0){const t=STS[turn];if(t)t.rg++}if(ph=="war"&&RG[k].km)RG[k].v=Math.max(RG[k].v,pv);RG[k].o=turn;if(ph=="war")RG[k].cap=false;draw()}
 let RPQ=[];
 function repBtn(d,tx,lk){const id=QIDS.get(tx),h=d&&d.querySelector(".sq-us");if(!h||id==null)return;if(lk)qLike(h,id,tx);
  const b=document.createElement("button");b.className="sq-u";b.title="Soruyu bildir";b.setAttribute("aria-label",b.title);b.innerHTML=sqI("bild");h.appendChild(b);b.onclick=()=>{sfx("tikla");b.disabled=true;b.classList.add("on");b.title="Bildirildi";b.setAttribute("aria-label",b.title);fbToast();OLH.report(id,tx);if(!RPQ.some(x=>x.i==id))RPQ.push({i:id,tx})}}
@@ -1113,7 +1105,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
-  721:["Yeni|Savaşta alınan hazine artık başka bir bölgeye geçiyor. Sandığı alan 200 ek puanı bir kez kazanır.","İyileştirme|Savaş aşaması 6 turdan 5 tura indi, maçlar daha kısa sürüyor.","Düzeltme|Ana menüdeki kalelerin bazı telefonlarda bulanık görünmesi giderildi."],
+  721:["İyileştirme|Savaş aşaması 6 turdan 5 tura indi, maçlar daha kısa sürüyor.","Düzeltme|Ana menüdeki kalelerin bazı telefonlarda bulanık görünmesi giderildi."],
   720:["Yeni|Saldırı, bölge seçme, fetih, savunma ve kale onarma işaretleri üç boyutlu olarak yeniden çizildi.","Düzeltme|Bir futbol sorusunun metni düzeltildi."],
   719:["İyileştirme|Kaleler gece ışıklandırıldı: ana menüde ve maçta artık daha net görünüyor."],
   718:["Düzeltme|Gece haritasında İstanbul'un iki yakası arasındaki sınır belirginleştirildi."],
