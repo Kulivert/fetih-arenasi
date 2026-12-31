@@ -1113,7 +1113,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
-  721:["Yeni|Savaşta alınan hazine artık başka bir bölgeye geçiyor. Sandığı alan 200 ek puanı bir kez kazanır.","İyileştirme|Savaş aşaması 6 turdan 5 tura indi, maçlar daha kısa sürüyor."],
+  721:["Yeni|Savaşta alınan hazine artık başka bir bölgeye geçiyor. Sandığı alan 200 ek puanı bir kez kazanır.","İyileştirme|Savaş aşaması 6 turdan 5 tura indi, maçlar daha kısa sürüyor.","Düzeltme|Ana menüdeki kalelerin bazı telefonlarda bulanık görünmesi giderildi."],
   720:["Yeni|Saldırı, bölge seçme, fetih, savunma ve kale onarma işaretleri üç boyutlu olarak yeniden çizildi.","Düzeltme|Bir futbol sorusunun metni düzeltildi."],
   719:["İyileştirme|Kaleler gece ışıklandırıldı: ana menüde ve maçta artık daha net görünüyor."],
   718:["Düzeltme|Gece haritasında İstanbul'un iki yakası arasındaki sınır belirginleştirildi."],
