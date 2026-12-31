@@ -14,7 +14,7 @@ class H(SimpleHTTPRequestHandler):
 s=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=K));threading.Thread(target=s.serve_forever,daemon=True).start();U='http://127.0.0.1:%d/index.html'%s.server_address[1]
 IZ="""()=>{window.__t0=performance.now();window.__iz=[];const w=(n,f)=>{const o=window[n];window[n]=function(...a){const r0=[Math.round(performance.now()-__t0)];try{r0.push(n,...f(a))}catch(e){}const r=o.apply(this,a);__iz.push(r0);return r}};
  const T=()=>[round,NM&&!M4?String(NM[ord[oi]]):'yuva'+oi+'/ad '+String(NM[ord[oi]])];w('step0',a=>T());w('showEnd',a=>['kazanan',a[0]===0?'Sen':a[0]]);w('elimScreen',a=>[])}"""
-SON=5 # ROUNDS (js/oyun.js)
+SON,SON4=6,5 # savaş turu: 3 kişilik ve 2v2 (turSay, js/oyun.js)
 KUR="""([tur,oyn,hed])=>{// oyn: hamleyi yapan yuva, hed: başkenti düşen yuva, sıra: oyn sondan bir önce, hed son
  window.__iz&&(__iz.length=0);/* maçın kendi başlangıcı kayda girmesin */GID++;stopSel();clearInterval(window.QI);stopTick();document.querySelectorAll('.ovl,.jsel').forEach(e=>e.remove());$('q').style.display='none';
  ph='war';round=tur;ord=[3-oyn-hed,oyn,hed];oi=1;turn=oyn;elim=[false,false,false];RG.forEach((r,i)=>{r.o=i%3;r.cap=false;r.v=200;r.hz=0;r.hp=0});RG[0].cap=RG[1].cap=RG[2].cap=true;renderOrd();busy=true;draw();OLH.snap();
@@ -113,7 +113,7 @@ def S(b,n):
     if n=='3' and not any(z[2:]==[4,'Berk'] for z in st):HATA.append('3: elenen ev sahibi düğmeye basmadan sıra geçmedi: %s'%st)
     if n=='5' and (not st or st[0][3]=='Cem' or st[0][2]!=3):HATA.append('5: hamlesi biten oyuncuya yeniden sıra geldi: %s'%st)
     if n=='7':
-        q=[z[3].split('/ad ')[1] for z in D[1]['iz'] if len(z)>1 and z[1]=='step0' and z[2]==SON]
+        q=[z[3].split('/ad ')[1] for z in D[1]['iz'] if len(z)>1 and z[1]=='step0' and z[2]==SON4]
         # koltuklar karışır: sıra çıkan Ali'deyse onun yerine geçen bot oynar
         q=['Ali' if a not in A+['Sen'] else a for a in q]
         if q!=BKL:HATA.append('7: devirden sonra son turun sırası yanlış: %s, beklenen %s'%(q,BKL))
