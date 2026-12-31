@@ -1,6 +1,7 @@
 // Mağaza dengesi için ölçüm: 3 kişilik oyunu arayüzsüz oynatır, her jokerin kazanma oranına ve
 // puana katkısını, maç başına altın/TP gelirini ölçer. Çalıştır: node tools/denge-olcum.js [maç sayısı]
-// Kurallar js/oyun.js ile aynı: 18 bölge, 6 savaş turu, bölge 200/400/1000 puan, başkent 3 soru, savunma +100.
+// v7.21'de savaş 5 tura indi; mağaza fiyatları 6 turluk ölçümden geldiği için burada bilerek 6 bırakıldı.
+// Kurallar: 18 bölge, 6 savaş turu, bölge 200/400/1000 puan, başkent 3 soru, savunma +100.
 const N=+process.argv[2]||60000;
 const KOM=[[1,2],[0,3],[0,3,7],[1,2,4,7,11],[3,5,11],[4,6,11,15],[5,15,17],[2,3,8,9,11,12],[7,9],[7,8,10,12],[9,12,13,14,15],[3,4,5,7,12,15],[7,9,10,11,15],[10,14,15,16],[10,13,16],[5,6,10,11,12,13,16,17],[13,14,15,17],[6,15,16]];
 const R=Math.random,sec=a=>a[R()*a.length|0];
