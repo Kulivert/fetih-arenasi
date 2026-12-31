@@ -13,7 +13,7 @@ Soruları bil, bölgeleri fethet. Botlarla ya da arkadaşlarınla online oyna.
 Fetih Arenası, Türkiye haritası üzerinde geçen bir bilgi yarışması ve bölge fethi oyunudur. Soruları doğru ve hızlı cevapla, bölgeleri ele geçir, başkentini koru ve haritanın hâkimi ol.
 
 NASIL OYNANIR
-Oyunda üç oyuncu Türkiye haritasındaki 18 bölge için yarışır. Her oyuncu önce başkentini seçer. Sonra bölge yarışı başlar: soruları bilen oyuncular boş bölgeleri ele geçirir. Ardından beş savaş turunda komşu bölgelere saldırır, bölgelerini savunur ve puan toplarsın. Oyun sonunda en çok puanı olan oyuncu kazanır.
+Oyunda üç oyuncu Türkiye haritasındaki 18 bölge için yarışır. Her oyuncu önce başkentini seçer. Sonra bölge yarışı başlar: soruları bilen oyuncular boş bölgeleri ele geçirir. Ardından altı savaş turunda komşu bölgelere saldırır, bölgelerini savunur ve puan toplarsın. Oyun sonunda en çok puanı olan oyuncu kazanır.
 
 İKİ TÜR SORU
 - Şıklı sorular: Dört seçenek arasından doğru cevabı bul.
@@ -57,5 +57,5 @@ Fetih Arenası'nı indir, sorulara hazırlan ve fethetmeye başla.
 - Ekran görüntüleri masaüstü Chrome'da 960×540 görünümle, bot oyunuyla çekildi. Gerçek telefondan alınmadı.
 - Görüntülerde oyun içi sürüm yazısı "v5.11 Beta" görünür (yalnızca menü görüntüsünde). Sürüm değişince menü görüntüsü yenilenebilir.
 - Tanıtım görseli, ekran görüntüleri ve simge, 15 Aralık'ta (v4.91-4.92) değiştirilen yeni kale görselleriyle (Gemini ile üretilen özgün kale) hazırlandı. Kale yeniden üretilmediği sürece bu görseller yenilenmez.
-- Metin doğrulandı: reklam ve gerçek parayla satın alma yok (kodda reklam ya da faturalama kütüphanesi bulunmuyor), 18 bölge ve 5 savaş turu (v7.21) kodda böyle.
+- Metin doğrulandı: reklam ve gerçek parayla satın alma yok (kodda reklam ya da faturalama kütüphanesi bulunmuyor), 18 bölge ve 3 kişilikte 6, 2v2'de 5 savaş turu (v7.22) kodda böyle.
 - Veri güvenliği ve içerik derecelendirme formları ayrıca doldurulacak.

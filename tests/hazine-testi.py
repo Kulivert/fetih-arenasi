@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hazine ve tur sayısı: sandık maç boyunca yerinde kalır, savaşta alan 600 kazanır (400 + 200); savaş 5 turdur.
+"""Hazine ve tur sayısı: sandık maç boyunca yerinde kalır, savaşta alan 600 kazanır (400 + 200); savaş 3 kişilikte 6, 2v2'de 5 turdur.
 
 Kullanım: python3 -I tests/hazine-testi.py
 """
@@ -24,6 +24,6 @@ with sync_playwright() as p:
         g.route('**/*',lambda r:r.continue_() if '127.0.0.1' in r.request.url else r.abort())
         g.add_init_script("localStorage.setItem('fa_nick','Deneme');localStorage.setItem('fa_egt','1');localStorage.setItem('fa_tut','1');localStorage.setItem('fa_tk7','1');localStorage.setItem('sb-test-auth-token','0123456789')")
         g.goto(U);g.wait_for_function("()=>document.querySelector('#menu.mm .mi[data-k=new]')",timeout=30000);g.wait_for_timeout(800);r=g.evaluate(KUR,m4)
-        bak(ad+': 5 savaş turu',r['tur']==5,r);bak(ad+': alınan sandık yerinde kalır, alan 600 kazanır (100 durum)',not r['Y'],r['Y']);bak(ad+': haritada tek sandık',r['say']==1,r);g.wait_for_timeout(500);bak(ad+': sayfa hatası yok',not SH,SH);g.close()
+        bak(ad+': savaş turu sayısı',r['tur']==(5 if m4 else 6),r);bak(ad+': alınan sandık yerinde kalır, alan 600 kazanır (100 durum)',not r['Y'],r['Y']);bak(ad+': haritada tek sandık',r['say']==1,r);g.wait_for_timeout(500);bak(ad+': sayfa hatası yok',not SH,SH);g.close()
     b.close()
 print('SONUÇ:','TAMAM' if not HATA else 'HATA: %d'%len(HATA));sys.exit(1 if HATA else 0)
