@@ -117,6 +117,7 @@ const SB={
  async deleteAccount(){cikti();const r=await cli().rpc("delete_my_account");if(r.error){const m=String(r.error.message||"");throw new Error(/function|schema cache|not find|404/i.test(m)?"Hesap silme için Supabase kurulumu eksik.":"Hesap silinemedi: "+m)}try{await cli().auth.signOut()}catch(e){__ce(e)}gSvSet(null);gOut();wipe();try{localStorage.removeItem("fa_lkc")}catch(e){__ce(e)}return true},
  async signOut(){cikti();try{await cli().auth.signOut({scope:"local"})/* yalnızca bu cihaz: aynı hesabın öbür cihazdaki oyunu kapanmasın */}catch(e){__ce(e)}gOut();wipe()},
  friends(){return tek("friends",async()=>{const r=await cli().rpc("my_friends");if(r.error)throw fe(r.error);return(r.data||[]).map(x=>({id:x.id,nick:x.nick,rel:x.rel,last:x.last_seen?Date.parse(x.last_seen):0,srv:Date.parse(x.srv)||Date.now()}))})},
+ async yilHediye(al){const r=await cli().rpc("yil_hediyesi",{al});if(r.error)throw fe(r.error);return r.data},
  async googleBonus(){try{const r=await cli().rpc("claim_google_bonus");return r.error?null:r.data}catch(e){return null}},
  async myPid(){try{const r=await cli().rpc("my_pid");if(r.error)return"";return/^[A-Z0-9]{7}$/.test(String(r.data||""))?String(r.data):""}catch(e){return""}},
  async friendAdd(n){{const s=await sess();if(s&&s.user&&SB.isGuestEmail(s.user.email)&&!gHas(s.user))throw new Error(FE.misafir_yasak)}const r=await cli().rpc("friend_request",{n:String(n||"")});if(r.error)throw fe(r.error);return r.data},

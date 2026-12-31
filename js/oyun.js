@@ -1107,6 +1107,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  723:["Yeni|Yeni yıl hediyesi: ana menüde 1000 altın. 8 Ocak'a kadar alınabilir."],
   722:["İyileştirme|3 kişilik maçta savaş yeniden 6 tur. Takım Savaşı 5 tur olarak kaldı."],
   721:["İyileştirme|Savaş aşaması 6 turdan 5 tura indi, maçlar daha kısa sürüyor.","Düzeltme|Ana menüdeki kalelerin bazı telefonlarda bulanık görünmesi giderildi."],
   720:["Yeni|Saldırı, bölge seçme, fetih, savunma ve kale onarma işaretleri üç boyutlu olarak yeniden çizildi.","Düzeltme|Bir futbol sorusunun metni düzeltildi."],

@@ -1640,6 +1640,13 @@ button,input,textarea,select{font-family:inherit}
 .ngc .mi>span:last-child{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
 .ngc .mi b{margin:0;font-size:15.5px;font-weight:800;line-height:1.2}.ngc .mi small{margin:0;font-size:12px;line-height:1.25;opacity:1;color:#b9cde6}
 .ngc .tbn{margin-top:clamp(9px,calc(3.2*var(--vh)),14px)}
+/* yeni yıl hediyesi */
+.nws .nwb.yil{display:flex;align-items:center;gap:calc(20*var(--q));width:min(calc(640*var(--q)),calc(95*var(--vw)));padding:calc(20*var(--q)) calc(26*var(--q));overflow:hidden}
+.yl-r{position:relative;z-index:0;flex:0 0 40%}.yl-r img{display:block;width:100%;filter:drop-shadow(0 8px 10px #0008)}
+.yl-y{flex:1;min-width:0}.yl-n{display:block;font:800 calc(58*var(--q))/1 FCz,Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:.06em;color:#ffdf94;background:var(--alt);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 2px #000a)}
+.yil .nwt{margin:calc(6*var(--q)) 0;font-size:max(17px,calc(22*var(--q)))}.yil p{margin:0 0 calc(14*var(--q));font-size:max(13px,calc(14.5*var(--q)))}
+.nwa .nw1:disabled{opacity:.65}.yil .nwa .nw1{display:flex;align-items:center;justify-content:center;gap:calc(9*var(--q));min-width:calc(190*var(--q));min-height:calc(52*var(--q))}.yil .nw1 b{font:800 calc(28*var(--q))/1 FCz,Georgia,serif;font-variant-numeric:lining-nums}
+.yil small{display:block;margin-top:calc(9*var(--q));font-size:max(11px,calc(11.5*var(--q)));color:#b9cde6}
 /* günlük giriş ödülü ve mağaza duyurusu */
 .nws{background:#030c18cf}
 .nws .nwb{position:relative;box-sizing:border-box;width:min(calc(560*var(--q)),calc(95*var(--vw)));max-height:calc(100*var(--vh) - 12px);padding:calc(17*var(--q)) calc(20*var(--q)) calc(18*var(--q));border-radius:calc(20*var(--q));background:var(--plk);box-shadow:var(--cer);animation:shqp .4s cubic-bezier(.2,1.35,.4,1) backwards}
