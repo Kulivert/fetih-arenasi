@@ -40,9 +40,6 @@ Kazandığın altınlarla profilin için görünüm öğeleri alabilirsin. Oyund
 GÜVENLİ ORTAM
 Uygunsuz kullanıcı adları engellenir. İstemediğin oyuncuyu engelleyebilir, hatalı soruları ve kuralları ihlal eden oyuncuları oyun içinden bildirebilirsin. Hesabını Ayarlar bölümünden istediğin zaman silebilirsin.
 
-BETA SÜRÜM
-Fetih Arenası şu anda beta aşamasındadır. Karşılaştığın hataları oyun içindeki Geri Bildirim bölümünden bize iletebilirsin.
-
 Fetih Arenası'nı indir, sorulara hazırlan ve fethetmeye başla.
 
 ## Play Console'da nereye yüklenir

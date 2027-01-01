@@ -205,7 +205,7 @@ Karar (14 Aralık 2026): Google Play'e çıkınca sitedeki APK dağıtımı kald
 
 Telif ve lisans kontrolü: `docs/telif-kontrol.md`.
 
-**Beta yazısı (16 Aralık 2026):** Oyun içi "v… Beta" yazısı, mağaza açıklamasındaki "BETA SÜRÜM" paragrafı ve menü ekran görüntüsü şimdilik kalır. **Ana (üretim) yayına geçerken** kullanıcı kararıyla üçü birlikte kaldırılacak. Üretime geçişte hatırlat.
+**Sürüm numarası (2 Ocak 2027, kullanıcı istedi):** Google Play çıkışıyla oyun v1.0 olur ve "Beta" yazısı kalkar. Sonraki oyun sürümleri hep iki haneli artar: 1.01, 1.02 … 1.10, 1.11 (1.1 yazılmaz, karşılaştırma ondalıktır). Beta dönemi 4.xx-7.xx idi: bu belgede ve kodda geçen v4-v7 numaraları 1.0'dan ESKİDİR. Bu yüzden zorunlu güncelleme denetimi 4 ve üstü numarayı eski sayar (`chkUpd`).
 
 **Müzik güncellemesi (16 Aralık 2026):** Tomentum+ (menü müziği) "yes no problem" diye yazılı cevap verdi (ekran görüntüsü kullanıcıda). sonically_sound'dan (oyun müziği) cevap yok. Aşağıdaki karar yalnızca cevap vermeyen parça için geçerli.
 
@@ -467,7 +467,7 @@ Kullanıcı "üretime geçiyorum / üretime başvuracağım" dediği an bu liste
    - **Google ile giriş (kullanıcı 21 Aralık 2026'da bu köprünün yeni AAB'yle yüklendiğini söyledi; sonraki AAB'lere zaten dahil, tekrar eklemeye gerek yok):** Credential Manager köprüsü (`MainActivity` `gsi`/`gsOut`), `androidx.credentials` 1.6.0, `credentials-play-services-auth` 1.6.0, `googleid` 1.2.1 (`android/app/build.gradle`). Derlemeden önce kullanıcıdan onay al; sunucu kurulumu (`GCID`, Supabase, Google Cloud) bitmeden `google` bayrağı açılmaz.
    - **androidx.fragment 1.8.9 (kodda eklendi, 19 Aralık 2026):** `android/app/build.gradle`'da `playImplementation 'androidx.fragment:fragment:1.8.9'` satırı var; doğrudan kullanılmıyor, silme. Play Console'daki "androidx.fragment:fragment 1.0.0" SDK uyarısını giderir (eski sürümü `app-update` 2.1.0 → `play-services-basement` 18.1.0 getiriyor). Satırın yazımı Gradle ile doğrulandı; bağımlılık çözümlemesi bu ortamda denenmedi (`dl.google.com` kapalı, Google Maven'a erişilemiyor), ilk gerçek deneme yeni AAB derlemesidir. Yükledikten sonra uyarının Console'dan kalktığını kontrol et.
 2. ~~sonically_sound müziği~~: v6.18'de değiştirildi, tamam.
-3. **Beta yazısı:** oyun içi "vX.XX Beta", mağaza açıklamasındaki "BETA SÜRÜM" paragrafı ve menü ekran görüntüsü.
+3. ~~Beta yazısı~~: oyunda ve mağaza metninde v1.0 ile kalktı. Mağazadaki menü ekran görüntüsü yenilenir.
 4. Kapalı test: 12+ test kullanıcısı 14 gün kesintisiz kalmış mı (Console "Üretime erişim başvurusu" kartı).
 
 ## Google ile giriş (21 Aralık 2026'da AÇILDI: v5.46, `version.json` `"google":1`; telefonda denenmedi)

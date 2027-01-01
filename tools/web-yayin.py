@@ -23,6 +23,6 @@ shutil.rmtree(dst, ignore_errors=True)
 os.makedirs(dst)
 tarfile.open(fileobj=io.BytesIO(tar)).extractall(dst, filter="data")
 v = json.load(open(os.path.join(dst, "version.json"), encoding="utf-8"))["v"]
-if "v" + v + " " not in open(os.path.join(dst, "index.html"), encoding="utf-8").read():
+if "– v" + v + "</title>" not in open(os.path.join(dst, "index.html"), encoding="utf-8").read():
     sys.exit("version.json ile index.html sürümü uyuşmuyor")
 print("Kopyalandı: v" + v + " → " + dst)

@@ -6,7 +6,7 @@ Kullanım:
   python3 -I tools/surum.py --kontrol      (yalnızca denetim, dosya yazmaz)
 
 Yaptıkları:
-  1. index.html başlığındaki sürümü yazar (Fetih Arenası – vX.YY Beta).
+  1. index.html başlığındaki sürümü yazar (Fetih Arenası – vX.YY).
   2. Notlar verildiyse RELN listesinin en üstüne ekler (js/oyun.js içinde; yoksa var olanı ister).
   3. data/*.js ve vendor/ dosyalarının içerik özetini (?v=) index.html ve js/*.js içinde, js/*.js ve css/*.css
      dosyalarının özetini index.html'de günceller.
@@ -190,7 +190,7 @@ def main():
     if len(rk) != 1:
         die("RELN listesi tam bir js dosyasında olmalı (bulunan: %d)" % len(rk))
     rk = rk[0]
-    cur = re.search(r"Fetih Arenası – v(\d+\.\d+) Beta", s)
+    cur = re.search(r"Fetih Arenası – v(\d+\.\d+)(?: Beta)?", s)
     if not cur:
         die("başlıkta sürüm bulunamadı")
     if check_only:
@@ -200,7 +200,7 @@ def main():
             die("sürüm numarası ver: tools/surum.py 4.78 \"Yeni|…\"")
         ver = args[0]
         notes = args[1:]
-        s = s.replace(cur.group(0), "Fetih Arenası – v%s Beta" % ver)
+        s = s.replace(cur.group(0), "Fetih Arenası – v%s" % ver)
         key = ver.replace(".", "")
         has = re.search(r"\n\s*%s:\[" % key, js[rk])
         if notes:
