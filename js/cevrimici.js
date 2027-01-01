@@ -1228,17 +1228,22 @@ function bldKart(n){const e=document.createElement("div");e.className="ovl nws";
 async function walBuy(id){const sb=SBX(),it=SHOP.find(x=>x[0]==id);const r=await sb.shopBuy(id,CAT?prOf(it):null);walApply(r);if(r&&r.set)setTimeout(()=>setDone(r.set),500);return r}
 // --- kazanç kancaları
 // Maç bileti: maç başında sunucudan alınır, maç sonu altın, TP ve görev ödülünü sunucu bu bilete göre hesaplayıp verir (supabase-v306.sql).
-// MBL süren maçın bileti, MBE sunucuda bilet yok (eski yol). Gönderilemeyen sonuç fa_bt'de bekler, bağlantı gelince bir kez daha denenir.
+// MBL süren maçın bileti, MBE sunucuda bilet yok (eski yol). Gönderilemeyen sonuçlar fa_bt'de sırayla bekler (en çok 5 saat), bağlantı gelince
+// her biri kendi biletiyle gönderilir. MBG: şu an gönderilen biletler, aynı sonuç iki koldan gönderilmez.
 let MBL=null,MBE=0,GMS=null;
 function mbAc(mid){if(MBE||(typeof TUT!=="undefined"&&TUT.on))return;const b=MBL={mid:mid||null,id:null};let n=0;
  const run=async()=>{if(MBL!==b||b.id||MBE)return;const sb=SBX();try{if(!sb||!sb.matchOpen||!await sb.session())return;const r=await sb.matchOpen(b.mid);if(r===false){MBE=1;return}b.id=r}catch(e){__ce(e)}if(!b.id&&++n<12)window.setTimeout(run,20000)};run()}
 window.mbAc=mbAc;
-const mbSakla=o=>{try{if(o)localStorage.setItem("fa_bt",JSON.stringify(o));else localStorage.removeItem("fa_bt")}catch(e){__ce(e)}};
-async function mbKapat(u,t,o){const sb=SBX();bldKoy("fa_blm",1);mbSakla({u,t,o,z:Date.now()});
- for(const w of[0,3000,9000]){if(w)await new Promise(z=>window.setTimeout(z,w));try{const r=await sb.matchClose(t,o);if(r){mbSakla(null);ROZ=0;return r}}catch(e){mbSakla(null);__ce(e);return null}}return null}
+const MBG=new Set(),mbOku=()=>{try{const x=JSON.parse(localStorage.getItem("fa_bt")||"null");return(Array.isArray(x)?x:[x]).filter(o=>o&&o.t&&Date.now()-o.z<=5*36e5)}catch(e){__ce(e);return[]}},/* v7.25 ve öncesi tek nesne yazıyordu */
+ mbYaz=l=>{try{if(l.length)localStorage.setItem("fa_bt",JSON.stringify(l.slice(-20)));else localStorage.removeItem("fa_bt")}catch(e){__ce(e)}},mbSil=t=>mbYaz(mbOku().filter(x=>x.t!==t));
+async function mbKapat(u,t,o){const sb=SBX();bldKoy("fa_blm",1);mbYaz(mbOku().filter(x=>x.t!==t).concat({u,t,o,z:Date.now()}));MBG.add(t);
+ try{for(const w of[0,3000,9000]){if(w)await new Promise(z=>window.setTimeout(z,w));try{const r=await sb.matchClose(t,o);if(r){mbSil(t);ROZ=0;return r}}catch(e){mbSil(t);__ce(e);return null}}return null}finally{MBG.delete(t)}}
 let MBS=0;
-async function mbSon(){if(MBS||navigator.onLine===false)return;let o=null;try{o=JSON.parse(localStorage.getItem("fa_bt")||"null")}catch(e){__ce(e)}if(!o||!o.t||Date.now()-o.z<15000)return;if(Date.now()-o.z>5*36e5)return mbSakla(null);
- MBS=1;try{const sb=SBX(),s=sb&&sb.matchClose&&await sb.session();if(s&&s.user.id===o.u){const r=await sb.matchClose(o.t,o.o);if(r){mbSakla(null);mbGoster(r,0)}}}catch(e){mbSakla(null);__ce(e)}finally{MBS=0}}
+// matchClose ağ hatasında null döner: sonuç sırada kalır. Sunucu reddederse hata fırlatır: yalnızca o sonuç düşer.
+async function mbSon(){if(MBS){MBS=2;return}if(navigator.onLine===false)return;const l=mbOku();mbYaz(l);if(!l.length)return;
+ MBS=1;let g=0;try{const sb=SBX();if(sb&&sb.matchClose)for(const x of l){if(MBG.has(x.t)||Date.now()-x.z<15000)continue;
+  if(g)await new Promise(z=>window.setTimeout(z,3700));/* önceki ödülün yazısı okunsun, yeni yazı eskisini siler */g=0;if(navigator.onLine===false)break;const s=await sb.session();if(!s)break;if(x.u!==s.user.id)continue;
+  try{const r=await sb.matchClose(x.t,x.o);if(r){mbSil(x.t);g=r.added>0;mbGoster(r,0)}}catch(e){mbSil(x.t);__ce(e)}}}catch(e){__ce(e)}finally{const y=MBS>1;MBS=0;if(y)mbSon()}}/* gönderim sürerken gelen çağrı unutulmaz, sonunda bir kez daha bakılır */
 window.addEventListener("online",()=>window.setTimeout(mbSon,2000));
 /* Takım Savaşı'nda kalesi düşüp maçtan çıkan oyuncu (kullanıcı kararı): izleseydi alacağı ödülün aynısını alır, ama maç sonuçlanınca.
    Online maçta sonucu maçı bitiren oyuncular belirler, sunucu match_late ile verir (supabase-v308.sql). Bekleyen maçlar fa_gec'te durur, ana menüde sorulur.
@@ -1255,7 +1260,7 @@ window.elCik=function(){if(!M4||!elim[0]||ph=="over"||typeof TUT!=="undefined"&&
  (async()=>{const sb=SBX();let s=null;try{s=sb&&sb.matchClose&&await sb.session()}catch(e){__ce(e)}if(!s||!b||!b.id)return;
   const r=await mbKapat(s.user.id,b.id,Object.assign(o,{place:won?1:2,es:null}));if(r&&!r.why&&!r.dup)macKart(r,won,null)})()};
 const anaMenu=()=>{const m=$("menu");return m&&m.style.display!="none"&&m.classList.contains("mm")&&!document.body.classList.contains("ing")&&!document.querySelector(".cfm,.ovl,.jsel")};
-async function gecBak(){if(GCB||navigator.onLine===false||!anaMenu())return;const l=gecOku();if(!l.length)return;GCB=1;let x=null;
+async function gecBak(){if(document.hidden||GCB||navigator.onLine===false||!anaMenu())return;const l=gecOku();if(!l.length)return;GCB=1;let x=null;
  try{const sb=SBX(),s=sb&&sb.matchLate&&await sb.session();if(!s)return;x=l.find(y=>y.u===s.user.id);if(!x)return;
   const r=await sb.matchLate(x.t,x.o);if(!r||r.wait)return;gecYaz(gecOku().filter(y=>y.t!==x.t));if(r.why||r.dup)return;
   const won=r.place===1;try{window.__dlG=0;dlRecord(sySay(x.s),won);dlToast()}catch(e){__ce(e)}
