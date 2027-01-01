@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Firebase uygulama ayarları (google-services.json'daki değerler). Gizli değildir, her uygulamanın içinde açık durur.
+     Bildirim gönderme yetkisi vermez; o anahtar yalnızca Supabase gizli ayarlarındadır. -->
+<resources>
+  <string name="gcm_defaultSenderId" translatable="false">355805721801</string>
+  <string name="google_app_id" translatable="false">1:355805721801:android:c101d03305aa1605bec918</string>
+  <string name="google_api_key" translatable="false">AIzaSyD53Zkw3_ZRPPNZ6boTwoig8dwWWya6aBs</string>
+  <string name="project_id" translatable="false">fetih-arenasi-66e16</string>
+  <color name="bildirim">#E0A32E</color>
+</resources>
