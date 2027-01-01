@@ -1222,7 +1222,7 @@ window.setInterval(()=>{if(!document.hidden)bldBak()},2500);
 const BLZ='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffcf5c" d="M12 22a2.3 2.3 0 0 0 2.3-2.200H9.700A2.300 2.300 0 0 0 12 22m7-6.200V11c0-3.300-1.800-6-5-6.800v-.7a2 2 0 0 0-4 0v.7C6.800 5 5 7.700 5 11v4.800l-2 2v1h18v-1z"/></svg>';
 // İlk maçtan sonra bir kez sorulur, "Şimdi Değil" denirse bir hafta sonra bir kez daha
 function bldKart(n){const e=document.createElement("div");e.className="ovl nws";
- e.innerHTML=`<div class="nwb bldk"><div class="nwc">${BLZ}</div><b class="nwt">Haberin Olsun</b><p>Arkadaşın seni oyuna çağırınca ve ödülün hazır olunca bildirim gönderelim.</p><div class="nwa"><button class="nw2">Şimdi Değil</button><button class="nw1">Bildirimleri Aç</button></div></div>`;
+ e.innerHTML=`<div class="nwb bldk"><div class="nwc">${BLZ}</div><b class="nwt">Bildirimleri Aç</b><p>Oyun davetlerini ve günlük ödüllerini kaçırma.</p><div class="nwa"><button class="nw2">Şimdi Değil</button><button class="nw1">Bildirimleri Aç</button></div></div>`;
  document.body.appendChild(e);e.querySelector(".nw2").onclick=()=>{sfx("tikla");e.remove();bldKoy("fa_blz",{n:n+1,z:Date.now()})};
  e.querySelector(".nw1").onclick=()=>{sfx("tikla");e.remove();bldKoy("fa_bld",2);BLS=1;bldIs("sor")}}
 async function walBuy(id){const sb=SBX(),it=SHOP.find(x=>x[0]==id);const r=await sb.shopBuy(id,CAT?prOf(it):null);walApply(r);if(r&&r.set)setTimeout(()=>setDone(r.set),500);return r}
