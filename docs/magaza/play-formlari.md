@@ -6,9 +6,8 @@ Kaynak: `gizlilik.html` (21 Aralık 2026 sürümü) ve kod. Güncelleme 21 Aral�
 https://fetiharenasi.com/gizlilik.html
 
 ## Oturum açma bilgileri (uygulama erişimi)
-- "Tüm veya bazı işlevler özel erişim gerektirir" seçilir (online oyun hesap ister).
-- Giriş yolları: **Google ile Devam Et** ve **Misafir olarak oyna**. Play incelemecisi için hesap bilgisi vermeye gerek yok, talimata "Giriş ekranında 'Misafir olarak oyna'ya basın, bir kullanıcı adı seçin. Botlarla ve hızlı eşleşmeyle oynanır. Arkadaş ve oda özellikleri Google hesabı ister." yazılır. Test için Google hesabı gerekmez.
-- Botlarla oyun hesap istemez; talimata "Botlarla modu hesapsız oynanır, Online için hesap gerekir" yazılır.
+- "Tüm veya bazı işlevler özel erişim gerektirir" seçilir: oyun giriş ekranıyla açılır.
+- Hesap bilgisi vermeye gerek yok. Talimat: "Giriş ekranında 'Misafir olarak oyna' düğmesine basın ve bir kullanıcı adı yazın. Şifre ya da e-posta istenmez. Kısa bir eğitim maçından sonra ana menü açılır; botlarla oyun ve hızlı eşleşme misafir hesabıyla oynanır. Arkadaş ekleme ve özel oda Google hesabı ister."
 
 ## Reklam
 Hayır, uygulamada reklam yok.
@@ -31,11 +30,12 @@ Toplanan veriler:
 - Fotoğraf: profil fotoğrafı (Google ile giriş yapanlarda Google profil fotoğrafı otomatik alınır, oyuncu değiştirebilir; diğer oyunculara görünür).
 - Uygulama etkinliği: maç sonuçları, kupa, ilerleme, arkadaş listesi, geri bildirim ve bildirim metinleri (kullanıcı tarafından oluşturulan içerik).
 - Uygulama bilgisi ve performansı: hata raporları (sürüm, cihaz türü, ekran).
-Toplanmayanlar: konum, finansal bilgi, cihaz kimliği, reklam kimliği, kişi listesi, mikrofon/ses.
-- Paylaşım: Hayır (Supabase ve Brevo hizmet sağlayıcıdır, Play tanımına göre "paylaşım" sayılmaz).
+- Cihaz veya diğer kimlikler: bildirim kimliği (Firebase). Yalnızca oyuncu bildirimlere izin verirse; isteğe bağlı; amaç: uygulama işlevselliği. (Yeni AAB ile gelir.)
+Toplanmayanlar: konum, finansal bilgi, reklam kimliği, kişi listesi, mikrofon/ses.
+- Paylaşım: Hayır (Supabase, Google Firebase ve Brevo hizmet sağlayıcıdır, Play tanımına göre "paylaşım" sayılmaz).
 - Aktarımda şifreleme: Evet (HTTPS).
 - Silme isteği: Evet. Oyun içinde Profil > Hesabım > Hesabı Sil. Web: https://fetiharenasi.com/hesap-sil.html
-- Veri toplama zorunlu mu: Hesap açmak isteğe bağlı (botlarla hesapsız oynanır). Online için hesap gerekir.
+- Veri toplama zorunlu mu: Kullanıcı adı ve kimliği zorunlu (giriş ekranı vardır). E-posta ve fotoğraf isteğe bağlı (yalnızca Google ile girişte), bildirim kimliği isteğe bağlı.
 
 ## Resmi kurum uygulamaları
 Hayır.
@@ -49,4 +49,4 @@ Hiçbiri.
 ## Kategori ve iletişim
 - Kategori: Oyun > Bilgi yarışması (Trivia).
 - İletişim e-postası (mağazada herkese görünür): support@fetiharenasi.com (21 Aralık 2026: Cloudflare e-posta yönlendirme, kullanıcının Gmail adresine düşer).
-- Web sitesi (isteğe bağlı): https://kulivert.github.io/fetih-arenasi/
+- Web sitesi (isteğe bağlı): https://fetiharenasi.com
