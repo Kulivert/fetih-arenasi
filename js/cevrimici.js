@@ -517,7 +517,7 @@ function psSend(){psShow(PSS);RS().forEach(s=>OL.rem[s]&&send(s,{t:"ps",a:[PSS?P
 function dreveal(){const D=DFR;if(!D)return;SPYW=null;clearTimeout(D.tm);DFR=null;Object.values(PEND).forEach(E=>{if(E.k=="mc"&&D.ps.includes(E.slot)&&!E.bit){E.bit=1;E.ok=false}});OLH.psEnd();const a=D.q[1],picks=D.ps.map(x=>[x,D.pk[x]==null?null:D.pk[x]]).filter(x=>x[1]!=null);
  D.ps.forEach(p=>{if(p==0)window.RVL&&window.RVL({a,picks});else if(OL.rem[p])send(p,{t:"rv",a:[{a,picks:picks.map(x=>[pq(x[0],p),x[1]])}]})});
  [0].concat(RS()).forEach(s=>{if(D.ps.includes(s))return;if(s==0)specE(a,picks);else if(OL.rem[s])send(s,{t:"sqe",a:[a,picks.map(x=>[pq(x[0],s),x[1]])]})});jkAc()}
-function specQ(tt,q,who,vs){seenAdd(q[0]);const d=$("q"),o=q.slice(1).sort(()=>Math.random()-.5),i=tt.indexOf('<span class="qq">'),tok=++SPQ,w=vs||{r:"w",l:[who]},qa=sqMC(d,w,sqFz(w,i<0?"":tt.slice(0,i)),q,i<0?tt:tt.slice(i),o);
+function specQ(tt,q,who,vs){seenAdd(q[0]);const d=$("q"),o=karistir(q.slice(1)),i=tt.indexOf('<span class="qq">'),tok=++SPQ,w=vs||{r:"w",l:[who]},qa=sqMC(d,w,sqFz(w,i<0?"":tt.slice(0,i)),q,i<0?tt:tt.slice(i),o);
  tbRun($("tf"),20000);specTap(d,qa,vsNm(vs,who));
  window.__spk=tok;specTimer(d);{const nw=Date.now(),qq=SJQ.filter(z=>nw-z[2]<4000);SJQ=[];qq.forEach(z=>specJ(z[0],z[1],1))}}
 let SJQ=[];function specJ(k,x,q){const d=$('q'),qa=$('qa');if(!window.__spk||!d||!qa||d.style.display=='none'){if(!q)SJQ.push([k,x,Date.now()]);return}if(k==0&&Array.isArray(x))[...qa.children].forEach(b=>{if(x.includes(b.dataset.a)){b.disabled=true;b.classList.add('el')}});}
