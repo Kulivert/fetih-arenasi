@@ -3,7 +3,7 @@
 Türkçe bilgi yarışması ve bölge fethi oyunu. Site GitHub Pages'te. Android uygulaması bir WebView kabuğu: siteyi yükler, Play sürümü internet yokken kendi içindeki kopyayı açar. Online taraf Supabase.
 
 ## Dosya yapısı
-- `index.html` (~14 KB): sayfa iskeleti, küçük açılış betikleri ve diğer dosyalara bağlantılar (`?v=` özetleriyle).
+- `index.html` (~50 KB): sayfa iskeleti, küçük açılış betikleri ve diğer dosyalara bağlantılar (`?v=` özetleriyle).
 - `css/oyun.css`: tüm arayüz stili.
 - `js/rakip.js`: botların oynadığı karakterler (portre, özellik, konuşma); `oyun.js`'ten önce yüklenir.
 - `js/gok.js`: canlı menü arka planı, maçın vakti ve menü düğmelerindeki kar şeritleri (v7.12); `oyun.js`'ten önce yüklenir, bu yüzden dosyanın kendi satırlarında `$`, `svg` gibi adlar henüz yoktur (işlevlerin içinde vardır).
@@ -38,7 +38,7 @@ Kaynak: obra/superpowers (MIT), yalnızca ilkeler. Dal/worktree, yardımcı ajan
 - `/grill-me`: Bir plan ya da fikri yapmadan önce kullanıcıyı sorularla netleştirir (`.claude/skills/grill-me`).
 - `/handoff`: Sohbeti `docs/devir-notu.md` dosyasına devir notu olarak yazar (`.claude/skills/handoff`).
 Kaynak: mattpocock/skills (MIT), Türkçeye uyarlandı.
-- `ui-ux-pro-max`: Arayüz rehberi; 141 kullanılabilirlik kuralı, renk, yazı ve hareket verisi. Arayüz işlerinde kendiliğinden devreye girer (`.claude/skills/ui-ux-pro-max`, kaynak nextlevelbuilder/ui-ux-pro-max-skill, MIT). Örnek: `python3 -I .claude/skills/ui-ux-pro-max/scripts/search.py "touch target" --domain ux`.
+- `ui-ux-pro-max`: Arayüz rehberi; 141 kullanılabilirlik kuralı, renk, yazı ve hareket verisi. Arayüz işlerinde kendiliğinden devreye girer (`.claude/skills/ui-ux-pro-max`; git'te izlenmez, yalnızca klasörün bulunduğu bilgisayarda çalışır; kaynak nextlevelbuilder/ui-ux-pro-max-skill, MIT). Örnek: `python3 -I .claude/skills/ui-ux-pro-max/scripts/search.py "touch target" --domain ux`.
   Bu projede yalnızca mevcut tasarıma uygun **denetim ve iyileştirme** için kullanılır. Yeni tasarım sistemi, yeni renk paleti ya da yeni yazı tipi önerilerini kullanıcı onaylamadan uygulama; oyunun görsel kimliği korunur. Çakışmada `CLAUDE.md` kuralları geçerlidir (emoji yok, kısa resmî Türkçe metin).
 
 ## Oyun arayüzü kuralları
@@ -175,6 +175,7 @@ Karar (14 Aralık 2026): Google Play'e çıkınca sitedeki APK dağıtımı kald
 - `tests/odul-sql-testi.py` (v7.11): `match_close`, `match_late`, `report_match` ve `report_match4` kuralları, yerel Postgres'teki deneme veritabanında 40 senaryo (~10 sn). Bu işlevlere dokununca çalıştır.
 - `tests/profil-testi.py` (v7.11): `profiles` tablosundan e-posta yalnızca yönetici için istenir (~10 sn).
 - `tests/karistirma-testi.py` (~20 sn): karıştırıcı ve gerçek soru ekranları binlerce kez çalıştırılır; doğru cevap her konuma eşit düşüyor mu, 50/50 hep iki yanlışı eşit sıklıkta eliyor mu. Karıştırma yalnızca `karistir` (`rnd` aynı işlev) ile yapılır, `sort` içinde rastgele karşılaştırma kullanılmaz; `qSade`nin alfabetik sırası değişmez.
+- `tests/odul-kuyrugu-testi.py` (v7.26, ~1 dk): bağlantı yokken biten maçların sonuçları `fa_bt` dizisinde sırayla bekler (en çok 20 kayıt, 5 saat). Ağ hatasında (`matchClose` null) sonuç sırada kalır, sunucu reddinde (hata) yalnızca o sonuç düşer, her bilet bir koldan gönderilir (`MBG`), iki ödül yazısı üst üste binmez. Aynı test `gecBak`ın arka planda istek yapmadığını da denetler.
 - `tests/bildirim-testi.py` (v7.24, ~2 dk; bölümler `1 2 3 4 5 boy` yan yana çalışır): sahte uygulama köprüsüyle izin kartı, Ayarlar satırı, çıkış, davete dokununca odaya giriş. Gerçek Firebase denenmez.
 - `tests/oda-guvenlik-testi.py` (v7.10): iletinin göndereni kanaldan bilinir mi, şifre ve davet sunucuda mı, soru paketinde cevap yok mu, şık, sayı, süre ve jokerler oda sahibinde mi değerlendiriliyor (~2 dk). Oda, soru ya da joker koduna dokununca çalıştır.
 - `tests/cift-sans-testi.py` (v7.16, ~1 dk): Çift Şans'ta ilk cevabın sonucu oda sahibinde ve konukta hemen görünüyor mu, joker rozeti bilgi yazısını kapatıyor mu.
@@ -196,7 +197,7 @@ Karar (14 Aralık 2026): Google Play'e çıkınca sitedeki APK dağıtımı kald
   - Ekran durumları `body` sınıflarıdır: `d-mn` menü açık, `d-mm` ana menü, `d-qa` soru açık, `d-fm` ferman, `d-th` temalı soru, `d-st` sıra şeridi, `d-sr` Seri Modu (`oyun.js`, değişimi izleyip kendisi yazar). CSS'te `:has(...[style*=...])` ve `body:has(...)` YAZILMAZ: her yazı ve biçim değişikliğinde bütün sayfa yeniden hesaplanıyordu, zayıf telefonda bölge el değiştirince ekran 1 sn donuyordu. Renk değişkeni `cv()` ile okunur, `getComputedStyle` döngü içinde çağrılmaz.
 - Sıra ve devralma (v6.37, 24 Aralık 2026, gerçek maçta görülen hata): `TDN`/`TDK` sıradaki hamlenin bittiğini (1) ya da bir kalenin düştüğünü (2) tutar, `snap` içinde `dn` olarak konuklara gider. Ev sahibi o arada ayrılırsa `devral()` bitmiş hamleyi yeniden oynatmaz. `RB0` turun başladığı sıradır, 2v2'de devralan kişide 0 olmayabilir. Online'da elenen ev sahibinin düğmeye basması beklenmez. Maç zaten bitiyorsa (`sonMu()`) "Oyunu İzle" ekranı açılmaz, doğrudan sonuç gelir.
 - Joker ekranı açıkken devir (v7.00): oda sahibi seçim sürerken çıkarsa `becomeHost` bunu açık `.jsel`den anlar (`JSD`), `devral()` seçimi `jkSelect(macBas)` ile yeni oda sahibinde baştan açar; alınmış armalar (`ARMA`) kalır, jokerler yeniden seçilir. Seçim sırasında kopup dönen konuğa `JSJOIN` kalan süreyle ekranı yeniden açar. `start()` ilk kopyayı (`OLH.init`) `ph`, `round`, `oi` ve `turn` atandıktan sonra yollar, yoksa oda sahibi ilk saniyelerde çıkınca maç takılır. Denetim: `tests/takim-testi.py devir`.
-- `tests/ekran-testi.py`: 15 ekran boyutunda taşma/kesilme/üst üste binme. Sonucu, değişiklikten önceki çalıştırmayla karşılaştır. v5.32'den beri `--hızlı` 35 senaryoda 0 sorun verir (önceki 10 küçük dokunma alanı notu giderildi).
+- `tests/ekran-testi.py`: 15 ekran boyutunda taşma/kesilme/üst üste binme. Sonucu, değişiklikten önceki çalıştırmayla karşılaştır. v5.32'den beri `--hızlı` 0 sorun verir (v7.25'te 55 senaryo) (önceki 10 küçük dokunma alanı notu giderildi).
 - Elle deneme için yerel sunucu: `python3 -m http.server 8765` (aynı komutta başlat, kabuk dizini sıfırlanır). Service worker yalnızca http üzerinden çalışır, `file://` ile çalışmaz.
 - Proxy'nin accounts.google.com için verdiği 403'ler zararsızdır.
 

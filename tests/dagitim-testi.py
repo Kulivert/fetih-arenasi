@@ -52,7 +52,7 @@ def bolum(b,ad):
     for i,(N,Z,F) in enumerate(R):
         g=lambda k:'Sen' if k==i else nm[k];kim=nm[i]
         if ad=='takım':
-            t=[y.replace('’',"'") for y in N if y.startswith('BÖLGELER')];bak('takım: bildirim doğru ('+kim+')',t==["BÖLGELER PAYLAŞILDI|"+(nm[2-i]+" ile ikiniz bildiniz, 2'şer bölge seçeceksiniz" if i in(0,2) else "Aynı takımdan %s ve %s bildi, 2'şer bölge seçecek"%(nm[0],nm[2]))] and not any('ura' in y.lower().split() for y in N),N)
+            t=[y.replace('’',"'") for y in N if y.startswith('BÖLGELER')];bak('takım: bildirim doğru ('+kim+')',t==["BÖLGELER PAYLAŞILDI|"+(nm[2-i]+" ile ikiniz bildiniz, ikişer bölge seçeceksiniz" if i in(0,2) else "Aynı takımdan %s ve %s bildi, ikişer bölge seçecek"%(nm[0],nm[2]))] and not any('ura' in y.lower().split() for y in N),N)
         elif ad=='tek':bak('tek: bildirim doğru ('+kim+')',N[-1:]==['BÖLGE KAZANDI|'+('Tek başına bildin, 4 bölge seçeceksin' if i==3 else nm[3]+' tek başına bildi, 4 bölge seçecek')],N)
         else:
             bak(ad+': düello yazısı payları söylüyor ('+kim+')',any(y=='DÜELLO|'+{'ikili':'En yakın cevap 3, ikinci cevap 1 bölge alır','üçlü':'En yakın cevap 2, diğerleri 1 bölge alır','dörtlü':'En yakın cevap 2, sonraki iki cevap 1 bölge alır'}[ad] for y in N),N)

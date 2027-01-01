@@ -365,9 +365,9 @@ function ferman(a,rows,fn,o){specEnd();const d=$("q"),f=x=>x.v==null||!isFinite(
 function showRank(a,rows,fn,al){const q=window.DQT,r=window.RQT||q||window.LQN,me=rows.findIndex(x=>x[0]==0),iy=(x,i)=>al==2?x[0]==0:al?i==0||!!M4&&(x[0]&1)==(rows[0][0]&1):+x[3]>0;window.DQT=null;window.RQT=null;
  ferman(a,rows.map((x,i)=>{const c=+x[3]||0,y=iy(x,i);return{n:x[0],v:x[1],ms:x[2],w:al!=2&&i==0&&y,iy:y,t:al==2?`<b class="srb">${c}. sıra</b>`:al?y?"Kazandı":"Kaybetti":c?"+"+c+" bölge":"Bölge yok"}}),fn,{q,r,ses:me<0||al==2?"take":iy(rows[me],me)?"kazandi_duello":"no",T:5600})}
 /* Takım Savaşı'nda bölge dağıtımı (kullanıcı kararı, v7.06): dört oyuncu da cevaplar, her soruda 4 bölge dağıtılır.
-   Tek bilen dördünü de alır. Bilen iki kişi aynı takımdansa tahmin sorulmaz, 2'şer alırlar: puanı düşük olan önce seçer, eşitse anında rastgele (ekranda kura gösterilmez).
+   Tek bilen dördünü de alır. Bilen iki kişi aynı takımdansa tahmin sorulmaz, ikişer alırlar: puanı düşük olan önce seçer, eşitse anında rastgele (ekranda kura gösterilmez).
    Öbür durumlarda tahmin sorusu gelir; en yakın cevap hem önce seçer hem çok alır: iki bilen 3-1, üç bilen 2-1-1, dört bilen 2-1-1-0. */
-const EKS={1:"1'er",2:"2'şer"},payB=(n,N)=>n==2?[N>1?N-1:1,N>1?1:0]:Array.from({length:n},(x,i)=>i>2||i>=N?0:i?1:Math.max(1,N-2));
+const EKS={1:"birer",2:"ikişer"},payB=(n,N)=>n==2?[N>1?N-1:1,N>1?1:0]:Array.from({length:n},(x,i)=>i>2||i>=N?0:i?1:Math.max(1,N-2));
 function expRound4(){busy=true;EXPP=null;clr();turn=-1;glow();OL.on&&!OL.g&&OLH.snap();exqSet({},[]);
  esit(0,()=>groupMC([0,2,1,3],d1(Q,asked),har(res=>{const ok=[0,2,1,3].filter(p=>res[p]),n=ok.length,N=Math.min(4,neut().length),nxt=()=>{exqSet({},[]);esit(900,step)},
   dag=L=>{const S=L.filter(x=>x[1]>0),o={};S.forEach(x=>o[x[0]]=x[1]);exqSet(o,S.map(x=>x[0]));const run=i=>i>=S.length?nxt():expPicks(S[i][0],S[i][1],()=>run(i+1));run(0)};
@@ -1110,6 +1110,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  728:["Düzeltme|Bağlantı kesikken biten maçların ödülleri bağlantı gelince sırayla teslim ediliyor.","İyileştirme|Ekran yazılarındaki terimler tek biçime getirildi."],
   725:["Düzeltme|Sorularda doğru cevap artık dört şıkkın her birine eşit olasılıkla düşüyor."],
   724:["Yeni|Android uygulamasında telefon bildirimleri: oyun daveti, arkadaşlık isteği ve günlük hatırlatmalar. Uygulamanın yeni sürümüyle gelir."],
   723:["Yeni|Yeni yıl hediyesi: ana menüde 1000 altın. 8 Ocak'a kadar alınabilir."],

@@ -2,3 +2,4 @@ __pycache__/
 jtest_tmp.html
 android/app/src/play/assets/
 node_modules/
+.claude/skills/ui-ux-pro-max/
