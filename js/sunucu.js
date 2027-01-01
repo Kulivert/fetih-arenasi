@@ -243,7 +243,7 @@ const OD={bek:9000,uid,
    İletiye eklenenler: _g gönderenin dizisi, _n ileti sırası, _b hâlâ onay bekleyen en eski sıra, _a karşıdan sırayla alınan son ileti (_h dizisinde), _z çıkış saati, _e karşıdan son alınan _z ve bekletildiği süre (gidiş dönüş bununla ölçülür), _d: arada eksik ileti var, hemen yeniden gönder. Onay, giden bir sonraki iletiyle ya da ONB ms sonra kendi başına gider.
    SAYSIZ türler sayılmaz (kendileri zaten yinelenir). OMR ms'den eski ileti artık işe yaramaz, atılır. */
 const SAYSIZ=["la","hi","hello","hb"],OMR=20000,ONB=900;
-function odaAc(hal0){let S=hal0;const ben=S.ben,peer=String(ben),H=[],P=[],D=[],K={},pend={};let kapali=false,tz=0,basla=false,nt=0,dz=0,duy=null;
+function odaAc(hal0){let S=hal0;const ben=S.ben,peer=String(ben),H=[],P=[],D=[],K={},pend={};let kapali=false,tes=0,taze=Date.now(),tz=0,basla=false,nt=0,dz=0,duy=null;
  const uye=n=>S.uye.find(u=>String(u.n)===String(n)),ev=()=>S.sahip===ben,cagir=(L,x)=>L.slice().forEach(f=>{try{f(x)}catch(e){console.error(e)}}),
   bekle=(m,a)=>{try{window.OLWAIT&&window.OLWAIT(m,a)}catch(e){__ce(e)}},sil=m=>{if(pend[m]){clearTimeout(pend[m]);delete pend[m];bekle(m,0)}},
   gitti=m=>{sil(m);if(!kapali&&K[m])cagir(P,{left:[{peer:m}],joined:[]})},
@@ -272,7 +272,7 @@ function odaAc(hal0){let S=hal0;const ben=S.ben,peer=String(ben),H=[],P=[],D=[],
    Promise.all([dene("oku","oda:"+S.id+":"+m+":"+ben,{al:(o,p)=>{if(kapali||k.bit||o!=="m")return;k.son=Date.now();geldi(m,k,netSafe(p))},var:(x,y,ms)=>varlik(m,x,y,ms)}),dene("yaz","oda:"+S.id+":"+ben+":"+m,{iz:peer,ac:()=>setTimeout(()=>bosalt(k),0)})]).then(()=>{if(kapali||k.bit)return;bosalt(k);if(ev())gonder(m,{t:"hi"})})},
   gonder=(m,d)=>{const k=K[m];if(!k)return;if(!SAYSIZ.includes(d.t)){k.gb.push({n:++k.gn,t:Date.now(),s:0,d});return akit(k)}if(k.yaz&&k.yaz.hazir()&&!k.q.length)k.yaz.yolla("m",d);else{k.q.push([Date.now(),d]);if(k.q.length>80)k.q.shift()}},
   bagla=()=>{const L=ev()?S.uye.filter(u=>u.n!==ben&&u.d==="var").map(u=>String(u.n)):[String(S.sahip)];Object.keys(K).forEach(m=>L.includes(m)||kapat(m));L.forEach(ac)},
-  uygula=y=>{if(kapali||!y)return S;y=netSafe(y);if(y.hata){if(["yok","cikti","atildi"].includes(y.hata)){const e=S;S=Object.assign({},S,{durum:"bitti"});cagir(D,{hata:y.hata,eski:e})}return S}if(y.id!==S.id||y.ep<S.ep)return S;const e=S;S=y;bagla();if(JSON.stringify(e)!==JSON.stringify(y))cagir(D,{hal:y,eski:e});return S},
+  uygula=y=>{if(kapali||!y)return S;y=netSafe(y);if(!y.hata)taze=Date.now();else{if(tes)return S;if(["yok","cikti","atildi"].includes(y.hata)){const e=S;S=Object.assign({},S,{durum:"bitti"});cagir(D,{hata:y.hata,eski:e})}return S}if(y.id!==S.id||y.ep<S.ep)return S;const e=S;S=y;bagla();if(JSON.stringify(e)!==JSON.stringify(y))cagir(D,{hal:y,eski:e});return S},
   nabiz=async()=>{if(kapali)return;try{const y=await OD.rpc("oda_nabiz",{p_oda:S.id});uygula(y);if(basla&&ev()&&S.durum==="lobi")await OD.rpc("oda_basla",{p_oda:S.id})}catch(e){__ce(e)}},
   dur=()=>{kapali=true;clearInterval(nt);clearInterval(tz);clearTimeout(dz);Object.keys(pend).forEach(sil);Object.keys(K).forEach(kapat);if(duy)duy.kapat()};
  nt=setInterval(nabiz,4000);tz=setInterval(tekrar,300);bagla();
@@ -282,6 +282,10 @@ function odaAc(hal0){let S=hal0;const ben=S.ben,peer=String(ben),H=[],P=[],D=[],
   on(t,f){H.push(f);return()=>{const i=H.indexOf(f);if(i>=0)H.splice(i,1)}},onPeers(f){P.push(f);return()=>{const i=P.indexOf(f);if(i>=0)P.splice(i,1)}},onHal(f){D.push(f);return()=>{const i=D.indexOf(f);if(i>=0)D.splice(i,1)}},
   basla(){basla=true;OD.rpc("oda_basla",{p_oda:S.id}).catch(__ce)},
   async devral(){const e=S.ep;try{uygula(await OD.rpc("oda_devral",{p_oda:S.id,p_ep:e}))}catch(x){__ce(x)}return S},
+  // sunucu oda bilgisini son 9 saniyede yeniledi mi (bağlantısı kopan oda sahibi, rakibi çıktı sanmasın)
+  taze:()=>Date.now()-taze<9000,
+  // teslim ol: sunucu aynı maça dönüşü kapatır (supabase-v315.sql)
+  async teslim(){if(kapali)return false;tes=1;try{if(await OD.rpc("oda_teslim",{p_oda:S.id})===true)return true}catch(e){__ce(e)}tes=0;return false},
   leave:dur,cik(son){if(kapali)return;dur();if(son)OD.son("oda_cik",{p_oda:S.id});else return OD.rpc("oda_cik",{p_oda:S.id}).catch(__ce)}}}
 const odaS=y=>y&&y.id?odaAc(netSafe(y)):netSafe(y);
 const room={

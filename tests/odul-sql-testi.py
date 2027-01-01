@@ -1,4 +1,4 @@
-# Maç ödülü ve kupa kurallarının sunucu testi (supabase-v311.sql).
+# Maç ödülü ve kupa kurallarının sunucu testi (supabase-v311.sql ve v315).
 # Yerel Postgres'te, oyunun şemasını taşıyan bir deneme veritabanında çalışır. Canlı veritabanında çalıştırılmaz; her senaryo geri alınır.
 # Kullanım: python3 -I tests/odul-sql-testi.py "host=/tmp/pg port=5498 user=postgres dbname=deneme"
 import json,subprocess,sys
@@ -92,5 +92,29 @@ o=odul(R3,M,once=on+bildir(A,M,[B,A,None])+bildir(B,M,[B,A,None]));bak('onaylı 
 # kalesi düşüp çıkan oyuncu (match_late) eskisi gibi çalışır
 L=on4+bilet(C,M4,380)+["select pg_temp.o('%s',format('select public.match_late(%%L,%%L)',(select id from public.match_tickets where uid='%s'),%s));"%(C,C,j(dict(m4=True,ok=3,fe=0,dw=1,rg=0)))]+bilet(A,M4,380)+kapat(A,dict(R4,es=C))+["select pg_temp.o('%s',format('select public.match_late(%%L)',(select id from public.match_tickets where uid='%s')));"%(C,C)]
 c=kos(L);o=json.loads(c[-1]);bak('Takım Savaşı, çıkan oyuncu takımıyla kazanır: 60 altın',o.get('added')==60 and o.get('place')==1 and json.loads(c[0]).get('wait') is True,c)
+# ---- teslim olma ve rakipsiz kalma (v315). Oda kaydı gerçek işlevlerle değişir; y: kaç saniyedir ses yok
+OD3='00000000-0000-4000-8000-0000000000d3';OD4='00000000-0000-4000-8000-0000000000d4'
+def oda(o,us):return ["insert into public.profiles(id,nick) select u.id,'Deneme'||row_number() over() from auth.users u where u.id in (%s) on conflict do nothing;"%','.join("'%s'"%u for u in us),
+    "insert into public.odalar(id,kod,mod,surum,durum,sahip) values('%s','kod%s',%d,'1.0','oyun',1);"%(o,o[-2:],len(us))]+["insert into public.oda_uyeleri(oda,n,uid) values('%s',%d,'%s');"%(o,i+1,u) for i,u in enumerate(us)]
+def teslim(u,o):return ["do $d$begin if pg_temp.o('%s',$q$select public.oda_teslim('%s')$q$)<>'true' then raise exception 'teslim';end if;end$d$;"%(u,o)]
+def cikti(u,o,y=40):return ["do $d$begin perform pg_temp.o('%s',$q$select public.oda_cik('%s')$q$);end$d$;"%(u,o)]+sessiz(u,o,y)
+def sessiz(u,o,y):return ["update public.oda_uyeleri set nabiz=now()-interval '%d seconds' where oda='%s' and uid='%s';"%(y,o,u)]
+o4=oda(OD4,I4)+on4;O3=oda(OD3,H)+o3;O2=oda(OD3,[A,B])+on
+tek=lambda u,m,ids,g=[]:bildir(u,m,ids,g)+yas(m,5)+bildir(u,m,ids,g)
+kupa('2v2, iki rakip teslim oldu: tek takımın bildirimi yeter, normal yenilgi',o4+teslim(C,OD4)+teslim(D,OD4)+tek(A,M4,I4),M4,lambda k:k.get(a8,0)>=20 and k.get(b8,0)>=20 and k.get(c8)==-15 and k.get(d8)==-15)
+kupa('2v2, iki rakip çıktı ve 30 saniyedir yok: kupa yazılır',o4+cikti(C,OD4)+cikti(D,OD4)+tek(A,M4,I4,[C,D]),M4,lambda k:k.get(a8,0)>=20 and k.get(c8)==-15)
+kupa('2v2, rakipler yeni çıktı (10 saniye): yazılmaz',o4+cikti(C,OD4,10)+cikti(D,OD4,10)+tek(A,M4,I4,[C,D]),M4,lambda k:not k)
+kupa('2v2, rakiplerden biri hâlâ odada: yazılmaz',o4+teslim(C,OD4)+tek(A,M4,I4),M4,lambda k:not k)
+kupa('2v2, rakipler odada, tek taraflı bildirim: yazılmaz',o4+tek(A,M4,I4),M4,lambda k:not k)
+kupa('2v2, teslim olanın takımı sonra kazandı: o yine yenilmiş sayılır',o4+teslim(A,OD4)+bilet(A,M4,380)+kapat(A,dict(R4,place=2))+bildir(B,M4,I4)+bildir(C,M4,I4)+yas(M4,5)+bildir(B,M4,I4),M4,lambda k:k.get(a8)==-15 and k.get(b8,0)>=20 and k.get(c8)==-15)
+kupa('3 kişilik, son rakip teslim oldu: ikinci sayılır, kupa kaybetmez',O3+cikti(C,OD3)+teslim(B,OD3)+tek(A,M,H,[C]),M,lambda k:k.get(a8,0)>=25 and k.get(b8)==0 and k.get(c8)==-20)
+kupa('iki kişi + bot, rakip teslim oldu',O2+teslim(B,OD3)+tek(A,M,I3),M,lambda k:k.get(a8,0)>=15 and k.get(b8)==0)
+kupa('teslim olan, çıkanlar listesinde gönderilse de ayrılmış sayılmaz',O2+teslim(B,OD3)+tek(A,M,I3,[B]),M,lambda k:k.get(b8)==0)
+kupa('teslim olan başka sonuç bildirdi: yazılmaz',O2+teslim(B,OD3)+bildir(B,M,[B,A,None])+tek(A,M,I3),M,lambda k:not k,True)
+c=kos(O3+teslim(B,OD3)+[cag(B,"select public.oda_gir('kodd3','1.0')"),cag(B,"select public.oda_nabiz('%s')"%OD3),"select sahip from public.odalar where id='%s';"%OD3]);bak('teslim olan aynı odaya dönemez',json.loads(c[0]).get('hata')=='teslim' and json.loads(c[1]).get('hata')=='cikti' and c[2]=='1',c)
+c=kos(O3+teslim(A,OD3)+["select sahip||' '||ep||' '||durum from public.odalar where id='%s';"%OD3,cag(C,"select public.oda_nabiz('%s')"%OD3)]);u=json.loads(c[1])['uye'];bak('oda sahibi teslim oldu: sahiplik geçer, üyeler görür',c[0]=='2 2 oyun' and [x['t'] for x in u]==[1,0,0],c)
+c=kos(O3+cikti(B,OD3,1)+[cag(B,"select public.oda_gir('kodd3','1.0')")]);bak('teslim olmadan çıkan dönebilir',json.loads(c[0]).get('ben')==2,c)
+c=kos(O3+["update public.odalar set durum='lobi' where id='%s';"%OD3,cag(B,"select public.oda_teslim('%s')"%OD3),cag(E,"select public.oda_teslim('%s')"%OD3)]);bak('oyun başlamadan ya da üye olmadan teslim olunmaz',c[0]=='false' and c[1].startswith('HATA') or c==['false','false'],c)
+o=odul(dict(R4,place=2,es=C),M4,380,o4+teslim(A,OD4));bak('teslim olan yenilen ödülünü alır',o.get('added',0)>0 and o.get('place',2)==2,o)
 k=[x for x in ACIK if x[1]];d=[x for x in ACIK if not x[1]]
 print('SONUÇ:','TAMAM' if not ACIK else '%d kural eksik, %d dürüst senaryo hatalı'%(len(k),len(d)),'| %d senaryo'%(len(ACIK)+len(IYI)));sys.exit(1 if ACIK else 0)

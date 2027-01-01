@@ -239,10 +239,12 @@ const SEA=3600,SEB=4200;
 function siraYer(rows,Y){rows.forEach((x,i)=>x.i=i);rows.sort((a,b)=>Y[a[0]][0]-Y[b[0]][0]||a.i-b.i);const n={};rows.forEach(x=>{const lo=Y[x[0]][0];x[3]=lo+(n[lo]=(n[lo]||0)+1)-1})}
 // "3. veya 4. sıra için yarışıyorsun"
 const siraMt=y=>y[1]-y[0]==1?y[0]+". veya "+y[1]+". sıra":y[1]-y[0]==2?y[0]+", "+(y[0]+1)+" veya "+y[1]+". sıra":"1, 2, 3 veya 4. sıra";
+// maçın sonu (w: kazanan, 2v2'de takım)
+function macSon(w,m){sfx((M4||!elim[0])&&w==0?"win":"lose");showEnd(w,m,elim[0]);busy=true;ph="over";glow();OL.on&&!OL.g&&OLH.snap()}
 let STPD=0;function step(first){if(ph=="over")return;if(STPD>12){STPD=0;return gt(step,300)}STPD++;try{return step0(first)}finally{STPD--}}
 function step0(first){draw();turn=ord[oi];TDN=0;TDK=-1;glow();OL.on&&!OL.g&&OLH.snap();sfx("sira");
  if(ph=="setup"&&(!neut().length||(!capless().length&&!OWN().some(k=>exp(k).length)))){busy=true;if(M4)return siraSor(L=>{ord=L;renderOrd();savasBas()});return savasBas()}
- if(ph=="war"){const al=OWN().filter(k=>!elim[k]);if(kalan()==1||round>ROUNDS){const T=M4?[0,1]:OWN(),sc=T.map(M4?TSC:SC),m=Math.max(...sc),ts=T.filter(t=>sc[t]==m&&(M4?al.some(k=>(k&1)==t):al.includes(t))),TG=M4?al.filter(k=>ts.includes(k&1)):ts;if(ts.length>1&&!GOLD){GOLD=1;busy=true;return goldQ(TG,har(w=>{bonus[w]+=100;draw();step()}))}sfx((M4||!elim[0])&&sc.indexOf(m)==0?"win":"lose");showEnd(sc.indexOf(m),m,elim[0]);busy=true;ph="over";glow();OL.on&&!OL.g&&OLH.snap();return}}
+ if(ph=="war"){const al=OWN().filter(k=>!elim[k]);if(kalan()==1||round>ROUNDS){const T=M4?[0,1]:OWN(),sc=T.map(M4?TSC:SC),m=Math.max(...sc),ts=T.filter(t=>sc[t]==m&&(M4?al.some(k=>(k&1)==t):al.includes(t))),TG=M4?al.filter(k=>ts.includes(k&1)):ts;if(ts.length>1&&!GOLD){GOLD=1;busy=true;return goldQ(TG,har(w=>{bonus[w]+=100;draw();step()}))}macSon(sc.indexOf(m),m);return}}
 
  if(ph=="setup"&&capless().length){busy=true;const cs=capless(),cl=ord.filter(k=>cs.includes(k));if(M4)return kaleKur(cl);let n=[];for(let t=0;t<60&&n.length<cl.length;t++){n=[];rnd(capOK().slice()).forEach(k=>{if(n.length<cl.length&&!n.some(x=>[...RN[x]].includes(k)))n.push(k)})}rnd(neut().slice()).forEach(k=>{if(n.length<cl.length&&!n.includes(k))n.push(k)});
   cl.forEach((p,i)=>gt(()=>{const k=n[i];RG[k].cap=true;turn=p;glow();take(k);OL.on&&!OL.g&&OLH.snap();note("🏛","BAŞKENT","\u0001"+p+"\u0001 başkentini kurdu",cv(COL[p]),1500)},1000+i*2000));
@@ -548,7 +550,7 @@ function note(ic,t,sub,c,ms=2300){const e=document.createElement("div");e.classN
 function elimScreen(cb){const e=document.createElement("div");e.className="ovl el";e.innerHTML=`<div class="elb"><img src="data:image/webp;base64,${kalB(CK[0],3)}"><b>ELENDİN</b><small>${M4&&!elim[2]?"Kalen düştü, takım arkadaşın savaşı sürdürüyor":"Başkentin düştü"}</small><div class="eb"><button class="b1">Oyunu İzle</button><button class="b2">Menüye Dön</button></div></div>`;document.body.appendChild(e);e.querySelector(".b1").onclick=()=>{sfx("tikla");e.remove();cb()};e.querySelector(".b2").onclick=()=>{sfx("tikla");if(window.elCik)elCik();showMenu()}}
 function gameMenu(){if(document.querySelector(".cfm"))return;if(ph=="over"){exqDraw({});showMenu();return}const off=!OL.on;if(off)window.__pause();
  const e=document.createElement("div");e.className="cfm";
- e.innerHTML=`<div class="cfb gmn"><b>${off?"Oyun Duraklatıldı":"Oyun Menüsü"}</b><label class="sr"><span>Ses efektleri <b id="gvs">${Math.round(SV*100)}</b></span><input type="range" min="0" max="100" value="${Math.round(SV*100)}" id="grs"></label><label class="sr"><span>Müzik <b id="gvm">${Math.round(MV*100)}</b></span><input type="range" min="0" max="100" value="${Math.round(MV*100)}" id="grm"></label><div class="tbn"><button class="sk" id="gex">Menüye Dön</button><button class="nx" id="gok">Devam Et</button></div></div>`;
+ e.innerHTML=`<div class="cfb gmn"><b>${off?"Oyun Duraklatıldı":"Oyun Menüsü"}</b><label class="sr"><span>Ses efektleri <b id="gvs">${Math.round(SV*100)}</b></span><input type="range" min="0" max="100" value="${Math.round(SV*100)}" id="grs"></label><label class="sr"><span>Müzik <b id="gvm">${Math.round(MV*100)}</b></span><input type="range" min="0" max="100" value="${Math.round(MV*100)}" id="grm"></label>${typeof OLH!="undefined"&&OLH.tesOlur()?'<button class="tsl" id="gts">Teslim Ol</button>':""}<div class="tbn"><button class="sk" id="gex">Menüye Dön</button><button class="nx" id="gok">Devam Et</button></div></div>`;
  document.body.appendChild(e);
  const cl=()=>{clearTimeout(dt);e.remove();if(off)window.__resume()};let dt=0;
  // duraklatmada ses yalnızca ayar yapılırken duyulur
@@ -556,7 +558,7 @@ function gameMenu(){if(document.querySelector(".cfm"))return;if(ph=="over"){exqD
  e.querySelector("#grs").oninput=x=>{SV=x.target.value/100;mute=SV==0;dinle();e.querySelector("#gvs").textContent=x.target.value;saveSet()};e.querySelector("#grs").onchange=()=>sfx("tikla");
  e.querySelector("#grm").oninput=x=>{MV=x.target.value/100;dinle();e.querySelector("#gvm").textContent=x.target.value;saveSet();applyMus()};
  e.querySelector("#gok").onclick=()=>{sfx("tikla");cl()};
- e.querySelector("#gex").onclick=()=>{sfx("tikla");cl();askExit()}}
+ e.querySelector("#gex").onclick=()=>{sfx("tikla");cl();askExit()};{const t=e.querySelector("#gts");if(t)t.onclick=()=>{sfx("tikla");cl();OLH.tesSor()}}}
 // Android geri tuşu: kabuk (MainActivity.back) ilk .bkb/.jbk/#bk öğesine bakar, offsetParent'ı doluysa tıklar, değilse uygulamayı arkaya atar. Sayfaların Geri düğmesi position:fixed olduğundan
 // offsetParent'ı hep boştur. Bu yüzden gövdenin başında görünmez bir vekil durur: kapatılacak bir şey varken dolu görünür ve tıklanınca en üsttekini kapatır. Sıra üstten alta: [pencere, kapatan düğme]; tanınmayan bir örtü açıksa alttaki sayfaya dokunulmaz.
 const GERI=[[".shq",".shx"],[".cfm",".sk"],["#eg",".eg-a"],["#gir",".gr-a:not(.mes) .gr-x"],[".ovl.nws",".nw2,.nw1"],[".ovl.lvu",""],[".ovl.dl,.ovl.fx,.ovl.ss",".b2"],[".ovl",":not(*)"],[".srl",".srx,.sg2"],[".jsel",".jbk"],["#menu",".bkb,.jbk"]],
@@ -945,6 +947,8 @@ const har=f=>(...a)=>harAc(()=>f(...a));
 /* esit: ms kadar sonra sürer; online'da oda sahibi ayrıca bütün konukların haritayı görmesini bekler ki sonraki adım herkeste aynı anda başlasın */
 const esit=(ms,f)=>OL.on&&!OL.g?OLH.bek(ms,f):gt(f,ms);
 let GID=0;const gt=(f,t)=>{const g=GID;return window.setTimeout(()=>{if(g===GID)f()},t)};
+// maç erken biterken açık kalan soru, seçim ve sahneler kapanır
+function macKes(){GID++;busy=true;document.querySelectorAll(".ovl,.atm,.atr,#pst,.fly,.fta,.ala").forEach(e=>e.remove());stopSel();clearInterval(window.QI);specEnd();$("q").style.display="none";$("q").classList.remove("sq-fm");odakSil();clr()}
 function abortGame(){GID++;document.body.classList.remove("endd");document.querySelectorAll(".ovl,.atm,.atr,#pst").forEach(e=>e.remove());busy=true;stopSel();clearInterval(window.QI);specEnd();$("q").style.display="none";document.querySelectorAll(".fly,.fta,.ala").forEach(e=>e.remove());odakSil();document.body.classList.remove("son");$("sonv")&&$("sonv").remove();clr();$("ord").innerHTML="";$("msg").classList.remove("on")}
 /* Döngüler (saniye): [dönülecek yer, döngü boyu, ölçü boyu]. Parça baştan başlar, döngü sonunda dönülecek yere atlar; dosyada döngüden sonra yarım saniye devamı vardır.
    Genişleme ve son turda kapanış vuruşu başa bindirilmiştir, bu yüzden dönülecek yer birkaç saniye içeridedir. */
@@ -1005,7 +1009,7 @@ function tkpCiz(){const e=$("tkp");if(!e)return;if(!M4||!$("bar").children.lengt
 function reorderBar(){const bar=$("bar"),cs=[...bar.children];if(M4||cs.length!=NM.length)return;const cur=cs.map(c=>+c.dataset.k),want=[...cur].sort((a,b)=>SH[b]-SH[a]);if(want.join()==cur.join())return;barKay(cs,()=>want.forEach(k=>bar.appendChild(bc(k))))}
 // kutular yeni yerlerine kayarak geçer
 function barKay(cs,yap){const f=new Map(cs.map(c=>[c,c.getBoundingClientRect()]));try{window.__chTrack&&__chTrack(900)}catch(e){__ce(e)}yap();cs.forEach(c=>{const a=f.get(c),b=c.getBoundingClientRect(),[lx,ly]=LD(a.left-b.left,a.top-b.top);if(lx||ly){c.style.zIndex=3;c.__zr=(c.__zr||0)+1;const an=c.animate([{transform:`translate(${lx}px,${ly}px) scale(1.06)`},{transform:"none"}],{duration:700,easing:"cubic-bezier(.2,.9,.3,1.1)"});an.onfinish=an.oncancel=()=>{if(!--c.__zr)c.style.zIndex=""}}})}
-function flyPts(){const ns=OWN().map(SC),bar=OWN().map(bc);ns.forEach((v,k)=>{const dl=v-prevSc[k],c=bar[k];if(!dl||!c)return;const tb=c.getBoundingClientRect(),tx=tb.left+tb.width/2,ty=tb.top+tb.height/2;let sx=innerWidth/2,sy=innerHeight/2;if(lr>=0){const pg=RG[lr]&&RG[lr].g;if(pg){const r=pg.getBoundingClientRect();sx=r.left+r.width/2;sy=r.top+r.height/2}}
+function flyPts(){const ns=OWN().map(SC);if(ph=="over"&&ns.some((v,k)=>v<prevSc[k]))return puanYaz();/* maç erken biterken çıkanın silinen puanı uçurulmaz */const bar=OWN().map(bc);ns.forEach((v,k)=>{const dl=v-prevSc[k],c=bar[k];if(!dl||!c)return;const tb=c.getBoundingClientRect(),tx=tb.left+tb.width/2,ty=tb.top+tb.height/2;let sx=innerWidth/2,sy=innerHeight/2;if(lr>=0){const pg=RG[lr]&&RG[lr].g;if(pg){const r=pg.getBoundingClientRect();sx=r.left+r.width/2;sy=r.top+r.height/2}}
  const e=document.createElement("div");e.className="fly";e.textContent=(dl>0?"+":"")+dl;e.style.color=dl>0?"#ffd54a":"#ff6b6b";const[lx,ly]=LC(dl>0?sx:tx,dl>0?sy:ty);e.style.left=lx+"px";e.style.top=ly+"px";document.body.appendChild(e);
  const[dx,dy]=dl>0?LD(tx-sx,ty-sy):LD(0,-40),B="translate(-50%,-50%)";e.animate([{transform:B+" scale(.6)",opacity:0},{transform:B+" scale(1.3)",opacity:1,offset:.2},{transform:B+" scale(1.3)",opacity:1,offset:.4},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.5)`,opacity:0}],{duration:1300,easing:"ease-in"}).onfinish=()=>e.remove();
  const tk=TK[k]=(TK[k]||0)+1;gt(()=>{if(TK[k]!=tk)return;sfx("puan_say");const a=SH[k],t0=performance.now(),tick=n=>{if(TK[k]!=tk)return;const q=Math.min(1,(n-t0)/450);SH[k]=Math.round(a+(v-a)*q);const bb=bc(k),b=bb&&bb.querySelector("b");if(b){b.textContent=SH[k];reorderBar();tkpCiz();if(q==0||!b.dataset.bp){b.dataset.bp=1;b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")}}if(q<1)requestAnimationFrame(tick);else{const b2=bc(k);if(b2)b2.querySelector("b").dataset.bp=""}};requestAnimationFrame(tick)},dl>0?1100:250)});prevSc=ns}
@@ -1110,7 +1114,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
-  10:["Yeni|Fetih Arenası 1.0 yayında."],
+  10:["Yeni|Fetih Arenası 1.0 yayında.","Yeni|Online maçta geride olan oyuncu teslim olabilir.","İyileştirme|Rakiplerin hepsi ayrılırsa maçı kalanlar kazanır."],
   730:["İyileştirme|Bildirim izni penceresinin metni yenilendi."],
   729:["İyileştirme|Sunucu bağlantı altyapısı güncellendi."],
   728:["Düzeltme|Bağlantı kesikken biten maçların ödülleri bağlantı gelince sırayla teslim ediliyor.","İyileştirme|Ekran yazılarındaki terimler tek biçime getirildi."],
