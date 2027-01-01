@@ -548,9 +548,9 @@ function reportNote(){if(!RPQ.length||document.querySelector(".rfb"))return;cons
 function fbToast(t){const e=document.createElement("div");e.className="fbt";const y=String(t||"✓ Geri bildiriminiz alındı"),ok=y.startsWith("✓");e.innerHTML=TIK(ok)+"<span></span>";e.lastChild.textContent=ok?y.slice(1).trim():y;document.body.appendChild(e);setTimeout(()=>e.remove(),2500)}
 function note(ic,t,sub,c,ms=2300){const e=document.createElement("div");e.className="ovl nt";const sb=String(NX(sub)).split(/(\+?\d+(?= bölge| puan|$))/).map((x,i)=>i%2?`<em>${xe(x)}</em>`:xe(x)).join("");ms=+ms||2300;e.innerHTML=`<div class="ntc" style="--c:${String(c).replace(/[^#\w(),.%\s-]/g,"")};--d:${ms}ms"><i>${ic}</i><span><b>${xe(t)}</b><small>${sb}</small></span></div>`;e.style.animationDuration=ms*.08+"ms,"+ms*.14+"ms";e.style.animationDelay="0s,"+ms*.86+"ms";document.body.appendChild(e);gt(()=>e.remove(),ms)}
 function elimScreen(cb){const e=document.createElement("div");e.className="ovl el";e.innerHTML=`<div class="elb"><img src="data:image/webp;base64,${kalB(CK[0],3)}"><b>ELENDİN</b><small>${M4&&!elim[2]?"Kalen düştü, takım arkadaşın savaşı sürdürüyor":"Başkentin düştü"}</small><div class="eb"><button class="b1">Oyunu İzle</button><button class="b2">Menüye Dön</button></div></div>`;document.body.appendChild(e);e.querySelector(".b1").onclick=()=>{sfx("tikla");e.remove();cb()};e.querySelector(".b2").onclick=()=>{sfx("tikla");if(window.elCik)elCik();showMenu()}}
-function gameMenu(){if(document.querySelector(".cfm"))return;if(ph=="over"){exqDraw({});showMenu();return}const off=!OL.on;if(off)window.__pause();
+function gameMenu(){if(document.querySelector(".cfm"))return;if(ph=="over"){exqDraw({});showMenu();return}const off=!OL.on,tes=()=>typeof OLH!="undefined"&&OLH.tesOlur();/* online maçta menüye dönülmez, teslim olunur (v1.0) */if(off)window.__pause();
  const e=document.createElement("div");e.className="cfm";
- e.innerHTML=`<div class="cfb gmn"><b>${off?"Oyun Duraklatıldı":"Oyun Menüsü"}</b><label class="sr"><span>Ses efektleri <b id="gvs">${Math.round(SV*100)}</b></span><input type="range" min="0" max="100" value="${Math.round(SV*100)}" id="grs"></label><label class="sr"><span>Müzik <b id="gvm">${Math.round(MV*100)}</b></span><input type="range" min="0" max="100" value="${Math.round(MV*100)}" id="grm"></label>${typeof OLH!="undefined"&&OLH.tesOlur()?'<button class="tsl" id="gts">Teslim Ol</button>':""}<div class="tbn"><button class="sk" id="gex">Menüye Dön</button><button class="nx" id="gok">Devam Et</button></div></div>`;
+ e.innerHTML=`<div class="cfb gmn"><b>${off?"Oyun Duraklatıldı":"Oyun Menüsü"}</b><label class="sr"><span>Ses efektleri <b id="gvs">${Math.round(SV*100)}</b></span><input type="range" min="0" max="100" value="${Math.round(SV*100)}" id="grs"></label><label class="sr"><span>Müzik <b id="gvm">${Math.round(MV*100)}</b></span><input type="range" min="0" max="100" value="${Math.round(MV*100)}" id="grm"></label><div class="tbn"><button class="sk" id="gex">${tes()?"Teslim Ol":"Menüye Dön"}</button><button class="nx" id="gok">Devam Et</button></div></div>`;
  document.body.appendChild(e);
  const cl=()=>{clearTimeout(dt);e.remove();if(off)window.__resume()};let dt=0;
  // duraklatmada ses yalnızca ayar yapılırken duyulur
@@ -558,7 +558,7 @@ function gameMenu(){if(document.querySelector(".cfm"))return;if(ph=="over"){exqD
  e.querySelector("#grs").oninput=x=>{SV=x.target.value/100;mute=SV==0;dinle();e.querySelector("#gvs").textContent=x.target.value;saveSet()};e.querySelector("#grs").onchange=()=>sfx("tikla");
  e.querySelector("#grm").oninput=x=>{MV=x.target.value/100;dinle();e.querySelector("#gvm").textContent=x.target.value;saveSet();applyMus()};
  e.querySelector("#gok").onclick=()=>{sfx("tikla");cl()};
- e.querySelector("#gex").onclick=()=>{sfx("tikla");cl();askExit()};{const t=e.querySelector("#gts");if(t)t.onclick=()=>{sfx("tikla");cl();OLH.tesSor()}}}
+ e.querySelector("#gex").onclick=()=>{sfx("tikla");cl();tes()?OLH.tesSor():askExit()}}
 // Android geri tuşu: kabuk (MainActivity.back) ilk .bkb/.jbk/#bk öğesine bakar, offsetParent'ı doluysa tıklar, değilse uygulamayı arkaya atar. Sayfaların Geri düğmesi position:fixed olduğundan
 // offsetParent'ı hep boştur. Bu yüzden gövdenin başında görünmez bir vekil durur: kapatılacak bir şey varken dolu görünür ve tıklanınca en üsttekini kapatır. Sıra üstten alta: [pencere, kapatan düğme]; tanınmayan bir örtü açıksa alttaki sayfaya dokunulmaz.
 const GERI=[[".shq",".shx"],[".cfm",".sk"],["#eg",".eg-a"],["#gir",".gr-a:not(.mes) .gr-x"],[".ovl.nws",".nw2,.nw1"],[".ovl.lvu",""],[".ovl.dl,.ovl.fx,.ovl.ss",".b2"],[".ovl",":not(*)"],[".srl",".srx,.sg2"],[".jsel",".jbk"],["#menu",".bkb,.jbk"]],
@@ -1114,7 +1114,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
-  10:["Yeni|Fetih Arenası 1.0 yayında.","Yeni|Online maçta geride olan oyuncu teslim olabilir.","İyileştirme|Rakiplerin hepsi ayrılırsa maçı kalanlar kazanır."],
+  10:["Yeni|Fetih Arenası 1.0 yayında.","Yeni|Online maçta teslim olunabilir.","İyileştirme|Rakiplerin hepsi ayrılırsa maçı kalanlar kazanır."],
   730:["İyileştirme|Bildirim izni penceresinin metni yenilendi."],
   729:["İyileştirme|Sunucu bağlantı altyapısı güncellendi."],
   728:["Düzeltme|Bağlantı kesikken biten maçların ödülleri bağlantı gelince sırayla teslim ediliyor.","İyileştirme|Ekran yazılarındaki terimler tek biçime getirildi."],

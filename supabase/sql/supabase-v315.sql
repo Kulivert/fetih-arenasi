@@ -19,14 +19,15 @@ do $$ begin
 end $$;
 
 alter table public.oda_uyeleri add column if not exists teslim timestamptz;   -- teslim olduğu an
+alter table public.oda_uyeleri add column if not exists erken boolean not null default false;   -- erken ya da öndeyken bıraktı: dönemez, kupada ayrılmış sayılır
 alter table public.match_joins add column if not exists oda uuid;             -- maçın oynandığı oda
 
 -- ---------------------------------------------------------------- yardımcılar (yalnızca sunucu kullanır)
--- Oyuncu bu maçta teslim oldu mu
+-- Oyuncu bu maçta cezasız teslim oldu mu (erken bırakan ayrılmış sayılır)
 create or replace function public.mac_teslim(p_mid text, p uuid) returns boolean
 language sql stable security definer set search_path = public as $$
   select exists (select 1 from public.match_joins j join public.oda_uyeleri y on y.oda = j.oda and y.uid = j.uid
-                  where j.mid = p_mid and j.uid = p and y.teslim is not null)
+                  where j.mid = p_mid and j.uid = p and y.teslim is not null and not y.erken)
 $$;
 
 -- Oyuncu artık maçta değil mi: teslim oldu ya da en az 30 saniyedir ses vermiyor (çıkan oyuncunun sesi çıktığı an kesilir)
@@ -36,12 +37,12 @@ language sql stable security definer set search_path = public as $$
                   where j.mid = p_mid and j.uid = p and (y.teslim is not null or y.nabiz < now() - interval '30 seconds'))
 $$;
 
--- Odanın üyelere gösterilen hâli (t: teslim oldu)
+-- Odanın üyelere gösterilen hâli (t: 1 teslim oldu, 2 erken bıraktı)
 create or replace function public.oda_hal(o uuid) returns jsonb
 language sql stable security definer set search_path = public as $$
   select jsonb_build_object('id', d.id, 'kod', d.kod, 'mod', d.mod, 'oto', d.oto, 'durum', d.durum, 'sahip', d.sahip, 'ep', d.ep,
     'sifreli', d.sifre is not null,
-    'uye', (select coalesce(jsonb_agg(jsonb_build_object('n', u.n, 'u', u.uid, 'ad', p.nick, 'd', u.durum, 't', case when u.teslim is null then 0 else 1 end) order by u.n), '[]'::jsonb)
+    'uye', (select coalesce(jsonb_agg(jsonb_build_object('n', u.n, 'u', u.uid, 'ad', p.nick, 'd', u.durum, 't', case when u.teslim is null then 0 when u.erken then 2 else 1 end) order by u.n), '[]'::jsonb)
               from public.oda_uyeleri u left join public.profiles p on p.id = u.uid where u.oda = d.id))
   from public.odalar d where d.id = o
 $$;
@@ -97,7 +98,7 @@ begin
 end $$;
 
 -- Teslim ol: geri dönüşü yoktur. Oyun sürerken, odadaki oyuncu çağırır; sahiplik kalan üyeye geçer.
-create or replace function public.oda_teslim(p_oda uuid) returns boolean
+create or replace function public.oda_teslim(p_oda uuid, p_erken boolean default false) returns boolean
 language plpgsql security definer set search_path = public as $$
 declare me uuid := public.oda_ben(); d public.odalar; y public.oda_uyeleri; yeni smallint;
 begin
@@ -107,7 +108,7 @@ begin
   if not found then return false; end if;
   if y.teslim is not null then return true; end if;
   if d.durum <> 'oyun' or y.durum <> 'var' then return false; end if;
-  update public.oda_uyeleri set durum = 'cikti', teslim = now() where oda = p_oda and uid = me;
+  update public.oda_uyeleri set durum = 'cikti', teslim = now(), erken = coalesce(p_erken, false) where oda = p_oda and uid = me;
   select public.oda_siradaki(p_oda) into yeni;
   if yeni is null then update public.odalar set durum = 'bitti', hareket = now() where id = p_oda;
   elsif d.sahip = y.n then update public.odalar set sahip = yeni, ep = ep + 1, hareket = now() where id = p_oda;
@@ -430,9 +431,9 @@ end $function$;
 
 -- ---------------------------------------------------------------- yetkiler
 revoke all on function public.mac_teslim(text, uuid), public.mac_yok(text, uuid), public.oda_hal(uuid) from public, anon, authenticated;
-revoke all on function public.oda_teslim(uuid), public.oda_gir(text, text, text), public.match_join(text, jsonb),
+revoke all on function public.oda_teslim(uuid, boolean), public.oda_gir(text, text, text), public.match_join(text, jsonb),
   public.report_match(text, jsonb, jsonb), public.report_match4(text, jsonb, jsonb) from public, anon;
-grant execute on function public.oda_teslim(uuid), public.oda_gir(text, text, text), public.match_join(text, jsonb),
+grant execute on function public.oda_teslim(uuid, boolean), public.oda_gir(text, text, text), public.match_join(text, jsonb),
   public.report_match(text, jsonb, jsonb), public.report_match4(text, jsonb, jsonb) to authenticated;
 
 notify pgrst, 'reload schema';
@@ -446,12 +447,12 @@ select v.k as kontrol, case when v.s then 'TAMAM' else 'EKSİK' end as sonuc fro
       and position('mac_yok' in pg_get_functiondef('public.report_match4(text,jsonb,jsonb)'::regprocedure)) > 0),
   (3, 'Yeni sütunlar', (select count(*) = 2 from information_schema.columns c where c.table_schema = 'public'
       and (c.table_name, c.column_name) in (('oda_uyeleri', 'teslim'), ('match_joins', 'oda')))),
-  (4, 'Yetkiler', has_function_privilege('authenticated', 'public.oda_teslim(uuid)', 'execute')
+  (4, 'Yetkiler', has_function_privilege('authenticated', 'public.oda_teslim(uuid,boolean)', 'execute')
       and has_function_privilege('authenticated', 'public.oda_gir(text,text,text)', 'execute')
       and has_function_privilege('authenticated', 'public.match_join(text,jsonb)', 'execute')
       and has_function_privilege('authenticated', 'public.report_match(text,jsonb,jsonb)', 'execute')
       and has_function_privilege('authenticated', 'public.report_match4(text,jsonb,jsonb)', 'execute')
-      and not has_function_privilege('anon', 'public.oda_teslim(uuid)', 'execute')
+      and not has_function_privilege('anon', 'public.oda_teslim(uuid,boolean)', 'execute')
       and not has_function_privilege('authenticated', 'public.mac_yok(text,uuid)', 'execute')
       and not has_function_privilege('authenticated', 'public.oda_hal(uuid)', 'execute'))
 ) v(sira, k, s) order by v.sira;

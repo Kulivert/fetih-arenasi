@@ -97,6 +97,7 @@ OD3='00000000-0000-4000-8000-0000000000d3';OD4='00000000-0000-4000-8000-00000000
 def oda(o,us):return ["insert into public.profiles(id,nick) select u.id,'Deneme'||row_number() over() from auth.users u where u.id in (%s) on conflict do nothing;"%','.join("'%s'"%u for u in us),
     "insert into public.odalar(id,kod,mod,surum,durum,sahip) values('%s','kod%s',%d,'1.0','oyun',1);"%(o,o[-2:],len(us))]+["insert into public.oda_uyeleri(oda,n,uid) values('%s',%d,'%s');"%(o,i+1,u) for i,u in enumerate(us)]
 def teslim(u,o):return ["do $d$begin if pg_temp.o('%s',$q$select public.oda_teslim('%s')$q$)<>'true' then raise exception 'teslim';end if;end$d$;"%(u,o)]
+def erken(u,o):return [x.replace("')$q$)","',true)$q$)") for x in teslim(u,o)]
 def cikti(u,o,y=40):return ["do $d$begin perform pg_temp.o('%s',$q$select public.oda_cik('%s')$q$);end$d$;"%(u,o)]+sessiz(u,o,y)
 def sessiz(u,o,y):return ["update public.oda_uyeleri set nabiz=now()-interval '%d seconds' where oda='%s' and uid='%s';"%(y,o,u)]
 o4=oda(OD4,I4)+on4;O3=oda(OD3,H)+o3;O2=oda(OD3,[A,B])+on
@@ -111,6 +112,9 @@ kupa('3 kişilik, son rakip teslim oldu: ikinci sayılır, kupa kaybetmez',O3+ci
 kupa('iki kişi + bot, rakip teslim oldu',O2+teslim(B,OD3)+tek(A,M,I3),M,lambda k:k.get(a8,0)>=15 and k.get(b8)==0)
 kupa('teslim olan, çıkanlar listesinde gönderilse de ayrılmış sayılmaz',O2+teslim(B,OD3)+tek(A,M,I3,[B]),M,lambda k:k.get(b8)==0)
 kupa('teslim olan başka sonuç bildirdi: yazılmaz',O2+teslim(B,OD3)+bildir(B,M,[B,A,None])+tek(A,M,I3),M,lambda k:not k,True)
+kupa('2v2, iki rakip erken bıraktı: kazanan alır, bırakanlar ayrılmış sayılır',o4+erken(C,OD4)+erken(D,OD4)+tek(A,M4,I4,[C,D]),M4,lambda k:k.get(a8,0)>=20 and k.get(c8)==-15 and k.get(d8)==-15)
+kupa('3 kişilik, erken bırakan ayrılmış sayılır',O3+erken(B,OD3)+erken(C,OD3)+tek(A,M,H,[B,C]),M,lambda k:k.get(a8,0)>=25 and k.get(b8)==-20 and k.get(c8)==-20)
+c=kos(O3+erken(B,OD3)+[cag(B,"select public.oda_gir('kodd3','1.0')"),cag(A,"select public.oda_nabiz('%s')"%OD3)]);bak('erken bırakan da dönemez, üyeler 2 olarak görür',json.loads(c[0]).get('hata')=='teslim' and [x['t'] for x in json.loads(c[1])['uye']]==[0,2,0],c)
 c=kos(O3+teslim(B,OD3)+[cag(B,"select public.oda_gir('kodd3','1.0')"),cag(B,"select public.oda_nabiz('%s')"%OD3),"select sahip from public.odalar where id='%s';"%OD3]);bak('teslim olan aynı odaya dönemez',json.loads(c[0]).get('hata')=='teslim' and json.loads(c[1]).get('hata')=='cikti' and c[2]=='1',c)
 c=kos(O3+teslim(A,OD3)+["select sahip||' '||ep||' '||durum from public.odalar where id='%s';"%OD3,cag(C,"select public.oda_nabiz('%s')"%OD3)]);u=json.loads(c[1])['uye'];bak('oda sahibi teslim oldu: sahiplik geçer, üyeler görür',c[0]=='2 2 oyun' and [x['t'] for x in u]==[1,0,0],c)
 c=kos(O3+cikti(B,OD3,1)+[cag(B,"select public.oda_gir('kodd3','1.0')")]);bak('teslim olmadan çıkan dönebilir',json.loads(c[0]).get('ben')==2,c)

@@ -285,7 +285,7 @@ function odaAc(hal0){let S=hal0;const ben=S.ben,peer=String(ben),H=[],P=[],D=[],
   // sunucu oda bilgisini son 9 saniyede yeniledi mi (bağlantısı kopan oda sahibi, rakibi çıktı sanmasın)
   taze:()=>Date.now()-taze<9000,
   // teslim ol: sunucu aynı maça dönüşü kapatır (supabase-v315.sql)
-  async teslim(){if(kapali)return false;tes=1;try{if(await OD.rpc("oda_teslim",{p_oda:S.id})===true)return true}catch(e){__ce(e)}tes=0;return false},
+  async teslim(erken){if(kapali)return false;tes=1;try{if(await OD.rpc("oda_teslim",{p_oda:S.id,p_erken:!!erken})===true)return true}catch(e){__ce(e)}tes=0;return false},
   leave:dur,cik(son){if(kapali)return;dur();if(son)OD.son("oda_cik",{p_oda:S.id});else return OD.rpc("oda_cik",{p_oda:S.id}).catch(__ce)}}}
 const odaS=y=>y&&y.id?odaAc(netSafe(y)):netSafe(y);
 const room={

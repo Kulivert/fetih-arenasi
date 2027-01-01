@@ -21,7 +21,7 @@ MOCK = r"""([UID,NICK,USERS])=>{
  const idb=new Promise((r,j)=>{const q=indexedDB.open("fa-sahte",1);q.onupgradeneeded=()=>q.result.createObjectStore("k");q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)});
  const is=async f=>{const d=await idb;return new Promise((res,rej)=>{const t=d.transaction("k","readwrite"),o=t.objectStore("k"),g=o.get("s");let y;g.onsuccess=()=>{const s=g.result||{oda:{},sira:{},davet:{}};try{y=f(s);o.put(s,"s")}catch(e){rej(e);t.abort()}};t.oncomplete=()=>res(y)})};
  const say=(konu,ev,pl)=>{const b=new BroadcastChannel("k-"+konu);b.postMessage({ev,pl});b.close()};
- const hal=o=>({id:o.id,kod:o.kod,mod:o.mod,oto:o.oto,durum:o.durum,sahip:o.sahip,ep:o.ep,sifreli:!!o.sifre,uye:o.uye.map(u=>({n:u.n,u:u.u,ad:USERS[u.u]||"Oyuncu",d:u.d,t:u.tes?1:0}))});
+ const hal=o=>({id:o.id,kod:o.kod,mod:o.mod,oto:o.oto,durum:o.durum,sahip:o.sahip,ep:o.ep,sifreli:!!o.sifre,uye:o.uye.map(u=>({n:u.n,u:u.u,ad:USERS[u.u]||"Oyuncu",d:u.d,t:u.tes||0}))});
  const ISL=S=>{const n=now(),duy=[],ben=o=>o.uye.find(u=>u.u===UID),d=o=>duy.push(o.id),odam=id=>S.oda[id],
    sira=o=>{const L=o.uye.filter(u=>u.d=="var").sort((a,b)=>(b.nb>n-12e3)-(a.nb>n-12e3)||a.n-b.n);return L.length?L[0].n:0},
    cik=(o,u)=>{u.d="cikti";const y=sira(o);if(!y||o.durum=="lobi"&&o.sahip==u.n)o.durum="bitti";else if(o.sahip==u.n){o.sahip=y;o.ep++}d(o)},
@@ -37,7 +37,7 @@ MOCK = r"""([UID,NICK,USERS])=>{
     delete S.sira[UID];ayril(UID,o.id);d(o);return{...hal(o),ben:u.n}},
    oda_nabiz(a){const o=odam(a.p_oda),u=o&&ben(o);if(!u||u.d!="var")return{hata:u?u.d:"yok"};u.nb=n;return{...hal(o),ben:u.n}},
    oda_cik(a){const o=odam(a.p_oda),u=o&&ben(o);if(u&&u.d=="var")cik(o,u);return null},
-   oda_teslim(a){const o=odam(a.p_oda),u=o&&ben(o);if(!u)return false;if(u.tes)return true;if(o.durum!="oyun"||u.d!="var")return false;u.tes=1;cik(o,u);return true},
+   oda_teslim(a){const o=odam(a.p_oda),u=o&&ben(o);if(!u)return false;if(u.tes)return true;if(o.durum!="oyun"||u.d!="var")return false;u.tes=a.p_erken?2:1;cik(o,u);return true},
    oda_basla(a){const o=odam(a.p_oda),u=o&&ben(o);if(!u||o.durum!="lobi"||o.sahip!=u.n||u.d!="var")return false;o.durum="oyun";d(o);return true},
    oda_devral(a){const o=odam(a.p_oda),u=o&&ben(o);if(!u||u.d!="var"||o.durum!="oyun")return{hata:"yok"};const s=o.uye.find(x=>x.n==o.sahip);if(o.ep===a.p_ep&&o.sahip!=u.n&&(s.d!="var"||s.nb<n-9e3)){o.sahip=u.n;o.ep++;u.nb=n;d(o)}return{...hal(o),ben:u.n}},
    es_ara(a){const s=S.sira[UID];if(s&&s.oda){delete S.sira[UID];const o=odam(s.oda),u=o&&ben(o);if(u&&u.d=="var"&&o.durum!="bitti"&&s.mod==a.p_mod&&s.nb>n-3e4)return{...hal(o),ben:u.n}}
