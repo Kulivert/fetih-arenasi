@@ -82,6 +82,15 @@ Bakım ekranı (v5.38-5.40) sade tutulur: kale görseli, üç inşaatçı animas
 - Online odadan gelen her ileti ve sunucunun oda yanıtları `sunucu.js` içinde (`odaAc`, `odaS`, `room.kisi`) `netSafe()`'ten geçer (tanımı `oyun.js`; v5.28, v6.38'de sıkılaştırıldı). Yalnızca `b`, `i`, `em`, `strong`, `small`, `span`, `br` ve simge SVG'si kalır. Öznitelik değerinde tırnak, `=`, `<`, `>`, `&` bulunamaz; sınıf yalnızca `qq` ve `jsv` olabilir, `style` yalnızca yazı ve çizgi rengi/kalınlığı taşır, genişlik ve yükseklik en çok iki basamaktır (`nsAt`). Sebep: v6.37'ye kadar tırnaklı bir sınıf adı, metni `data-p="${…}"` içine yazan yerde öznitelikten taşıp konuğun sayfasında kod çalıştırabiliyordu. Kural: iletiden gelen sayıyı ekrana ya da özniteliğe yazmadan önce `+x` ile sayıya çevir, metni `xe()`/`esc()` ile yaz. Soru bankasında birebir bulunmayan metinlerdeki `"` ve `'` kıvrık tırnağa çevrilir; banka metinleri değişmez, çünkü misafir soruyu metinle arar (`QIDS`, `CATM`). Ev sahibinden misafire HTML taşıyan yeni bir mesaj alanı eklersen yalnızca bu etiketleri ve sınıfları kullan, yoksa misafirde görünmez. Testlerde de aynı kod çalışır.
 - Dış kitaplıklar CDN'den değil, `vendor/` altından yüklenir.
 
+## Yayın sıklığı ve sürüm numarası (kullanıcı kararı, 2 Ocak 2027)
+- Günde en fazla 1 güncelleme çıkar. Yalnızca acil bir düzeltme varsa aynı gün ikincisi çıkabilir. Acil: oyun açılmıyor, giriş ya da online maç çalışmıyor, ödül veya ilerleme kayboluyor, güvenlik açığı var.
+- Diğer değişiklikler ayrı bir dalda birikir, birlikte test edilir ve tek sürümde çıkar. Yayın yine kullanıcı "yayınla" deyince yapılır. Kullanıcı aynı gün üçüncü kez isterse bu kural hatırlatılır.
+- Numarayı Claude belirler, kullanıcıya sorulmaz:
+  - Küçük (düzeltme, metin, ayar): 1.01, 1.02 …
+  - Büyük (yeni özellik, yeni ekran, oynanış değişikliği): sonraki onluk, 1.10, 1.20 …
+  - Oyunu baştan değiştiren sürüm: 2.0
+- Hep iki hane yazılır (1.1 değil 1.10), numara hiç küçülmez.
+
 ## Her değişiklikte yapılacaklar (main'e gider)
 1. Değişikliği yap (`js/*.js`, `css/oyun.css`, `index.html` ve/veya `data/*.js`).
 2. `python3 -I tools/surum.py X.YY "Yeni|… eklendi." "Düzeltme|… sorunu düzeltildi."`
@@ -205,7 +214,7 @@ Karar (14 Aralık 2026): Google Play'e çıkınca sitedeki APK dağıtımı kald
 
 Telif ve lisans kontrolü: `docs/telif-kontrol.md`.
 
-**Sürüm numarası (2 Ocak 2027, kullanıcı istedi):** Google Play çıkışıyla oyun v1.0 olur ve "Beta" yazısı kalkar. Sonraki oyun sürümleri hep iki haneli artar: 1.01, 1.02 … 1.10, 1.11 (1.1 yazılmaz, karşılaştırma ondalıktır). Beta dönemi 4.xx-7.xx idi: bu belgede ve kodda geçen v4-v7 numaraları 1.0'dan ESKİDİR. Bu yüzden zorunlu güncelleme denetimi 4 ve üstü numarayı eski sayar (`chkUpd`).
+**Sürüm numarası (2 Ocak 2027, kullanıcı istedi):** Google Play çıkışıyla oyun v1.0 olur ve "Beta" yazısı kalkar. Sonraki numaralar "Yayın sıklığı ve sürüm numarası" bölümündedir. Beta dönemi 4.xx-7.xx idi: bu belgede ve kodda geçen v4-v7 numaraları 1.0'dan ESKİDİR. Bu yüzden zorunlu güncelleme denetimi 4 ve üstü numarayı eski sayar (`chkUpd`).
 
 **Müzik güncellemesi (16 Aralık 2026):** Tomentum+ (menü müziği) "yes no problem" diye yazılı cevap verdi (ekran görüntüsü kullanıcıda). sonically_sound'dan (oyun müziği) cevap yok. Aşağıdaki karar yalnızca cevap vermeyen parça için geçerli.
 
