@@ -3,7 +3,7 @@
 Türkçe bilgi yarışması ve bölge fethi oyunu. Site GitHub Pages'te. Android uygulaması bir WebView kabuğu: siteyi yükler, Play sürümü internet yokken kendi içindeki kopyayı açar. Online taraf Supabase.
 
 ## Dosya yapısı
-- `index.html` (~14 KB): sayfa iskeleti, küçük açılış betikleri ve diğer dosyalara bağlantılar (`?v=` özetleriyle).
+- `index.html` (~50 KB): sayfa iskeleti, küçük açılış betikleri ve diğer dosyalara bağlantılar (`?v=` özetleriyle).
 - `css/oyun.css`: tüm arayüz stili.
 - `js/rakip.js`: botların oynadığı karakterler (portre, özellik, konuşma); `oyun.js`'ten önce yüklenir.
 - `js/gok.js`: canlı menü arka planı, maçın vakti ve menü düğmelerindeki kar şeritleri (v7.12); `oyun.js`'ten önce yüklenir, bu yüzden dosyanın kendi satırlarında `$`, `svg` gibi adlar henüz yoktur (işlevlerin içinde vardır).
@@ -38,7 +38,7 @@ Kaynak: obra/superpowers (MIT), yalnızca ilkeler. Dal/worktree, yardımcı ajan
 - `/grill-me`: Bir plan ya da fikri yapmadan önce kullanıcıyı sorularla netleştirir (`.claude/skills/grill-me`).
 - `/handoff`: Sohbeti `docs/devir-notu.md` dosyasına devir notu olarak yazar (`.claude/skills/handoff`).
 Kaynak: mattpocock/skills (MIT), Türkçeye uyarlandı.
-- `ui-ux-pro-max`: Arayüz rehberi; 141 kullanılabilirlik kuralı, renk, yazı ve hareket verisi. Arayüz işlerinde kendiliğinden devreye girer (`.claude/skills/ui-ux-pro-max`, kaynak nextlevelbuilder/ui-ux-pro-max-skill, MIT). Örnek: `python3 -I .claude/skills/ui-ux-pro-max/scripts/search.py "touch target" --domain ux`.
+- `ui-ux-pro-max`: Arayüz rehberi; 141 kullanılabilirlik kuralı, renk, yazı ve hareket verisi. Arayüz işlerinde kendiliğinden devreye girer (`.claude/skills/ui-ux-pro-max`; git'te izlenmez, yalnızca klasörün bulunduğu bilgisayarda çalışır; kaynak nextlevelbuilder/ui-ux-pro-max-skill, MIT). Örnek: `python3 -I .claude/skills/ui-ux-pro-max/scripts/search.py "touch target" --domain ux`.
   Bu projede yalnızca mevcut tasarıma uygun **denetim ve iyileştirme** için kullanılır. Yeni tasarım sistemi, yeni renk paleti ya da yeni yazı tipi önerilerini kullanıcı onaylamadan uygulama; oyunun görsel kimliği korunur. Çakışmada `CLAUDE.md` kuralları geçerlidir (emoji yok, kısa resmî Türkçe metin).
 
 ## Oyun arayüzü kuralları
@@ -196,7 +196,7 @@ Karar (14 Aralık 2026): Google Play'e çıkınca sitedeki APK dağıtımı kald
   - Ekran durumları `body` sınıflarıdır: `d-mn` menü açık, `d-mm` ana menü, `d-qa` soru açık, `d-fm` ferman, `d-th` temalı soru, `d-st` sıra şeridi, `d-sr` Seri Modu (`oyun.js`, değişimi izleyip kendisi yazar). CSS'te `:has(...[style*=...])` ve `body:has(...)` YAZILMAZ: her yazı ve biçim değişikliğinde bütün sayfa yeniden hesaplanıyordu, zayıf telefonda bölge el değiştirince ekran 1 sn donuyordu. Renk değişkeni `cv()` ile okunur, `getComputedStyle` döngü içinde çağrılmaz.
 - Sıra ve devralma (v6.37, 24 Aralık 2026, gerçek maçta görülen hata): `TDN`/`TDK` sıradaki hamlenin bittiğini (1) ya da bir kalenin düştüğünü (2) tutar, `snap` içinde `dn` olarak konuklara gider. Ev sahibi o arada ayrılırsa `devral()` bitmiş hamleyi yeniden oynatmaz. `RB0` turun başladığı sıradır, 2v2'de devralan kişide 0 olmayabilir. Online'da elenen ev sahibinin düğmeye basması beklenmez. Maç zaten bitiyorsa (`sonMu()`) "Oyunu İzle" ekranı açılmaz, doğrudan sonuç gelir.
 - Joker ekranı açıkken devir (v7.00): oda sahibi seçim sürerken çıkarsa `becomeHost` bunu açık `.jsel`den anlar (`JSD`), `devral()` seçimi `jkSelect(macBas)` ile yeni oda sahibinde baştan açar; alınmış armalar (`ARMA`) kalır, jokerler yeniden seçilir. Seçim sırasında kopup dönen konuğa `JSJOIN` kalan süreyle ekranı yeniden açar. `start()` ilk kopyayı (`OLH.init`) `ph`, `round`, `oi` ve `turn` atandıktan sonra yollar, yoksa oda sahibi ilk saniyelerde çıkınca maç takılır. Denetim: `tests/takim-testi.py devir`.
-- `tests/ekran-testi.py`: 15 ekran boyutunda taşma/kesilme/üst üste binme. Sonucu, değişiklikten önceki çalıştırmayla karşılaştır. v5.32'den beri `--hızlı` 35 senaryoda 0 sorun verir (önceki 10 küçük dokunma alanı notu giderildi).
+- `tests/ekran-testi.py`: 15 ekran boyutunda taşma/kesilme/üst üste binme. Sonucu, değişiklikten önceki çalıştırmayla karşılaştır. v5.32'den beri `--hızlı` 0 sorun verir (v7.25'te 55 senaryo) (önceki 10 küçük dokunma alanı notu giderildi).
 - Elle deneme için yerel sunucu: `python3 -m http.server 8765` (aynı komutta başlat, kabuk dizini sıfırlanır). Service worker yalnızca http üzerinden çalışır, `file://` ile çalışmaz.
 - Proxy'nin accounts.google.com için verdiği 403'ler zararsızdır.
 
