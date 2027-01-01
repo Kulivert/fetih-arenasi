@@ -73,7 +73,7 @@ def t5(b):
     g=ac_(b,on="localStorage.setItem('fa_bld','2');localStorage.setItem('fa_blk','{\"u\":\"u1\",\"k\":\"T\",\"h\":true,\"z\":1}');",izin='red');g.wait_for_timeout(7000);ol('telefon ayarından kapatılmışsa kayıt silinir',g.evaluate("()=>JSON.stringify(__S)")=='[["sil","T"]]',g.evaluate("()=>[__S,__N]"))
 def boy(b):
     for en,by in((667,375),(844,390),(932,430),(1180,820)):
-        g=ac_(b,en,by,on=M);kart(g);r=g.evaluate("()=>{const a=document.querySelector('.bldk').getBoundingClientRect();return[a.left>=0&&a.top>=0&&a.right<=innerWidth&&a.bottom<=innerHeight,[...document.querySelectorAll('.bldk *')].every(x=>x.scrollWidth<=x.clientWidth+1||getComputedStyle(x).display=='inline')]}");ol('%dx%d kart sığıyor'%(en,by),r[0] and r[1],r);g.screenshot(path='bld_%d.png'%en);g.close()
+        g=ac_(b,en,by,on=M);kart(g);r=g.evaluate("()=>{const a=document.querySelector('.bldk').getBoundingClientRect();return[a.left>=0&&a.top>=0&&a.right<=innerWidth&&a.bottom<=innerHeight,[...document.querySelectorAll('.bldk *')].every(x=>x.scrollWidth<=x.clientWidth+1||getComputedStyle(x).display=='inline')]}");ol('%dx%d kart sığıyor'%(en,by),r[0] and r[1],r);g.close()
         g=ac_(b,en,by);g.evaluate("()=>showSettings()");g.wait_for_timeout(300);r=g.evaluate("()=>{const s=document.querySelector('#bld');s.scrollIntoView();const a=s.getBoundingClientRect();return a.right<=innerWidth&&[...s.children].every(x=>x.scrollWidth<=x.clientWidth+1)}");ol('%d ayar satırı sığıyor'%en,r);g.close()
 def t6(b):
     g=ac_(b,on="localStorage.setItem('fa_bld','2');",izin='var');g.evaluate("()=>{localStorage.setItem('fa_adm','1');window.__az=0}")
