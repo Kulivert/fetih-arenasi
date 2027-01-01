@@ -66,11 +66,7 @@ async function gonder(h: Hesap, i: Is): Promise<"ok" | "olu" | "hata"> {
   return "hata";
 }
 
-async function bosalt() {
-  const ham = Deno.env.get("FCM_HESAP");
-  if (!ham) { console.error("FCM_HESAP gizli ayarı yok"); return; } // kuyruktan hiçbir şey alınmaz
-  const h: Hesap = JSON.parse(ham);
-  await erisimAl(h); // anahtar bozuksa kuyruk boşa harcanmaz
+async function bosalt(h: Hesap) {
   const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}").default;
   const db = createClient(Deno.env.get("SUPABASE_URL")!, key, { auth: { persistSession: false, autoRefreshToken: false } });
   const bas = Date.now(), say = { ok: 0, olu: 0, hata: 0 };
@@ -88,10 +84,16 @@ async function bosalt() {
   if (say.ok + say.olu + say.hata) console.log("bildirim", JSON.stringify(say));
 }
 
-Deno.serve((req) => {
+Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("yok", { status: 405 });
-  const is = bosalt().catch((e) => console.error("bildirim-gonder", String(e)));
+  // Anahtar eksik ya da bozuksa kuyruktan hiçbir şey alınmaz
+  const ham = Deno.env.get("FCM_HESAP");
+  if (!ham) return new Response("FCM_HESAP gizli ayarı yok", { status: 500 });
+  let h: Hesap;
+  try { h = JSON.parse(ham); await erisimAl(h); }
+  catch (e) { console.error("FCM_HESAP", String(e)); return new Response("FCM_HESAP hatalı", { status: 500 }); }
+  const is = bosalt(h).catch((e) => console.error("bildirim-gonder", String(e)));
   // deno-lint-ignore no-explicit-any
   (globalThis as any).EdgeRuntime?.waitUntil?.(is);
-  return new Response("ok");
+  return new Response("hazır");
 });
