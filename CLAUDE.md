@@ -323,6 +323,7 @@ Nasıl çalışır:
 - Google çerçevede açılmadığı için yedek yönlendirme üst pencerede yapılır (`gTop`, `gRedir`). Google Cloud'da yetkili JavaScript kaynağı `https://fetiharenasi.com`, Supabase'de yönlendirme adresi `https://fetiharenasi.com/oyna/` ve `https://fetiharenasi.com/oyun/` gerekir (kullanıcı ekler; yapıldığı doğrulanmadı).
 
 ## Kullanıcıya hatırlatılacaklar (kullanıcı istedi)
+- **İleride yapılacak: maç yönetimi ve sorular sunucuya taşınacak. Ödüllü sezon ya da turnuva, gerçek parayla satış veya büyük tanıtım gündeme gelirse, işe başlamadan önce bunu kullanıcıya hatırlat.**
 - **Sezon Yolu (kullanıcı 23 Aralık 2026'da "yakında yapalım, not al, hatırlatırsın" dedi):** oynadıkça açılan 30 basamaklı ödül yolu, son ödül Anka temalı. Tasarımı ve ödül tutarları henüz konuşulmadı; yeni ana menü bitince hatırlat. Sunucu tarafı (basamak ve ödül kaydı) SQL ister, ödüller sunucuda doğrulanmalı.
 - Web/iPhone Google kartı titremesi: v5.62'de kartın açılış animasyonu (`faPop` ölçek) kapatıldı, kök neden büyütülürken Google düğme çerçevesinin yeniden çizilmesiydi. Telefonda denenmedi; sürerse kullanıcıdan telefon kamerasıyla ekran kaydı iste. (Eski not: v5.53'te de sürdü, 21 Aralık 2026.) Kullanıcı "ilerde hatırlat" dedi. Telefon kamerasıyla çekilmiş ekran kaydı işe yarıyor.
 - Kendi alan adı (yılda ~10 dolar) alınırsa: siteyi oraya taşı, kodda eski adresi güncelle, Google Cloud ve Supabase izinli adreslerini ekle, marka onayını başlat. Yerel kayıtlar adres değişince taşınmaz.
