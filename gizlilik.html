@@ -28,7 +28,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:22px}
 </head>
 <body>
 <main>
-<header><img src="icon-192.png" alt=""><div><h1>Gizlilik Politikası</h1><div class="sub">Fetih Arenası · Son güncelleme: 21 Aralık 2026</div></div></header>
+<header><img src="icon-192.png" alt=""><div><h1>Gizlilik Politikası</h1><div class="sub">Fetih Arenası · Son güncelleme: 1 Ocak 2027</div></div></header>
 
 <section>
 <h2>1. Genel</h2>
@@ -56,6 +56,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:22px}
 <tr><td>Engellediğiniz oyuncuların listesi (oyuncu kimliği ve kullanıcı adı)</td><td>Bir oyuncuyu engellediğinizde</td><td>Engelin cihazlar arasında korunması; liste yalnızca size görünür</td></tr>
 <tr><td>Engellenen hesabın yöneticiye gönderdiği mesaj</td><td>Hesabınız engellendiyse ve mesaj gönderdiğinizde</td><td>Engelin incelenmesi</td></tr>
 <tr><td>Otomatik hata raporu: hata metni, oyun sürümü, cihaz türü (Android, iOS veya diğer), web ya da uygulama bilgisi, oyunun hangi ekranında olduğunuz ve varsa kullanıcı adınız</td><td>Oyunda bir hata oluştuğunda</td><td>Hataların bulunup düzeltilmesi</td></tr>
+<tr><td>Bildirim kimliği: Android uygulamasında telefonunuza bildirim gönderebilmek için Google tarafından üretilen kod ve bildirim tercihiniz</td><td>Bildirimleri açtığınızda</td><td>Oyun daveti, arkadaşlık ve hatırlatma bildirimlerinin telefonunuza gönderilmesi</td></tr>
 <tr><td>Oyun içi anlık veriler (seçimler, cevaplar, oda kodu)</td><td>Online oyun sırasında</td><td>Oyunun oyuncular arasında yürütülmesi; kalıcı olarak saklanmaz</td></tr>
 </table>
 <p>Cihazınızda yerel olarak; ses, müzik ve grafik ayarlarınız, oturum bilgisi, son joker seçiminiz ve hesapsız oynarken ilerlemeniz saklanır.</p>
@@ -78,6 +79,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:22px}
 <ul>
 <li><b>Supabase</b>: hesap, veritabanı ve online oyun altyapısı</li>
 <li><b>Brevo</b>: hesap doğrulama ve şifre sıfırlama e-postalarının gönderilmesi</li>
+<li><b>Google Firebase Cloud Messaging</b>: bildirimleri açtıysanız, bildirimlerin telefonunuza iletilmesi (bildirim kimliği ve bildirimin metni)</li>
 <li><b>GitHub Pages</b>: oyun dosyalarının ve Android uygulama dosyasının barındırılması (bu hizmet, teknik nedenlerle IP adresi gibi bağlantı kayıtlarını tutabilir)</li>
 </ul>
 </section>
@@ -96,6 +98,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:22px}
 <section>
 <h2>8. Saklama Süresi ve Hesap Silme</h2>
 <p>Verileriniz hesabınız açık olduğu sürece saklanır. Hesabınızı oyun içinde Profil → dişli simgesi (Hesabım) → Hesabı Sil adımlarıyla dilediğiniz zaman kalıcı olarak silebilirsiniz; bu işlemle hesabınıza bağlı kişisel veriler silinir. Oyuna girmeden silme talebi ve silinen veriler için <a href="hesap-sil.html">Hesap Silme</a> sayfasına bakın. Gönderdiğiniz geri bildirimler, bildirimler ve hata raporları da hesabınızla birlikte silinir. Başka oyuncuların sizinle ilgili yaptığı bildirimler, o oyuncuların kaydı olarak kalabilir.</p>
+<p>Bildirimleri oyunun Ayarlar sayfasından veya telefonunuzun ayarlarından dilediğiniz zaman kapatabilirsiniz. Bildirimleri oyundan kapattığınızda, hesabınızdan çıktığınızda veya hesabınızı sildiğinizde bildirim kimliği silinir. Gönderilen bildirimlerin kaydı 30 gün sonra silinir.</p>
 <p>Kurallara aykırı kullanıcı adı veya profil fotoğrafı kullanan hesaplar yönetici tarafından engellenebilir veya silinebilir.</p>
 <p>Misafir hesabı açıldığı cihaza bağlıdır; uygulama verilerini silerseniz ya da başka bir cihaza geçerseniz hesaba ulaşılamaz. Misafir hesabını Google hesabınıza bağlarsanız ilerlemeniz korunur ve her cihazdan girebilirsiniz. Eski şifreli misafir hesapları Google hesabına bağlanmaya yönlendirilir. Google ile giriş yapan hesaplarda şifre bulunmaz; şifre değiştirme ve şifre sıfırlama yerine Google hesabınızla giriş yapılır.</p>
 </section>

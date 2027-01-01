@@ -1182,9 +1182,10 @@ function altUc(e,src,add,fin){const tg=document.querySelector("#abg"),cg=documen
   setTimeout(()=>{if(e.isConnected){e.remove();walMenu()}},4500)}
 // yeni yıl hediyesi (v312): düğmeye basınca sunucu verir; başka pencere açıkken bekler
 const YLS=Date.parse("2027-01-08T00:00:00+03:00");let YLU="",YLB=0;
-async function yilBak(){const m=$("menu"),bos=()=>m.style.display==="flex"&&m.classList.contains("mm")&&!document.querySelector(".ovl,.cfm,.updo,#gacv,#gnk,#gir,#eg,#bk,#blkov")&&!document.body.matches(".ing,.egm,.tutm");
- if(YLB||Date.now()>YLS||!WAL.u||WAL.adm||YLU===WAL.u||DLB||DLP||DLG!==WAL.u||!bos()||!agAcik())return;const sb=SBX(),u=WAL.u;if(!sb||!sb.yilHediye)return;YLB=1;
- try{if(localStorage.getItem("fa_yil27")===u){YLU=u;return}const r=await sb.yilHediye(false);if(!r||!r.var){YLU=u;return}if(WAL.u===u&&bos()){YLU=u;yilShow(+r.altin||0)}}catch(e){YLU=u;__ce(e)}finally{YLB=0}}
+// ana menü açık ve üstünde başka hiçbir pencere yok mu
+const mnBos=()=>{const m=$("menu");return m.style.display==="flex"&&m.classList.contains("mm")&&!document.querySelector(".ovl,.cfm,.updo,#gacv,#gnk,#gir,#eg,#bk,#blkov")&&!document.body.matches(".ing,.egm,.tutm")};
+async function yilBak(){if(YLB||Date.now()>YLS||!WAL.u||WAL.adm||YLU===WAL.u||DLB||DLP||DLG!==WAL.u||!mnBos()||!agAcik())return;const sb=SBX(),u=WAL.u;if(!sb||!sb.yilHediye)return;YLB=1;
+ try{if(localStorage.getItem("fa_yil27")===u){YLU=u;return}const r=await sb.yilHediye(false);if(!r||!r.var){YLU=u;return}if(WAL.u===u&&mnBos()){YLU=u;yilShow(+r.altin||0)}}catch(e){YLU=u;__ce(e)}finally{YLB=0}}
 window.setInterval(()=>{if(!document.hidden)yilBak()},2500);
 function yilShow(n){const u=WAL.u,e=document.createElement("div");e.className="ovl nws";
  e.innerHTML=`<div class="nwb yil"><span class="yl-r"><i class="lvr"></i><img alt="" src="data:image/webp;base64,${IM3.o}"></span><div class="yl-y"><b class="yl-n">2027</b><b class="nwt">Fethi bol bir yıl dileriz</b><p>Bu yıl zafer senin olsun.</p><div class="nwa"><button class="nw1">${GC(pcU(30))}<b>+${n}</b></button></div><small>Hediyeni almak için dokun</small></div></div>`;
@@ -1194,6 +1195,36 @@ function yilShow(n){const u=WAL.u,e=document.createElement("div");e.className="o
    if(r&&r.verildi&&r.gold!=null){WAL.g=+r.gold;WAL.t=Date.now();walSave();try{sfx("badge")}catch(x){__ce(x)}altUc(e,y,n,WAL.g)}else{e.remove();walLoad(true)}}
   catch(x){y.disabled=false;toast("Bağlantı kurulamadı. Tekrar dene.")}}}
 window.dlgLogin=dlgLogin;window.dlgShow=dlgShow;
+// ===== TELEFON BİLDİRİMLERİ (v7.24) =====  Yalnızca Android uygulamasının bildirim köprüsü olan sürümünde (FetihNative.bld); tarayıcıda hiçbir şey görünmez.
+// fa_bld: oyuncunun seçimi (2 tümü, 1 davet ve arkadaşlık, 0 kapalı, yok: daha sorulmadı)   fa_blk: sunucudaki kayıt {u,k,h,z}   fa_blz: "Şimdi Değil" {n,z}
+// BLT telefon kimliği, BLU bu açılışta kimliği sorulan hesap, BLS izin Ayarlar'dan mı istendi, BLA dokunulan bildirim, BLY kayıt sürüyor, BLN hatadan sonra bekleme
+let BLT="",BLU="",BLS=0,BLA=null,BLY=0,BLN=0;
+const bldVar=()=>{try{return !!window.FetihNative&&typeof window.FetihNative.bld==="function"}catch(e){return false}},bldIs=x=>{try{window.FetihNative.bld(x)}catch(e){__ce(e)}};
+const bldOku=(k,d)=>{try{const x=localStorage.getItem(k);return x==null?d:JSON.parse(x)}catch(e){return d}},bldKoy=(k,x)=>{try{x==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(x))}catch(e){__ce(e)}};
+const bldSec=()=>bldOku("fa_bld",null);
+window.faBld=(st,v)=>{
+ if(st==="ok"){BLT=String(v||"");BLS=0;bldYaz()}
+ else if(st==="red"||st==="hata"){BLT="";const a=BLS;BLS=0;if(st==="red")bldSil();if(a){bldKoy("fa_bld",0);bldCiz();if(st==="red"){toast("Bildirimlere telefonun ayarlarından izin ver.");if(a===2)bldIs("ayar")}else toast("Bildirimler bu telefonda açılamadı.")}}
+ else if(st==="yeni")bldIs("ac");
+ else if(st==="ac"){try{const o=JSON.parse(v);if(o&&typeof o==="object")BLA={o,z:Date.now()}}catch(e){__ce(e)}bldBak()}};
+// kimliği sunucuya yazar; değişmediyse haftada bir yeniler
+async function bldYaz(){const u=WAL.u,h=bldSec()!==1,e=bldOku("fa_blk",null),sb=SBX();if(!BLT||!u||!bldSec()||BLY||Date.now()<BLN||!sb||!sb.bildirimKayit||!agAcik())return;if(e&&e.u===u&&e.k===BLT&&e.h===h&&Date.now()-e.z<6048e5)return;
+ BLY=1;try{const k=BLT;await sb.bildirimKayit(k,h);bldKoy("fa_blk",{u,k,h,z:Date.now()})}catch(x){BLN=Date.now()+6e5;__ce(x)}finally{BLY=0}}
+function bldSil(){const e=bldOku("fa_blk",null),sb=SBX();bldKoy("fa_blk",null);if(e&&e.k&&sb&&sb.bildirimSil)sb.bildirimSil(e.k)}
+const bldCiz=()=>document.querySelectorAll("#bld button").forEach(x=>x.classList.toggle("on",+x.dataset.i===(bldSec()||0)));
+// Ayarlar > Bildirimler
+window.bldAyar={var:bldVar,sec:()=>bldSec()||0,degis:n=>{const o=bldSec()||0;bldKoy("fa_bld",n);bldCiz();if(!n){BLT="";bldSil();bldIs("sil")}else if(o&&BLT)bldYaz();else{BLS=2;bldIs("sor")}}};
+function bldBak(){if(!bldVar())return;if(!BLU)bldIs("ac");if(WAL.u&&BLU!==WAL.u){BLU=WAL.u;if(bldSec())bldIs("al")}else if(!BLU)BLU="-";if(BLT)bldYaz();
+ if(BLA&&Date.now()-BLA.z>3e5)BLA=null;if(!mnBos()||!WAL.u||WAL.u&&DLB||DLP)return;
+ if(BLA){const o=BLA.o;BLA=null;if(o.tur==="davet"&&/^[a-z0-9]{5}$/.test(String(o.kod||""))){RES={c:o.kod,pw:""};open()}else if(o.tur==="istek"||o.tur==="kabul")friendsScreen(null);return}
+ if(bldSec()!==null||!bldOku("fa_blm",0)||!agAcik())return;const z=bldOku("fa_blz",null);if(z&&(z.n>1||Date.now()-z.z<6048e5))return;bldKart(z?z.n:0)}
+window.setInterval(()=>{if(!document.hidden)bldBak()},2500);
+const BLZ='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffcf5c" d="M12 22a2.3 2.3 0 0 0 2.3-2.200H9.700A2.300 2.300 0 0 0 12 22m7-6.200V11c0-3.300-1.800-6-5-6.800v-.7a2 2 0 0 0-4 0v.7C6.800 5 5 7.700 5 11v4.800l-2 2v1h18v-1z"/></svg>';
+// İlk maçtan sonra bir kez sorulur, "Şimdi Değil" denirse bir hafta sonra bir kez daha
+function bldKart(n){const e=document.createElement("div");e.className="ovl nws";
+ e.innerHTML=`<div class="nwb bldk"><div class="nwc">${BLZ}</div><b class="nwt">Haberin Olsun</b><p>Arkadaşın seni oyuna çağırınca ve ödülün hazır olunca bildirim gönderelim.</p><div class="nwa"><button class="nw2">Şimdi Değil</button><button class="nw1">Bildirimleri Aç</button></div></div>`;
+ document.body.appendChild(e);e.querySelector(".nw2").onclick=()=>{sfx("tikla");e.remove();bldKoy("fa_blz",{n:n+1,z:Date.now()})};
+ e.querySelector(".nw1").onclick=()=>{sfx("tikla");e.remove();bldKoy("fa_bld",2);BLS=1;bldIs("sor")}}
 async function walBuy(id){const sb=SBX(),it=SHOP.find(x=>x[0]==id);const r=await sb.shopBuy(id,CAT?prOf(it):null);walApply(r);if(r&&r.set)setTimeout(()=>setDone(r.set),500);return r}
 // --- kazanç kancaları
 // Maç bileti: maç başında sunucudan alınır, maç sonu altın, TP ve görev ödülünü sunucu bu bilete göre hesaplayıp verir (supabase-v306.sql).
@@ -1203,7 +1234,7 @@ function mbAc(mid){if(MBE||(typeof TUT!=="undefined"&&TUT.on))return;const b=MBL
  const run=async()=>{if(MBL!==b||b.id||MBE)return;const sb=SBX();try{if(!sb||!sb.matchOpen||!await sb.session())return;const r=await sb.matchOpen(b.mid);if(r===false){MBE=1;return}b.id=r}catch(e){__ce(e)}if(!b.id&&++n<12)window.setTimeout(run,20000)};run()}
 window.mbAc=mbAc;
 const mbSakla=o=>{try{if(o)localStorage.setItem("fa_bt",JSON.stringify(o));else localStorage.removeItem("fa_bt")}catch(e){__ce(e)}};
-async function mbKapat(u,t,o){const sb=SBX();mbSakla({u,t,o,z:Date.now()});
+async function mbKapat(u,t,o){const sb=SBX();bldKoy("fa_blm",1);mbSakla({u,t,o,z:Date.now()});
  for(const w of[0,3000,9000]){if(w)await new Promise(z=>window.setTimeout(z,w));try{const r=await sb.matchClose(t,o);if(r){mbSakla(null);ROZ=0;return r}}catch(e){mbSakla(null);__ce(e);return null}}return null}
 let MBS=0;
 async function mbSon(){if(MBS||navigator.onLine===false)return;let o=null;try{o=JSON.parse(localStorage.getItem("fa_bt")||"null")}catch(e){__ce(e)}if(!o||!o.t||Date.now()-o.z<15000)return;if(Date.now()-o.z>5*36e5)return mbSakla(null);

@@ -2,6 +2,8 @@ package com.kulivert.fetiharenasi;
 
 import android.app.Activity;
 import android.app.DownloadManager;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -53,6 +55,7 @@ import androidx.credentials.exceptions.NoCredentialException;
 import androidx.webkit.WebMessageCompat;
 import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
+import com.google.firebase.messaging.FirebaseMessaging;
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 import java.security.MessageDigest;
@@ -65,7 +68,7 @@ import org.json.JSONObject;
 
 public class MainActivity extends Activity {
   static final String URL = Guvenlik.KAYNAK + Guvenlik.YOL + "/";
-  static final int NL = 7;
+  static final int NL = 8;
   WebView web;
   ValueCallback<Uri[]> fileCb;
   PermissionRequest camReq;
@@ -109,6 +112,7 @@ public class MainActivity extends Activity {
    * Oyunun kullandığı arayüz sayfa başlamadan eklenen küçük betikle kurulur; oyun kodu eski uygulamadaki gibi FetihNative.x() çağırır.
    *   lv(): kabuk sürümü (Play sürümünde güncelleme kartı çıkmasın diye 1000000)   pv(): Play sürümünün derlendiği oyun sürümü, sitedeki APK'da boş
    *   install(adres), playUpdate(): güncelleme   gsi(istemci, nonce), gsOut(): Google ile giriş ve çıkış; sonuç window.faGsi(durum, değer) ile döner
+   *   bld(istek): telefon bildirimleri, bkz. bildirim(); sonuç window.faBld(durum, değer) ile döner
    */
   static final String KOPRU = "FetihKopru";
   static int lv() { return BuildConfig.SELF_UPDATE ? NL : 1000000; }
@@ -118,7 +122,7 @@ public class MainActivity extends Activity {
     return "(function(){try{var k=window." + KOPRU + ";if(!k||window.top!==window||window.FetihNative)return;"
       + "var g=function(a,b,c){k.postMessage(JSON.stringify([a,b==null?'':String(b),c==null?'':String(c)]))};"
       + "Object.defineProperty(window,'FetihNative',{value:Object.freeze({lv:function(){return " + lv() + "},pv:function(){return " + JSONObject.quote(pv()) + "},"
-      + "playUpdate:function(){g('playUpdate')},install:function(u){g('install',u)},gsi:function(c,n){g('gsi',c,n)},gsOut:function(){g('gsOut')}})})}catch(e){}})()";
+      + "playUpdate:function(){g('playUpdate')},install:function(u){g('install',u)},gsi:function(c,n){g('gsi',c,n)},gsOut:function(){g('gsOut')},bld:function(x){g('bld',x)}})})}catch(e){}})()";
   }
 
   void kopruKur() {
@@ -138,6 +142,7 @@ public class MainActivity extends Activity {
       case "install": if (BuildConfig.SELF_UPDATE) startUpdate(a); break;
       case "gsi": googleSignIn(a, b); break;
       case "gsOut": googleSignOut(); break;
+      case "bld": bildirim(a); break;
       default: break;
     }
   }
@@ -149,6 +154,7 @@ public class MainActivity extends Activity {
     @JavascriptInterface public void install(final String url) { ui.post(() -> istek("install", url, "")); }
     @JavascriptInterface public void gsi(final String cid, final String nonce) { ui.post(() -> istek("gsi", cid, nonce)); }
     @JavascriptInterface public void gsOut() { ui.post(() -> istek("gsOut", "", "")); }
+    @JavascriptInterface public void bld(final String x) { ui.post(() -> istek("bld", x, "")); }
   }
 
   boolean gsiBusy = false;
@@ -195,6 +201,78 @@ public class MainActivity extends Activity {
       });
     } catch (Exception e) {}
   }
+
+  /*
+   * Telefon bildirimleri. Oyunun isteği ve window.faBld(durum, değer) ile dönen yanıt:
+   *   "sor": gerekirse Android'in izin penceresini açar   "al": pencere açmadan bakar   -> ok + telefon kimliği | red | hata
+   *   "sil": telefon kimliğini iptal eder   -> sil
+   *   "ayar": uygulamanın bildirim ayarlarını açar (izin daha önce reddedildiyse Android yeniden sormaz)
+   *   "ac": dokunulan bildirimin verisini verir   -> ac + {"tur","oda","kod"}; yoksa yanıt gelmez
+   */
+  static final int IZIN = 4413;
+  String acilan = null; // dokunulan bildirim, oyun isteyene kadar burada durur
+
+  void bldDon(String st, String v) {
+    if (!guvenli()) return;
+    web.evaluateJavascript("window.faBld&&faBld(" + JSONObject.quote(st) + "," + JSONObject.quote(v == null ? "" : v) + ")", null);
+  }
+
+  boolean bldIzin() {
+    if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return false;
+    return ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).areNotificationsEnabled();
+  }
+
+  void bildirim(String ne) {
+    switch (ne) {
+      case "sor":
+        if (!bldIzin() && Build.VERSION.SDK_INT >= 33) { requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, IZIN); break; }
+      // fallthrough
+      case "al": bldKimlik(); break;
+      case "sil":
+        try { FirebaseMessaging m = FirebaseMessaging.getInstance(); m.setAutoInitEnabled(false); m.deleteToken(); } catch (Exception e) {}
+        bldDon("sil", "");
+        break;
+      case "ayar":
+        try {
+          startActivity(Build.VERSION.SDK_INT >= 26 ? new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName())
+            : new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())));
+        } catch (Exception e) {}
+        break;
+      case "ac": if (acilan != null) { String v = acilan; acilan = null; bldDon("ac", v); } break;
+      default: break;
+    }
+  }
+
+  void bldKimlik() {
+    if (!bldIzin()) { bldDon("red", ""); return; }
+    try {
+      kanallar();
+      FirebaseMessaging m = FirebaseMessaging.getInstance();
+      m.setAutoInitEnabled(true);
+      m.getToken().addOnCompleteListener(uiExec, t -> { if (t.isSuccessful() && t.getResult() != null) bldDon("ok", t.getResult()); else bldDon("hata", ""); });
+    } catch (Exception e) { bldDon("hata", ""); } // Google Play hizmetleri olmayan telefon
+  }
+
+  /** Android ayarlarında görünen bildirim türleri; oyuncu her birini ayrı kapatabilir. Adlar değişirse gönderici fonksiyondaki KANAL da değişir. */
+  void kanallar() {
+    if (Build.VERSION.SDK_INT < 26) return;
+    NotificationManager n = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+    n.createNotificationChannel(new NotificationChannel("davet", "Oyun davetleri", NotificationManager.IMPORTANCE_HIGH));
+    n.createNotificationChannel(new NotificationChannel("arkadas", "Arkadaşlık", NotificationManager.IMPORTANCE_DEFAULT));
+    n.createNotificationChannel(new NotificationChannel("hatirlatma", "Hatırlatmalar", NotificationManager.IMPORTANCE_DEFAULT));
+  }
+
+  /** Bildirime dokunularak açıldıysa verisini saklar. Değerleri oyun da ayrıca denetler. */
+  void acilis(Intent i) {
+    String t = i == null || (i.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0 ? null : i.getStringExtra("tur");
+    if (t == null) return;
+    try {
+      JSONObject o = new JSONObject();
+      for (String k : new String[]{"tur", "oda", "kod"}) { String v = i.getStringExtra(k); if (v != null && v.length() <= 64) o.put(k, v); i.removeExtra(k); }
+      acilan = o.toString();
+    } catch (Exception e) {}
+  }
+  @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); acilis(i); if (acilan != null && !olu) bldDon("yeni", ""); }
 
   void st(final String c) {
     ui.post(new Runnable() { public void run() { if (guvenli()) web.evaluateJavascript("window.faApkSt&&faApkSt('" + c + "')", null); } });
@@ -252,6 +330,7 @@ public class MainActivity extends Activity {
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
+    if (b == null) acilis(getIntent());
     web = new WebView(this);
     web.setBackgroundColor(Color.parseColor("#0b1a3c"));
     setContentView(web);
@@ -398,6 +477,7 @@ public class MainActivity extends Activity {
       camReq = null;
       return;
     }
+    if (rq == IZIN) { bldKimlik(); return; }
     super.onRequestPermissionsResult(rq, ps, gr);
   }
 
