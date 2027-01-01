@@ -120,7 +120,6 @@ const SB={
  async yilHediye(al){const r=await cli().rpc("yil_hediyesi",{al});if(r.error)throw fe(r.error);return r.data},
  async bildirimKayit(t,h){const r=await cli().rpc("bildirim_kayit",{p_token:t,p_hatir:h});if(r.error)throw fe(r.error);return r.data},
  async bildirimSil(t){try{await cli().rpc("bildirim_sil",{p_token:t})}catch(e){__ce(e)}},
- async bildirimDuyuru(b,m,d){const r=await cli().rpc("bildirim_duyuru",{p_baslik:b,p_metin:m,p_deneme:d});if(r.error)throw new Error(r.error.message);return r.data},
  async googleBonus(){try{const r=await cli().rpc("claim_google_bonus");return r.error?null:r.data}catch(e){return null}},
  async myPid(){try{const r=await cli().rpc("my_pid");if(r.error)return"";return/^[A-Z0-9]{7}$/.test(String(r.data||""))?String(r.data):""}catch(e){return""}},
  async friendAdd(n){{const s=await sess();if(s&&s.user&&SB.isGuestEmail(s.user.email)&&!gHas(s.user))throw new Error(FE.misafir_yasak)}const r=await cli().rpc("friend_request",{n:String(n||"")});if(r.error)throw fe(r.error);return r.data},

@@ -36,7 +36,7 @@ export async function erisimAl(h: Hesap, yenile = false): Promise<string> {
   return erisim.t;
 }
 
-const KANAL: Record<string, string> = { davet: "davet", istek: "arkadas", kabul: "arkadas", duyuru: "duyuru", deneme: "duyuru" };
+const KANAL: Record<string, string> = { davet: "davet", istek: "arkadas", kabul: "arkadas" };
 export function ileti(i: Is) {
   const kanal = KANAL[i.tur] || "hatirlatma", veri: Record<string, string> = { tur: i.tur };
   for (const [a, v] of Object.entries(i.veri || {})) veri[a] = String(v);

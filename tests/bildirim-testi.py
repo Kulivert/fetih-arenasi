@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Telefon bildirimleri testi: sahte uygulama köprüsü (FetihNative.bld) ve sahte sunucuyla izin kartı, ayar, çıkış, duyuru ekranı ve davete dokununca odaya giriş.
+"""Telefon bildirimleri testi: sahte uygulama köprüsü (FetihNative.bld) ve sahte sunucuyla izin kartı, ayar, çıkış ve davete dokununca odaya giriş.
 
 Gerçek telefon, Firebase ve Supabase kullanılmaz.
 Kullanım: python3 -I tests/bildirim-testi.py [1 2 3 4 5 boy]   (verilmezse hepsi)
@@ -26,7 +26,7 @@ window.FetihNative={lv:()=>1000000,pv:()=>'',playUpdate(){},install(){},gsi(){},
 if(KAP)delete window.FetihNative;
 addEventListener('DOMContentLoaded',()=>{const S={friends:{},friendBoard:async()=>({rows:[]}),msgMine:async()=>[],
  session:async()=>({user:{id:'u1',app_metadata:{provider:'google',providers:['google']},identities:[{provider:'google'}],user_metadata:{nick:'Semih'}}}),wallet:async()=>({gold:50,owned:[],equipped:{}}),dailyLogin:async()=>({claimed:false,gold:50}),
- yilHediye:async()=>({var:false}),bildirimKayit:async(k,h)=>{__S.push(['kayit',k,h]);if(window.__hata)throw new Error('x')},bildirimSil:async k=>{__S.push(['sil',k])},bildirimDuyuru:async(b,m,d)=>{__S.push(['duyuru',b,m,d]);if(!d&&window.__az)throw new Error('az_once');return d?1:42}};
+ yilHediye:async()=>({var:false}),bildirimKayit:async(k,h)=>{__S.push(['kayit',k,h]);if(window.__hata)throw new Error('x')},bildirimSil:async k=>{__S.push(['sil',k])}};
  window.FA_SRV=Object.assign(window.FA_SRV||{},{__supa:new Proxy(S,{get:(o,k)=>k in o?o[k]:typeof k=='string'&&k!='then'?async()=>null:undefined})})});"""
 hata=0
 def ol(ad,k,x=''):
@@ -75,17 +75,9 @@ def boy(b):
     for en,by in((667,375),(844,390),(932,430),(1180,820)):
         g=ac_(b,en,by,on=M);kart(g);r=g.evaluate("()=>{const a=document.querySelector('.bldk').getBoundingClientRect();return[a.left>=0&&a.top>=0&&a.right<=innerWidth&&a.bottom<=innerHeight,[...document.querySelectorAll('.bldk *')].every(x=>x.scrollWidth<=x.clientWidth+1||getComputedStyle(x).display=='inline')]}");ol('%dx%d kart sığıyor'%(en,by),r[0] and r[1],r);g.close()
         g=ac_(b,en,by);g.evaluate("()=>showSettings()");g.wait_for_timeout(300);r=g.evaluate("()=>{const s=document.querySelector('#bld');s.scrollIntoView();const a=s.getBoundingClientRect();return a.right<=innerWidth&&[...s.children].every(x=>x.scrollWidth<=x.clientWidth+1)}");ol('%d ayar satırı sığıyor'%en,r);g.close()
-def t6(b):
-    g=ac_(b,on="localStorage.setItem('fa_bld','2');",izin='var');g.evaluate("()=>{localStorage.setItem('fa_adm','1');window.__az=0}")
-    g.evaluate("()=>duyuruPanel()");g.fill('#dyb','Yeni sezon');g.fill('#dym','Haydi fethe');T=lambda m:(g.evaluate("m=>[...document.querySelectorAll('#menu .mi')].find(x=>x.textContent.includes(m)).click()",m),g.wait_for_timeout(300),g.evaluate("()=>document.querySelector('#er').textContent"))[2]
-    D="()=>JSON.stringify(__S.filter(x=>x[0]=='duyuru'))"
-    ol('deneme yalnızca kendine',T('Kendime Dene').startswith('Gönderildi') and g.evaluate(D)=='[["duyuru","Yeni sezon","Haydi fethe",true]]',g.evaluate(D))
-    ol('herkese göndermeden önce onay ister','bir kez daha' in T('Herkese Gönder') and g.evaluate("()=>__S.filter(x=>x[0]=='duyuru').length")==1)
-    g.fill('#dym','Haydi fethe!');ol('metin değişirse yeniden onay ister','bir kez daha' in T('Herkese Gönder'))
-    ol('ikinci dokunuşta gider','42 oyuncuya' in T('Herkese Gönder'));g.evaluate("()=>{window.__az=1}");T('Herkese Gönder');ol('12 saat sınırı anlatılır','12 saat' in T('Herkese Gönder'))
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/opt/pw-browsers/chromium' if os.path.exists('/opt/pw-browsers/chromium') else None,args=['--mute-audio','--disable-gpu','--disable-webgl'])
-    for f in sys.argv[1:] or['1','2','3','4','5','6','boy']:{'1':t1,'2':t2,'3':t3,'4':t4,'5':t5,'6':t6,'boy':boy}[f](b)
+    for f in sys.argv[1:] or['1','2','3','4','5','boy']:{'1':t1,'2':t2,'3':t3,'4':t4,'5':t5,'boy':boy}[f](b)
 S=[h for h in HATA if '404' not in h]
 if S:print('HATA  sayfa hatası',S[:5])
 print('SONUÇ:','TAMAM' if not hata and not S else 'HATA');sys.exit(1 if hata or S else 0)

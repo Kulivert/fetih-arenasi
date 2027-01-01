@@ -260,7 +260,6 @@ public class MainActivity extends Activity {
     n.createNotificationChannel(new NotificationChannel("davet", "Oyun davetleri", NotificationManager.IMPORTANCE_HIGH));
     n.createNotificationChannel(new NotificationChannel("arkadas", "Arkadaşlık", NotificationManager.IMPORTANCE_DEFAULT));
     n.createNotificationChannel(new NotificationChannel("hatirlatma", "Hatırlatmalar", NotificationManager.IMPORTANCE_DEFAULT));
-    n.createNotificationChannel(new NotificationChannel("duyuru", "Duyurular", NotificationManager.IMPORTANCE_DEFAULT));
   }
 
   /** Bildirime dokunularak açıldıysa verisini saklar. Değerleri oyun da ayrıca denetler. */

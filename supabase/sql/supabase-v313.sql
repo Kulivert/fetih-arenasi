@@ -17,7 +17,7 @@ create index if not exists bildirim_cihaz_uid on public.bildirim_cihaz (uid);
 create table if not exists public.bildirim_kuyruk (
   id bigint generated always as identity primary key,
   uid uuid not null references auth.users (id) on delete cascade,
-  tur text not null check (tur in ('davet', 'istek', 'kabul', 'seri', 'odul', 'geri', 'sezon', 'duyuru', 'deneme')),
+  tur text not null check (tur in ('davet', 'istek', 'kabul', 'seri', 'odul', 'geri', 'sezon')),
   baslik text not null,
   metin text not null,
   veri jsonb not null default '{}'::jsonb,
@@ -122,7 +122,7 @@ begin
       from public.profiles p left join public.wallet w on w.id = p.id
      where coalesce(p.status, '') <> 'blocked'
        and exists (select 1 from public.bildirim_cihaz c where c.uid = p.id and c.hatir)
-       and not exists (select 1 from public.bildirim_kuyruk k where k.uid = p.id and k.at > now() - interval '20 hours' and k.tur in ('seri', 'odul', 'geri', 'sezon', 'duyuru'))
+       and not exists (select 1 from public.bildirim_kuyruk k where k.uid = p.id and k.at > now() - interval '20 hours' and k.tur in ('seri', 'odul', 'geri', 'sezon'))
   ), s as (
     select o.*, case
         when g between 1 and 30 and basladi then 'sezon1'
@@ -156,27 +156,7 @@ begin
   if exists (select 1 from public.bildirim_kuyruk where not alindi and son > now()) then perform public.bildirim_uyar(); end if;
 end $$;
 
--- ---------------------------------------------------------------- yönetici duyurusu
--- p_deneme = true: yalnızca yöneticinin kendi telefonuna gider. Dönen sayı: kaç oyuncuya yazıldığı.
-create or replace function public.bildirim_duyuru(p_baslik text, p_metin text, p_deneme boolean default true) returns int
-language plpgsql security definer set search_path = public as $$
-declare me uuid := auth.uid(); b text := trim(coalesce(p_baslik, '')); m text := trim(coalesce(p_metin, '')); n int;
-begin
-  if me is null or not public.is_admin() then raise exception 'yetki'; end if;
-  if length(b) not between 3 and 50 or length(m) not between 3 and 150 then raise exception 'uzunluk'; end if;
-  if p_deneme is not false then
-    insert into public.bildirim_kuyruk (uid, tur, baslik, metin, son)
-      select me, 'deneme', b, m, now() + interval '10 minutes' where exists (select 1 from public.bildirim_cihaz where uid = me);
-  else
-    perform pg_advisory_xact_lock(87013);
-    if exists (select 1 from public.bildirim_kuyruk where tur = 'duyuru' and at > now() - interval '12 hours') then raise exception 'az_once'; end if;
-    insert into public.bildirim_kuyruk (uid, tur, baslik, metin, son)
-      select distinct c.uid, 'duyuru', b, m, now() + interval '6 hours' from public.bildirim_cihaz c where c.hatir;
-  end if;
-  get diagnostics n = row_count;
-  if n > 0 then perform public.bildirim_uyar(); end if;
-  return n;
-end $$;
+drop function if exists public.bildirim_duyuru(text, text, boolean);
 
 -- ---------------------------------------------------------------- yalnızca gönderici fonksiyonun kullandıkları
 create or replace function public.bildirim_al(p_n int default 200) returns jsonb
@@ -189,7 +169,7 @@ begin
   )
   select count(distinct a.id), coalesce(jsonb_agg(jsonb_build_object('token', c.token, 'tur', a.tur, 'baslik', a.baslik, 'metin', a.metin, 'veri', a.veri,
            'ttl', greatest(1, floor(extract(epoch from a.son - now()))::int))) filter (where c.token is not null), '[]'::jsonb) into k, r
-    from a left join public.bildirim_cihaz c on c.uid = a.uid and a.son > now() and (c.hatir or a.tur in ('davet', 'istek', 'kabul', 'deneme'));
+    from a left join public.bildirim_cihaz c on c.uid = a.uid and a.son > now() and (c.hatir or a.tur in ('davet', 'istek', 'kabul'));
   return jsonb_build_object('n', k, 'l', r);
 end $$;
 
@@ -197,9 +177,9 @@ create or replace function public.bildirim_olu(p_tokenlar text[]) returns void
 language sql security definer set search_path = public as $$ delete from public.bildirim_cihaz where token = any (p_tokenlar) $$;
 
 revoke all on function public.bildirim_kayit(text, boolean), public.bildirim_sil(text), public.bildirim_uyar(), public.bildirim_ekle(uuid, text, text, text, jsonb, uuid, interval, interval),
-  public.bildirim_davet(), public.bildirim_arkadas(), public.bildirim_gunluk(), public.bildirim_bekci(), public.bildirim_duyuru(text, text, boolean),
+  public.bildirim_davet(), public.bildirim_arkadas(), public.bildirim_gunluk(), public.bildirim_bekci(),
   public.bildirim_al(int), public.bildirim_olu(text[]) from public, anon, authenticated;
-grant execute on function public.bildirim_kayit(text, boolean), public.bildirim_sil(text), public.bildirim_duyuru(text, text, boolean) to authenticated;
+grant execute on function public.bildirim_kayit(text, boolean), public.bildirim_sil(text) to authenticated;
 grant execute on function public.bildirim_al(int), public.bildirim_olu(text[]) to service_role;
 
 select cron.schedule('fa-bildirim-gunluk', '30 16 * * *', 'select public.bildirim_gunluk()');  -- 16.30 UTC = 19.30 Türkiye
