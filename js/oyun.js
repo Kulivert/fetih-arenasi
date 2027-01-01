@@ -1110,6 +1110,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  729:["İyileştirme|Sunucu bağlantı altyapısı güncellendi."],
   728:["Düzeltme|Bağlantı kesikken biten maçların ödülleri bağlantı gelince sırayla teslim ediliyor.","İyileştirme|Ekran yazılarındaki terimler tek biçime getirildi."],
   725:["Düzeltme|Sorularda doğru cevap artık dört şıkkın her birine eşit olasılıkla düşüyor."],
   724:["Yeni|Android uygulamasında telefon bildirimleri: oyun daveti, arkadaşlık isteği ve günlük hatırlatmalar. Uygulamanın yeni sürümüyle gelir."],

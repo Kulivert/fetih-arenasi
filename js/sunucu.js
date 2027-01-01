@@ -16,7 +16,11 @@ let sb=null;
 let TEK={};const OKUR=/\/rpc\/(my_(stats|pid|friends|blocks|wallet|xp)|get_(looks|levels)|shop_state|friend_board|is_admin|touch_seen|nick_free|season_board|player_(info|card)|oda_nabiz|es_ara)\b/;
 const agFetch=async(u,o)=>{const yaz=!!(o&&o.method&&o.method!=="GET"&&o.method!=="HEAD")&&!OKUR.test(String(u&&u.url||u));try{const r=await fetch(u,o);agSon(r.status<500&&r.status!==429);if((r.status===429||r.status>=500)&&/\/token\?grant_type=refresh_token/.test(String(u&&u.url||u)))throw new TypeError("Failed to fetch");/* geçici sunucu hatası oturumu kapatmasın: kitaplık bunu ağ hatası sayıp yeniden dener */return r}catch(e){if(!(o&&o.signal&&o.signal.aborted))agSon(false);throw e}finally{if(yaz)TEK={}}};
 const tek=(k,f)=>{const o=TEK[k],z=Date.now();if(o&&z-o.z<8000)return o.p;const n={z,p:f()};TEK[k]=n;const s=()=>{if(TEK[k]===n)delete TEK[k]};n.p.then(s,s);return n.p};
-const cli=()=>{if(sb)return sb;if(!window.supabase||!window.supabase.createClient)throw new Error("Sunucu kitaplığı yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.");sb=window.supabase.createClient(URL_,KEY,{auth:{storage:FAST,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},realtime:{heartbeatIntervalMs:15000,timeout:15000},global:{fetch:agFetch}});try{sb.auth.onAuthStateChange((ev,ses)=>{if(ev==="SIGNED_OUT")dustu();const u=ses&&ses.user?ses.user.id:null;if(window.__au!==undefined&&window.__au!==u){try{window.walReset&&window.walReset()}catch(e){__ce(e)}}const nw=u&&window.__au!==u;window.__au=u;if(nw)window.setTimeout(()=>window.lkPre&&window.lkPre(u),0)})}catch(e){__ce(e)}return sb};
+// oturum işleri sırayla yürür (kitaplık 2.121 bunu kendiliğinden yapmıyor): çıkış sırasında yarım kalan bir kayıt, kapatılan oturumu geri yazmasın
+const OKL=(n,t,f)=>navigator.locks&&window.supabase.navigatorLock?window.supabase.navigatorLock(n,t,f):f();
+// yenilenemeyen oturumu kitaplık 60 sn boyunca yeniden denemez; 1 sn sonra denensin, bağlantı gelince oyuncu beklemesin
+const OYB=a=>{const h=a.lastRefreshFailure;if(h&&h.expiresAt-Date.now()<59e3)a.lastRefreshFailure=null};
+const cli=()=>{if(sb){OYB(sb.auth);return sb}if(!window.supabase||!window.supabase.createClient)throw new Error("Sunucu kitaplığı yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.");sb=window.supabase.createClient(URL_,KEY,{auth:{storage:FAST,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,lock:OKL,lockAcquireTimeout:-1},realtime:{heartbeatIntervalMs:15000,timeout:15000},db:{retry:false},global:{fetch:agFetch}});try{sb.auth.onAuthStateChange((ev,ses)=>{if(ev==="SIGNED_OUT")dustu();const u=ses&&ses.user?ses.user.id:null;if(window.__au!==undefined&&window.__au!==u){try{window.walReset&&window.walReset()}catch(e){__ce(e)}}const nw=u&&window.__au!==u;window.__au=u;if(nw)window.setTimeout(()=>window.lkPre&&window.lkPre(u),0)})}catch(e){__ce(e)}return sb};
 const ok=r=>{if(r&&r.error)throw netErr(r.error)?new Error(NETMSG):r.error;return r?r.data:null};
 const sess=async()=>{const r=await cli().auth.getSession();return r&&r.data&&r.data.session||null};
 window.setTimeout(async()=>{try{if(localStorage.getItem("fa_rem")==="0"){const s=await sess();if(!s){localStorage.removeItem("fa_nick");localStorage.setItem("fa_adm","");window.acctDraw&&acctDraw()}}}catch(e){__ce(e)}},900);
@@ -216,18 +220,22 @@ const user={
    OD: sunucuya açılan iki yol (rpc, kanal). Testler bunların yerine sahtesini koyar. */
 const rid=()=>Math.random().toString(36).slice(2,10),VER=(document.title.match(/v(\d+\.\d+)/)||[])[1]||"";
 let OTK=null;const jeton=async()=>{const s=await sess();if(!s)throw new Error("Giriş yapılmamış");if(OTK!==s.access_token){OTK=s.access_token;cli().realtime.setAuth(OTK)}return s};
+/* Kanal kapatma. Kitaplık (2.121) kapanmakta olan kanal varken aynı adla istenen yeni kanal yerine eskisini geri verir; bu yüzden
+   yeni kanal, aynı adlı eskisi kapanınca açılır. Sunucudan yanıt gelmezse 2 sn sonra kapanmış sayılır. */
+const KPN={},kanKap=(c,ch)=>{const t=ch.topic;if(!KPN[t]&&c.getChannels().includes(ch))KPN[t]=ch.unsubscribe(2000).then(()=>ch.teardown()).catch(e=>__ce(e)).then(()=>{delete KPN[t]});return KPN[t]};
 const OD={bek:9000,uid,
  async rpc(f,a){const r=await cli().rpc(f,a||{});if(r.error)throw r.error;return r.data},
  // sayfa kapanırken: yanıt beklenmez, istek sayfadan sonra da sürer
  son(f,a){try{if(OTK)fetch(URL_+"/rest/v1/rpc/"+f,{method:"POST",keepalive:true,headers:{apikey:KEY,Authorization:"Bearer "+OTK,"Content-Type":"application/json"},body:JSON.stringify(a||{})}).catch(()=>{})}catch(e){__ce(e)}},
  /* o.al(olay,içerik): gelen ileti. o.iz: bu kanalda kendi varlığını bildirir. o.var(anahtar,1|-1): karşı tarafın varlığı. */
- async kanal(konu,o){await jeton();const c=cli(),ch=c.channel(konu,{config:{private:true,broadcast:{self:false,ack:false},presence:{enabled:!!(o.iz||o.var),key:o.iz||""}}});
+ async kanal(konu,o){await jeton();const c=cli();for(let i=0,x;i<5&&(x=c.getChannels().find(k=>k.topic==="realtime:"+konu));i++)await kanKap(c,x);
+  const ch=c.channel(konu,{config:{private:true,broadcast:{self:false,ack:false},presence:{enabled:!!(o.iz||o.var),key:o.iz||""}}});
   if(o.al)ch.on("broadcast",{event:"*"},m=>o.al(m.event,m.payload));
   if(o.var){ch.on("presence",{event:"join"},x=>o.var(String(x.key),1));ch.on("presence",{event:"leave"},x=>{const k=String(x.key);if(!(ch.presenceState()[k]||[]).length)o.var(k,-1)})}
   const iz=()=>{if(o.iz)try{ch.track({n:o.iz})}catch(e){__ce(e)}};let acik=false;
   try{await new Promise((res,rej)=>{let bitti=false;const tm=setTimeout(()=>{if(!bitti){bitti=true;rej(new Error("zaman aşımı"))}},9000);
-   ch.subscribe(st=>{if(st==="SUBSCRIBED"){acik=true;iz();o.ac&&o.ac()}else acik=false;if(bitti)return;if(st==="SUBSCRIBED"){bitti=true;clearTimeout(tm);res()}else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"||st==="CLOSED"){bitti=true;clearTimeout(tm);rej(new Error(st))}})})}catch(e){try{c.removeChannel(ch)}catch(x){__ce(x)}throw e}
-  return{hazir:()=>acik&&c.realtime.isConnected()&&ch.state==="joined",yolla:(ev,pl)=>ch.send({type:"broadcast",event:ev,payload:pl}),kapat(){try{c.removeChannel(ch)}catch(e){__ce(e)}}}}};
+   ch.subscribe(st=>{if(st==="SUBSCRIBED"){acik=true;iz();o.ac&&o.ac()}else acik=false;if(bitti)return;if(st==="SUBSCRIBED"){bitti=true;clearTimeout(tm);res()}else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"||st==="CLOSED"){bitti=true;clearTimeout(tm);rej(new Error(st))}})})}catch(e){kanKap(c,ch);throw e}
+  return{hazir:()=>acik&&c.realtime.isConnected()&&ch.state==="joined",yolla:(ev,pl)=>ch.send({type:"broadcast",event:ev,payload:pl}),kapat(){kanKap(c,ch)}}}};
 /* Oda nesnesi. hal: sunucudaki son bilgi {id,kod,mod,oto,durum,sahip,ep,uye:[{n,u,ad,d}]}, ben: kendi üye numaram.
    emit: oda sahibi "to" ile bir üyeye, "to" yoksa bütün üyelere; üye yalnızca oda sahibine yollar.
    on: {data, peer (gönderenin üye numarası), by (gönderenin hesabı)}. onPeers: bağlantısı kopan üye. onHal: sunucudaki bilgi değişti ({hata} ise odada değilim). */

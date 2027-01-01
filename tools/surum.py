@@ -149,9 +149,6 @@ TEMBEL = {"data/" + f for f in os.listdir(os.path.join(ROOT, "data")) if f.start
 
 def write_sw(ver, size, assets):
     pre = STATIC + [a + "?v=" + h10(a) for a in assets + local_files() if a not in TEMBEL]
-    lazy_chunk = "vendor/supabase/591.supabase.js"
-    if os.path.exists(os.path.join(ROOT, lazy_chunk)):
-        pre.append(lazy_chunk)
     body = SW_TEMPLATE.replace("__V__", "fa-%s-%d" % (ver, size)).replace("__PRE__", json.dumps(pre, ensure_ascii=False))
     open(SW, "w", encoding="utf-8").write(body)
 
