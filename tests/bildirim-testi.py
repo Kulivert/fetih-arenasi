@@ -57,7 +57,7 @@ def t4(b):
     c=b.new_context(viewport={'width':932,'height':430});UU={'u-ev':'Ali','u-mis':'Emre'};P=[]
     for i,n in UU.items():
         p=c.new_page();p.route('**/*',lambda r:r.continue_() if '127.0.0.1' in r.request.url else r.abort());p.add_init_script("localStorage.setItem('fa_nick','"+n+"');localStorage.setItem('fa_egt','1');localStorage.setItem('fa_tut','1');localStorage.setItem('fa_shopnews2','1');localStorage.setItem('fa_yil27','"+i+"');localStorage.setItem('sb-test-auth-token','0123456789');window.__N=[];window.FetihNative={lv:()=>1000000,pv:()=>'',playUpdate(){},install(){},gsi(){},gsOut(){},bld(x){__N.push(x)}};")
-        p.goto(U);p.wait_for_function("()=>document.querySelector('#menu.mm .mi[data-k=new]')",timeout=30000);p.evaluate("()=>document.querySelectorAll('.ovl,.coach,#tut,.updo,.cfm,#gir').forEach(e=>e.remove())");p.evaluate(o.MOCK,[i,n,UU]);P.append(p)
+        p.goto(U);p.wait_for_function("()=>document.querySelector('#menu.mm .mi[data-k=new]')",timeout=30000);p.evaluate("()=>document.querySelectorAll('.ovl,.coach,#tut,.updo,.cfm,#gir').forEach(e=>e.remove())");p.evaluate("a=>{("+o.MOCK.strip()+")(a);FA_SRV.__supa.session=async()=>({user:{id:a[0],email:'x@x',user_metadata:{nick:a[1]},app_metadata:{provider:'google',providers:['google']},identities:[{provider:'google'}]}})}",[i,n,UU]);P.append(p)  # sahte hesap Google hesabıdır: e-posta hesabına zorunlu bağlama penceresi açılır, davet onun arkasında bekler
     h,g=P;h.evaluate("()=>OLH.open()");h.wait_for_timeout(1500)
     for m in('Oda Kur','3 Kişilik','Odayı Aç'):o.menu_tikla(h,m)
     k=h.evaluate("()=>{const e=document.querySelector('#menu .code');return e?e.textContent.trim().toLowerCase():''}");ol('oda kuruldu',bool(re.fullmatch('[a-z0-9]{5}',k)),k)
@@ -67,7 +67,7 @@ def t4(b):
     g.evaluate("k=>faBld('ac',JSON.stringify({tur:'davet',oda:'x',kod:k}))",k)
     try:h.wait_for_function("()=>document.querySelector('#menu').textContent.includes('Emre')",timeout=15000);ok=True
     except Exception:ok=False
-    ol('davete dokunan odaya girer',ok,g.evaluate("()=>document.querySelector('#menu').textContent.slice(0,200)"));c.close()
+    ol('davete dokunan odaya girer',ok,'' if ok else g.evaluate("()=>'açık pencere: '+[...document.querySelectorAll('.ovl,.cfm,.updo,#gacv,#gnk,#gir,#eg,#bk,#blkov')].map(e=>(e.id||e.className)+' '+e.textContent.slice(0,80)).join(' | ')+' · '+document.querySelector('#menu').textContent.slice(0,80)"));c.close()
 def t5(b):
     g=ac_(b,on=M,kap='1');ol('tarayıcıda hiç sorulmaz',not kart(g,7000));g.evaluate("()=>showSettings()");ol('tarayıcıda ayar görünmez',not g.query_selector('#bld'))
     g=ac_(b,on="localStorage.setItem('fa_bld','2');localStorage.setItem('fa_blk','{\"u\":\"u1\",\"k\":\"T\",\"h\":true,\"z\":1}');",izin='red');g.wait_for_timeout(7000);ol('telefon ayarından kapatılmışsa kayıt silinir',g.evaluate("()=>JSON.stringify(__S)")=='[["sil","T"]]',g.evaluate("()=>[__S,__N]"))
