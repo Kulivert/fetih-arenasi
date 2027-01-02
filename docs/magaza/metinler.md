@@ -55,8 +55,8 @@ Fetih Arenası yayında. Soruları bil, bölgeleri fethet. Botlarla, rastgele ra
 |---|---|
 | Uygulama simgesi (512×512) | `simge-512.png` (değişmedi) |
 | Öne çıkan grafik (1024×500) | `tanitim-gorseli-1024x500.png` |
-| Telefon ekran görüntüleri | `ekran-1…7-*.png` (1920×1080, yatay, bu sırayla) |
+| Telefon ekran görüntüleri | `1-…` ile `8-…` arası (1920×1080, yatay, bu sırayla) |
 
 ## Notlar
-- Ekran görüntüleri masaüstü Chrome'da v1.0 ile, hazırlanmış oyun durumlarıyla çekildi. Gerçek telefondan alınmadı.
-- Kış bitince ya da menü değişince 1. görüntü ve öne çıkan grafik yenilenir.
+- 1, 3, 5 ve 7 numaralı resimler oyunun kendi çizimleriyle hazırlanmış afişlerdir. 2, 4, 6 ve 8 oyundan alınmış ekranlardır (masaüstü Chrome, hazırlanmış oyun durumları; gerçek telefondan alınmadı).
+- Hiçbir resimde kar yoktur (kullanıcı kararı): karsız görseller v7.11'den, karsız harita `tasarim-yedek` dalından alındı. Yeni resim eklenirse aynı yol izlenir.

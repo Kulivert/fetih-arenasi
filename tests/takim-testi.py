@@ -134,6 +134,12 @@ def arma(b):
     h.wait_for_function("()=>RG.filter(r=>r.cap).length==4&&OWN().every(i=>SH[i]===SC(i)&&+bc(i).querySelector('b').textContent===SC(i))",timeout=25000)
     h.evaluate("()=>{GID++;document.querySelectorAll('.ovl').forEach(e=>e.remove());ph='war';round=2;ord=[0,1,2,3];elim=[false,false,false,false];RG.forEach((r,i)=>{r.o=i%4;r.cap=i<4;r.v=200;r.hp=i<4?3:0});oi=0;turn=0;busy=true;draw();OLH.snap()}");h.wait_for_timeout(700)
     E=[p.evaluate("()=>[svg.querySelectorAll('.arm').length,document.querySelectorAll('#bar .arb').length]") for p in P];bak('arma: dört kalede ve dört oyuncu kutusunda duruyor',E==[[4,4]]*4,E)
+    # dört plaka dar ve tablet ekranda da sığar: dört basamaklı puan sohbet düğmesine ya da plakanın kenarına değmez (v1.0)
+    E=[]
+    for w,y in((640,360),(740,360),(844,390),(932,430),(960,540),(1024,768),(1280,720)):
+        P[1].set_viewport_size({'width':w,'height':y});P[1].wait_for_timeout(450)
+        E.append([w]+P[1].evaluate("()=>{const c=document.getElementById('chb').getBoundingClientRect();return[c.width>0,...[...document.querySelectorAll('#bar .sc')].map(e=>{const b=e.querySelector('span>b'),t=b.textContent,r=document.createRange();b.textContent='4600';r.selectNodeContents(b);const x=r.getBoundingClientRect().right;b.textContent=t;return Math.round((e.dataset.k=='0'&&c.width?c.left:e.getBoundingClientRect().right)-x)})]}"))
+    P[1].set_viewport_size({'width':932,'height':430});P[1].wait_for_timeout(450);bak('arma: üst satırda puan sohbet düğmesine değmiyor (yedi ekran boyutu)',all(e[1] and min(e[2:])>=2 for e in E),E)
     h.evaluate("()=>{RG.forEach(r=>{if(r.o==2){r.o=1;r.cap=false}});elim[2]=true;draw();OLH.snap()}");h.wait_for_timeout(700);E=[p.evaluate("()=>[svg.querySelectorAll('.arm').length,document.querySelectorAll('#bar .arb').length]") for p in P];bak('arma: elenenin arması kalkıyor',E==[[3,3]]*4,E)
     # takım tabelası: önde olan takım her ekranda oyuncularıyla birlikte solda ve 1.; toplam = iki oyuncunun puanı; eşitlikte yerler değişmez
     TK="()=>{const d=[...document.querySelectorAll('#tkp>div')].map(e=>[e.querySelector('em').textContent,+e.querySelector('b').textContent,+e.dataset.t]),k=[0,1,2,3].map(i=>+document.querySelector('#bar .sc[data-k=\"'+i+'\"] b').textContent),x=[...document.querySelectorAll('#bar .sc,#tkp')].map(e=>[e.getBoundingClientRect().left,e.id||e.dataset.k]).sort((a,b)=>a[0]-b[0]).map(y=>y[1]).join('');return[d,[k[0]+k[2],k[1]+k[3]],x]}"

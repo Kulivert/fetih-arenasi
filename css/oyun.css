@@ -1887,9 +1887,9 @@ body.d-th .wtb *{animation:none!important}
 /* bilgisayarda (fare) ısınma derdi yok: son saniye nabzı da adımsız (halka, çubuk ve duman: PCM, oyun.js) */
 @media(hover:hover) and (pointer:fine){body:not(.lite2) .tm.lo,body:not(.lite2) #st.lo span{animation-timing-function:ease-in-out}}
 /* ---- Takım Savaşı: renk tonları, armalar ---- */
-.t4 .sc{--px4:calc(6*var(--tu))}.t4 #top{gap:calc(7*var(--tu))}.t4 #bar{display:contents}.t4 #tkp{order:1}.t4 #bar .sc:nth-child(n+3){order:2}.t4 #go{order:3}.t4 .sc[data-k="0"]{flex-grow:1.27}
+.t4 .sc{--px4:calc(6*var(--tu))}.t4 #top{gap:calc(7*var(--tu))}.t4 #bar{display:contents}.t4 #tkp{order:1}.t4 #bar .sc:nth-child(n+3){order:2}.t4 #go{order:3}.t4 .sc[data-k="0"]{flex-grow:1.3}
 /* 16:9 telefon ve tablette dört plaka sığsın: puan sohbet düğmesinin altına girmez (v1.0) */
-.t4 :is(#top,#chb){--tu:clamp(.78px,min(calc(var(--vh)/4.3),calc(var(--vw)/8.6)),1.3px)}
+.t4 :is(#top,#chb){--tu:clamp(.78px,min(calc(var(--vh)/4.3),calc(var(--vw)/9)),1.27px)}
 /* 2v2 takım tabelası (oyun.js: tkpCiz). Oyuncu tacı 2v2'de çıkmaz: sırayı takım tabelası gösterir */
 #tkp{display:none}.t4 #tkp:not(:empty){flex:none;box-sizing:border-box;height:calc(45*var(--tu));display:flex;position:relative;border-radius:calc(12*var(--tu));box-shadow:0 0 0 calc(1.4*var(--tu)) #e9c876,0 0 0 calc(2.6*var(--tu)) #50310c,0 calc(3*var(--tu)) calc(8*var(--tu)) #0009}
 #tkp>div{width:calc(57*var(--tu));display:grid;justify-items:center;align-content:center;gap:calc(3.5*var(--tu));background:linear-gradient(180deg,#ffffff30,#0000 46%,#0000003d),var(--c);border-radius:calc(12*var(--tu)) 0 0 calc(12*var(--tu))}#tkp>div+div{box-shadow:-1px 0 0 #0a1a30;border-radius:0 calc(12*var(--tu)) calc(12*var(--tu)) 0}
