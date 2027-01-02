@@ -201,7 +201,8 @@ def main():
         ver = args[0]
         notes = args[1:]
         s = s.replace(cur.group(0), "Fetih Arenası – v%s" % ver)
-        key = ver.replace(".", "")
+        # 1.0 sonrası notlar 10101 (v1.01) gibi yazılır; 60-730 arası numaralar eski beta sürümlerinindir.
+        key = "10" if ver == "1.0" else str(10000 + int(ver.split(".")[0]) * 100 + int(ver.split(".")[1]))
         has = re.search(r"\n\s*%s:\[" % key, js[rk])
         if notes:
             for n in notes:

@@ -37,7 +37,7 @@ with sync_playwright() as p:
     g.on("pageerror", lambda e: print("HATA", str(e)[:200]))
     g.goto("http://127.0.0.1:%d/index.html" % srv.server_address[1])
     g.wait_for_function("()=>window.FA_D&&document.querySelector('#gir .anm-c')&&GOK.hz", timeout=40000)
-    g.add_style_tag(content=".gr-l,.gr-a,.mver,#vsp,.gr-d{display:none!important}")
+    g.add_style_tag(content=".gr-l,.gr-a,#vsp,.gr-d{display:none!important}")
     for ad in sys.argv[1:] or V:
         r = g.evaluate("""([al,sb])=>{const n=gkGun(Date.now()),og=(n.d+n.s)/2;let e=1e9,h=0;
           for(let m=0;m<1440;m++){const sa=m/60;if((sa<og)!=!!sb)continue;const d=Math.abs(gunY(n.b+m*6e4)-al);if(d<e){e=d;h=sa}}

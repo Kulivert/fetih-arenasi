@@ -1114,6 +1114,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  10101:["İyileştirme|Ana menü ve giriş ekranı sadeleştirildi."],
   10:["Yeni|Fetih Arenası 1.0 yayında.","Yeni|Online maçta teslim olunabilir.","İyileştirme|Rakiplerin hepsi ayrılırsa maçı kalanlar kazanır."],
   730:["İyileştirme|Bildirim izni penceresinin metni yenilendi."],
   729:["İyileştirme|Sunucu bağlantı altyapısı güncellendi."],
@@ -1749,7 +1750,7 @@ const anmU=n=>Math.round(n*Math.min((PT()?innerWidth:innerHeight)/430,(PT()?inne
   shop:'<path fill="url(#anD)" d="M5.700 14.500h20.600v13.200a1.600 1.600 0 0 1-1.600 1.600H7.300a1.600 1.600 0 0 1-1.600-1.600z"/><rect x="8.600" y="18.300" width="7" height="6.200" rx="1" fill="#ffe9ae"/><path fill="#ffe9ae" d="M18.300 18.300h5.200v11h-5.200z"/><path fill="url(#anG)" d="M6.200 4h19.600l3.400 8.400H2.800z"/><path fill="#c23a2c" d="M10.900 4h3.100l-.9 8.400H8.200zM18 4h3.100l2.700 8.400h-4.900z"/><path fill="url(#anG)" d="M2.800 12.400h5.400a2.700 2.700 0 0 1-5.400 0zM13.100 12.400h5.800a2.900 2.900 0 0 1-5.800 0zM23.800 12.400h5.400a2.700 2.700 0 0 1-5.400 0z"/><path fill="#a52c20" d="M8.200 12.400h4.900a2.450 2.450 0 0 1-4.900 0zM18.900 12.400h4.900a2.450 2.450 0 0 1-4.900 0z"/>'},
  anI=k=>`<svg viewBox="0 0 32 32">${ANI[k]}</svg>`,
  anP=(...c)=>`<svg viewBox="0 0 40 40">${c.map(([x,y,f])=>`<circle cx="${x}" cy="${y-6}" r="5" fill="${f}"/><path d="M${x-8} ${y+9}C${x-8} ${y-1} ${x+8} ${y-1} ${x+8} ${y+9}Z" fill="${f}"/>`).join("")}</svg>`,
- anmHTML=()=>`<svg width="0" height="0" style="position:absolute" aria-hidden="true">${anG}</svg>${gkHTML()}<div class="mh"><div class="mtt">Fetih Arenası</div></div><button type="button" class="anm-z" id="anmz"><i></i><u>SEZON 1</u><b>ANKA</b><s></s><span>Çok yakında</span></button><div class="mb"></div><div class="acc" id="acc"></div><div class="mver">${document.title.replace(/^.*[–-]\s*/,"")}</div>`;
+ anmHTML=()=>`<svg width="0" height="0" style="position:absolute" aria-hidden="true">${anG}</svg>${gkHTML()}<div class="mh"><div class="mtt">Fetih Arenası</div></div><button type="button" class="anm-z" id="anmz"><i></i><u>SEZON 1</u><b>ANKA</b><s></s><span>Çok yakında</span></button><div class="mb"></div><div class="acc" id="acc"></div>`;
 // oyun türü simgeleri: üç kişilik, takım, online
 const MPI={s:anP([9,20,"#3f8cf5"],[31,20,"#ef4b4b"],[20,25,"#43cf73"]),t:anP([8,17,"#6fb0ff"],[16,26,"#3f8cf5"],[32,17,"#ff8a80"],[25,26,"#ef4b4b"]),o:'<svg viewBox="0 0 40 40"><defs><radialGradient id="mpiD" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#6cb4ff"/><stop offset=".55" stop-color="#2f7fd6"/><stop offset="1" stop-color="#174f98"/></radialGradient></defs><circle cx="20" cy="20" r="14.500" fill="url(#mpiD)"/><g fill="none" stroke="#e6f3ff" stroke-width="1.900"><path d="M7.700 12.400h24.600M7.700 27.600h24.600"/><ellipse cx="20" cy="20" rx="6.800" ry="14.500"/><circle cx="20" cy="20" r="14.500"/></g></svg>'};
 // düğmeleri yerlerine dizer: alt şerit, oyun türü seçimi, OYNA
