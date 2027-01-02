@@ -61,6 +61,8 @@ jobs:
           if [ "$SHA2" != "$SHA_OK" ]; then echo "HATA: AAB imzası beklenen anahtarla değil ($SHA2)"; exit 1; fi
           gh release upload build $RUNNER_TEMP/fetih-arenasi-play.aab --clobber
           echo "Play AAB imzalandı: build sürümünde fetih-arenasi-play.aab"
+          # Yan daldan derlenince yalnızca dosyalar hazırlanır: siteye ve main'e hiçbir şey gönderilmez.
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then echo "Yan dal ($GITHUB_REF): yalnızca AAB hazırlandı, yayına dokunulmadı."; exit 0; fi
           # Sitedeki APK yalnızca NL arttığında değişir.
           NL=$(grep -oP 'static final int NL = \K[0-9]+' android/app/src/main/java/com/kulivert/fetiharenasi/MainActivity.java)
           git pull -q --ff-only origin main
