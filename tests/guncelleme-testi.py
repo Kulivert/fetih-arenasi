@@ -41,6 +41,7 @@ with sync_playwright() as pw:
         bak(ad+': oyun açıkken araya girmez, düğme çıkmaz',g.evaluate("()=>window.__iz===1&&!window.__updR&&!document.getElementById('updb')&&!/Yeni sürüm/.test(document.getElementById('menu').innerText)"))
         g.evaluate("()=>{OL.on=1}");don(g);g.wait_for_timeout(1200);bak(ad+': odadayken kurulmaz',g.evaluate("()=>window.__iz===1&&!window.__updR"));g.evaluate("()=>{OL.on=0;UPN=0}")
         g.evaluate("()=>{window.__dvt=Date.now()}");don(g);g.wait_for_timeout(1200);bak(ad+': davete dokununca kurulmaz',g.evaluate("()=>window.__iz===1&&!window.__updR"));g.evaluate("()=>{window.__dvt=0;UPN=0}")
+        g.evaluate("()=>{const e=document.createElement('div');e.className='cfm';e.id='dnm';document.body.appendChild(e)}");don(g);g.wait_for_timeout(1200);bak(ad+': pencere açıkken kurulmaz',g.evaluate("()=>window.__iz===1&&!window.__updR"));g.evaluate("()=>{document.getElementById('dnm').remove();UPN=0}")
         g.evaluate("()=>showSettings()");don(g);g.wait_for_timeout(1200);bak(ad+': ana menü dışındayken kurulmaz',g.evaluate("()=>window.__iz===1&&!window.__updR"));g.evaluate("()=>{UPN=0;showMenu()}");g.wait_for_timeout(700)
         don(g);bak(ad+': arka plandan dönünce kendiliğinden kurulur',yeni(g),g.evaluate(Y))
         g.wait_for_timeout(2500);g.evaluate("()=>{window.__iz=2}");don(g);g.wait_for_timeout(1500);bak(ad+': ikinci kez yenilenmez',g.evaluate("()=>window.__iz===2&&!window.__updR"));bak(ad+': sayfa hatası yok',not g.hh,g.hh[:3]);c.close()
