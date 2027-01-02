@@ -1115,6 +1115,7 @@ window.bkChk=chk;window.bkTest=j=>{on=1;show(j||{})};
 const sm=window.showMenu;if(typeof sm==="function")window.showMenu=function(){const r=sm.apply(this,arguments);setTimeout(chk,300);return r};
 setInterval(()=>{if(on&&document.visibilityState==="visible")chk()},30000);setTimeout(chk,1200)})();
 const RELN={
+  10101:["İyileştirme|Yeni sürümler oyun açılırken kendiliğinden kurulur.","İyileştirme|Ana menü ve giriş ekranı sadeleştirildi."],
   10:["Yeni|Fetih Arenası 1.0 yayında.","Yeni|Online maçta teslim olunabilir.","İyileştirme|Rakiplerin hepsi ayrılırsa maçı kalanlar kazanır."],
   730:["İyileştirme|Bildirim izni penceresinin metni yenilendi."],
   729:["İyileştirme|Sunucu bağlantı altyapısı güncellendi."],
