@@ -1246,7 +1246,7 @@ window.faBld=(st,v)=>{
  if(st==="ok"){BLT=String(v||"");BLS=0;bldYaz()}
  else if(st==="red"||st==="hata"){BLT="";const a=BLS;BLS=0;if(st==="red")bldSil();if(a){bldKoy("fa_bld",0);bldCiz();if(st==="red"){toast("Bildirimlere telefonun ayarlarından izin ver.");if(a===2)bldIs("ayar")}else toast("Bildirimler bu telefonda açılamadı.")}}
  else if(st==="yeni")bldIs("ac");
- else if(st==="ac"){try{const o=JSON.parse(v);if(o&&typeof o==="object")BLA={o,z:Date.now()}}catch(e){__ce(e)}bldBak()}};
+ else if(st==="ac"){try{const o=JSON.parse(v);if(o&&typeof o==="object")BLA={o,z:window.__dvt=Date.now()}}catch(e){__ce(e)}bldBak()}};
 // kimliği sunucuya yazar; değişmediyse haftada bir yeniler
 async function bldYaz(){const u=WAL.u,h=bldSec()!==1,e=bldOku("fa_blk",null),sb=SBX();if(!BLT||!u||!bldSec()||BLY||Date.now()<BLN||!sb||!sb.bildirimKayit||!agAcik())return;if(e&&e.u===u&&e.k===BLT&&e.h===h&&Date.now()-e.z<6048e5)return;
  BLY=1;try{const k=BLT;await sb.bildirimKayit(k,h);bldKoy("fa_blk",{u,k,h,z:Date.now()})}catch(x){BLN=Date.now()+6e5;__ce(x)}finally{BLY=0}}
@@ -1987,7 +1987,7 @@ function joinScreen0(msg){
 function odaYok(msg,f){const b=shell("Oturuma Devam Et","",bosD(BOI.ag,"Oyuna Bağlanılamadı",esc(msg))+(f?btn("↻","Tekrar Dene","","main"):"")+btn("‹","Menüye Dön"));wire(b,f?[f,back]:[back])}
 // sunucunun kabul etmediği giriş
 const ODH={yok:"Oda bulunamadı. Kodu kontrol edip yeniden dene.",cikti:"Oda bulunamadı. Kodu kontrol edip yeniden dene.",atildi:"Bu odadan çıkarıldın.",dolu:"Oda dolu.",basladi:"Oyun çoktan başladı.",sifre_gerek:"Bu oda şifreli. Oda şifresini de yaz.",sifre:"Oda şifresi yanlış.",cok_fazla:"Çok fazla deneme yaptın. Birkaç dakika sonra yeniden dene.",teslim:"Bu maçta teslim oldun, geri dönemezsin."},
- surMsg=v=>"Sürümler eşleşmiyor (oda: v"+(v||"?")+", sen: v"+VER+"). Odaya katılan tüm oyuncuların oyunu güncel sürümde olduğundan emin olun.";
+ surMsg=v=>"Sürümler eşleşmiyor (oda: v"+(v||"?")+", sen: v"+VER+"). Oyunu kapatıp yeniden açan oyuncu güncel sürüme geçer.";
 // rs: oturuma dönüş ya da davet, r0: eşleşmenin kurduğu oda
 async function joinRoom(code,pw,rs,r0){GV=r0?{df:QDF,bj:QBJ}:{df:1,bj:0};RSM=!!rs;if(!rs)sessSet(null);SESS=r0?{c:r0.kod,pw:"",t:Date.now()}:{c:code,pw:pw||"",t:Date.now()};sessTut();
  const j=++JG;wire(rshell("Bağlanıyor",rs?"Oyununa dönülüyor":r0?"Eşleşen oyuncularla":"Oda "+code.toUpperCase(),`<div class="rwt"><i class="rsp"></i><span>Odaya bağlanılıyor…</span></div>${btn("‹","Vazgeç")}`),[()=>{back()}]);

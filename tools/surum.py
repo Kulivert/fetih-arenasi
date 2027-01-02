@@ -11,7 +11,7 @@ Yaptıkları:
   3. data/*.js ve vendor/ dosyalarının içerik özetini (?v=) index.html ve js/*.js içinde, js/*.js ve css/*.css
      dosyalarının özetini index.html'de günceller.
   4. sw.js'i baştan üretir (önbellek adı + önceden yüklenecek dosya listesi).
-  5. version.json'daki "v" alanını yazar ("apk" alanına dokunmaz).
+  5. version.json'daki "v" alanını ve yapı kodunu ("y", index.html'deki data-y) yazar ("apk" alanına dokunmaz).
      index.html'deki içerik güvenliği kuralını (CSP) satır içi betiklerin özetiyle yeniler.
   6. JSON olmayan <script> bloklarını, js/*.js ve data/*.js dosyalarını node --check ile, js/*.js dosyalarını ayrıca
      ESLint ile (tanımsız ad, tekrar eden anahtar vb. hata türleri) denetler. İlk çalıştırmada araç `npm install` ile kurulur.
@@ -147,9 +147,9 @@ def lint():
 TEMBEL = {"data/" + f for f in os.listdir(os.path.join(ROOT, "data")) if f.startswith(("mu_", "gk_", "mac_gece", "mac_aksam", "mac_isik"))}
 
 
-def write_sw(ver, size, assets):
+def write_sw(ver, size, assets, y):
     pre = STATIC + [a + "?v=" + h10(a) for a in assets + local_files() if a not in TEMBEL]
-    body = SW_TEMPLATE.replace("__V__", "fa-%s-%d" % (ver, size)).replace("__PRE__", json.dumps(pre, ensure_ascii=False))
+    body = SW_TEMPLATE.replace("__V__", "fa-%s-%d-%s" % (ver, size, y)).replace("__PRE__", json.dumps(pre, ensure_ascii=False))
     open(SW, "w", encoding="utf-8").write(body)
 
 
@@ -179,6 +179,17 @@ self.addEventListener("fetch",e=>{const r=e.request,u=new URL(r.url);
     setTimeout(()=>{if(!d)fb().then(use).catch(()=>{})},3500);
     e.waitUntil(net)}))});
 '''
+
+
+# Yapı kodu: sayfanın ve bağlı bütün dosyaların özetinden çıkar. Sürüm numarası aynı kalsa da oyun yeni yapıyı bundan anlar.
+YAPI_RX = re.compile(r'<html lang="tr" data-y="([0-9a-f]*)">')
+
+
+def yapi(s):
+    bos = YAPI_RX.sub('<html lang="tr" data-y="">', s)
+    if not YAPI_RX.search(bos):
+        die('index.html başında <html lang="tr" data-y=""> yok')
+    return YAPI_RX.sub('<html lang="tr" data-y="%s">' % hashlib.sha256(bos.encode("utf-8")).hexdigest()[:10], bos)
 
 
 def main():
@@ -224,6 +235,9 @@ def main():
         if csp(s, js) != s:
             print("HATA: içerik güvenliği kuralı (CSP) güncel değil, sürüm aracını çalıştır")
             ok = False
+        if yapi(s) != s or json.load(open(VJ, encoding="utf-8")).get("y") != YAPI_RX.search(s).group(1):
+            print("HATA: yapı kodu (data-y) güncel değil, sürüm aracını çalıştır")
+            ok = False
         print("Sürüm v%s, %d veri/kitaplık dosyası, index.html %d bayt" % (ver, len(assets), len(s.encode("utf-8"))))
         sys.exit(0 if ok else 1)
     if not ok:
@@ -231,11 +245,13 @@ def main():
     for f, t in js.items():
         open(os.path.join(ROOT, f), "w", encoding="utf-8").write(t)
     s = csp(update_local(s), js)
+    s = yapi(s)
     open(IDX, "w", encoding="utf-8").write(s)
     size = os.path.getsize(IDX) + sum(os.path.getsize(os.path.join(ROOT, f)) for f in local_files())
-    write_sw(ver, size, assets)
+    write_sw(ver, size, assets, YAPI_RX.search(s).group(1))
     vj = json.load(open(VJ, encoding="utf-8"))
     vj["v"] = ver
+    vj["y"] = YAPI_RX.search(s).group(1)
     open(VJ, "w", encoding="utf-8").write(json.dumps(vj, ensure_ascii=False, separators=(",", ":")))
     jt = os.path.join(ROOT, "jtest_tmp.html")
     if os.path.exists(jt):
