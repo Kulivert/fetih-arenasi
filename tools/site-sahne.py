@@ -27,6 +27,12 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 gok = open(os.path.join(ROOT, "js/gok.js"), encoding="utf-8").read()
 assert gok.count("oy=-.115*h") == 1, "js/gok.js: sahne konumu değişmiş, bu betiği güncelle"
 gok = gok.replace("oy=-.115*h", "oy=0*h")
+# Telefon resminde yalnız ortadaki kale durur: yandakiler kenarda yarım görünürdü.
+a = "for(const q of GOK.kl){if(r[22]"
+assert gok.count(a) == 1, "js/gok.js: kale döngüsü değişmiş, bu betiği güncelle"
+gok = gok.replace(a, "for(const q of GOK.kl){if(window.__tek&&q!==GOK.kl[window.__tek-1])continue;if(r[22]")
+TEK = """t=>{const o=GOK.kl.map((q,i)=>[Math.abs((q.X+q.pw/2)/GOK.kW[0]-.462),i]).sort((a,b)=>a[0]-b[0])[0][1];
+  window.__tek=t?o+1:0;[...GOK.qe.children].forEach((e,i)=>e.style.visibility=t&&i!==o?"hidden":"")}"""
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/opt/pw-browsers/chromium", args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
     c = b.new_context(viewport={"width": 1920, "height": 1000}, service_workers="block")
@@ -46,7 +52,12 @@ with sync_playwright() as p:
         g.wait_for_timeout(5000)
         im = Image.open(io.BytesIO(g.screenshot(timeout=60000))).convert("RGB")
         im.save(os.path.join(D, "vakit-%s.webp" % ad), quality=80, method=6)
-        im.crop((530, 0, 1390, 1000)).save(os.path.join(D, "vakit-%s-dik.webp" % ad), quality=78, method=6)
+        g.evaluate(TEK, 1)
+        g.wait_for_timeout(1500)
+        im = Image.open(io.BytesIO(g.screenshot(timeout=60000))).convert("RGB")
+        g.evaluate(TEK, 0)
+        # telefon kırpması: kale (x=887) tam ortada
+        im.crop((457, 0, 1317, 1000)).save(os.path.join(D, "vakit-%s-dik.webp" % ad), quality=78, method=6)
         print(ad, flush=True)
     b.close()
 srv.shutdown()
